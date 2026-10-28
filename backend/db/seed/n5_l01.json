@@ -1,0 +1,79 @@
+{
+  "roadmap": {
+    "code": "ROADMAP_N5",
+    "title": "Lộ trình JLPT N5 cơ bản",
+    "level": "N5",
+    "description": "Từ chào hỏi, giới thiệu bản thân đến sinh hoạt hằng ngày.",
+    "estimated_weeks": 12
+  },
+  "milestone": { "order_no": 1, "title": "Chặng 1 - Làm quen", "pass_ratio": 0.8 },
+  "lesson": {
+    "code": "N5_L01",
+    "order_no": 1,
+    "title": "Bài 1 - Giới thiệu bản thân",
+    "level": "N5",
+    "description": "Mẫu câu N1 は N2 です, phủ định じゃ ありません, câu hỏi か.",
+    "is_sample": true
+  },
+  "vocabulary": [
+    { "order_no": 1, "word": "私", "furigana": "わたし", "han_viet": "TƯ", "meaning_vi": "tôi", "example_ja": "私はミンです。", "example_vi": "Tôi là Minh." },
+    { "order_no": 2, "word": "学生", "furigana": "がくせい", "han_viet": "HỌC SINH", "meaning_vi": "học sinh, sinh viên", "example_ja": "私は学生です。", "example_vi": "Tôi là sinh viên." },
+    { "order_no": 3, "word": "先生", "furigana": "せんせい", "han_viet": "TIÊN SINH", "meaning_vi": "giáo viên, thầy cô", "example_ja": "田中さんは先生です。", "example_vi": "Anh Tanaka là giáo viên." },
+    { "order_no": 4, "word": "会社員", "furigana": "かいしゃいん", "han_viet": "HỘI XÃ VIÊN", "meaning_vi": "nhân viên công ty", "example_ja": "兄は会社員です。", "example_vi": "Anh trai tôi là nhân viên công ty." },
+    { "order_no": 5, "word": "日本人", "furigana": "にほんじん", "han_viet": "NHẬT BẢN NHÂN", "meaning_vi": "người Nhật", "example_ja": "山田さんは日本人です。", "example_vi": "Anh Yamada là người Nhật." }
+  ],
+  "kanji": [
+    { "order_no": 1, "character": "人", "on_reading": "ジン、ニン", "kun_reading": "ひと", "han_viet": "NHÂN", "meaning_vi": "người", "radical": "人", "stroke_count": 2,
+      "compounds": [{ "word": "日本人", "furigana": "にほんじん", "meaning_vi": "người Nhật" }] },
+    { "order_no": 2, "character": "日", "on_reading": "ニチ、ジツ", "kun_reading": "ひ、か", "han_viet": "NHẬT", "meaning_vi": "mặt trời, ngày", "radical": "日", "stroke_count": 4,
+      "compounds": [{ "word": "毎日", "furigana": "まいにち", "meaning_vi": "mỗi ngày" }] },
+    { "order_no": 3, "character": "本", "on_reading": "ホン", "kun_reading": "もと", "han_viet": "BẢN", "meaning_vi": "gốc, sách", "radical": "木", "stroke_count": 5,
+      "compounds": [{ "word": "日本", "furigana": "にほん", "meaning_vi": "Nhật Bản" }] }
+  ],
+  "grammar": [
+    { "order_no": 1, "pattern": "N1 は N2 です", "meaning_vi": "N1 là N2", "usage": "Câu khẳng định danh từ; は (đọc là wa) đánh dấu chủ đề.", "notes": "Không dùng が trong câu tự giới thiệu thông thường.",
+      "examples": [{ "ja": "私はミンです。", "vi": "Tôi là Minh." }, { "ja": "ミンさんは学生です。", "vi": "Bạn Minh là sinh viên." }, { "ja": "田中さんは日本人です。", "vi": "Anh Tanaka là người Nhật." }] },
+    { "order_no": 2, "pattern": "N1 は N2 じゃ ありません", "meaning_vi": "N1 không phải là N2", "usage": "Phủ định của です trong văn nói lịch sự.", "notes": "では ありません trang trọng hơn じゃ ありません.",
+      "examples": [{ "ja": "私は先生じゃありません。", "vi": "Tôi không phải là giáo viên." }, { "ja": "山田さんは学生じゃありません。", "vi": "Anh Yamada không phải là sinh viên." }, { "ja": "ミンさんは日本人じゃありません。", "vi": "Bạn Minh không phải là người Nhật." }] },
+    { "order_no": 3, "pattern": "S か", "meaning_vi": "Câu hỏi có/không", "usage": "Thêm か vào cuối câu để hỏi; trả lời はい / いいえ.", "notes": "Câu hỏi lên giọng ở cuối câu.",
+      "examples": [{ "ja": "ミンさんは学生ですか。", "vi": "Bạn Minh là sinh viên phải không?" }, { "ja": "はい、学生です。", "vi": "Vâng, là sinh viên." }, { "ja": "いいえ、会社員です。", "vi": "Không, là nhân viên công ty." }] }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L01_001", "skill": "grammar", "jlpt_type": "particle_choice", "difficulty": 0.2,
+      "question_text": "わたし（　）ミンです。",
+      "options": [
+        { "key": "A", "text": "は", "explain": "Đúng: は đánh dấu chủ đề của câu." },
+        { "key": "B", "text": "を", "explain": "Sai: を đánh dấu tân ngữ của động từ, câu này không có động từ." },
+        { "key": "C", "text": "に", "explain": "Sai: に chỉ nơi đến hoặc thời điểm." },
+        { "key": "D", "text": "で", "explain": "Sai: で chỉ nơi diễn ra hành động hoặc phương tiện." }
+      ],
+      "correct_key": "A",
+      "explanation": "Mẫu N1 は N2 です: Tôi là Minh."
+    },
+    {
+      "code": "Q_N5_L01_002", "skill": "vocabulary", "jlpt_type": "kanji_reading", "difficulty": 0.3,
+      "question_text": "「学生」の読み方はどれですか。",
+      "options": [
+        { "key": "A", "text": "がっこう", "explain": "Sai: がっこう là 学校 (trường học)." },
+        { "key": "B", "text": "がくせい", "explain": "Đúng: 学生 đọc là がくせい." },
+        { "key": "C", "text": "せんせい", "explain": "Sai: せんせい là 先生 (giáo viên)." },
+        { "key": "D", "text": "かいしゃ", "explain": "Sai: かいしゃ là 会社 (công ty)." }
+      ],
+      "correct_key": "B",
+      "explanation": "学生 (HỌC SINH) đọc là がくせい, nghĩa là học sinh, sinh viên."
+    },
+    {
+      "code": "Q_N5_L01_003", "skill": "grammar", "jlpt_type": "sentence_choice", "difficulty": 0.4,
+      "question_text": "「Tôi không phải là giáo viên.」はどれですか。",
+      "options": [
+        { "key": "A", "text": "わたしは せんせいです。", "explain": "Sai: đây là câu khẳng định." },
+        { "key": "B", "text": "わたしは せんせいですか。", "explain": "Sai: thêm か thành câu hỏi." },
+        { "key": "C", "text": "わたしは せんせいじゃ ありません。", "explain": "Đúng: じゃ ありません là phủ định của です." },
+        { "key": "D", "text": "わたしを せんせいです。", "explain": "Sai: không dùng を với です." }
+      ],
+      "correct_key": "C",
+      "explanation": "Phủ định của N1 は N2 です là N1 は N2 じゃ ありません."
+    }
+  ]
+}

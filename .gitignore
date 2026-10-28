@@ -1,0 +1,24 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Editor, hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Word tạo file khoá khi đang mở
+~$*

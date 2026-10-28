@@ -1,0 +1,39 @@
+' AD18 - AI chấm phát âm và ngữ điệu Pitch Accent
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn từ hoặc câu cần luyện phát âm;
+|Hệ thống Website|
+:Hiển thị câu mẫu kèm Furigana và đường cao độ Pitch Accent;
+:Phát audio mẫu giọng bản ngữ;
+if (Trình duyệt đã được cấp quyền micro?) then (Đúng)
+else (Sai)
+  :Hướng dẫn cấp quyền micro;
+  stop
+endif
+repeat
+  |Học viên|
+  :Ghi âm câu đọc;
+  |Hệ thống Website|
+  if (Chất lượng âm thanh đạt yêu cầu?) then (Đúng)
+    |AI Engine|
+    :Nhận diện giọng nói và căn chỉnh theo từng mora;
+    :Chấm độ chính xác âm vị từng mora;
+    :Trích xuất đường cao độ và so sánh với mẫu Pitch Accent;
+    :Chấm nhịp độ và độ dài âm;
+    |Hệ thống Website|
+    :Hiển thị điểm tổng, điểm thành phần, tô màu mora sai;
+    :Hiển thị đồ thị cao độ của học viên chồng lên đường mẫu;
+    :Lưu lịch sử điểm phát âm;
+  else (Sai)
+    :Thông báo âm thanh quá nhỏ hoặc nhiều tạp âm;
+  endif
+  |Học viên|
+repeat while (Muốn luyện lại?) is (Có) not (Không)
+|Hệ thống Website|
+:Cập nhật điểm kỹ năng nói;
+stop
+@enduml

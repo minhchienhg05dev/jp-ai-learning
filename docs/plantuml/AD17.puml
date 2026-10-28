@@ -1,0 +1,52 @@
+' AD17 - AI Kaiwa - Luyện hội thoại nhập vai
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn chủ đề hội thoại và cấp độ;
+|Hệ thống Website|
+if (Còn hạn mức lượt AI Kaiwa trong ngày?) then (Đúng)
+else (Sai)
+  :Thông báo hết hạn mức và gợi ý bài luyện khác;
+  stop
+endif
+:Hiển thị bối cảnh, vai của học viên, mục tiêu hội thoại;
+:Hiển thị thông báo học viên đang trò chuyện với AI;
+|AI Engine|
+:Sinh câu mở đầu theo vai và cấp độ;
+:Tổng hợp giọng nói tiếng Nhật;
+repeat
+  |Hệ thống Website|
+  :Phát câu thoại của AI kèm phụ đề có thể ẩn hiện;
+  |Học viên|
+  if (Cần gợi ý?) then (Đúng)
+    |AI Engine|
+    :Đưa ra 2 đến 3 câu trả lời mẫu phù hợp cấp độ;
+  else (Sai)
+  endif
+  |Học viên|
+  :Ghi âm câu trả lời;
+  |AI Engine|
+  :Nhận diện giọng nói thành văn bản;
+  if (Nhận diện được?) then (Đúng)
+    :Chấm phát âm và ngữ điệu theo UC18;
+    :Kiểm tra ngữ pháp, từ vựng và mức độ phù hợp ngữ cảnh;
+    :Lọc an toàn nội dung;
+    :Sinh câu thoại tiếp theo;
+  else (Sai)
+    |Hệ thống Website|
+    :Yêu cầu nói lại hoặc nhập bằng bàn phím;
+  endif
+  |Hệ thống Website|
+  :Hiển thị nhận xét ngắn cho lượt nói;
+repeat while (Chưa đạt mục tiêu và chưa quá 20 lượt?) is (Đúng) not (Sai)
+|AI Engine|
+:Tổng kết hội thoại;
+|Hệ thống Website|
+:Hiển thị bảng đánh giá phát âm, ngữ pháp, từ vựng, độ trôi chảy;
+:Lưu lỗi cần sửa vào Smart Review;
+:Lưu lịch sử phiên hội thoại;
+stop
+@enduml

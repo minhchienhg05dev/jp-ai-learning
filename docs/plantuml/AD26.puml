@@ -1,0 +1,50 @@
+' AD26 - Quản lý ngân hàng câu hỏi và đề thi JLPT
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Mở Ngân hàng câu hỏi và đề thi;
+if (Tạo hoặc sửa câu hỏi?) then (Đúng)
+  :Nhập cấp độ, kỹ năng, dạng câu JLPT, nội dung, phương án, đáp án, giải thích, độ khó;
+  if (Dùng AI sinh câu hỏi?) then (Đúng)
+    |AI Engine|
+    :Sinh câu hỏi nháp theo UC24;
+    |Admin Biên soạn|
+    :Hiệu chỉnh câu hỏi do AI sinh;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+  if (Thiếu giải thích hoặc thiếu đáp án đúng?) then (Đúng)
+    :Chặn lưu và báo lỗi;
+    stop
+  else (Sai)
+  endif
+  :Kiểm tra trùng lặp câu hỏi;
+  if (Độ tương đồng trên 90%?) then (Đúng)
+    :Cảnh báo và hiển thị câu hỏi tương tự;
+  else (Sai)
+  endif
+  :Lưu câu hỏi trạng thái Nháp và cho phép gửi duyệt;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Tạo đề thi thử?) then (Đúng)
+  :Chọn cấp độ JLPT và mẫu ma trận đề;
+  |Hệ thống Website|
+  :Nạp cấu trúc phần thi, thời lượng, số câu mỗi dạng;
+  :Bốc câu đã duyệt theo ma trận và phân bố độ khó;
+  |Admin Biên soạn|
+  :Thay thế thủ công câu hỏi chưa phù hợp nếu cần;
+  |Hệ thống Website|
+  :Kiểm tra ma trận đề thi;
+  if (Đủ số câu và đúng cấu trúc?) then (Đúng)
+    :Lưu đề thi trạng thái Chờ duyệt;
+  else (Sai)
+    :Báo phần thi còn thiếu câu;
+  endif
+else (Sai)
+endif
+stop
+@enduml

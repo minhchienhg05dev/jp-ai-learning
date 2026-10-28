@@ -1,0 +1,33 @@
+' AD09 - Học ngữ pháp
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Ngữ pháp của bài học;
+|Hệ thống Website|
+:Tải tối đa 3 mẫu ngữ pháp của bài;
+repeat
+  :Hiển thị cấu trúc, ý nghĩa, cách dùng, lưu ý và câu ví dụ song ngữ;
+  |Học viên|
+  if (Bật hoặc tắt Furigana?) then (Đúng)
+    |Hệ thống Website|
+    :Cập nhật hiển thị Furigana;
+  else (Sai)
+  endif
+  |Học viên|
+  :Làm 3 câu luyện tập nhanh của mẫu ngữ pháp;
+  |Hệ thống Website|
+  :Chấm và hiển thị giải thích do Admin biên soạn;
+  |Học viên|
+  if (Vẫn còn thắc mắc?) then (Đúng)
+    |Hệ thống Website|
+    :Mở AI Grammar Explainer theo UC19;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+repeat while (Còn mẫu ngữ pháp?) is (Còn) not (Hết)
+:Lưu tiến độ phần Ngữ pháp;
+:Thêm các mẫu ngữ pháp vào bộ ôn tập SRS;
+stop
+@enduml

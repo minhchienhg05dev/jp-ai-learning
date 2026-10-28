@@ -1,0 +1,54 @@
+' AD24 - AI Content Assistant hỗ trợ Admin biên soạn
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Mở AI Content Assistant trong trình soạn thảo;
+|Hệ thống Website|
+if (Còn hạn mức AI của nhóm biên soạn?) then (Đúng)
+else (Sai)
+  :Thông báo hết hạn mức;
+  stop
+endif
+|Admin Biên soạn|
+:Chọn tác vụ AI;
+if (Sinh câu hỏi từ bài đọc?) then (Đúng)
+  :Chọn bài đọc, cấp độ, dạng câu hỏi, số lượng;
+  |AI Engine|
+  :Sinh câu hỏi, 4 phương án, đáp án, giải thích;
+  :Tự kiểm tra mỗi câu chỉ có một đáp án đúng;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Gợi ý câu ví dụ?) then (Đúng)
+  :Chọn từ vựng hoặc mẫu ngữ pháp và cấp độ;
+  |AI Engine|
+  :Sinh câu ví dụ trong phạm vi từ vựng và Kanji của cấp độ;
+  :Kèm Furigana và bản dịch tiếng Việt;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Rà soát chính tả và ngữ pháp?) then (Đúng)
+  |AI Engine|
+  :Rà soát chính tả, trợ từ, chia động từ, Furigana, Kanji vượt cấp độ;
+  :Trả về danh sách lỗi kèm đề xuất sửa;
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị kết quả ở khung đề xuất có nhãn Nội dung do AI tạo;
+repeat
+  |Admin Biên soạn|
+  :Xem xét từng đề xuất;
+  if (Chấp nhận đề xuất?) then (Đúng)
+    :Chèn vào bản nháp và chỉnh sửa nếu cần;
+  else (Sai)
+    :Bỏ qua đề xuất và ghi lý do;
+  endif
+repeat while (Còn đề xuất chưa xử lý?) is (Còn) not (Hết)
+|Hệ thống Website|
+:Gắn cờ Có sử dụng AI cho nội dung;
+:Ghi nhật ký sử dụng AI;
+stop
+@enduml

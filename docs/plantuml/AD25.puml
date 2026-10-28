@@ -1,0 +1,53 @@
+' AD25 - Admin kiểm duyệt và xuất bản nội dung
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|AI Engine|
+|Admin Kiểm duyệt|
+start
+:Mở hàng đợi nội dung Chờ duyệt;
+:Chọn một nội dung;
+|Hệ thống Website|
+if (Người kiểm duyệt là tác giả của nội dung?) then (Đúng)
+  :Chặn thao tác duyệt theo nguyên tắc bốn mắt;
+  stop
+else (Sai)
+endif
+:Hiển thị nội dung, so sánh thay đổi, cờ sử dụng AI, checklist kiểm duyệt;
+|Admin Kiểm duyệt|
+if (Chạy rà soát tự động bằng AI?) then (Đúng)
+  |AI Engine|
+  :Rà soát chính tả, ngữ pháp, Furigana, cấp độ Kanji;
+  |Admin Kiểm duyệt|
+  :Xem danh sách cảnh báo của AI;
+else (Sai)
+endif
+|Admin Kiểm duyệt|
+:Kiểm tra theo checklist chuyên môn và bản quyền;
+if (Kết quả là Phê duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển trạng thái Đã duyệt;
+  if (Có lịch xuất bản?) then (Đúng)
+    :Lên lịch xuất bản;
+  else (Sai)
+    :Xuất bản ngay và tạo phiên bản mới;
+  endif
+  :Làm mới bộ nhớ đệm nội dung;
+elseif (Kết quả là Yêu cầu chỉnh sửa?) then (Đúng)
+  |Admin Kiểm duyệt|
+  :Ghi nhận xét cụ thể cho từng lỗi;
+  |Hệ thống Website|
+  :Chuyển trạng thái Cần chỉnh sửa;
+  |Admin Biên soạn|
+  :Nhận thông báo và chỉnh sửa nội dung;
+else (Từ chối)
+  |Admin Kiểm duyệt|
+  :Ghi lý do từ chối;
+  |Hệ thống Website|
+  :Chuyển trạng thái Từ chối;
+endif
+|Hệ thống Website|
+:Ghi nhật ký kiểm duyệt gồm người duyệt, thời điểm, quyết định, nhận xét;
+stop
+@enduml

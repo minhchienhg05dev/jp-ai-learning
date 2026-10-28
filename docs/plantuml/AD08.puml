@@ -1,0 +1,38 @@
+' AD08 - Học từ vựng bằng Flashcard
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Từ vựng của bài học;
+|Hệ thống Website|
+:Tải bộ thẻ từ vựng của bài, tối đa 20 từ;
+repeat
+  :Hiển thị mặt trước thẻ gồm chữ Nhật và nút phát âm;
+  |Học viên|
+  if (Bấm nghe phát âm?) then (Đúng)
+    |Hệ thống Website|
+    if (Tải audio thành công?) then (Đúng)
+      :Phát audio giọng bản ngữ;
+    else (Sai)
+      :Hiển thị Furigana và Romaji thay thế, thông báo lỗi nhẹ;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  :Lật thẻ;
+  |Hệ thống Website|
+  :Hiển thị mặt sau gồm Furigana, âm Hán Việt, nghĩa, câu ví dụ song ngữ;
+  |Học viên|
+  :Tự đánh giá Đã thuộc hoặc Chưa thuộc;
+  |Hệ thống Website|
+  if (Chưa thuộc và lặp chưa quá 3 lần?) then (Đúng)
+    :Đưa thẻ về cuối phiên học;
+  else (Sai)
+    :Ghi nhận kết quả của thẻ;
+  endif
+repeat while (Còn thẻ trong phiên?) is (Còn) not (Hết)
+:Lưu kết quả phiên học và cập nhật dữ liệu SRS;
+:Hiển thị tổng kết số từ đã thuộc và chưa thuộc;
+stop
+@enduml

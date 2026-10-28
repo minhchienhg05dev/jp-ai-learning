@@ -1,0 +1,34 @@
+' AD10 - Học Kanji
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Kanji của bài học;
+|Hệ thống Website|
+:Tải danh sách Kanji của bài, tối đa 5 chữ;
+repeat
+  :Hiển thị chữ Kanji, âm On, âm Kun, âm Hán Việt, nghĩa, bộ thủ, từ ghép;
+  :Phát hoạt ảnh thứ tự nét viết;
+  |Học viên|
+  if (Muốn luyện viết tay?) then (Đúng)
+    :Thực hiện UC20 AI nhận diện chữ viết tay;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Muốn có câu chuyện gợi nhớ?) then (Đúng)
+    :Thực hiện UC21 AI tạo câu chuyện gợi nhớ;
+  else (Sai)
+  endif
+  |Học viên|
+  :Đánh dấu đã học chữ Kanji;
+  |Hệ thống Website|
+  :Thêm Kanji vào bộ ôn tập SRS;
+repeat while (Còn Kanji trong bài?) is (Còn) not (Hết)
+:Hiển thị bài nhận diện Kanji nhanh 5 câu;
+|Học viên|
+:Làm bài nhận diện;
+|Hệ thống Website|
+:Chấm điểm và lưu tiến độ phần Kanji;
+stop
+@enduml

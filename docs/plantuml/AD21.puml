@@ -1,0 +1,44 @@
+' AD21 - AI tạo câu chuyện gợi nhớ Kanji
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Tạo câu chuyện gợi nhớ cho chữ Kanji;
+|Hệ thống Website|
+if (Đã có câu chuyện được Admin duyệt cho chữ này?) then (Đúng)
+  :Hiển thị câu chuyện đã duyệt;
+  |Học viên|
+  if (Muốn tạo phiên bản cá nhân?) then (Đúng)
+  else (Sai)
+    stop
+  endif
+else (Sai)
+endif
+|Hệ thống Website|
+repeat
+  :Gửi chữ Kanji, bộ thủ, nghĩa, âm đọc, sở thích của học viên;
+  |AI Engine|
+  :Phân rã chữ thành bộ thủ thành phần;
+  :Sinh câu chuyện gợi nhớ bằng tiếng Việt liên kết hình, nghĩa, âm đọc;
+  :Kiểm tra tính chính xác của bộ thủ và nghĩa;
+  :Lọc an toàn nội dung;
+  |Hệ thống Website|
+  if (Kết quả hợp lệ?) then (Đúng)
+    :Hiển thị câu chuyện có nhãn Nội dung do AI tạo;
+  else (Sai)
+    :Thông báo chưa tạo được và hiển thị gợi ý bộ thủ cơ bản;
+  endif
+  |Học viên|
+repeat while (Muốn tạo lại và chưa quá 3 lần?) is (Có) not (Không)
+|Hệ thống Website|
+:Lưu câu chuyện vào thẻ Kanji cá nhân;
+|Học viên|
+if (Đề xuất chia sẻ cho mọi học viên?) then (Đúng)
+  |Hệ thống Website|
+  :Đưa vào hàng đợi kiểm duyệt UC25;
+else (Sai)
+endif
+stop
+@enduml

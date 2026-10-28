@@ -1,0 +1,40 @@
+' AD27 - Thiết kế và đăng tải lộ trình học
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|Admin Biên soạn|
+start
+:Tạo lộ trình mới, nhập tên, cấp độ JLPT, mục tiêu, thời lượng dự kiến;
+repeat
+  :Thêm chặng và sắp xếp thứ tự;
+  :Gắn bài học đã xuất bản vào chặng;
+  :Gắn bài kiểm tra cuối chặng;
+repeat while (Còn chặng cần thêm?) is (Còn) not (Hết)
+:Cấu hình điều kiện mở khóa, ngưỡng điểm mặc định 80%;
+|Hệ thống Website|
+:Kiểm tra tính toàn vẹn lộ trình;
+if (Có bài chưa xuất bản, chặng rỗng hoặc phụ thuộc vòng?) then (Đúng)
+  :Hiển thị lỗi và chặn gửi duyệt;
+  stop
+else (Sai)
+endif
+:Hiển thị bản xem trước dưới góc nhìn học viên;
+|Admin Biên soạn|
+:Gửi duyệt lộ trình;
+|Admin Kiểm duyệt|
+:Kiểm tra trình tự sư phạm, cân bằng kỹ năng, độ phủ kiến thức cấp độ;
+if (Phê duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Đăng tải lộ trình lên website;
+  if (Là phiên bản mới của lộ trình đang có học viên?) then (Đúng)
+    :Giữ tiến độ cũ và ánh xạ học viên sang phiên bản mới;
+  else (Sai)
+  endif
+  :Cho phép AI dùng lộ trình làm mẫu cá nhân hóa;
+else (Sai)
+  |Hệ thống Website|
+  :Trả lộ trình về Admin Biên soạn kèm nhận xét;
+endif
+stop
+@enduml

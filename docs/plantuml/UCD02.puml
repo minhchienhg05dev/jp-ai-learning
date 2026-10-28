@@ -1,0 +1,58 @@
+' UCD02 - Sơ đồ Use Case phân rã - Phân hệ 2 Học viên tự học
+@startuml
+left to right direction
+actor "Học viên" as HV
+
+rectangle "Phân hệ 2 - Học viên tự học" {
+  usecase "UC06 Quản lý hồ sơ và mục tiêu học" as UC06
+  usecase "UC06.1 Đổi mật khẩu" as UC06_1
+  usecase "UC06.2 Cài đặt nhắc học" as UC06_2
+  usecase "UC06.3 Xuất dữ liệu cá nhân" as UC06_3
+  usecase "UC06.4 Yêu cầu xóa tài khoản" as UC06_4
+  usecase "UC07 Học theo lộ trình" as UC07
+  usecase "UC07.1 Kiểm tra điều kiện mở khóa" as UC07_1
+  usecase "UC08 Học từ vựng bằng Flashcard" as UC08
+  usecase "UC08.1 Phát audio bản ngữ" as UC08_1
+  usecase "UC09 Học ngữ pháp" as UC09
+  usecase "UC10 Học Kanji" as UC10
+  usecase "UC11 Luyện Nghe - Đọc hiểu" as UC11
+  usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+  usecase "UC12.1 Chấm điểm tự động" as UC12_1
+  usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+  usecase "UC13.1 Tự động lưu tạm bài làm" as UC13_1
+  usecase "UC13.2 Chấm điểm theo thang JLPT" as UC13_2
+  usecase "UC13.3 Xem lời giải và phân tích kết quả" as UC13_3
+  usecase "UC14 Theo dõi tiến độ học tập" as UC14
+  usecase "UC14.1 Xem báo cáo kỹ năng chi tiết" as UC14_1
+  usecase "UC15 Gửi phản hồi và báo lỗi nội dung" as UC15
+}
+
+HV --> UC06
+HV --> UC07
+HV --> UC08
+HV --> UC09
+HV --> UC10
+HV --> UC11
+HV --> UC12
+HV --> UC13
+HV --> UC14
+HV --> UC15
+
+UC06_1 ..> UC06 : <<extend>>
+UC06_2 ..> UC06 : <<extend>>
+UC06_3 ..> UC06 : <<extend>>
+UC06_4 ..> UC06 : <<extend>>
+UC07 ..> UC07_1 : <<include>>
+UC07 ..> UC12 : <<include>>
+UC08 ..> UC07 : <<extend>>
+UC09 ..> UC07 : <<extend>>
+UC10 ..> UC07 : <<extend>>
+UC11 ..> UC07 : <<extend>>
+UC08 ..> UC08_1 : <<include>>
+UC11 ..> UC08_1 : <<include>>
+UC12 ..> UC12_1 : <<include>>
+UC13 ..> UC13_1 : <<include>>
+UC13 ..> UC13_2 : <<include>>
+UC13_3 ..> UC13 : <<extend>>
+UC14_1 ..> UC14 : <<extend>>
+@enduml

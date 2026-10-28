@@ -1,0 +1,53 @@
+' AD28 - Quản lý người dùng
+@startuml
+|Admin|
+|Hệ thống Website|
+|Dịch vụ Email|
+|Admin|
+start
+:Mở trang Quản lý người dùng;
+|Hệ thống Website|
+:Hiển thị danh sách người dùng có phân trang, tìm kiếm, lọc;
+|Admin|
+:Chọn người dùng và xem chi tiết;
+if (Khóa hoặc mở khóa tài khoản?) then (Đúng)
+  :Nhập lý do;
+  |Hệ thống Website|
+  if (Tài khoản mục tiêu là Super Admin?) then (Đúng)
+    :Từ chối thao tác;
+    stop
+  else (Sai)
+  endif
+  :Cập nhật trạng thái và thu hồi phiên đăng nhập;
+  |Dịch vụ Email|
+  :Gửi email thông báo cho người dùng;
+else (Sai)
+endif
+|Admin|
+if (Phân quyền vai trò quản trị?) then (Đúng)
+  :Chọn vai trò Biên tập viên, Kiểm duyệt viên hoặc Quản trị hệ thống;
+  |Hệ thống Website|
+  if (Người thực hiện là Super Admin?) then (Đúng)
+    :Cập nhật vai trò;
+  else (Sai)
+    :Từ chối do không đủ quyền;
+  endif
+else (Sai)
+endif
+|Admin|
+if (Xử lý yêu cầu dữ liệu cá nhân?) then (Đúng)
+  :Mở yêu cầu xuất hoặc xóa dữ liệu;
+  |Hệ thống Website|
+  if (Yêu cầu xóa và đã hết 30 ngày chờ?) then (Đúng)
+    :Xóa vĩnh viễn hoặc ẩn danh hóa dữ liệu;
+  else (Sai)
+    :Thực hiện xuất dữ liệu hoặc chờ đến hạn xóa;
+  endif
+  |Dịch vụ Email|
+  :Thông báo kết quả xử lý cho người dùng;
+else (Sai)
+endif
+|Hệ thống Website|
+:Ghi nhật ký quản trị;
+stop
+@enduml

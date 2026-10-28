@@ -1,0 +1,65 @@
+' AD04 - Đăng nhập
+@startuml
+|Học viên hoặc Admin|
+|Hệ thống Website|
+|Google OAuth|
+|Học viên hoặc Admin|
+start
+:Mở trang Đăng nhập;
+if (Chọn đăng nhập bằng Google?) then (Đúng)
+  |Google OAuth|
+  :Xác thực và trả về mã ủy quyền;
+  |Hệ thống Website|
+  if (Email Google đã liên kết tài khoản?) then (Đúng)
+  else (Sai)
+    :Chuyển sang UC03 Đăng ký bằng Google;
+    stop
+  endif
+else (Sai)
+  |Học viên hoặc Admin|
+  :Nhập email và mật khẩu;
+  |Hệ thống Website|
+  if (Tài khoản đang bị khóa?) then (Đúng)
+    :Thông báo thời gian mở khóa còn lại;
+    stop
+  else (Sai)
+  endif
+  if (Thông tin đăng nhập đúng?) then (Đúng)
+    :Đặt lại bộ đếm đăng nhập sai;
+  else (Sai)
+    :Tăng bộ đếm đăng nhập sai;
+    if (Sai liên tiếp 5 lần?) then (Đúng)
+      :Khóa tạm tài khoản 15 phút và gửi email cảnh báo;
+    else (Sai)
+      :Thông báo email hoặc mật khẩu không đúng;
+    endif
+    stop
+  endif
+endif
+|Hệ thống Website|
+if (Tài khoản đã xác thực email?) then (Đúng)
+else (Sai)
+  :Yêu cầu xác thực email trước khi tiếp tục;
+  stop
+endif
+if (Vai trò là Admin?) then (Đúng)
+  :Yêu cầu mã xác thực hai lớp;
+  |Học viên hoặc Admin|
+  :Nhập mã từ ứng dụng xác thực;
+  |Hệ thống Website|
+  if (Mã hợp lệ?) then (Đúng)
+  else (Sai)
+    :Từ chối đăng nhập và ghi nhật ký bảo mật;
+    stop
+  endif
+else (Sai)
+endif
+:Tạo phiên đăng nhập và cấp token truy cập;
+:Ghi nhật ký đăng nhập;
+if (Vai trò là Admin?) then (Đúng)
+  :Chuyển đến trang quản trị theo quyền;
+else (Sai)
+  :Chuyển đến Dashboard học viên;
+endif
+stop
+@enduml

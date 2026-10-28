@@ -1,0 +1,142 @@
+' CD01 - Mô hình miền khái niệm - Domain Model
+@startuml
+hide circle
+hide methods
+skinparam linetype ortho
+
+class "Người dùng" as NguoiDung {
+  maNguoiDung
+  email
+  matKhauBam
+  vaiTro
+  trangThai
+  ngayTao
+}
+class "Hồ sơ học viên" as HoSo {
+  mucTieuJLPT
+  ngayThiDuKien
+  soPhutMoiNgay
+  chuoiNgayHoc
+  gioNhacHoc
+}
+class "Lộ trình" as LoTrinh {
+  maLoTrinh
+  capDo
+  phienBan
+  trangThai
+}
+class "Lộ trình cá nhân" as LoTrinhCaNhan {
+  ngayKichHoat
+  phanTramHoanThanh
+  lyDoDeXuat
+}
+class "Chặng" as Chang {
+  thuTu
+  nguongMoKhoa
+}
+class "Bài học" as BaiHoc {
+  maBaiHoc
+  loaiNoiDung
+  trangThai
+  coSuDungAI
+}
+class "Từ vựng" as TuVung {
+  tuGoc
+  furigana
+  hanViet
+  nghia
+  audio
+}
+class "Mẫu ngữ pháp" as NguPhap {
+  cauTruc
+  yNghia
+  cachDung
+}
+class "Kanji" as Kanji {
+  chu
+  amOn
+  amKun
+  soNet
+  duLieuNet
+}
+class "Câu hỏi" as CauHoi {
+  dangCauHoi
+  kyNang
+  doKho
+  dapAnDung
+  giaiThich
+}
+class "Đề thi thử" as DeThi {
+  capDo
+  maTranDe
+  thoiLuong
+}
+class "Lượt làm bài" as LuotLam {
+  batDau
+  ketThuc
+  tongDiem
+  ketQua
+}
+class "Câu trả lời" as TraLoi {
+  dapAnChon
+  dungSai
+}
+class "Mục ôn tập SRS" as MucSRS {
+  doOnDinh
+  ngayOnKeTiep
+  soLanDungLienTiep
+}
+class "Phiên hội thoại AI" as PhienKaiwa {
+  chuDe
+  soLuot
+  diemTongKet
+}
+class "Kết quả phát âm" as PhatAm {
+  diemAmVi
+  diemPitchAccent
+  diemNhipDo
+}
+class "Phiếu báo lỗi" as BaoLoi {
+  loaiLoi
+  moTa
+  trangThai
+}
+class "Nhật ký kiểm duyệt" as NhatKyDuyet {
+  quyetDinh
+  nhanXet
+  thoiDiem
+}
+class "Cấu hình AI" as CauHinhAI {
+  tinhNang
+  mauPrompt
+  hanMuc
+  phienBan
+}
+class "Nhật ký AI" as NhatKyAI {
+  tinhNang
+  doTre
+  chiPhi
+  danhGiaNguoiDung
+}
+
+NguoiDung "1" -- "0..1" HoSo
+NguoiDung "1" -- "0..*" LoTrinhCaNhan
+LoTrinh "1" -- "0..*" LoTrinhCaNhan
+LoTrinh "1" *-- "1..*" Chang
+Chang "1" o-- "1..*" BaiHoc
+BaiHoc "1" o-- "0..*" TuVung
+BaiHoc "1" o-- "0..*" NguPhap
+BaiHoc "1" o-- "0..*" Kanji
+BaiHoc "1" -- "0..*" CauHoi
+DeThi "1" o-- "1..*" CauHoi
+NguoiDung "1" -- "0..*" LuotLam
+LuotLam "1" *-- "1..*" TraLoi
+TraLoi "0..*" -- "1" CauHoi
+NguoiDung "1" -- "0..*" MucSRS
+NguoiDung "1" -- "0..*" PhienKaiwa
+PhienKaiwa "1" *-- "0..*" PhatAm
+NguoiDung "1" -- "0..*" BaoLoi
+BaiHoc "1" -- "0..*" NhatKyDuyet
+NguoiDung "1" -- "0..*" NhatKyDuyet
+CauHinhAI "1" -- "0..*" NhatKyAI
+@enduml

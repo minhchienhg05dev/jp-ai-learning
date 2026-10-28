@@ -1,0 +1,42 @@
+' AD16 - AI Placement Test và lộ trình cá nhân hóa
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Làm bài đánh giá năng lực;
+:Khai báo mục tiêu JLPT, ngày thi dự kiến, số phút học mỗi ngày;
+|Hệ thống Website|
+:Khởi tạo phiên đánh giá thích ứng;
+repeat
+  |AI Engine|
+  :Chọn câu hỏi tiếp theo theo năng lực ước lượng hiện tại;
+  |Hệ thống Website|
+  :Hiển thị câu hỏi;
+  |Học viên|
+  :Trả lời câu hỏi;
+  |AI Engine|
+  :Cập nhật ước lượng năng lực theo từng kỹ năng;
+repeat while (Sai số ước lượng còn lớn và chưa đủ 40 câu?) is (Đúng) not (Sai)
+:Xác định trình độ hiện tại và điểm yếu theo kỹ năng;
+:Sinh bản nháp lộ trình cá nhân hóa từ các lộ trình mẫu đã được Admin duyệt;
+|Hệ thống Website|
+:Kiểm tra lộ trình theo quy tắc nghiệp vụ;
+if (Lộ trình hợp lệ?) then (Đúng)
+else (Sai)
+  :Dùng lộ trình chuẩn theo cấp độ làm phương án dự phòng;
+endif
+:Hiển thị kết quả đánh giá và lộ trình đề xuất kèm lý do đề xuất;
+|Học viên|
+if (Muốn điều chỉnh lộ trình?) then (Đúng)
+  :Điều chỉnh mục tiêu hoặc thời gian học;
+  |AI Engine|
+  :Sinh lại lộ trình theo thông số mới;
+else (Sai)
+endif
+|Hệ thống Website|
+:Kích hoạt lộ trình cho học viên;
+:Lên lịch tối ưu lộ trình định kỳ mỗi 7 ngày;
+stop
+@enduml

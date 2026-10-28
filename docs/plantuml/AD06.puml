@@ -1,0 +1,62 @@
+' AD06 - Quản lý hồ sơ cá nhân và mục tiêu học
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở trang Hồ sơ cá nhân;
+|Hệ thống Website|
+:Hiển thị hồ sơ, mục tiêu JLPT, ngày thi, số phút học mỗi ngày, cài đặt nhắc học;
+repeat
+  |Học viên|
+  :Chọn một chức năng trên trang Hồ sơ;
+  if (Cập nhật hồ sơ hoặc mục tiêu?) then (Đúng)
+    :Sửa tên hiển thị, ảnh đại diện, mục tiêu JLPT, ngày thi, số phút học;
+    |Hệ thống Website|
+    if (Dữ liệu hợp lệ?) then (Đúng)
+      :Lưu thay đổi;
+      :Đề xuất tối ưu lại lộ trình nếu mục tiêu hoặc ngày thi thay đổi;
+    else (Sai)
+      :Hiển thị lỗi tại trường không hợp lệ;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  if (Đổi mật khẩu?) then (Đúng)
+    :Nhập mật khẩu hiện tại và mật khẩu mới;
+    |Hệ thống Website|
+    if (Mật khẩu hiện tại đúng và mật khẩu mới đạt chuẩn?) then (Đúng)
+      :Cập nhật mật khẩu và đăng xuất các phiên khác;
+    else (Sai)
+      :Thông báo lỗi cụ thể;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  if (Cài đặt nhắc học?) then (Đúng)
+    :Chọn giờ nhắc và kênh email hoặc thông báo trình duyệt;
+    |Hệ thống Website|
+    :Lưu lịch nhắc học;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Xuất dữ liệu cá nhân?) then (Đúng)
+    |Hệ thống Website|
+    :Đóng gói hồ sơ và lịch sử học dạng JSON và CSV;
+    :Gửi liên kết tải về có hiệu lực 7 ngày;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Yêu cầu xóa tài khoản?) then (Đúng)
+    :Nhập lại mật khẩu và xác nhận yêu cầu xóa;
+    |Hệ thống Website|
+    :Chuyển tài khoản sang trạng thái Chờ xóa 30 ngày;
+    :Đăng xuất và gửi email kèm liên kết hủy yêu cầu;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+  :Ghi nhật ký thay đổi hồ sơ;
+  |Học viên|
+repeat while (Thực hiện thao tác khác?) is (Có) not (Không)
+stop
+@enduml

@@ -1,0 +1,29 @@
+' AD15 - Gửi phản hồi và báo lỗi nội dung
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|Học viên|
+start
+:Bấm Báo lỗi tại câu hỏi hoặc bài học;
+|Hệ thống Website|
+:Mở biểu mẫu báo lỗi kèm mã nội dung tự động;
+|Học viên|
+:Chọn loại lỗi và mô tả chi tiết, có thể đính kèm ảnh chụp;
+:Gửi báo lỗi;
+|Hệ thống Website|
+if (Mô tả đủ tối thiểu 10 ký tự và tệp hợp lệ?) then (Đúng)
+  if (Nội dung đã có phiếu báo lỗi đang mở?) then (Đúng)
+    :Gộp vào phiếu hiện có và tăng số lượt báo;
+  else (Sai)
+    :Tạo phiếu báo lỗi trạng thái Mới;
+  endif
+  :Gửi xác nhận đã tiếp nhận cho học viên;
+  |Admin Kiểm duyệt|
+  :Nhận thông báo phiếu mới trong hàng đợi UC30;
+else (Sai)
+  |Hệ thống Website|
+  :Yêu cầu bổ sung thông tin còn thiếu;
+endif
+stop
+@enduml

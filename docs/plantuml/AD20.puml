@@ -1,0 +1,48 @@
+' AD20 - AI nhận diện chữ viết tay Kanji và tra cứu Kanji
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+if (Chọn chế độ Tra cứu Kanji?) then (Đúng)
+  :Vẽ chữ chưa biết hoặc tải ảnh chụp chứa chữ Kanji;
+  |AI Engine|
+  :Nhận dạng ký tự và trả về danh sách ứng viên kèm độ tin cậy;
+  |Hệ thống Website|
+  if (Có ứng viên đạt ngưỡng tin cậy?) then (Đúng)
+    :Hiển thị tối đa 10 ứng viên;
+    :Mở trang chi tiết Kanji khi học viên chọn;
+  else (Sai)
+    :Đề nghị vẽ lại rõ hơn hoặc chụp lại ảnh;
+  endif
+  stop
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị khung viết, chữ mẫu mờ và số nét chuẩn;
+repeat
+  |Học viên|
+  :Viết từng nét bằng chuột, bút cảm ứng hoặc ngón tay;
+  :Bấm Kiểm tra;
+  |Hệ thống Website|
+  :Gửi chuỗi tọa độ nét viết theo thời gian;
+  |AI Engine|
+  :Nhận diện chữ Kanji từ nét viết;
+  :So sánh số nét, thứ tự nét, hướng nét với dữ liệu chuẩn;
+  |Hệ thống Website|
+  if (Nhận diện đúng chữ mục tiêu?) then (Đúng)
+    if (Đúng số nét và thứ tự nét?) then (Đúng)
+      :Hiển thị Đạt và điểm độ cân đối;
+    else (Sai)
+      :Tô màu nét sai và phát lại hoạt ảnh thứ tự nét đúng;
+    endif
+  else (Sai)
+    :Hiển thị chữ AI nhận diện được và điểm khác biệt;
+  endif
+  |Học viên|
+repeat while (Muốn viết lại?) is (Có) not (Không)
+|Hệ thống Website|
+:Lưu kết quả luyện viết vào tiến độ Kanji;
+stop
+@enduml

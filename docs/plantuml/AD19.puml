@@ -1,0 +1,55 @@
+' AD19 - AI giải thích ngữ pháp và chữa bài
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Giải thích bằng AI tại câu trả lời sai;
+|Hệ thống Website|
+if (Còn hạn mức lượt giải thích AI?) then (Đúng)
+else (Sai)
+  :Hiển thị giải thích có sẵn do Admin biên soạn;
+  stop
+endif
+if (Đã có giải thích AI lưu đệm và đã được kiểm duyệt?) then (Đúng)
+  :Lấy giải thích từ bộ nhớ đệm;
+else (Sai)
+  :Gửi câu hỏi, đáp án chuẩn, đáp án của học viên, giải thích gốc;
+  |AI Engine|
+  :Xác định loại lỗi sai;
+  :Sinh giải thích lý do đúng sai cho từng phương án;
+  :Đối chiếu với đáp án chuẩn của ngân hàng câu hỏi;
+  if (Giải thích nhất quán với đáp án chuẩn?) then (Đúng)
+    :Lọc an toàn nội dung;
+  else (Sai)
+    :Loại bỏ kết quả AI;
+    |Hệ thống Website|
+    :Hiển thị giải thích gốc và ghi nhật ký sai lệch;
+    stop
+  endif
+endif
+|Hệ thống Website|
+:Hiển thị giải thích có nhãn Nội dung do AI tạo;
+|Học viên|
+if (Muốn phân tích cấu trúc câu?) then (Đúng)
+  |AI Engine|
+  :Tách câu thành cụm, gắn vai trò ngữ pháp, dịch từng cụm;
+  |Hệ thống Website|
+  :Hiển thị sơ đồ cấu trúc câu;
+else (Sai)
+endif
+|Học viên|
+if (Muốn so sánh mẫu ngữ pháp dễ nhầm?) then (Đúng)
+  |AI Engine|
+  :Lập bảng so sánh ý nghĩa, cách dùng, sắc thái, ví dụ;
+  |Hệ thống Website|
+  :Hiển thị bảng so sánh;
+else (Sai)
+endif
+|Học viên|
+:Đánh giá giải thích Hữu ích hoặc Chưa đúng;
+|Hệ thống Website|
+:Lưu đánh giá để Admin giám sát chất lượng AI;
+stop
+@enduml

@@ -1,0 +1,44 @@
+' AD05 - Khôi phục mật khẩu
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Dịch vụ Email|
+|Học viên|
+start
+:Chọn Quên mật khẩu tại trang Đăng nhập;
+:Nhập email đã đăng ký;
+|Hệ thống Website|
+if (Email này đã yêu cầu quá 3 lần trong 1 giờ?) then (Đúng)
+  :Thông báo vui lòng thử lại sau;
+  stop
+else (Sai)
+endif
+if (Email tồn tại và có mật khẩu đăng nhập?) then (Đúng)
+  :Sinh liên kết đặt lại dùng một lần, hiệu lực 15 phút;
+  |Dịch vụ Email|
+  :Gửi email chứa liên kết đặt lại mật khẩu;
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị thông báo chung rằng hướng dẫn đã được gửi nếu email hợp lệ;
+|Học viên|
+:Mở liên kết trong email;
+|Hệ thống Website|
+if (Liên kết hợp lệ và còn hạn?) then (Đúng)
+  repeat
+    |Học viên|
+    :Nhập mật khẩu mới và xác nhận mật khẩu;
+    |Hệ thống Website|
+    :Kiểm tra độ mạnh và khác mật khẩu gần nhất;
+  repeat while (Mật khẩu chưa đạt yêu cầu?) is (Đúng) not (Sai)
+  :Cập nhật mật khẩu đã băm;
+  :Vô hiệu liên kết và thu hồi mọi phiên đăng nhập cũ;
+  |Dịch vụ Email|
+  :Gửi email xác nhận đã đổi mật khẩu;
+  |Hệ thống Website|
+  :Chuyển về trang Đăng nhập;
+else (Sai)
+  :Thông báo liên kết hết hạn hoặc đã dùng và cho phép yêu cầu lại;
+endif
+stop
+@enduml

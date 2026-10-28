@@ -1,0 +1,45 @@
+' AD22 - AI Smart Review - Ôn tập ngắt quãng
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Hệ thống Website|
+start
+:Tác vụ định kỳ lúc 0 giờ quét lịch sử học, lỗi sai, thẻ đến hạn;
+if (AI Engine sẵn sàng?) then (Đúng)
+  |AI Engine|
+  :Ước lượng xác suất ghi nhớ của từng mục kiến thức;
+  :Ưu tiên mục sắp quên và lỗi sai lặp lại;
+  :Sinh bộ thẻ và bài tập ôn tập trong ngày theo thời lượng đã đặt;
+else (Sai)
+  |Hệ thống Website|
+  :Lập lịch theo thuật toán SRS cổ điển làm phương án dự phòng;
+endif
+|Hệ thống Website|
+:Gửi nhắc ôn tập theo kênh học viên đã chọn;
+|Học viên|
+:Mở phiên Smart Review;
+|Hệ thống Website|
+if (Có mục đến hạn ôn?) then (Đúng)
+else (Sai)
+  :Thông báo đã hoàn thành ôn tập hôm nay và gợi ý học bài mới;
+  stop
+endif
+repeat
+  :Hiển thị thẻ hoặc bài tập ôn;
+  |Học viên|
+  :Trả lời và tự đánh giá mức nhớ Quên, Khó, Tốt, Dễ;
+  |Hệ thống Website|
+  :Chấm câu trả lời;
+  |AI Engine|
+  :Cập nhật độ ổn định trí nhớ và tính ngày ôn kế tiếp;
+  |Hệ thống Website|
+  if (Lỗi sai đã đúng 2 lần liên tiếp ở 2 phiên khác nhau?) then (Đúng)
+    :Gỡ mục khỏi Sổ tay lỗi sai;
+  else (Sai)
+  endif
+repeat while (Còn mục trong phiên?) is (Còn) not (Hết)
+:Hiển thị tổng kết phiên ôn tập;
+:Cập nhật chuỗi ngày học;
+stop
+@enduml

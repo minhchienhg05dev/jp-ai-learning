@@ -1,0 +1,72 @@
+' UCD03 - Sơ đồ Use Case phân rã - Phân hệ 3 Tính năng AI hỗ trợ tự học
+@startuml
+left to right direction
+actor "Học viên" as HV
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 3 - Tính năng AI hỗ trợ tự học" {
+  usecase "UC16 AI Placement Test và lộ trình cá nhân hóa" as UC16
+  usecase "UC16.1 Đánh giá năng lực thích ứng" as UC16_1
+  usecase "UC16.2 Sinh lộ trình cá nhân hóa" as UC16_2
+  usecase "UC16.3 Tối ưu lộ trình định kỳ" as UC16_3
+  usecase "UC17 AI Kaiwa - Luyện hội thoại nhập vai" as UC17
+  usecase "UC17.1 Nhận diện giọng nói" as UC17_1
+  usecase "UC17.2 Gợi ý câu trả lời mẫu" as UC17_2
+  usecase "UC18 AI chấm phát âm và Pitch Accent" as UC18
+  usecase "UC19 AI giải thích ngữ pháp và chữa bài" as UC19
+  usecase "UC19.1 Phân tích cấu trúc câu phức" as UC19_1
+  usecase "UC19.2 So sánh mẫu ngữ pháp dễ nhầm" as UC19_2
+  usecase "UC20 AI nhận diện chữ viết tay Kanji" as UC20
+  usecase "UC20.1 Kiểm tra số nét và thứ tự nét" as UC20_1
+  usecase "UC20.2 Tra cứu Kanji bằng nét vẽ hoặc ảnh chụp" as UC20_2
+  usecase "UC21 AI tạo câu chuyện gợi nhớ Kanji" as UC21
+  usecase "UC22 AI Smart Review - Ôn tập ngắt quãng" as UC22
+  usecase "UC22.1 Lập lịch ôn tập SRS" as UC22_1
+  usecase "UC22.2 Sinh bộ thẻ và bài tập ôn tập" as UC22_2
+  usecase "UCA Kiểm soát an toàn và gắn nhãn nội dung AI" as UCA
+}
+
+package "Phân hệ 2 - Học viên tự học" {
+  usecase "UC10 Học Kanji" as UC10
+  usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+  usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+}
+
+HV --> UC16
+HV --> UC17
+HV --> UC18
+HV --> UC19
+HV --> UC20
+HV --> UC21
+HV --> UC22
+
+UC16 ..> UC16_1 : <<include>>
+UC16 ..> UC16_2 : <<include>>
+UC16_3 ..> UC16 : <<extend>>
+UC17 ..> UC17_1 : <<include>>
+UC17 ..> UC18 : <<include>>
+UC17_2 ..> UC17 : <<extend>>
+UC18 ..> UC17_1 : <<include>>
+UC19_1 ..> UC19 : <<extend>>
+UC19_2 ..> UC19 : <<extend>>
+UC19 ..> UC12 : <<extend>>
+UC19 ..> UC13 : <<extend>>
+UC20 ..> UC20_1 : <<include>>
+UC20_2 ..> UC20 : <<extend>>
+UC20 ..> UC10 : <<extend>>
+UC21 ..> UC10 : <<extend>>
+UC22 ..> UC22_1 : <<include>>
+UC22 ..> UC22_2 : <<include>>
+UC16_2 ..> UCA : <<include>>
+UC17 ..> UCA : <<include>>
+UC19 ..> UCA : <<include>>
+UC21 ..> UCA : <<include>>
+
+UC16 --> AI
+UC17 --> AI
+UC18 --> AI
+UC19 --> AI
+UC20 --> AI
+UC21 --> AI
+UC22 --> AI
+@enduml

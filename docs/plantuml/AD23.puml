@@ -1,0 +1,52 @@
+' AD23 - Admin biên soạn nội dung bài học
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Chọn Tạo mới hoặc Sửa bài học trong trang quản trị;
+|Hệ thống Website|
+:Hiển thị biểu mẫu theo loại nội dung Từ vựng, Ngữ pháp, Kanji, Nghe - Đọc;
+|Admin Biên soạn|
+if (Nhập liệu hàng loạt?) then (Đúng)
+  :Tải lên tệp Excel hoặc JSON theo mẫu biểu;
+  |Hệ thống Website|
+  :Kiểm tra cấu trúc tệp và từng dòng dữ liệu;
+  if (Có dòng lỗi?) then (Đúng)
+    :Xuất báo cáo dòng lỗi, chỉ nhập dòng hợp lệ khi Admin xác nhận;
+  else (Sai)
+    :Nhập toàn bộ dữ liệu ở trạng thái Nháp;
+  endif
+  stop
+else (Sai)
+endif
+|Admin Biên soạn|
+:Nhập nội dung, Furigana, nghĩa, ví dụ, giải thích;
+:Tải lên audio mp3 tối đa 10MB hoặc tạo audio bằng TTS;
+if (Dùng AI Content Assistant?) then (Đúng)
+  |AI Engine|
+  :Gợi ý câu ví dụ, sinh câu hỏi, rà soát lỗi theo UC24;
+  |Admin Biên soạn|
+  :Chấp nhận, chỉnh sửa hoặc bỏ gợi ý;
+else (Sai)
+endif
+|Hệ thống Website|
+:Kiểm tra trường bắt buộc và quy tắc nội dung;
+if (Hợp lệ?) then (Đúng)
+else (Sai)
+  :Đánh dấu trường lỗi và chặn lưu;
+  stop
+endif
+:Lưu phiên bản Nháp;
+:Hiển thị Preview Furigana và nghe thử audio;
+|Admin Biên soạn|
+if (Gửi duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển trạng thái Chờ duyệt và thông báo cho Admin Kiểm duyệt;
+else (Sai)
+  |Hệ thống Website|
+  :Giữ trạng thái Nháp;
+endif
+stop
+@enduml

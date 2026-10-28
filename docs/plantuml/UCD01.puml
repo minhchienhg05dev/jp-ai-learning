@@ -1,0 +1,49 @@
+' UCD01 - Sơ đồ Use Case phân rã - Phân hệ 1 Khách vãng lai và Tài khoản
+@startuml
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Học viên" as HV
+actor "Admin - Kiểm duyệt nội dung" as AD
+actor "Google OAuth" as GG <<Hệ thống ngoài>>
+actor "Dịch vụ Email" as EM <<Hệ thống ngoài>>
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 1 - Khách vãng lai và Tài khoản" {
+  usecase "UC01 Xem thông tin khóa học và lộ trình" as UC01
+  usecase "UC01.1 Tìm kiếm và lọc khóa học theo cấp độ" as UC01_1
+  usecase "UC01.2 Học thử bài học mẫu" as UC01_2
+  usecase "UC02 Làm bài test năng lực thử nghiệm" as UC02
+  usecase "UC02.1 Chấm điểm và ước lượng trình độ" as UC02_1
+  usecase "UC03 Đăng ký tài khoản" as UC03
+  usecase "UC03.1 Xác thực email bằng mã OTP" as UC03_1
+  usecase "UC03.2 Đăng ký bằng Google" as UC03_2
+  usecase "UC04 Đăng nhập" as UC04
+  usecase "UC04.1 Đăng nhập bằng Google" as UC04_1
+  usecase "UC04.2 Xác thực hai lớp cho Admin" as UC04_2
+  usecase "UC05 Khôi phục mật khẩu" as UC05
+  usecase "UC05.1 Gửi liên kết đặt lại mật khẩu" as UC05_1
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+HV --> UC01
+HV --> UC04
+AD --> UC04
+
+UC01_1 ..> UC01 : <<extend>>
+UC01_2 ..> UC01 : <<extend>>
+UC02 ..> UC02_1 : <<include>>
+UC03 ..> UC03_1 : <<include>>
+UC03_2 ..> UC03 : <<extend>>
+UC04_1 ..> UC04 : <<extend>>
+UC04_2 ..> UC04 : <<extend>>
+UC05 ..> UC04 : <<extend>>
+UC05 ..> UC05_1 : <<include>>
+
+UC02_1 --> AI
+UC03_1 --> EM
+UC05_1 --> EM
+UC03_2 --> GG
+UC04_1 --> GG
+@enduml

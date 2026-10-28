@@ -1,0 +1,67 @@
+' UCD04 - Sơ đồ Use Case phân rã - Phân hệ 4 Admin kiểm duyệt và quản lý lộ trình
+@startuml
+left to right direction
+actor "Admin - Kiểm duyệt nội dung" as AD
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+actor "Dịch vụ Email" as EM <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 4 - Admin kiểm duyệt và quản lý lộ trình" {
+  usecase "UC23 Biên soạn nội dung bài học" as UC23
+  usecase "UC23.1 Xem trước Furigana và audio" as UC23_1
+  usecase "UC23.2 Nhập liệu hàng loạt từ Excel hoặc JSON" as UC23_2
+  usecase "UC24 AI Content Assistant" as UC24
+  usecase "UC24.1 Sinh câu hỏi trắc nghiệm từ bài đọc" as UC24_1
+  usecase "UC24.2 Gợi ý câu ví dụ theo cấp độ" as UC24_2
+  usecase "UC24.3 Rà soát chính tả và ngữ pháp tiếng Nhật" as UC24_3
+  usecase "UC25 Kiểm duyệt và xuất bản nội dung" as UC25
+  usecase "UC25.1 Ghi nhật ký kiểm duyệt" as UC25_1
+  usecase "UC25.2 Yêu cầu chỉnh sửa hoặc từ chối" as UC25_2
+  usecase "UC26 Quản lý ngân hàng câu hỏi và đề thi JLPT" as UC26
+  usecase "UC26.1 Kiểm tra ma trận đề thi" as UC26_1
+  usecase "UC27 Thiết kế và đăng tải lộ trình học" as UC27
+  usecase "UC27.1 Cấu hình điều kiện mở khóa" as UC27_1
+  usecase "UC28 Quản lý người dùng" as UC28
+  usecase "UC28.1 Khóa hoặc mở khóa tài khoản" as UC28_1
+  usecase "UC28.2 Phân quyền vai trò quản trị" as UC28_2
+  usecase "UC28.3 Xử lý yêu cầu dữ liệu cá nhân" as UC28_3
+  usecase "UC29 Giám sát và cấu hình AI" as UC29
+  usecase "UC29.1 Quản lý mẫu prompt và tham số mô hình" as UC29_1
+  usecase "UC29.2 Thiết lập hạn mức sử dụng AI" as UC29_2
+  usecase "UC29.3 Xem nhật ký và chất lượng AI" as UC29_3
+  usecase "UC30 Xử lý phản hồi và báo lỗi từ học viên" as UC30
+  usecase "UC31 Xem báo cáo thống kê" as UC31
+}
+
+AD --> UC23
+AD --> UC24
+AD --> UC25
+AD --> UC26
+AD --> UC27
+AD --> UC28
+AD --> UC29
+AD --> UC30
+AD --> UC31
+
+UC23 ..> UC23_1 : <<include>>
+UC23_2 ..> UC23 : <<extend>>
+UC24 ..> UC23 : <<extend>>
+UC24 ..> UC26 : <<extend>>
+UC24_1 ..> UC24 : <<extend>>
+UC24_2 ..> UC24 : <<extend>>
+UC24_3 ..> UC24 : <<extend>>
+UC24_3 ..> UC25 : <<extend>>
+UC25 ..> UC25_1 : <<include>>
+UC25_2 ..> UC25 : <<extend>>
+UC26 ..> UC26_1 : <<include>>
+UC27 ..> UC27_1 : <<include>>
+UC28_1 ..> UC28 : <<extend>>
+UC28_2 ..> UC28 : <<extend>>
+UC28_3 ..> UC28 : <<extend>>
+UC29_1 ..> UC29 : <<extend>>
+UC29_2 ..> UC29 : <<extend>>
+UC29_3 ..> UC29 : <<extend>>
+
+UC24 --> AI
+UC28_1 --> EM
+UC28_3 --> EM
+@enduml

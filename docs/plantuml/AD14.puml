@@ -1,0 +1,36 @@
+' AD14 - Theo dõi tiến độ học tập
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở Dashboard tiến độ;
+|Hệ thống Website|
+:Tổng hợp dữ liệu học tập;
+if (Học viên đã có dữ liệu học?) then (Đúng)
+  :Hiển thị phần trăm hoàn thành lộ trình, chuỗi ngày học, số từ và Kanji đã thuộc, thời gian học;
+  :Hiển thị biểu đồ điểm kỹ năng và lịch sử thi thử;
+else (Sai)
+  :Hiển thị trạng thái trống và nút Bắt đầu học;
+  stop
+endif
+|Học viên|
+if (Chọn khoảng thời gian khác?) then (Đúng)
+  |Hệ thống Website|
+  :Tính lại số liệu theo khoảng thời gian đã chọn;
+else (Sai)
+endif
+|Học viên|
+if (Xem báo cáo kỹ năng chi tiết?) then (Đúng)
+  |Hệ thống Website|
+  :Hiển thị điểm mạnh, điểm yếu theo kỹ năng và dạng câu hỏi;
+  :Hiển thị dự báo khả năng đạt mục tiêu JLPT;
+else (Sai)
+endif
+|Hệ thống Website|
+if (Chưa đạt mục tiêu học hôm nay?) then (Đúng)
+  :Hiển thị nhắc nhở để giữ chuỗi ngày học;
+else (Sai)
+endif
+stop
+@enduml

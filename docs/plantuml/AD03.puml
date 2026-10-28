@@ -1,0 +1,55 @@
+' AD03 - Đăng ký tài khoản
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|Google OAuth|
+|Dịch vụ Email|
+|Khách vãng lai|
+start
+:Mở trang Đăng ký;
+if (Chọn đăng ký bằng Google?) then (Đúng)
+  |Google OAuth|
+  :Xác thực tài khoản Google và trả về email, họ tên;
+  |Hệ thống Website|
+  if (Email đã tồn tại trong hệ thống?) then (Đúng)
+    :Đề nghị liên kết Google với tài khoản hiện có;
+    stop
+  else (Sai)
+    :Tạo tài khoản trạng thái Đã kích hoạt;
+    :Tạo hồ sơ học viên và đăng nhập tự động;
+    stop
+  endif
+else (Sai)
+endif
+repeat
+  |Khách vãng lai|
+  :Nhập họ tên, email, mật khẩu, xác nhận mật khẩu;
+  :Tích chọn đồng ý Điều khoản sử dụng và Chính sách dữ liệu cá nhân;
+  |Hệ thống Website|
+  :Kiểm tra định dạng, độ mạnh mật khẩu, email trùng;
+repeat while (Có lỗi dữ liệu?) is (Có) not (Không)
+:Tạo tài khoản trạng thái Chờ xác thực;
+:Sinh mã OTP 6 chữ số, hiệu lực 10 phút;
+|Dịch vụ Email|
+:Gửi email chứa mã OTP;
+repeat
+  |Khách vãng lai|
+  :Nhập mã OTP;
+  |Hệ thống Website|
+  :Kiểm tra mã OTP;
+repeat while (Mã sai và chưa quá 5 lần nhập?) is (Đúng) not (Sai)
+if (Mã OTP hợp lệ?) then (Đúng)
+  :Kích hoạt tài khoản;
+else (Sai)
+  :Vô hiệu mã và cho phép gửi lại mã mới sau 60 giây;
+  stop
+endif
+:Tạo hồ sơ học viên mặc định;
+if (Có kết quả test thử đang lưu tạm?) then (Đúng)
+  :Gắn kết quả test thử vào tài khoản mới;
+else (Sai)
+endif
+:Đăng nhập tự động;
+:Chuyển đến màn hình thiết lập mục tiêu học;
+stop
+@enduml

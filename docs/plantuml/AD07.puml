@@ -1,0 +1,50 @@
+' AD07 - Học theo lộ trình và cơ chế mở khóa bài học
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở trang Lộ trình của tôi;
+|Hệ thống Website|
+if (Học viên đã có lộ trình đang hoạt động?) then (Đúng)
+  :Hiển thị bản đồ chặng và trạng thái từng bài học;
+else (Sai)
+  :Đề nghị làm AI Placement Test hoặc chọn lộ trình chuẩn;
+  stop
+endif
+|Học viên|
+:Chọn bài học;
+|Hệ thống Website|
+:Kiểm tra điều kiện mở khóa;
+if (Bài học đã mở khóa?) then (Đúng)
+else (Sai)
+  :Thông báo điều kiện cần hoàn thành trước;
+  stop
+endif
+:Tải nội dung theo trình tự Từ vựng, Kanji, Ngữ pháp, Nghe - Đọc;
+repeat
+  |Học viên|
+  :Học phần nội dung hiện tại;
+  |Hệ thống Website|
+  :Ghi nhận hoàn thành phần và lưu tiến độ;
+repeat while (Còn phần nội dung chưa học?) is (Còn) not (Hết)
+:Mở bài kiểm tra cuối bài theo UC12;
+|Học viên|
+:Làm bài kiểm tra cuối bài;
+|Hệ thống Website|
+:Chấm điểm tự động;
+if (Tỷ lệ đúng đạt từ 80% trở lên?) then (Đúng)
+  :Đánh dấu bài học Hoàn thành;
+  :Mở khóa bài học kế tiếp;
+  if (Là bài cuối của chặng?) then (Đúng)
+    :Mở bài kiểm tra tổng hợp chặng;
+  else (Sai)
+  endif
+  :Cập nhật phần trăm tiến độ và chuỗi ngày học;
+else (Sai)
+  :Giữ khóa bài kế tiếp;
+  :Đưa câu sai vào hàng đợi Smart Review;
+  :Gợi ý xem giải thích AI và ôn lại phần yếu;
+endif
+stop
+@enduml

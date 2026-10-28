@@ -1,0 +1,49 @@
+' AD02 - Làm bài test năng lực thử nghiệm dành cho Khách vãng lai
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|AI Engine|
+|Khách vãng lai|
+start
+:Chọn Làm bài test năng lực miễn phí;
+|Hệ thống Website|
+if (Thiết bị đã làm quá 3 lượt trong 24 giờ?) then (Đúng)
+  :Thông báo hết lượt thử và gợi ý đăng ký;
+  stop
+else (Sai)
+endif
+:Hiển thị hướng dẫn, thời lượng 15 phút, số câu 20;
+|Khách vãng lai|
+:Chọn mục tiêu JLPT dự kiến;
+|Hệ thống Website|
+:Tạo đề rút gọn từ ngân hàng câu hỏi đã kiểm duyệt;
+:Bắt đầu đồng hồ đếm ngược;
+repeat
+  :Hiển thị câu hỏi;
+  |Khách vãng lai|
+  :Chọn đáp án;
+  |Hệ thống Website|
+  :Lưu tạm đáp án trong phiên;
+repeat while (Còn câu hỏi và còn thời gian?) is (Còn) not (Hết)
+:Thu bài và gửi dữ liệu chấm;
+|AI Engine|
+:Chấm điểm theo từng kỹ năng;
+:Ước lượng trình độ JLPT tương ứng;
+|Hệ thống Website|
+if (Nhận được kết quả từ AI Engine?) then (Đúng)
+  :Hiển thị trình độ ước lượng và biểu đồ điểm kỹ năng;
+else (Sai)
+  :Chấm theo quy tắc dự phòng dựa trên tỷ lệ đúng;
+  :Hiển thị kết quả sơ bộ kèm ghi chú chưa có phân tích AI;
+endif
+:Gợi ý đăng ký để lưu kết quả và nhận lộ trình cá nhân hóa;
+|Khách vãng lai|
+if (Đồng ý đăng ký?) then (Đúng)
+  |Hệ thống Website|
+  :Giữ kết quả tạm và chuyển sang UC03 Đăng ký;
+else (Sai)
+  |Hệ thống Website|
+  :Tự động xóa kết quả tạm sau 24 giờ;
+endif
+stop
+@enduml

@@ -1,0 +1,39 @@
+' AD11 - Luyện Nghe - Đọc hiểu
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Chọn bài Nghe hoặc bài Đọc hiểu;
+|Hệ thống Website|
+:Tải audio hoặc đoạn văn kèm bộ câu hỏi;
+if (Tải nội dung thành công?) then (Đúng)
+else (Sai)
+  :Thông báo lỗi tải nội dung và hiển thị nút Tải lại;
+  stop
+endif
+|Học viên|
+if (Là bài Nghe?) then (Đúng)
+  :Nghe audio theo số lần cho phép của chế độ luyện tập hoặc chế độ thi;
+else (Sai)
+  :Đọc đoạn văn, có thể bật Furigana và tra nghĩa từ;
+endif
+:Trả lời các câu hỏi;
+:Nộp bài;
+|Hệ thống Website|
+:Chấm điểm và hiển thị đáp án;
+:Hiển thị script, bản dịch và giải thích;
+if (Có câu trả lời sai?) then (Đúng)
+  :Lưu câu sai vào hàng đợi Smart Review;
+else (Sai)
+endif
+|Học viên|
+if (Muốn AI giải thích thêm câu sai?) then (Đúng)
+  |Hệ thống Website|
+  :Gọi UC19 AI giải thích lỗi sai;
+else (Sai)
+endif
+|Hệ thống Website|
+:Cập nhật điểm kỹ năng Nghe hoặc Đọc;
+stop
+@enduml

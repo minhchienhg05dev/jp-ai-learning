@@ -1,0 +1,49 @@
+' AD01 - Xem thông tin khóa học và lộ trình
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|Khách vãng lai|
+start
+:Truy cập trang Khóa học và Lộ trình;
+|Hệ thống Website|
+:Tải danh sách lộ trình JLPT N5 - N1 đã xuất bản;
+if (Tải dữ liệu thành công?) then (Đúng)
+  :Hiển thị danh sách lộ trình kèm cấp độ, số chặng, thời lượng dự kiến;
+else (Sai)
+  :Hiển thị thông báo lỗi và nút Thử lại;
+  stop
+endif
+|Khách vãng lai|
+if (Muốn tìm kiếm hoặc lọc?) then (Đúng)
+  :Nhập từ khóa hoặc chọn bộ lọc cấp độ, kỹ năng;
+  |Hệ thống Website|
+  :Lọc danh sách theo điều kiện;
+  if (Có kết quả phù hợp?) then (Đúng)
+    :Hiển thị kết quả lọc;
+  else (Sai)
+    :Thông báo không có kết quả và gợi ý lộ trình phổ biến;
+  endif
+else (Sai)
+endif
+|Khách vãng lai|
+:Chọn một lộ trình để xem chi tiết;
+|Hệ thống Website|
+:Hiển thị mục tiêu, danh sách chặng, bài học tiêu biểu, tính năng AI đi kèm;
+|Khách vãng lai|
+if (Muốn học thử bài mẫu?) then (Đúng)
+  |Hệ thống Website|
+  :Mở bài học mẫu ở chế độ học thử, không lưu tiến độ;
+  |Khách vãng lai|
+  :Học thử bài mẫu;
+  |Hệ thống Website|
+  :Hiển thị lời mời đăng ký để lưu tiến độ;
+else (Sai)
+endif
+|Khách vãng lai|
+if (Chọn Đăng ký ngay?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển sang UC03 Đăng ký tài khoản;
+else (Sai)
+endif
+stop
+@enduml

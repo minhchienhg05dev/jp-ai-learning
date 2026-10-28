@@ -1,0 +1,31 @@
+' AD31 - Xem báo cáo thống kê
+@startuml
+|Admin|
+|Hệ thống Website|
+|Admin|
+start
+:Mở Dashboard quản trị;
+|Hệ thống Website|
+:Hiển thị người dùng hoạt động, đăng ký mới, tỷ lệ giữ chân, tỷ lệ hoàn thành lộ trình;
+|Admin|
+:Chọn loại báo cáo và khoảng thời gian;
+|Hệ thống Website|
+if (Khoảng thời gian hợp lệ và tối đa 12 tháng?) then (Đúng)
+  :Tổng hợp dữ liệu đã ẩn danh;
+  if (Có dữ liệu?) then (Đúng)
+    :Hiển thị biểu đồ và bảng số liệu;
+    :Đánh dấu câu hỏi có tỷ lệ sai bất thường, bài học bỏ dở cao;
+  else (Sai)
+    :Thông báo không có dữ liệu trong khoảng đã chọn;
+  endif
+else (Sai)
+  :Yêu cầu chọn lại khoảng thời gian;
+endif
+|Admin|
+if (Xuất báo cáo?) then (Đúng)
+  |Hệ thống Website|
+  :Xuất tệp CSV hoặc PDF;
+else (Sai)
+endif
+stop
+@enduml

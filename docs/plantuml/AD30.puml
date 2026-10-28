@@ -1,0 +1,45 @@
+' AD30 - Xử lý phản hồi và báo lỗi từ học viên
+@startuml
+|Admin Kiểm duyệt|
+|Hệ thống Website|
+|Admin Biên soạn|
+|Học viên|
+|Admin Kiểm duyệt|
+start
+:Mở hàng đợi phiếu báo lỗi;
+|Hệ thống Website|
+:Sắp xếp phiếu theo số lượt báo và mức độ;
+|Admin Kiểm duyệt|
+:Nhận xử lý một phiếu;
+:Kiểm tra nội dung bị báo lỗi;
+if (Lỗi hợp lệ?) then (Đúng)
+else (Sai)
+  :Ghi phản hồi giải thích cho học viên;
+  |Hệ thống Website|
+  :Đóng phiếu với trạng thái Không phải lỗi;
+  |Học viên|
+  :Nhận thông báo kết quả xử lý;
+  stop
+endif
+|Admin Kiểm duyệt|
+:Đánh giá mức độ nghiêm trọng;
+|Hệ thống Website|
+if (Lỗi làm sai đáp án hoặc sai kiến thức?) then (Đúng)
+  :Tạm ẩn nội dung khỏi bài học và đề thi;
+else (Sai)
+endif
+|Admin Kiểm duyệt|
+:Giao chỉnh sửa cho Admin Biên soạn;
+|Admin Biên soạn|
+:Chỉnh sửa nội dung theo UC23;
+:Gửi duyệt lại theo UC25;
+|Hệ thống Website|
+:Đóng phiếu với trạng thái Đã sửa sau khi nội dung được duyệt;
+if (Đáp án đúng bị thay đổi?) then (Đúng)
+  :Chấm lại các bài làm bị ảnh hưởng và cập nhật tiến độ;
+else (Sai)
+endif
+|Học viên|
+:Nhận thông báo kết quả xử lý;
+stop
+@enduml

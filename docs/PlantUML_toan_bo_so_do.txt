@@ -1,0 +1,2000 @@
+MÃ PLANTUML TOÀN BỘ SƠ ĐỒ - WEBSITE TỰ HỌC TIẾNG NHẬT TÍCH HỢP AI
+Cách dùng: copy từng khối từ dòng @startuml đến dòng @enduml, dán vào draw.io bản web (Arrange > Insert > Advanced > PlantUML).
+
+==============================================================================
+PHẦN 1 - SƠ ĐỒ USE CASE (TỔNG QUÁT VÀ PHÂN RÃ)
+==============================================================================
+
+' ----- UCD00 - Sơ đồ Use Case tổng quát toàn hệ thống -----
+@startuml
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Học viên" as HV
+actor "Admin - Kiểm duyệt nội dung" as AD
+
+rectangle "Website Tự Học Tiếng Nhật Tích Hợp AI" {
+  package "P1 - Khách vãng lai và Tài khoản" {
+    usecase "UC01 Xem thông tin khóa học và lộ trình" as UC01
+    usecase "UC02 Làm bài test năng lực thử nghiệm" as UC02
+    usecase "UC03 Đăng ký tài khoản" as UC03
+    usecase "UC04 Đăng nhập" as UC04
+    usecase "UC05 Khôi phục mật khẩu" as UC05
+  }
+  package "P2 - Học viên tự học" {
+    usecase "UC06 Quản lý hồ sơ và mục tiêu học" as UC06
+    usecase "UC07 Học theo lộ trình" as UC07
+    usecase "UC08 Học từ vựng bằng Flashcard" as UC08
+    usecase "UC09 Học ngữ pháp" as UC09
+    usecase "UC10 Học Kanji" as UC10
+    usecase "UC11 Luyện Nghe - Đọc hiểu" as UC11
+    usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+    usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+    usecase "UC14 Theo dõi tiến độ học tập" as UC14
+    usecase "UC15 Gửi phản hồi và báo lỗi nội dung" as UC15
+  }
+  package "P3 - Tính năng AI hỗ trợ tự học" {
+    usecase "UC16 AI Placement Test và lộ trình cá nhân hóa" as UC16
+    usecase "UC17 AI Kaiwa - Luyện hội thoại nhập vai" as UC17
+    usecase "UC18 AI chấm phát âm và Pitch Accent" as UC18
+    usecase "UC19 AI giải thích ngữ pháp và chữa bài" as UC19
+    usecase "UC20 AI nhận diện chữ viết tay Kanji" as UC20
+    usecase "UC21 AI tạo câu chuyện gợi nhớ Kanji" as UC21
+    usecase "UC22 AI Smart Review - Ôn tập ngắt quãng" as UC22
+  }
+  package "P4 - Admin kiểm duyệt và quản lý lộ trình" {
+    usecase "UC23 Biên soạn nội dung bài học" as UC23
+    usecase "UC24 AI Content Assistant" as UC24
+    usecase "UC25 Kiểm duyệt và xuất bản nội dung" as UC25
+    usecase "UC26 Quản lý ngân hàng câu hỏi và đề thi JLPT" as UC26
+    usecase "UC27 Thiết kế và đăng tải lộ trình học" as UC27
+    usecase "UC28 Quản lý người dùng" as UC28
+    usecase "UC29 Giám sát và cấu hình AI" as UC29
+    usecase "UC30 Xử lý phản hồi và báo lỗi" as UC30
+    usecase "UC31 Xem báo cáo thống kê" as UC31
+  }
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+
+HV --> UC01
+HV --> UC04
+HV --> UC06
+HV --> UC07
+HV --> UC08
+HV --> UC09
+HV --> UC10
+HV --> UC11
+HV --> UC12
+HV --> UC13
+HV --> UC14
+HV --> UC15
+HV --> UC16
+HV --> UC17
+HV --> UC18
+HV --> UC19
+HV --> UC20
+HV --> UC21
+HV --> UC22
+
+AD --> UC04
+AD --> UC23
+AD --> UC24
+AD --> UC25
+AD --> UC26
+AD --> UC27
+AD --> UC28
+AD --> UC29
+AD --> UC30
+AD --> UC31
+
+UC05 ..> UC04 : <<extend>>
+UC07 ..> UC12 : <<include>>
+UC17 ..> UC18 : <<include>>
+UC19 ..> UC12 : <<extend>>
+UC19 ..> UC13 : <<extend>>
+UC20 ..> UC10 : <<extend>>
+UC21 ..> UC10 : <<extend>>
+UC24 ..> UC23 : <<extend>>
+UC24 ..> UC26 : <<extend>>
+
+@enduml
+
+' ----- UCD01 - Sơ đồ Use Case phân rã - Phân hệ 1 Khách vãng lai và Tài khoản -----
+@startuml
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Học viên" as HV
+actor "Admin - Kiểm duyệt nội dung" as AD
+actor "Google OAuth" as GG <<Hệ thống ngoài>>
+actor "Dịch vụ Email" as EM <<Hệ thống ngoài>>
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 1 - Khách vãng lai và Tài khoản" {
+  usecase "UC01 Xem thông tin khóa học và lộ trình" as UC01
+  usecase "UC01.1 Tìm kiếm và lọc khóa học theo cấp độ" as UC01_1
+  usecase "UC01.2 Học thử bài học mẫu" as UC01_2
+  usecase "UC02 Làm bài test năng lực thử nghiệm" as UC02
+  usecase "UC02.1 Chấm điểm và ước lượng trình độ" as UC02_1
+  usecase "UC03 Đăng ký tài khoản" as UC03
+  usecase "UC03.1 Xác thực email bằng mã OTP" as UC03_1
+  usecase "UC03.2 Đăng ký bằng Google" as UC03_2
+  usecase "UC04 Đăng nhập" as UC04
+  usecase "UC04.1 Đăng nhập bằng Google" as UC04_1
+  usecase "UC04.2 Xác thực hai lớp cho Admin" as UC04_2
+  usecase "UC05 Khôi phục mật khẩu" as UC05
+  usecase "UC05.1 Gửi liên kết đặt lại mật khẩu" as UC05_1
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+HV --> UC01
+HV --> UC04
+AD --> UC04
+
+UC01_1 ..> UC01 : <<extend>>
+UC01_2 ..> UC01 : <<extend>>
+UC02 ..> UC02_1 : <<include>>
+UC03 ..> UC03_1 : <<include>>
+UC03_2 ..> UC03 : <<extend>>
+UC04_1 ..> UC04 : <<extend>>
+UC04_2 ..> UC04 : <<extend>>
+UC05 ..> UC04 : <<extend>>
+UC05 ..> UC05_1 : <<include>>
+
+UC02_1 --> AI
+UC03_1 --> EM
+UC05_1 --> EM
+UC03_2 --> GG
+UC04_1 --> GG
+@enduml
+
+' ----- UCD02 - Sơ đồ Use Case phân rã - Phân hệ 2 Học viên tự học -----
+@startuml
+left to right direction
+actor "Học viên" as HV
+
+rectangle "Phân hệ 2 - Học viên tự học" {
+  usecase "UC06 Quản lý hồ sơ và mục tiêu học" as UC06
+  usecase "UC06.1 Đổi mật khẩu" as UC06_1
+  usecase "UC06.2 Cài đặt nhắc học" as UC06_2
+  usecase "UC06.3 Xuất dữ liệu cá nhân" as UC06_3
+  usecase "UC06.4 Yêu cầu xóa tài khoản" as UC06_4
+  usecase "UC07 Học theo lộ trình" as UC07
+  usecase "UC07.1 Kiểm tra điều kiện mở khóa" as UC07_1
+  usecase "UC08 Học từ vựng bằng Flashcard" as UC08
+  usecase "UC08.1 Phát audio bản ngữ" as UC08_1
+  usecase "UC09 Học ngữ pháp" as UC09
+  usecase "UC10 Học Kanji" as UC10
+  usecase "UC11 Luyện Nghe - Đọc hiểu" as UC11
+  usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+  usecase "UC12.1 Chấm điểm tự động" as UC12_1
+  usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+  usecase "UC13.1 Tự động lưu tạm bài làm" as UC13_1
+  usecase "UC13.2 Chấm điểm theo thang JLPT" as UC13_2
+  usecase "UC13.3 Xem lời giải và phân tích kết quả" as UC13_3
+  usecase "UC14 Theo dõi tiến độ học tập" as UC14
+  usecase "UC14.1 Xem báo cáo kỹ năng chi tiết" as UC14_1
+  usecase "UC15 Gửi phản hồi và báo lỗi nội dung" as UC15
+}
+
+HV --> UC06
+HV --> UC07
+HV --> UC08
+HV --> UC09
+HV --> UC10
+HV --> UC11
+HV --> UC12
+HV --> UC13
+HV --> UC14
+HV --> UC15
+
+UC06_1 ..> UC06 : <<extend>>
+UC06_2 ..> UC06 : <<extend>>
+UC06_3 ..> UC06 : <<extend>>
+UC06_4 ..> UC06 : <<extend>>
+UC07 ..> UC07_1 : <<include>>
+UC07 ..> UC12 : <<include>>
+UC08 ..> UC07 : <<extend>>
+UC09 ..> UC07 : <<extend>>
+UC10 ..> UC07 : <<extend>>
+UC11 ..> UC07 : <<extend>>
+UC08 ..> UC08_1 : <<include>>
+UC11 ..> UC08_1 : <<include>>
+UC12 ..> UC12_1 : <<include>>
+UC13 ..> UC13_1 : <<include>>
+UC13 ..> UC13_2 : <<include>>
+UC13_3 ..> UC13 : <<extend>>
+UC14_1 ..> UC14 : <<extend>>
+@enduml
+
+' ----- UCD03 - Sơ đồ Use Case phân rã - Phân hệ 3 Tính năng AI hỗ trợ tự học -----
+@startuml
+left to right direction
+actor "Học viên" as HV
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 3 - Tính năng AI hỗ trợ tự học" {
+  usecase "UC16 AI Placement Test và lộ trình cá nhân hóa" as UC16
+  usecase "UC16.1 Đánh giá năng lực thích ứng" as UC16_1
+  usecase "UC16.2 Sinh lộ trình cá nhân hóa" as UC16_2
+  usecase "UC16.3 Tối ưu lộ trình định kỳ" as UC16_3
+  usecase "UC17 AI Kaiwa - Luyện hội thoại nhập vai" as UC17
+  usecase "UC17.1 Nhận diện giọng nói" as UC17_1
+  usecase "UC17.2 Gợi ý câu trả lời mẫu" as UC17_2
+  usecase "UC18 AI chấm phát âm và Pitch Accent" as UC18
+  usecase "UC19 AI giải thích ngữ pháp và chữa bài" as UC19
+  usecase "UC19.1 Phân tích cấu trúc câu phức" as UC19_1
+  usecase "UC19.2 So sánh mẫu ngữ pháp dễ nhầm" as UC19_2
+  usecase "UC20 AI nhận diện chữ viết tay Kanji" as UC20
+  usecase "UC20.1 Kiểm tra số nét và thứ tự nét" as UC20_1
+  usecase "UC20.2 Tra cứu Kanji bằng nét vẽ hoặc ảnh chụp" as UC20_2
+  usecase "UC21 AI tạo câu chuyện gợi nhớ Kanji" as UC21
+  usecase "UC22 AI Smart Review - Ôn tập ngắt quãng" as UC22
+  usecase "UC22.1 Lập lịch ôn tập SRS" as UC22_1
+  usecase "UC22.2 Sinh bộ thẻ và bài tập ôn tập" as UC22_2
+  usecase "UCA Kiểm soát an toàn và gắn nhãn nội dung AI" as UCA
+}
+
+package "Phân hệ 2 - Học viên tự học" {
+  usecase "UC10 Học Kanji" as UC10
+  usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+  usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+}
+
+HV --> UC16
+HV --> UC17
+HV --> UC18
+HV --> UC19
+HV --> UC20
+HV --> UC21
+HV --> UC22
+
+UC16 ..> UC16_1 : <<include>>
+UC16 ..> UC16_2 : <<include>>
+UC16_3 ..> UC16 : <<extend>>
+UC17 ..> UC17_1 : <<include>>
+UC17 ..> UC18 : <<include>>
+UC17_2 ..> UC17 : <<extend>>
+UC18 ..> UC17_1 : <<include>>
+UC19_1 ..> UC19 : <<extend>>
+UC19_2 ..> UC19 : <<extend>>
+UC19 ..> UC12 : <<extend>>
+UC19 ..> UC13 : <<extend>>
+UC20 ..> UC20_1 : <<include>>
+UC20_2 ..> UC20 : <<extend>>
+UC20 ..> UC10 : <<extend>>
+UC21 ..> UC10 : <<extend>>
+UC22 ..> UC22_1 : <<include>>
+UC22 ..> UC22_2 : <<include>>
+UC16_2 ..> UCA : <<include>>
+UC17 ..> UCA : <<include>>
+UC19 ..> UCA : <<include>>
+UC21 ..> UCA : <<include>>
+
+UC16 --> AI
+UC17 --> AI
+UC18 --> AI
+UC19 --> AI
+UC20 --> AI
+UC21 --> AI
+UC22 --> AI
+@enduml
+
+' ----- UCD04 - Sơ đồ Use Case phân rã - Phân hệ 4 Admin kiểm duyệt và quản lý lộ trình -----
+@startuml
+left to right direction
+actor "Admin - Kiểm duyệt nội dung" as AD
+actor "AI Engine" as AI <<Hệ thống ngoài>>
+actor "Dịch vụ Email" as EM <<Hệ thống ngoài>>
+
+rectangle "Phân hệ 4 - Admin kiểm duyệt và quản lý lộ trình" {
+  usecase "UC23 Biên soạn nội dung bài học" as UC23
+  usecase "UC23.1 Xem trước Furigana và audio" as UC23_1
+  usecase "UC23.2 Nhập liệu hàng loạt từ Excel hoặc JSON" as UC23_2
+  usecase "UC24 AI Content Assistant" as UC24
+  usecase "UC24.1 Sinh câu hỏi trắc nghiệm từ bài đọc" as UC24_1
+  usecase "UC24.2 Gợi ý câu ví dụ theo cấp độ" as UC24_2
+  usecase "UC24.3 Rà soát chính tả và ngữ pháp tiếng Nhật" as UC24_3
+  usecase "UC25 Kiểm duyệt và xuất bản nội dung" as UC25
+  usecase "UC25.1 Ghi nhật ký kiểm duyệt" as UC25_1
+  usecase "UC25.2 Yêu cầu chỉnh sửa hoặc từ chối" as UC25_2
+  usecase "UC26 Quản lý ngân hàng câu hỏi và đề thi JLPT" as UC26
+  usecase "UC26.1 Kiểm tra ma trận đề thi" as UC26_1
+  usecase "UC27 Thiết kế và đăng tải lộ trình học" as UC27
+  usecase "UC27.1 Cấu hình điều kiện mở khóa" as UC27_1
+  usecase "UC28 Quản lý người dùng" as UC28
+  usecase "UC28.1 Khóa hoặc mở khóa tài khoản" as UC28_1
+  usecase "UC28.2 Phân quyền vai trò quản trị" as UC28_2
+  usecase "UC28.3 Xử lý yêu cầu dữ liệu cá nhân" as UC28_3
+  usecase "UC29 Giám sát và cấu hình AI" as UC29
+  usecase "UC29.1 Quản lý mẫu prompt và tham số mô hình" as UC29_1
+  usecase "UC29.2 Thiết lập hạn mức sử dụng AI" as UC29_2
+  usecase "UC29.3 Xem nhật ký và chất lượng AI" as UC29_3
+  usecase "UC30 Xử lý phản hồi và báo lỗi từ học viên" as UC30
+  usecase "UC31 Xem báo cáo thống kê" as UC31
+}
+
+AD --> UC23
+AD --> UC24
+AD --> UC25
+AD --> UC26
+AD --> UC27
+AD --> UC28
+AD --> UC29
+AD --> UC30
+AD --> UC31
+
+UC23 ..> UC23_1 : <<include>>
+UC23_2 ..> UC23 : <<extend>>
+UC24 ..> UC23 : <<extend>>
+UC24 ..> UC26 : <<extend>>
+UC24_1 ..> UC24 : <<extend>>
+UC24_2 ..> UC24 : <<extend>>
+UC24_3 ..> UC24 : <<extend>>
+UC24_3 ..> UC25 : <<extend>>
+UC25 ..> UC25_1 : <<include>>
+UC25_2 ..> UC25 : <<extend>>
+UC26 ..> UC26_1 : <<include>>
+UC27 ..> UC27_1 : <<include>>
+UC28_1 ..> UC28 : <<extend>>
+UC28_2 ..> UC28 : <<extend>>
+UC28_3 ..> UC28 : <<extend>>
+UC29_1 ..> UC29 : <<extend>>
+UC29_2 ..> UC29 : <<extend>>
+UC29_3 ..> UC29 : <<extend>>
+
+UC24 --> AI
+UC28_1 --> EM
+UC28_3 --> EM
+@enduml
+
+==============================================================================
+PHẦN 2 - SƠ ĐỒ HOẠT ĐỘNG: PHÂN HỆ 1 KHÁCH VÃNG LAI VÀ TÀI KHOẢN
+==============================================================================
+
+' ----- AD01 - Xem thông tin khóa học và lộ trình -----
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|Khách vãng lai|
+start
+:Truy cập trang Khóa học và Lộ trình;
+|Hệ thống Website|
+:Tải danh sách lộ trình JLPT N5 - N1 đã xuất bản;
+if (Tải dữ liệu thành công?) then (Đúng)
+  :Hiển thị danh sách lộ trình kèm cấp độ, số chặng, thời lượng dự kiến;
+else (Sai)
+  :Hiển thị thông báo lỗi và nút Thử lại;
+  stop
+endif
+|Khách vãng lai|
+if (Muốn tìm kiếm hoặc lọc?) then (Đúng)
+  :Nhập từ khóa hoặc chọn bộ lọc cấp độ, kỹ năng;
+  |Hệ thống Website|
+  :Lọc danh sách theo điều kiện;
+  if (Có kết quả phù hợp?) then (Đúng)
+    :Hiển thị kết quả lọc;
+  else (Sai)
+    :Thông báo không có kết quả và gợi ý lộ trình phổ biến;
+  endif
+else (Sai)
+endif
+|Khách vãng lai|
+:Chọn một lộ trình để xem chi tiết;
+|Hệ thống Website|
+:Hiển thị mục tiêu, danh sách chặng, bài học tiêu biểu, tính năng AI đi kèm;
+|Khách vãng lai|
+if (Muốn học thử bài mẫu?) then (Đúng)
+  |Hệ thống Website|
+  :Mở bài học mẫu ở chế độ học thử, không lưu tiến độ;
+  |Khách vãng lai|
+  :Học thử bài mẫu;
+  |Hệ thống Website|
+  :Hiển thị lời mời đăng ký để lưu tiến độ;
+else (Sai)
+endif
+|Khách vãng lai|
+if (Chọn Đăng ký ngay?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển sang UC03 Đăng ký tài khoản;
+else (Sai)
+endif
+stop
+@enduml
+
+' ----- AD02 - Làm bài test năng lực thử nghiệm dành cho Khách vãng lai -----
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|AI Engine|
+|Khách vãng lai|
+start
+:Chọn Làm bài test năng lực miễn phí;
+|Hệ thống Website|
+if (Thiết bị đã làm quá 3 lượt trong 24 giờ?) then (Đúng)
+  :Thông báo hết lượt thử và gợi ý đăng ký;
+  stop
+else (Sai)
+endif
+:Hiển thị hướng dẫn, thời lượng 15 phút, số câu 20;
+|Khách vãng lai|
+:Chọn mục tiêu JLPT dự kiến;
+|Hệ thống Website|
+:Tạo đề rút gọn từ ngân hàng câu hỏi đã kiểm duyệt;
+:Bắt đầu đồng hồ đếm ngược;
+repeat
+  :Hiển thị câu hỏi;
+  |Khách vãng lai|
+  :Chọn đáp án;
+  |Hệ thống Website|
+  :Lưu tạm đáp án trong phiên;
+repeat while (Còn câu hỏi và còn thời gian?) is (Còn) not (Hết)
+:Thu bài và gửi dữ liệu chấm;
+|AI Engine|
+:Chấm điểm theo từng kỹ năng;
+:Ước lượng trình độ JLPT tương ứng;
+|Hệ thống Website|
+if (Nhận được kết quả từ AI Engine?) then (Đúng)
+  :Hiển thị trình độ ước lượng và biểu đồ điểm kỹ năng;
+else (Sai)
+  :Chấm theo quy tắc dự phòng dựa trên tỷ lệ đúng;
+  :Hiển thị kết quả sơ bộ kèm ghi chú chưa có phân tích AI;
+endif
+:Gợi ý đăng ký để lưu kết quả và nhận lộ trình cá nhân hóa;
+|Khách vãng lai|
+if (Đồng ý đăng ký?) then (Đúng)
+  |Hệ thống Website|
+  :Giữ kết quả tạm và chuyển sang UC03 Đăng ký;
+else (Sai)
+  |Hệ thống Website|
+  :Tự động xóa kết quả tạm sau 24 giờ;
+endif
+stop
+@enduml
+
+' ----- AD03 - Đăng ký tài khoản -----
+@startuml
+|Khách vãng lai|
+|Hệ thống Website|
+|Google OAuth|
+|Dịch vụ Email|
+|Khách vãng lai|
+start
+:Mở trang Đăng ký;
+if (Chọn đăng ký bằng Google?) then (Đúng)
+  |Google OAuth|
+  :Xác thực tài khoản Google và trả về email, họ tên;
+  |Hệ thống Website|
+  if (Email đã tồn tại trong hệ thống?) then (Đúng)
+    :Đề nghị liên kết Google với tài khoản hiện có;
+    stop
+  else (Sai)
+    :Tạo tài khoản trạng thái Đã kích hoạt;
+    :Tạo hồ sơ học viên và đăng nhập tự động;
+    stop
+  endif
+else (Sai)
+endif
+repeat
+  |Khách vãng lai|
+  :Nhập họ tên, email, mật khẩu, xác nhận mật khẩu;
+  :Tích chọn đồng ý Điều khoản sử dụng và Chính sách dữ liệu cá nhân;
+  |Hệ thống Website|
+  :Kiểm tra định dạng, độ mạnh mật khẩu, email trùng;
+repeat while (Có lỗi dữ liệu?) is (Có) not (Không)
+:Tạo tài khoản trạng thái Chờ xác thực;
+:Sinh mã OTP 6 chữ số, hiệu lực 10 phút;
+|Dịch vụ Email|
+:Gửi email chứa mã OTP;
+repeat
+  |Khách vãng lai|
+  :Nhập mã OTP;
+  |Hệ thống Website|
+  :Kiểm tra mã OTP;
+repeat while (Mã sai và chưa quá 5 lần nhập?) is (Đúng) not (Sai)
+if (Mã OTP hợp lệ?) then (Đúng)
+  :Kích hoạt tài khoản;
+else (Sai)
+  :Vô hiệu mã và cho phép gửi lại mã mới sau 60 giây;
+  stop
+endif
+:Tạo hồ sơ học viên mặc định;
+if (Có kết quả test thử đang lưu tạm?) then (Đúng)
+  :Gắn kết quả test thử vào tài khoản mới;
+else (Sai)
+endif
+:Đăng nhập tự động;
+:Chuyển đến màn hình thiết lập mục tiêu học;
+stop
+@enduml
+
+' ----- AD04 - Đăng nhập -----
+@startuml
+|Học viên hoặc Admin|
+|Hệ thống Website|
+|Google OAuth|
+|Học viên hoặc Admin|
+start
+:Mở trang Đăng nhập;
+if (Chọn đăng nhập bằng Google?) then (Đúng)
+  |Google OAuth|
+  :Xác thực và trả về mã ủy quyền;
+  |Hệ thống Website|
+  if (Email Google đã liên kết tài khoản?) then (Đúng)
+  else (Sai)
+    :Chuyển sang UC03 Đăng ký bằng Google;
+    stop
+  endif
+else (Sai)
+  |Học viên hoặc Admin|
+  :Nhập email và mật khẩu;
+  |Hệ thống Website|
+  if (Tài khoản đang bị khóa?) then (Đúng)
+    :Thông báo thời gian mở khóa còn lại;
+    stop
+  else (Sai)
+  endif
+  if (Thông tin đăng nhập đúng?) then (Đúng)
+    :Đặt lại bộ đếm đăng nhập sai;
+  else (Sai)
+    :Tăng bộ đếm đăng nhập sai;
+    if (Sai liên tiếp 5 lần?) then (Đúng)
+      :Khóa tạm tài khoản 15 phút và gửi email cảnh báo;
+    else (Sai)
+      :Thông báo email hoặc mật khẩu không đúng;
+    endif
+    stop
+  endif
+endif
+|Hệ thống Website|
+if (Tài khoản đã xác thực email?) then (Đúng)
+else (Sai)
+  :Yêu cầu xác thực email trước khi tiếp tục;
+  stop
+endif
+if (Vai trò là Admin?) then (Đúng)
+  :Yêu cầu mã xác thực hai lớp;
+  |Học viên hoặc Admin|
+  :Nhập mã từ ứng dụng xác thực;
+  |Hệ thống Website|
+  if (Mã hợp lệ?) then (Đúng)
+  else (Sai)
+    :Từ chối đăng nhập và ghi nhật ký bảo mật;
+    stop
+  endif
+else (Sai)
+endif
+:Tạo phiên đăng nhập và cấp token truy cập;
+:Ghi nhật ký đăng nhập;
+if (Vai trò là Admin?) then (Đúng)
+  :Chuyển đến trang quản trị theo quyền;
+else (Sai)
+  :Chuyển đến Dashboard học viên;
+endif
+stop
+@enduml
+
+' ----- AD05 - Khôi phục mật khẩu -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Dịch vụ Email|
+|Học viên|
+start
+:Chọn Quên mật khẩu tại trang Đăng nhập;
+:Nhập email đã đăng ký;
+|Hệ thống Website|
+if (Email này đã yêu cầu quá 3 lần trong 1 giờ?) then (Đúng)
+  :Thông báo vui lòng thử lại sau;
+  stop
+else (Sai)
+endif
+if (Email tồn tại và có mật khẩu đăng nhập?) then (Đúng)
+  :Sinh liên kết đặt lại dùng một lần, hiệu lực 15 phút;
+  |Dịch vụ Email|
+  :Gửi email chứa liên kết đặt lại mật khẩu;
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị thông báo chung rằng hướng dẫn đã được gửi nếu email hợp lệ;
+|Học viên|
+:Mở liên kết trong email;
+|Hệ thống Website|
+if (Liên kết hợp lệ và còn hạn?) then (Đúng)
+  repeat
+    |Học viên|
+    :Nhập mật khẩu mới và xác nhận mật khẩu;
+    |Hệ thống Website|
+    :Kiểm tra độ mạnh và khác mật khẩu gần nhất;
+  repeat while (Mật khẩu chưa đạt yêu cầu?) is (Đúng) not (Sai)
+  :Cập nhật mật khẩu đã băm;
+  :Vô hiệu liên kết và thu hồi mọi phiên đăng nhập cũ;
+  |Dịch vụ Email|
+  :Gửi email xác nhận đã đổi mật khẩu;
+  |Hệ thống Website|
+  :Chuyển về trang Đăng nhập;
+else (Sai)
+  :Thông báo liên kết hết hạn hoặc đã dùng và cho phép yêu cầu lại;
+endif
+stop
+@enduml
+
+==============================================================================
+PHẦN 3 - SƠ ĐỒ HOẠT ĐỘNG: PHÂN HỆ 2 HỌC VIÊN TỰ HỌC
+==============================================================================
+
+' ----- AD06 - Quản lý hồ sơ cá nhân và mục tiêu học -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở trang Hồ sơ cá nhân;
+|Hệ thống Website|
+:Hiển thị hồ sơ, mục tiêu JLPT, ngày thi, số phút học mỗi ngày, cài đặt nhắc học;
+repeat
+  |Học viên|
+  :Chọn một chức năng trên trang Hồ sơ;
+  if (Cập nhật hồ sơ hoặc mục tiêu?) then (Đúng)
+    :Sửa tên hiển thị, ảnh đại diện, mục tiêu JLPT, ngày thi, số phút học;
+    |Hệ thống Website|
+    if (Dữ liệu hợp lệ?) then (Đúng)
+      :Lưu thay đổi;
+      :Đề xuất tối ưu lại lộ trình nếu mục tiêu hoặc ngày thi thay đổi;
+    else (Sai)
+      :Hiển thị lỗi tại trường không hợp lệ;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  if (Đổi mật khẩu?) then (Đúng)
+    :Nhập mật khẩu hiện tại và mật khẩu mới;
+    |Hệ thống Website|
+    if (Mật khẩu hiện tại đúng và mật khẩu mới đạt chuẩn?) then (Đúng)
+      :Cập nhật mật khẩu và đăng xuất các phiên khác;
+    else (Sai)
+      :Thông báo lỗi cụ thể;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  if (Cài đặt nhắc học?) then (Đúng)
+    :Chọn giờ nhắc và kênh email hoặc thông báo trình duyệt;
+    |Hệ thống Website|
+    :Lưu lịch nhắc học;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Xuất dữ liệu cá nhân?) then (Đúng)
+    |Hệ thống Website|
+    :Đóng gói hồ sơ và lịch sử học dạng JSON và CSV;
+    :Gửi liên kết tải về có hiệu lực 7 ngày;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Yêu cầu xóa tài khoản?) then (Đúng)
+    :Nhập lại mật khẩu và xác nhận yêu cầu xóa;
+    |Hệ thống Website|
+    :Chuyển tài khoản sang trạng thái Chờ xóa 30 ngày;
+    :Đăng xuất và gửi email kèm liên kết hủy yêu cầu;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+  :Ghi nhật ký thay đổi hồ sơ;
+  |Học viên|
+repeat while (Thực hiện thao tác khác?) is (Có) not (Không)
+stop
+@enduml
+
+' ----- AD07 - Học theo lộ trình và cơ chế mở khóa bài học -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở trang Lộ trình của tôi;
+|Hệ thống Website|
+if (Học viên đã có lộ trình đang hoạt động?) then (Đúng)
+  :Hiển thị bản đồ chặng và trạng thái từng bài học;
+else (Sai)
+  :Đề nghị làm AI Placement Test hoặc chọn lộ trình chuẩn;
+  stop
+endif
+|Học viên|
+:Chọn bài học;
+|Hệ thống Website|
+:Kiểm tra điều kiện mở khóa;
+if (Bài học đã mở khóa?) then (Đúng)
+else (Sai)
+  :Thông báo điều kiện cần hoàn thành trước;
+  stop
+endif
+:Tải nội dung theo trình tự Từ vựng, Kanji, Ngữ pháp, Nghe - Đọc;
+repeat
+  |Học viên|
+  :Học phần nội dung hiện tại;
+  |Hệ thống Website|
+  :Ghi nhận hoàn thành phần và lưu tiến độ;
+repeat while (Còn phần nội dung chưa học?) is (Còn) not (Hết)
+:Mở bài kiểm tra cuối bài theo UC12;
+|Học viên|
+:Làm bài kiểm tra cuối bài;
+|Hệ thống Website|
+:Chấm điểm tự động;
+if (Tỷ lệ đúng đạt từ 80% trở lên?) then (Đúng)
+  :Đánh dấu bài học Hoàn thành;
+  :Mở khóa bài học kế tiếp;
+  if (Là bài cuối của chặng?) then (Đúng)
+    :Mở bài kiểm tra tổng hợp chặng;
+  else (Sai)
+  endif
+  :Cập nhật phần trăm tiến độ và chuỗi ngày học;
+else (Sai)
+  :Giữ khóa bài kế tiếp;
+  :Đưa câu sai vào hàng đợi Smart Review;
+  :Gợi ý xem giải thích AI và ôn lại phần yếu;
+endif
+stop
+@enduml
+
+' ----- AD08 - Học từ vựng bằng Flashcard -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Từ vựng của bài học;
+|Hệ thống Website|
+:Tải bộ thẻ từ vựng của bài, tối đa 20 từ;
+repeat
+  :Hiển thị mặt trước thẻ gồm chữ Nhật và nút phát âm;
+  |Học viên|
+  if (Bấm nghe phát âm?) then (Đúng)
+    |Hệ thống Website|
+    if (Tải audio thành công?) then (Đúng)
+      :Phát audio giọng bản ngữ;
+    else (Sai)
+      :Hiển thị Furigana và Romaji thay thế, thông báo lỗi nhẹ;
+    endif
+  else (Sai)
+  endif
+  |Học viên|
+  :Lật thẻ;
+  |Hệ thống Website|
+  :Hiển thị mặt sau gồm Furigana, âm Hán Việt, nghĩa, câu ví dụ song ngữ;
+  |Học viên|
+  :Tự đánh giá Đã thuộc hoặc Chưa thuộc;
+  |Hệ thống Website|
+  if (Chưa thuộc và lặp chưa quá 3 lần?) then (Đúng)
+    :Đưa thẻ về cuối phiên học;
+  else (Sai)
+    :Ghi nhận kết quả của thẻ;
+  endif
+repeat while (Còn thẻ trong phiên?) is (Còn) not (Hết)
+:Lưu kết quả phiên học và cập nhật dữ liệu SRS;
+:Hiển thị tổng kết số từ đã thuộc và chưa thuộc;
+stop
+@enduml
+
+' ----- AD09 - Học ngữ pháp -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Ngữ pháp của bài học;
+|Hệ thống Website|
+:Tải tối đa 3 mẫu ngữ pháp của bài;
+repeat
+  :Hiển thị cấu trúc, ý nghĩa, cách dùng, lưu ý và câu ví dụ song ngữ;
+  |Học viên|
+  if (Bật hoặc tắt Furigana?) then (Đúng)
+    |Hệ thống Website|
+    :Cập nhật hiển thị Furigana;
+  else (Sai)
+  endif
+  |Học viên|
+  :Làm 3 câu luyện tập nhanh của mẫu ngữ pháp;
+  |Hệ thống Website|
+  :Chấm và hiển thị giải thích do Admin biên soạn;
+  |Học viên|
+  if (Vẫn còn thắc mắc?) then (Đúng)
+    |Hệ thống Website|
+    :Mở AI Grammar Explainer theo UC19;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+repeat while (Còn mẫu ngữ pháp?) is (Còn) not (Hết)
+:Lưu tiến độ phần Ngữ pháp;
+:Thêm các mẫu ngữ pháp vào bộ ôn tập SRS;
+stop
+@enduml
+
+' ----- AD10 - Học Kanji -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở phần Kanji của bài học;
+|Hệ thống Website|
+:Tải danh sách Kanji của bài, tối đa 5 chữ;
+repeat
+  :Hiển thị chữ Kanji, âm On, âm Kun, âm Hán Việt, nghĩa, bộ thủ, từ ghép;
+  :Phát hoạt ảnh thứ tự nét viết;
+  |Học viên|
+  if (Muốn luyện viết tay?) then (Đúng)
+    :Thực hiện UC20 AI nhận diện chữ viết tay;
+  else (Sai)
+  endif
+  |Học viên|
+  if (Muốn có câu chuyện gợi nhớ?) then (Đúng)
+    :Thực hiện UC21 AI tạo câu chuyện gợi nhớ;
+  else (Sai)
+  endif
+  |Học viên|
+  :Đánh dấu đã học chữ Kanji;
+  |Hệ thống Website|
+  :Thêm Kanji vào bộ ôn tập SRS;
+repeat while (Còn Kanji trong bài?) is (Còn) not (Hết)
+:Hiển thị bài nhận diện Kanji nhanh 5 câu;
+|Học viên|
+:Làm bài nhận diện;
+|Hệ thống Website|
+:Chấm điểm và lưu tiến độ phần Kanji;
+stop
+@enduml
+
+' ----- AD11 - Luyện Nghe - Đọc hiểu -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Chọn bài Nghe hoặc bài Đọc hiểu;
+|Hệ thống Website|
+:Tải audio hoặc đoạn văn kèm bộ câu hỏi;
+if (Tải nội dung thành công?) then (Đúng)
+else (Sai)
+  :Thông báo lỗi tải nội dung và hiển thị nút Tải lại;
+  stop
+endif
+|Học viên|
+if (Là bài Nghe?) then (Đúng)
+  :Nghe audio theo số lần cho phép của chế độ luyện tập hoặc chế độ thi;
+else (Sai)
+  :Đọc đoạn văn, có thể bật Furigana và tra nghĩa từ;
+endif
+:Trả lời các câu hỏi;
+:Nộp bài;
+|Hệ thống Website|
+:Chấm điểm và hiển thị đáp án;
+:Hiển thị script, bản dịch và giải thích;
+if (Có câu trả lời sai?) then (Đúng)
+  :Lưu câu sai vào hàng đợi Smart Review;
+else (Sai)
+endif
+|Học viên|
+if (Muốn AI giải thích thêm câu sai?) then (Đúng)
+  |Hệ thống Website|
+  :Gọi UC19 AI giải thích lỗi sai;
+else (Sai)
+endif
+|Hệ thống Website|
+:Cập nhật điểm kỹ năng Nghe hoặc Đọc;
+stop
+@enduml
+
+' ----- AD12 - Làm bài kiểm tra cuối bài và cuối chặng -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Bắt đầu bài kiểm tra cuối bài;
+|Hệ thống Website|
+:Sinh đề từ ngân hàng câu hỏi đã xuất bản theo ma trận bài học;
+repeat
+  :Hiển thị câu hỏi;
+  |Học viên|
+  :Chọn hoặc nhập đáp án;
+  :Bấm Kiểm tra;
+  |Hệ thống Website|
+  :Chấm câu trả lời và khóa thay đổi đáp án;
+  if (Trả lời đúng?) then (Đúng)
+    :Tô xanh đáp án và hiển thị giải thích ngắn;
+  else (Sai)
+    :Tô đỏ đáp án đã chọn, làm nổi đáp án đúng, hiển thị giải thích;
+    :Ghi câu sai vào Sổ tay lỗi sai;
+    |Học viên|
+    if (Yêu cầu AI giải thích chi tiết?) then (Đúng)
+      |Hệ thống Website|
+      :Gọi UC19 AI giải thích lỗi sai;
+    else (Sai)
+    endif
+  endif
+  |Hệ thống Website|
+repeat while (Còn câu hỏi?) is (Còn) not (Hết)
+:Tính tổng điểm và tỷ lệ đúng;
+if (Đạt ngưỡng mở khóa?) then (Đúng)
+  :Thông báo đạt và mở khóa bài hoặc chặng tiếp theo;
+else (Sai)
+  :Thông báo chưa đạt, gợi ý phần cần ôn;
+  :Cho phép làm lại với đề xáo trộn sau 10 phút;
+endif
+:Lưu lịch sử làm bài;
+stop
+@enduml
+
+' ----- AD13 - Thi thử JLPT N5 - N1 có bấm giờ -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn cấp độ và đề thi thử JLPT;
+|Hệ thống Website|
+if (Có lượt thi đang làm dở?) then (Đúng)
+  |Học viên|
+  if (Tiếp tục lượt đang làm dở?) then (Đúng)
+    |Hệ thống Website|
+    :Khôi phục đáp án và thời gian còn lại;
+  else (Sai)
+    |Hệ thống Website|
+    :Hủy lượt cũ và tạo lượt thi mới;
+  endif
+else (Sai)
+  |Hệ thống Website|
+  :Tạo lượt thi mới theo cấu trúc phần thi và thời lượng chuẩn;
+endif
+|Hệ thống Website|
+repeat
+  :Bắt đầu phần thi và đồng hồ đếm ngược;
+  repeat
+    |Học viên|
+    :Chọn đáp án hoặc chuyển câu qua bảng câu hỏi;
+    |Hệ thống Website|
+    :Tự động lưu tạm đáp án lên máy chủ và bộ nhớ trình duyệt;
+  repeat while (Còn thời gian và chưa nộp phần thi?) is (Đúng) not (Sai)
+  :Khóa phần thi hiện tại;
+repeat while (Còn phần thi tiếp theo?) is (Còn) not (Hết)
+:Chấm điểm theo thang JLPT cho từng phần;
+if (Đạt điểm tổng và điểm sàn từng phần?) then (Đúng)
+  :Xếp loại ĐỖ;
+else (Sai)
+  :Xếp loại TRƯỢT và chỉ rõ phần chưa đạt;
+endif
+:Hiển thị bảng điểm và thời gian làm từng phần;
+|AI Engine|
+:Phân tích điểm yếu theo kỹ năng và dạng câu hỏi;
+|Hệ thống Website|
+:Cập nhật hồ sơ năng lực và đề xuất ôn tập;
+|Học viên|
+if (Xem lời giải chi tiết?) then (Đúng)
+  |Hệ thống Website|
+  :Hiển thị lời giải từng câu kèm nút giải thích bằng AI;
+else (Sai)
+endif
+stop
+@enduml
+
+' ----- AD14 - Theo dõi tiến độ học tập -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Mở Dashboard tiến độ;
+|Hệ thống Website|
+:Tổng hợp dữ liệu học tập;
+if (Học viên đã có dữ liệu học?) then (Đúng)
+  :Hiển thị phần trăm hoàn thành lộ trình, chuỗi ngày học, số từ và Kanji đã thuộc, thời gian học;
+  :Hiển thị biểu đồ điểm kỹ năng và lịch sử thi thử;
+else (Sai)
+  :Hiển thị trạng thái trống và nút Bắt đầu học;
+  stop
+endif
+|Học viên|
+if (Chọn khoảng thời gian khác?) then (Đúng)
+  |Hệ thống Website|
+  :Tính lại số liệu theo khoảng thời gian đã chọn;
+else (Sai)
+endif
+|Học viên|
+if (Xem báo cáo kỹ năng chi tiết?) then (Đúng)
+  |Hệ thống Website|
+  :Hiển thị điểm mạnh, điểm yếu theo kỹ năng và dạng câu hỏi;
+  :Hiển thị dự báo khả năng đạt mục tiêu JLPT;
+else (Sai)
+endif
+|Hệ thống Website|
+if (Chưa đạt mục tiêu học hôm nay?) then (Đúng)
+  :Hiển thị nhắc nhở để giữ chuỗi ngày học;
+else (Sai)
+endif
+stop
+@enduml
+
+' ----- AD15 - Gửi phản hồi và báo lỗi nội dung -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|Học viên|
+start
+:Bấm Báo lỗi tại câu hỏi hoặc bài học;
+|Hệ thống Website|
+:Mở biểu mẫu báo lỗi kèm mã nội dung tự động;
+|Học viên|
+:Chọn loại lỗi và mô tả chi tiết, có thể đính kèm ảnh chụp;
+:Gửi báo lỗi;
+|Hệ thống Website|
+if (Mô tả đủ tối thiểu 10 ký tự và tệp hợp lệ?) then (Đúng)
+  if (Nội dung đã có phiếu báo lỗi đang mở?) then (Đúng)
+    :Gộp vào phiếu hiện có và tăng số lượt báo;
+  else (Sai)
+    :Tạo phiếu báo lỗi trạng thái Mới;
+  endif
+  :Gửi xác nhận đã tiếp nhận cho học viên;
+  |Admin Kiểm duyệt|
+  :Nhận thông báo phiếu mới trong hàng đợi UC30;
+else (Sai)
+  |Hệ thống Website|
+  :Yêu cầu bổ sung thông tin còn thiếu;
+endif
+stop
+@enduml
+
+==============================================================================
+PHẦN 4 - SƠ ĐỒ HOẠT ĐỘNG: PHÂN HỆ 3 TÍNH NĂNG AI
+==============================================================================
+
+' ----- AD16 - AI Placement Test và lộ trình cá nhân hóa -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Làm bài đánh giá năng lực;
+:Khai báo mục tiêu JLPT, ngày thi dự kiến, số phút học mỗi ngày;
+|Hệ thống Website|
+:Khởi tạo phiên đánh giá thích ứng;
+repeat
+  |AI Engine|
+  :Chọn câu hỏi tiếp theo theo năng lực ước lượng hiện tại;
+  |Hệ thống Website|
+  :Hiển thị câu hỏi;
+  |Học viên|
+  :Trả lời câu hỏi;
+  |AI Engine|
+  :Cập nhật ước lượng năng lực theo từng kỹ năng;
+repeat while (Sai số ước lượng còn lớn và chưa đủ 40 câu?) is (Đúng) not (Sai)
+:Xác định trình độ hiện tại và điểm yếu theo kỹ năng;
+:Sinh bản nháp lộ trình cá nhân hóa từ các lộ trình mẫu đã được Admin duyệt;
+|Hệ thống Website|
+:Kiểm tra lộ trình theo quy tắc nghiệp vụ;
+if (Lộ trình hợp lệ?) then (Đúng)
+else (Sai)
+  :Dùng lộ trình chuẩn theo cấp độ làm phương án dự phòng;
+endif
+:Hiển thị kết quả đánh giá và lộ trình đề xuất kèm lý do đề xuất;
+|Học viên|
+if (Muốn điều chỉnh lộ trình?) then (Đúng)
+  :Điều chỉnh mục tiêu hoặc thời gian học;
+  |AI Engine|
+  :Sinh lại lộ trình theo thông số mới;
+else (Sai)
+endif
+|Hệ thống Website|
+:Kích hoạt lộ trình cho học viên;
+:Lên lịch tối ưu lộ trình định kỳ mỗi 7 ngày;
+stop
+@enduml
+
+' ----- AD17 - AI Kaiwa - Luyện hội thoại nhập vai -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn chủ đề hội thoại và cấp độ;
+|Hệ thống Website|
+if (Còn hạn mức lượt AI Kaiwa trong ngày?) then (Đúng)
+else (Sai)
+  :Thông báo hết hạn mức và gợi ý bài luyện khác;
+  stop
+endif
+:Hiển thị bối cảnh, vai của học viên, mục tiêu hội thoại;
+:Hiển thị thông báo học viên đang trò chuyện với AI;
+|AI Engine|
+:Sinh câu mở đầu theo vai và cấp độ;
+:Tổng hợp giọng nói tiếng Nhật;
+repeat
+  |Hệ thống Website|
+  :Phát câu thoại của AI kèm phụ đề có thể ẩn hiện;
+  |Học viên|
+  if (Cần gợi ý?) then (Đúng)
+    |AI Engine|
+    :Đưa ra 2 đến 3 câu trả lời mẫu phù hợp cấp độ;
+  else (Sai)
+  endif
+  |Học viên|
+  :Ghi âm câu trả lời;
+  |AI Engine|
+  :Nhận diện giọng nói thành văn bản;
+  if (Nhận diện được?) then (Đúng)
+    :Chấm phát âm và ngữ điệu theo UC18;
+    :Kiểm tra ngữ pháp, từ vựng và mức độ phù hợp ngữ cảnh;
+    :Lọc an toàn nội dung;
+    :Sinh câu thoại tiếp theo;
+  else (Sai)
+    |Hệ thống Website|
+    :Yêu cầu nói lại hoặc nhập bằng bàn phím;
+  endif
+  |Hệ thống Website|
+  :Hiển thị nhận xét ngắn cho lượt nói;
+repeat while (Chưa đạt mục tiêu và chưa quá 20 lượt?) is (Đúng) not (Sai)
+|AI Engine|
+:Tổng kết hội thoại;
+|Hệ thống Website|
+:Hiển thị bảng đánh giá phát âm, ngữ pháp, từ vựng, độ trôi chảy;
+:Lưu lỗi cần sửa vào Smart Review;
+:Lưu lịch sử phiên hội thoại;
+stop
+@enduml
+
+' ----- AD18 - AI chấm phát âm và ngữ điệu Pitch Accent -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn từ hoặc câu cần luyện phát âm;
+|Hệ thống Website|
+:Hiển thị câu mẫu kèm Furigana và đường cao độ Pitch Accent;
+:Phát audio mẫu giọng bản ngữ;
+if (Trình duyệt đã được cấp quyền micro?) then (Đúng)
+else (Sai)
+  :Hướng dẫn cấp quyền micro;
+  stop
+endif
+repeat
+  |Học viên|
+  :Ghi âm câu đọc;
+  |Hệ thống Website|
+  if (Chất lượng âm thanh đạt yêu cầu?) then (Đúng)
+    |AI Engine|
+    :Nhận diện giọng nói và căn chỉnh theo từng mora;
+    :Chấm độ chính xác âm vị từng mora;
+    :Trích xuất đường cao độ và so sánh với mẫu Pitch Accent;
+    :Chấm nhịp độ và độ dài âm;
+    |Hệ thống Website|
+    :Hiển thị điểm tổng, điểm thành phần, tô màu mora sai;
+    :Hiển thị đồ thị cao độ của học viên chồng lên đường mẫu;
+    :Lưu lịch sử điểm phát âm;
+  else (Sai)
+    :Thông báo âm thanh quá nhỏ hoặc nhiều tạp âm;
+  endif
+  |Học viên|
+repeat while (Muốn luyện lại?) is (Có) not (Không)
+|Hệ thống Website|
+:Cập nhật điểm kỹ năng nói;
+stop
+@enduml
+
+' ----- AD19 - AI giải thích ngữ pháp và chữa bài -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Giải thích bằng AI tại câu trả lời sai;
+|Hệ thống Website|
+if (Còn hạn mức lượt giải thích AI?) then (Đúng)
+else (Sai)
+  :Hiển thị giải thích có sẵn do Admin biên soạn;
+  stop
+endif
+if (Đã có giải thích AI lưu đệm và đã được kiểm duyệt?) then (Đúng)
+  :Lấy giải thích từ bộ nhớ đệm;
+else (Sai)
+  :Gửi câu hỏi, đáp án chuẩn, đáp án của học viên, giải thích gốc;
+  |AI Engine|
+  :Xác định loại lỗi sai;
+  :Sinh giải thích lý do đúng sai cho từng phương án;
+  :Đối chiếu với đáp án chuẩn của ngân hàng câu hỏi;
+  if (Giải thích nhất quán với đáp án chuẩn?) then (Đúng)
+    :Lọc an toàn nội dung;
+  else (Sai)
+    :Loại bỏ kết quả AI;
+    |Hệ thống Website|
+    :Hiển thị giải thích gốc và ghi nhật ký sai lệch;
+    stop
+  endif
+endif
+|Hệ thống Website|
+:Hiển thị giải thích có nhãn Nội dung do AI tạo;
+|Học viên|
+if (Muốn phân tích cấu trúc câu?) then (Đúng)
+  |AI Engine|
+  :Tách câu thành cụm, gắn vai trò ngữ pháp, dịch từng cụm;
+  |Hệ thống Website|
+  :Hiển thị sơ đồ cấu trúc câu;
+else (Sai)
+endif
+|Học viên|
+if (Muốn so sánh mẫu ngữ pháp dễ nhầm?) then (Đúng)
+  |AI Engine|
+  :Lập bảng so sánh ý nghĩa, cách dùng, sắc thái, ví dụ;
+  |Hệ thống Website|
+  :Hiển thị bảng so sánh;
+else (Sai)
+endif
+|Học viên|
+:Đánh giá giải thích Hữu ích hoặc Chưa đúng;
+|Hệ thống Website|
+:Lưu đánh giá để Admin giám sát chất lượng AI;
+stop
+@enduml
+
+' ----- AD20 - AI nhận diện chữ viết tay Kanji và tra cứu Kanji -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+if (Chọn chế độ Tra cứu Kanji?) then (Đúng)
+  :Vẽ chữ chưa biết hoặc tải ảnh chụp chứa chữ Kanji;
+  |AI Engine|
+  :Nhận dạng ký tự và trả về danh sách ứng viên kèm độ tin cậy;
+  |Hệ thống Website|
+  if (Có ứng viên đạt ngưỡng tin cậy?) then (Đúng)
+    :Hiển thị tối đa 10 ứng viên;
+    :Mở trang chi tiết Kanji khi học viên chọn;
+  else (Sai)
+    :Đề nghị vẽ lại rõ hơn hoặc chụp lại ảnh;
+  endif
+  stop
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị khung viết, chữ mẫu mờ và số nét chuẩn;
+repeat
+  |Học viên|
+  :Viết từng nét bằng chuột, bút cảm ứng hoặc ngón tay;
+  :Bấm Kiểm tra;
+  |Hệ thống Website|
+  :Gửi chuỗi tọa độ nét viết theo thời gian;
+  |AI Engine|
+  :Nhận diện chữ Kanji từ nét viết;
+  :So sánh số nét, thứ tự nét, hướng nét với dữ liệu chuẩn;
+  |Hệ thống Website|
+  if (Nhận diện đúng chữ mục tiêu?) then (Đúng)
+    if (Đúng số nét và thứ tự nét?) then (Đúng)
+      :Hiển thị Đạt và điểm độ cân đối;
+    else (Sai)
+      :Tô màu nét sai và phát lại hoạt ảnh thứ tự nét đúng;
+    endif
+  else (Sai)
+    :Hiển thị chữ AI nhận diện được và điểm khác biệt;
+  endif
+  |Học viên|
+repeat while (Muốn viết lại?) is (Có) not (Không)
+|Hệ thống Website|
+:Lưu kết quả luyện viết vào tiến độ Kanji;
+stop
+@enduml
+
+' ----- AD21 - AI tạo câu chuyện gợi nhớ Kanji -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn Tạo câu chuyện gợi nhớ cho chữ Kanji;
+|Hệ thống Website|
+if (Đã có câu chuyện được Admin duyệt cho chữ này?) then (Đúng)
+  :Hiển thị câu chuyện đã duyệt;
+  |Học viên|
+  if (Muốn tạo phiên bản cá nhân?) then (Đúng)
+  else (Sai)
+    stop
+  endif
+else (Sai)
+endif
+|Hệ thống Website|
+repeat
+  :Gửi chữ Kanji, bộ thủ, nghĩa, âm đọc, sở thích của học viên;
+  |AI Engine|
+  :Phân rã chữ thành bộ thủ thành phần;
+  :Sinh câu chuyện gợi nhớ bằng tiếng Việt liên kết hình, nghĩa, âm đọc;
+  :Kiểm tra tính chính xác của bộ thủ và nghĩa;
+  :Lọc an toàn nội dung;
+  |Hệ thống Website|
+  if (Kết quả hợp lệ?) then (Đúng)
+    :Hiển thị câu chuyện có nhãn Nội dung do AI tạo;
+  else (Sai)
+    :Thông báo chưa tạo được và hiển thị gợi ý bộ thủ cơ bản;
+  endif
+  |Học viên|
+repeat while (Muốn tạo lại và chưa quá 3 lần?) is (Có) not (Không)
+|Hệ thống Website|
+:Lưu câu chuyện vào thẻ Kanji cá nhân;
+|Học viên|
+if (Đề xuất chia sẻ cho mọi học viên?) then (Đúng)
+  |Hệ thống Website|
+  :Đưa vào hàng đợi kiểm duyệt UC25;
+else (Sai)
+endif
+stop
+@enduml
+
+' ----- AD22 - AI Smart Review - Ôn tập ngắt quãng -----
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Hệ thống Website|
+start
+:Tác vụ định kỳ lúc 0 giờ quét lịch sử học, lỗi sai, thẻ đến hạn;
+if (AI Engine sẵn sàng?) then (Đúng)
+  |AI Engine|
+  :Ước lượng xác suất ghi nhớ của từng mục kiến thức;
+  :Ưu tiên mục sắp quên và lỗi sai lặp lại;
+  :Sinh bộ thẻ và bài tập ôn tập trong ngày theo thời lượng đã đặt;
+else (Sai)
+  |Hệ thống Website|
+  :Lập lịch theo thuật toán SRS cổ điển làm phương án dự phòng;
+endif
+|Hệ thống Website|
+:Gửi nhắc ôn tập theo kênh học viên đã chọn;
+|Học viên|
+:Mở phiên Smart Review;
+|Hệ thống Website|
+if (Có mục đến hạn ôn?) then (Đúng)
+else (Sai)
+  :Thông báo đã hoàn thành ôn tập hôm nay và gợi ý học bài mới;
+  stop
+endif
+repeat
+  :Hiển thị thẻ hoặc bài tập ôn;
+  |Học viên|
+  :Trả lời và tự đánh giá mức nhớ Quên, Khó, Tốt, Dễ;
+  |Hệ thống Website|
+  :Chấm câu trả lời;
+  |AI Engine|
+  :Cập nhật độ ổn định trí nhớ và tính ngày ôn kế tiếp;
+  |Hệ thống Website|
+  if (Lỗi sai đã đúng 2 lần liên tiếp ở 2 phiên khác nhau?) then (Đúng)
+    :Gỡ mục khỏi Sổ tay lỗi sai;
+  else (Sai)
+  endif
+repeat while (Còn mục trong phiên?) is (Còn) not (Hết)
+:Hiển thị tổng kết phiên ôn tập;
+:Cập nhật chuỗi ngày học;
+stop
+@enduml
+
+==============================================================================
+PHẦN 5 - SƠ ĐỒ HOẠT ĐỘNG: PHÂN HỆ 4 ADMIN KIỂM DUYỆT VÀ LỘ TRÌNH
+==============================================================================
+
+' ----- AD23 - Admin biên soạn nội dung bài học -----
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Chọn Tạo mới hoặc Sửa bài học trong trang quản trị;
+|Hệ thống Website|
+:Hiển thị biểu mẫu theo loại nội dung Từ vựng, Ngữ pháp, Kanji, Nghe - Đọc;
+|Admin Biên soạn|
+if (Nhập liệu hàng loạt?) then (Đúng)
+  :Tải lên tệp Excel hoặc JSON theo mẫu biểu;
+  |Hệ thống Website|
+  :Kiểm tra cấu trúc tệp và từng dòng dữ liệu;
+  if (Có dòng lỗi?) then (Đúng)
+    :Xuất báo cáo dòng lỗi, chỉ nhập dòng hợp lệ khi Admin xác nhận;
+  else (Sai)
+    :Nhập toàn bộ dữ liệu ở trạng thái Nháp;
+  endif
+  stop
+else (Sai)
+endif
+|Admin Biên soạn|
+:Nhập nội dung, Furigana, nghĩa, ví dụ, giải thích;
+:Tải lên audio mp3 tối đa 10MB hoặc tạo audio bằng TTS;
+if (Dùng AI Content Assistant?) then (Đúng)
+  |AI Engine|
+  :Gợi ý câu ví dụ, sinh câu hỏi, rà soát lỗi theo UC24;
+  |Admin Biên soạn|
+  :Chấp nhận, chỉnh sửa hoặc bỏ gợi ý;
+else (Sai)
+endif
+|Hệ thống Website|
+:Kiểm tra trường bắt buộc và quy tắc nội dung;
+if (Hợp lệ?) then (Đúng)
+else (Sai)
+  :Đánh dấu trường lỗi và chặn lưu;
+  stop
+endif
+:Lưu phiên bản Nháp;
+:Hiển thị Preview Furigana và nghe thử audio;
+|Admin Biên soạn|
+if (Gửi duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển trạng thái Chờ duyệt và thông báo cho Admin Kiểm duyệt;
+else (Sai)
+  |Hệ thống Website|
+  :Giữ trạng thái Nháp;
+endif
+stop
+@enduml
+
+' ----- AD24 - AI Content Assistant hỗ trợ Admin biên soạn -----
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Mở AI Content Assistant trong trình soạn thảo;
+|Hệ thống Website|
+if (Còn hạn mức AI của nhóm biên soạn?) then (Đúng)
+else (Sai)
+  :Thông báo hết hạn mức;
+  stop
+endif
+|Admin Biên soạn|
+:Chọn tác vụ AI;
+if (Sinh câu hỏi từ bài đọc?) then (Đúng)
+  :Chọn bài đọc, cấp độ, dạng câu hỏi, số lượng;
+  |AI Engine|
+  :Sinh câu hỏi, 4 phương án, đáp án, giải thích;
+  :Tự kiểm tra mỗi câu chỉ có một đáp án đúng;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Gợi ý câu ví dụ?) then (Đúng)
+  :Chọn từ vựng hoặc mẫu ngữ pháp và cấp độ;
+  |AI Engine|
+  :Sinh câu ví dụ trong phạm vi từ vựng và Kanji của cấp độ;
+  :Kèm Furigana và bản dịch tiếng Việt;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Rà soát chính tả và ngữ pháp?) then (Đúng)
+  |AI Engine|
+  :Rà soát chính tả, trợ từ, chia động từ, Furigana, Kanji vượt cấp độ;
+  :Trả về danh sách lỗi kèm đề xuất sửa;
+else (Sai)
+endif
+|Hệ thống Website|
+:Hiển thị kết quả ở khung đề xuất có nhãn Nội dung do AI tạo;
+repeat
+  |Admin Biên soạn|
+  :Xem xét từng đề xuất;
+  if (Chấp nhận đề xuất?) then (Đúng)
+    :Chèn vào bản nháp và chỉnh sửa nếu cần;
+  else (Sai)
+    :Bỏ qua đề xuất và ghi lý do;
+  endif
+repeat while (Còn đề xuất chưa xử lý?) is (Còn) not (Hết)
+|Hệ thống Website|
+:Gắn cờ Có sử dụng AI cho nội dung;
+:Ghi nhật ký sử dụng AI;
+stop
+@enduml
+
+' ----- AD25 - Admin kiểm duyệt và xuất bản nội dung -----
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|AI Engine|
+|Admin Kiểm duyệt|
+start
+:Mở hàng đợi nội dung Chờ duyệt;
+:Chọn một nội dung;
+|Hệ thống Website|
+if (Người kiểm duyệt là tác giả của nội dung?) then (Đúng)
+  :Chặn thao tác duyệt theo nguyên tắc bốn mắt;
+  stop
+else (Sai)
+endif
+:Hiển thị nội dung, so sánh thay đổi, cờ sử dụng AI, checklist kiểm duyệt;
+|Admin Kiểm duyệt|
+if (Chạy rà soát tự động bằng AI?) then (Đúng)
+  |AI Engine|
+  :Rà soát chính tả, ngữ pháp, Furigana, cấp độ Kanji;
+  |Admin Kiểm duyệt|
+  :Xem danh sách cảnh báo của AI;
+else (Sai)
+endif
+|Admin Kiểm duyệt|
+:Kiểm tra theo checklist chuyên môn và bản quyền;
+if (Kết quả là Phê duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Chuyển trạng thái Đã duyệt;
+  if (Có lịch xuất bản?) then (Đúng)
+    :Lên lịch xuất bản;
+  else (Sai)
+    :Xuất bản ngay và tạo phiên bản mới;
+  endif
+  :Làm mới bộ nhớ đệm nội dung;
+elseif (Kết quả là Yêu cầu chỉnh sửa?) then (Đúng)
+  |Admin Kiểm duyệt|
+  :Ghi nhận xét cụ thể cho từng lỗi;
+  |Hệ thống Website|
+  :Chuyển trạng thái Cần chỉnh sửa;
+  |Admin Biên soạn|
+  :Nhận thông báo và chỉnh sửa nội dung;
+else (Từ chối)
+  |Admin Kiểm duyệt|
+  :Ghi lý do từ chối;
+  |Hệ thống Website|
+  :Chuyển trạng thái Từ chối;
+endif
+|Hệ thống Website|
+:Ghi nhật ký kiểm duyệt gồm người duyệt, thời điểm, quyết định, nhận xét;
+stop
+@enduml
+
+' ----- AD26 - Quản lý ngân hàng câu hỏi và đề thi JLPT -----
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|AI Engine|
+|Admin Biên soạn|
+start
+:Mở Ngân hàng câu hỏi và đề thi;
+if (Tạo hoặc sửa câu hỏi?) then (Đúng)
+  :Nhập cấp độ, kỹ năng, dạng câu JLPT, nội dung, phương án, đáp án, giải thích, độ khó;
+  if (Dùng AI sinh câu hỏi?) then (Đúng)
+    |AI Engine|
+    :Sinh câu hỏi nháp theo UC24;
+    |Admin Biên soạn|
+    :Hiệu chỉnh câu hỏi do AI sinh;
+  else (Sai)
+  endif
+  |Hệ thống Website|
+  if (Thiếu giải thích hoặc thiếu đáp án đúng?) then (Đúng)
+    :Chặn lưu và báo lỗi;
+    stop
+  else (Sai)
+  endif
+  :Kiểm tra trùng lặp câu hỏi;
+  if (Độ tương đồng trên 90%?) then (Đúng)
+    :Cảnh báo và hiển thị câu hỏi tương tự;
+  else (Sai)
+  endif
+  :Lưu câu hỏi trạng thái Nháp và cho phép gửi duyệt;
+else (Sai)
+endif
+|Admin Biên soạn|
+if (Tạo đề thi thử?) then (Đúng)
+  :Chọn cấp độ JLPT và mẫu ma trận đề;
+  |Hệ thống Website|
+  :Nạp cấu trúc phần thi, thời lượng, số câu mỗi dạng;
+  :Bốc câu đã duyệt theo ma trận và phân bố độ khó;
+  |Admin Biên soạn|
+  :Thay thế thủ công câu hỏi chưa phù hợp nếu cần;
+  |Hệ thống Website|
+  :Kiểm tra ma trận đề thi;
+  if (Đủ số câu và đúng cấu trúc?) then (Đúng)
+    :Lưu đề thi trạng thái Chờ duyệt;
+  else (Sai)
+    :Báo phần thi còn thiếu câu;
+  endif
+else (Sai)
+endif
+stop
+@enduml
+
+' ----- AD27 - Thiết kế và đăng tải lộ trình học -----
+@startuml
+|Admin Biên soạn|
+|Hệ thống Website|
+|Admin Kiểm duyệt|
+|Admin Biên soạn|
+start
+:Tạo lộ trình mới, nhập tên, cấp độ JLPT, mục tiêu, thời lượng dự kiến;
+repeat
+  :Thêm chặng và sắp xếp thứ tự;
+  :Gắn bài học đã xuất bản vào chặng;
+  :Gắn bài kiểm tra cuối chặng;
+repeat while (Còn chặng cần thêm?) is (Còn) not (Hết)
+:Cấu hình điều kiện mở khóa, ngưỡng điểm mặc định 80%;
+|Hệ thống Website|
+:Kiểm tra tính toàn vẹn lộ trình;
+if (Có bài chưa xuất bản, chặng rỗng hoặc phụ thuộc vòng?) then (Đúng)
+  :Hiển thị lỗi và chặn gửi duyệt;
+  stop
+else (Sai)
+endif
+:Hiển thị bản xem trước dưới góc nhìn học viên;
+|Admin Biên soạn|
+:Gửi duyệt lộ trình;
+|Admin Kiểm duyệt|
+:Kiểm tra trình tự sư phạm, cân bằng kỹ năng, độ phủ kiến thức cấp độ;
+if (Phê duyệt?) then (Đúng)
+  |Hệ thống Website|
+  :Đăng tải lộ trình lên website;
+  if (Là phiên bản mới của lộ trình đang có học viên?) then (Đúng)
+    :Giữ tiến độ cũ và ánh xạ học viên sang phiên bản mới;
+  else (Sai)
+  endif
+  :Cho phép AI dùng lộ trình làm mẫu cá nhân hóa;
+else (Sai)
+  |Hệ thống Website|
+  :Trả lộ trình về Admin Biên soạn kèm nhận xét;
+endif
+stop
+@enduml
+
+' ----- AD28 - Quản lý người dùng -----
+@startuml
+|Admin|
+|Hệ thống Website|
+|Dịch vụ Email|
+|Admin|
+start
+:Mở trang Quản lý người dùng;
+|Hệ thống Website|
+:Hiển thị danh sách người dùng có phân trang, tìm kiếm, lọc;
+|Admin|
+:Chọn người dùng và xem chi tiết;
+if (Khóa hoặc mở khóa tài khoản?) then (Đúng)
+  :Nhập lý do;
+  |Hệ thống Website|
+  if (Tài khoản mục tiêu là Super Admin?) then (Đúng)
+    :Từ chối thao tác;
+    stop
+  else (Sai)
+  endif
+  :Cập nhật trạng thái và thu hồi phiên đăng nhập;
+  |Dịch vụ Email|
+  :Gửi email thông báo cho người dùng;
+else (Sai)
+endif
+|Admin|
+if (Phân quyền vai trò quản trị?) then (Đúng)
+  :Chọn vai trò Biên tập viên, Kiểm duyệt viên hoặc Quản trị hệ thống;
+  |Hệ thống Website|
+  if (Người thực hiện là Super Admin?) then (Đúng)
+    :Cập nhật vai trò;
+  else (Sai)
+    :Từ chối do không đủ quyền;
+  endif
+else (Sai)
+endif
+|Admin|
+if (Xử lý yêu cầu dữ liệu cá nhân?) then (Đúng)
+  :Mở yêu cầu xuất hoặc xóa dữ liệu;
+  |Hệ thống Website|
+  if (Yêu cầu xóa và đã hết 30 ngày chờ?) then (Đúng)
+    :Xóa vĩnh viễn hoặc ẩn danh hóa dữ liệu;
+  else (Sai)
+    :Thực hiện xuất dữ liệu hoặc chờ đến hạn xóa;
+  endif
+  |Dịch vụ Email|
+  :Thông báo kết quả xử lý cho người dùng;
+else (Sai)
+endif
+|Hệ thống Website|
+:Ghi nhật ký quản trị;
+stop
+@enduml
+
+' ----- AD29 - Giám sát và cấu hình AI -----
+@startuml
+|Admin|
+|Hệ thống Website|
+|AI Engine|
+|Admin|
+start
+:Mở trang Giám sát và cấu hình AI;
+|Hệ thống Website|
+:Hiển thị lượt gọi, độ trễ, tỷ lệ lỗi, chi phí, tỷ lệ phản hồi bị đánh giá chưa đúng;
+|Admin|
+if (Cấu hình prompt hoặc tham số mô hình?) then (Đúng)
+  :Chỉnh mẫu prompt, mô hình, tham số cho từng tính năng;
+  |Hệ thống Website|
+  :Lưu phiên bản cấu hình mới ở trạng thái Thử nghiệm;
+  |AI Engine|
+  :Chạy bộ kiểm thử chuẩn với cấu hình mới;
+  |Hệ thống Website|
+  if (Đạt ngưỡng chất lượng?) then (Đúng)
+    :Cho phép Admin kích hoạt cấu hình mới;
+  else (Sai)
+    :Giữ cấu hình cũ và hiển thị báo cáo kiểm thử;
+  endif
+else (Sai)
+endif
+|Admin|
+if (Thiết lập hạn mức sử dụng?) then (Đúng)
+  :Đặt hạn mức theo ngày cho từng tính năng và nhóm người dùng;
+  |Hệ thống Website|
+  :Áp dụng hạn mức từ 0 giờ ngày kế tiếp;
+else (Sai)
+endif
+|Admin|
+if (Bật hoặc tắt tính năng AI?) then (Đúng)
+  :Bật hoặc tắt tính năng kèm lý do;
+  |Hệ thống Website|
+  :Chuyển tính năng sang chế độ dự phòng không dùng AI khi tắt;
+else (Sai)
+endif
+|Admin|
+if (Xem nhật ký và chất lượng?) then (Đúng)
+  :Lọc nhật ký theo tính năng, thời gian, đánh giá của học viên;
+  :Đánh dấu phản hồi AI sai và ghi chú cải thiện prompt;
+else (Sai)
+endif
+|Hệ thống Website|
+:Ghi nhật ký thay đổi cấu hình;
+stop
+@enduml
+
+' ----- AD30 - Xử lý phản hồi và báo lỗi từ học viên -----
+@startuml
+|Admin Kiểm duyệt|
+|Hệ thống Website|
+|Admin Biên soạn|
+|Học viên|
+|Admin Kiểm duyệt|
+start
+:Mở hàng đợi phiếu báo lỗi;
+|Hệ thống Website|
+:Sắp xếp phiếu theo số lượt báo và mức độ;
+|Admin Kiểm duyệt|
+:Nhận xử lý một phiếu;
+:Kiểm tra nội dung bị báo lỗi;
+if (Lỗi hợp lệ?) then (Đúng)
+else (Sai)
+  :Ghi phản hồi giải thích cho học viên;
+  |Hệ thống Website|
+  :Đóng phiếu với trạng thái Không phải lỗi;
+  |Học viên|
+  :Nhận thông báo kết quả xử lý;
+  stop
+endif
+|Admin Kiểm duyệt|
+:Đánh giá mức độ nghiêm trọng;
+|Hệ thống Website|
+if (Lỗi làm sai đáp án hoặc sai kiến thức?) then (Đúng)
+  :Tạm ẩn nội dung khỏi bài học và đề thi;
+else (Sai)
+endif
+|Admin Kiểm duyệt|
+:Giao chỉnh sửa cho Admin Biên soạn;
+|Admin Biên soạn|
+:Chỉnh sửa nội dung theo UC23;
+:Gửi duyệt lại theo UC25;
+|Hệ thống Website|
+:Đóng phiếu với trạng thái Đã sửa sau khi nội dung được duyệt;
+if (Đáp án đúng bị thay đổi?) then (Đúng)
+  :Chấm lại các bài làm bị ảnh hưởng và cập nhật tiến độ;
+else (Sai)
+endif
+|Học viên|
+:Nhận thông báo kết quả xử lý;
+stop
+@enduml
+
+' ----- AD31 - Xem báo cáo thống kê -----
+@startuml
+|Admin|
+|Hệ thống Website|
+|Admin|
+start
+:Mở Dashboard quản trị;
+|Hệ thống Website|
+:Hiển thị người dùng hoạt động, đăng ký mới, tỷ lệ giữ chân, tỷ lệ hoàn thành lộ trình;
+|Admin|
+:Chọn loại báo cáo và khoảng thời gian;
+|Hệ thống Website|
+if (Khoảng thời gian hợp lệ và tối đa 12 tháng?) then (Đúng)
+  :Tổng hợp dữ liệu đã ẩn danh;
+  if (Có dữ liệu?) then (Đúng)
+    :Hiển thị biểu đồ và bảng số liệu;
+    :Đánh dấu câu hỏi có tỷ lệ sai bất thường, bài học bỏ dở cao;
+  else (Sai)
+    :Thông báo không có dữ liệu trong khoảng đã chọn;
+  endif
+else (Sai)
+  :Yêu cầu chọn lại khoảng thời gian;
+endif
+|Admin|
+if (Xuất báo cáo?) then (Đúng)
+  |Hệ thống Website|
+  :Xuất tệp CSV hoặc PDF;
+else (Sai)
+endif
+stop
+@enduml
+
+==============================================================================
+PHẦN 6 - SƠ ĐỒ TRẠNG THÁI VÀ MÔ HÌNH MIỀN
+==============================================================================
+
+' ----- SD01 - Sơ đồ trạng thái vòng đời nội dung học tập -----
+@startuml
+state "Nháp" as Nhap
+state "Chờ duyệt" as ChoDuyet
+state "Cần chỉnh sửa" as CanSua
+state "Đã duyệt" as DaDuyet
+state "Đã xuất bản" as XuatBan
+state "Tạm ẩn" as TamAn
+state "Từ chối" as TuChoi
+state "Lưu trữ" as LuuTru
+
+[*] --> Nhap : Admin Biên soạn tạo mới
+Nhap --> Nhap : Lưu nháp
+Nhap --> ChoDuyet : Gửi duyệt
+ChoDuyet --> CanSua : Kiểm duyệt viên yêu cầu chỉnh sửa
+CanSua --> ChoDuyet : Gửi duyệt lại
+ChoDuyet --> TuChoi : Kiểm duyệt viên từ chối
+ChoDuyet --> DaDuyet : Kiểm duyệt viên phê duyệt
+DaDuyet --> XuatBan : Xuất bản ngay hoặc đến lịch
+XuatBan --> TamAn : Báo lỗi nghiêm trọng được xác nhận
+TamAn --> ChoDuyet : Đã sửa và gửi duyệt lại
+XuatBan --> Nhap : Tạo phiên bản chỉnh sửa mới
+XuatBan --> LuuTru : Ngừng sử dụng
+TuChoi --> LuuTru : Lưu trữ sau 90 ngày
+LuuTru --> [*]
+@enduml
+
+' ----- CD01 - Mô hình miền khái niệm - Domain Model -----
+@startuml
+hide circle
+hide methods
+skinparam linetype ortho
+
+class "Người dùng" as NguoiDung {
+  maNguoiDung
+  email
+  matKhauBam
+  vaiTro
+  trangThai
+  ngayTao
+}
+class "Hồ sơ học viên" as HoSo {
+  mucTieuJLPT
+  ngayThiDuKien
+  soPhutMoiNgay
+  chuoiNgayHoc
+  gioNhacHoc
+}
+class "Lộ trình" as LoTrinh {
+  maLoTrinh
+  capDo
+  phienBan
+  trangThai
+}
+class "Lộ trình cá nhân" as LoTrinhCaNhan {
+  ngayKichHoat
+  phanTramHoanThanh
+  lyDoDeXuat
+}
+class "Chặng" as Chang {
+  thuTu
+  nguongMoKhoa
+}
+class "Bài học" as BaiHoc {
+  maBaiHoc
+  loaiNoiDung
+  trangThai
+  coSuDungAI
+}
+class "Từ vựng" as TuVung {
+  tuGoc
+  furigana
+  hanViet
+  nghia
+  audio
+}
+class "Mẫu ngữ pháp" as NguPhap {
+  cauTruc
+  yNghia
+  cachDung
+}
+class "Kanji" as Kanji {
+  chu
+  amOn
+  amKun
+  soNet
+  duLieuNet
+}
+class "Câu hỏi" as CauHoi {
+  dangCauHoi
+  kyNang
+  doKho
+  dapAnDung
+  giaiThich
+}
+class "Đề thi thử" as DeThi {
+  capDo
+  maTranDe
+  thoiLuong
+}
+class "Lượt làm bài" as LuotLam {
+  batDau
+  ketThuc
+  tongDiem
+  ketQua
+}
+class "Câu trả lời" as TraLoi {
+  dapAnChon
+  dungSai
+}
+class "Mục ôn tập SRS" as MucSRS {
+  doOnDinh
+  ngayOnKeTiep
+  soLanDungLienTiep
+}
+class "Phiên hội thoại AI" as PhienKaiwa {
+  chuDe
+  soLuot
+  diemTongKet
+}
+class "Kết quả phát âm" as PhatAm {
+  diemAmVi
+  diemPitchAccent
+  diemNhipDo
+}
+class "Phiếu báo lỗi" as BaoLoi {
+  loaiLoi
+  moTa
+  trangThai
+}
+class "Nhật ký kiểm duyệt" as NhatKyDuyet {
+  quyetDinh
+  nhanXet
+  thoiDiem
+}
+class "Cấu hình AI" as CauHinhAI {
+  tinhNang
+  mauPrompt
+  hanMuc
+  phienBan
+}
+class "Nhật ký AI" as NhatKyAI {
+  tinhNang
+  doTre
+  chiPhi
+  danhGiaNguoiDung
+}
+
+NguoiDung "1" -- "0..1" HoSo
+NguoiDung "1" -- "0..*" LoTrinhCaNhan
+LoTrinh "1" -- "0..*" LoTrinhCaNhan
+LoTrinh "1" *-- "1..*" Chang
+Chang "1" o-- "1..*" BaiHoc
+BaiHoc "1" o-- "0..*" TuVung
+BaiHoc "1" o-- "0..*" NguPhap
+BaiHoc "1" o-- "0..*" Kanji
+BaiHoc "1" -- "0..*" CauHoi
+DeThi "1" o-- "1..*" CauHoi
+NguoiDung "1" -- "0..*" LuotLam
+LuotLam "1" *-- "1..*" TraLoi
+TraLoi "0..*" -- "1" CauHoi
+NguoiDung "1" -- "0..*" MucSRS
+NguoiDung "1" -- "0..*" PhienKaiwa
+PhienKaiwa "1" *-- "0..*" PhatAm
+NguoiDung "1" -- "0..*" BaoLoi
+BaiHoc "1" -- "0..*" NhatKyDuyet
+NguoiDung "1" -- "0..*" NhatKyDuyet
+CauHinhAI "1" -- "0..*" NhatKyAI
+@enduml

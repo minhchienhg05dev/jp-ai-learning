@@ -1,0 +1,26 @@
+' SD01 - Sơ đồ trạng thái vòng đời nội dung học tập
+@startuml
+state "Nháp" as Nhap
+state "Chờ duyệt" as ChoDuyet
+state "Cần chỉnh sửa" as CanSua
+state "Đã duyệt" as DaDuyet
+state "Đã xuất bản" as XuatBan
+state "Tạm ẩn" as TamAn
+state "Từ chối" as TuChoi
+state "Lưu trữ" as LuuTru
+
+[*] --> Nhap : Admin Biên soạn tạo mới
+Nhap --> Nhap : Lưu nháp
+Nhap --> ChoDuyet : Gửi duyệt
+ChoDuyet --> CanSua : Kiểm duyệt viên yêu cầu chỉnh sửa
+CanSua --> ChoDuyet : Gửi duyệt lại
+ChoDuyet --> TuChoi : Kiểm duyệt viên từ chối
+ChoDuyet --> DaDuyet : Kiểm duyệt viên phê duyệt
+DaDuyet --> XuatBan : Xuất bản ngay hoặc đến lịch
+XuatBan --> TamAn : Báo lỗi nghiêm trọng được xác nhận
+TamAn --> ChoDuyet : Đã sửa và gửi duyệt lại
+XuatBan --> Nhap : Tạo phiên bản chỉnh sửa mới
+XuatBan --> LuuTru : Ngừng sử dụng
+TuChoi --> LuuTru : Lưu trữ sau 90 ngày
+LuuTru --> [*]
+@enduml

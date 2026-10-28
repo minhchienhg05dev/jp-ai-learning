@@ -1,0 +1,52 @@
+' AD13 - Thi thử JLPT N5 - N1 có bấm giờ
+@startuml
+|Học viên|
+|Hệ thống Website|
+|AI Engine|
+|Học viên|
+start
+:Chọn cấp độ và đề thi thử JLPT;
+|Hệ thống Website|
+if (Có lượt thi đang làm dở?) then (Đúng)
+  |Học viên|
+  if (Tiếp tục lượt đang làm dở?) then (Đúng)
+    |Hệ thống Website|
+    :Khôi phục đáp án và thời gian còn lại;
+  else (Sai)
+    |Hệ thống Website|
+    :Hủy lượt cũ và tạo lượt thi mới;
+  endif
+else (Sai)
+  |Hệ thống Website|
+  :Tạo lượt thi mới theo cấu trúc phần thi và thời lượng chuẩn;
+endif
+|Hệ thống Website|
+repeat
+  :Bắt đầu phần thi và đồng hồ đếm ngược;
+  repeat
+    |Học viên|
+    :Chọn đáp án hoặc chuyển câu qua bảng câu hỏi;
+    |Hệ thống Website|
+    :Tự động lưu tạm đáp án lên máy chủ và bộ nhớ trình duyệt;
+  repeat while (Còn thời gian và chưa nộp phần thi?) is (Đúng) not (Sai)
+  :Khóa phần thi hiện tại;
+repeat while (Còn phần thi tiếp theo?) is (Còn) not (Hết)
+:Chấm điểm theo thang JLPT cho từng phần;
+if (Đạt điểm tổng và điểm sàn từng phần?) then (Đúng)
+  :Xếp loại ĐỖ;
+else (Sai)
+  :Xếp loại TRƯỢT và chỉ rõ phần chưa đạt;
+endif
+:Hiển thị bảng điểm và thời gian làm từng phần;
+|AI Engine|
+:Phân tích điểm yếu theo kỹ năng và dạng câu hỏi;
+|Hệ thống Website|
+:Cập nhật hồ sơ năng lực và đề xuất ôn tập;
+|Học viên|
+if (Xem lời giải chi tiết?) then (Đúng)
+  |Hệ thống Website|
+  :Hiển thị lời giải từng câu kèm nút giải thích bằng AI;
+else (Sai)
+endif
+stop
+@enduml

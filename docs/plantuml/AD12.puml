@@ -1,0 +1,40 @@
+' AD12 - Làm bài kiểm tra cuối bài và cuối chặng
+@startuml
+|Học viên|
+|Hệ thống Website|
+|Học viên|
+start
+:Bắt đầu bài kiểm tra cuối bài;
+|Hệ thống Website|
+:Sinh đề từ ngân hàng câu hỏi đã xuất bản theo ma trận bài học;
+repeat
+  :Hiển thị câu hỏi;
+  |Học viên|
+  :Chọn hoặc nhập đáp án;
+  :Bấm Kiểm tra;
+  |Hệ thống Website|
+  :Chấm câu trả lời và khóa thay đổi đáp án;
+  if (Trả lời đúng?) then (Đúng)
+    :Tô xanh đáp án và hiển thị giải thích ngắn;
+  else (Sai)
+    :Tô đỏ đáp án đã chọn, làm nổi đáp án đúng, hiển thị giải thích;
+    :Ghi câu sai vào Sổ tay lỗi sai;
+    |Học viên|
+    if (Yêu cầu AI giải thích chi tiết?) then (Đúng)
+      |Hệ thống Website|
+      :Gọi UC19 AI giải thích lỗi sai;
+    else (Sai)
+    endif
+  endif
+  |Hệ thống Website|
+repeat while (Còn câu hỏi?) is (Còn) not (Hết)
+:Tính tổng điểm và tỷ lệ đúng;
+if (Đạt ngưỡng mở khóa?) then (Đúng)
+  :Thông báo đạt và mở khóa bài hoặc chặng tiếp theo;
+else (Sai)
+  :Thông báo chưa đạt, gợi ý phần cần ôn;
+  :Cho phép làm lại với đề xáo trộn sau 10 phút;
+endif
+:Lưu lịch sử làm bài;
+stop
+@enduml

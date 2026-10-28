@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Màu và font dùng chung. Phụ trách: Long. Đổi tông màu thì đổi ở đây, không gắn mã màu rời trong từng trang. */
+@theme {
+  --color-brand: #c2185b;
+  --color-brand-soft: #fce4ec;
+  --color-ink: #1f2933;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-ok: #15803d;
+  --color-err: #b91c1c;
+  --font-sans: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+html {
+  color: var(--color-ink);
+  background: #fafafa;
+}
+
+/* Furigana: <ruby>漢字<rt>かんじ</rt></ruby>. Thêm class "no-furigana" lên vùng chứa để ẩn. */
+rt {
+  font-size: 0.55em;
+}
+.no-furigana rt {
+  visibility: hidden;
+}

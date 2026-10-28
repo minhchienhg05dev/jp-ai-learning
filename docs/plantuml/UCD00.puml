@@ -1,0 +1,95 @@
+' UCD00 - Sơ đồ Use Case tổng quát toàn hệ thống
+@startuml
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Học viên" as HV
+actor "Admin - Kiểm duyệt nội dung" as AD
+
+rectangle "Website Tự Học Tiếng Nhật Tích Hợp AI" {
+  package "P1 - Khách vãng lai và Tài khoản" {
+    usecase "UC01 Xem thông tin khóa học và lộ trình" as UC01
+    usecase "UC02 Làm bài test năng lực thử nghiệm" as UC02
+    usecase "UC03 Đăng ký tài khoản" as UC03
+    usecase "UC04 Đăng nhập" as UC04
+    usecase "UC05 Khôi phục mật khẩu" as UC05
+  }
+  package "P2 - Học viên tự học" {
+    usecase "UC06 Quản lý hồ sơ và mục tiêu học" as UC06
+    usecase "UC07 Học theo lộ trình" as UC07
+    usecase "UC08 Học từ vựng bằng Flashcard" as UC08
+    usecase "UC09 Học ngữ pháp" as UC09
+    usecase "UC10 Học Kanji" as UC10
+    usecase "UC11 Luyện Nghe - Đọc hiểu" as UC11
+    usecase "UC12 Làm bài kiểm tra cuối bài và cuối chặng" as UC12
+    usecase "UC13 Thi thử JLPT N5 - N1" as UC13
+    usecase "UC14 Theo dõi tiến độ học tập" as UC14
+    usecase "UC15 Gửi phản hồi và báo lỗi nội dung" as UC15
+  }
+  package "P3 - Tính năng AI hỗ trợ tự học" {
+    usecase "UC16 AI Placement Test và lộ trình cá nhân hóa" as UC16
+    usecase "UC17 AI Kaiwa - Luyện hội thoại nhập vai" as UC17
+    usecase "UC18 AI chấm phát âm và Pitch Accent" as UC18
+    usecase "UC19 AI giải thích ngữ pháp và chữa bài" as UC19
+    usecase "UC20 AI nhận diện chữ viết tay Kanji" as UC20
+    usecase "UC21 AI tạo câu chuyện gợi nhớ Kanji" as UC21
+    usecase "UC22 AI Smart Review - Ôn tập ngắt quãng" as UC22
+  }
+  package "P4 - Admin kiểm duyệt và quản lý lộ trình" {
+    usecase "UC23 Biên soạn nội dung bài học" as UC23
+    usecase "UC24 AI Content Assistant" as UC24
+    usecase "UC25 Kiểm duyệt và xuất bản nội dung" as UC25
+    usecase "UC26 Quản lý ngân hàng câu hỏi và đề thi JLPT" as UC26
+    usecase "UC27 Thiết kế và đăng tải lộ trình học" as UC27
+    usecase "UC28 Quản lý người dùng" as UC28
+    usecase "UC29 Giám sát và cấu hình AI" as UC29
+    usecase "UC30 Xử lý phản hồi và báo lỗi" as UC30
+    usecase "UC31 Xem báo cáo thống kê" as UC31
+  }
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+
+HV --> UC01
+HV --> UC04
+HV --> UC06
+HV --> UC07
+HV --> UC08
+HV --> UC09
+HV --> UC10
+HV --> UC11
+HV --> UC12
+HV --> UC13
+HV --> UC14
+HV --> UC15
+HV --> UC16
+HV --> UC17
+HV --> UC18
+HV --> UC19
+HV --> UC20
+HV --> UC21
+HV --> UC22
+
+AD --> UC04
+AD --> UC23
+AD --> UC24
+AD --> UC25
+AD --> UC26
+AD --> UC27
+AD --> UC28
+AD --> UC29
+AD --> UC30
+AD --> UC31
+
+UC05 ..> UC04 : <<extend>>
+UC07 ..> UC12 : <<include>>
+UC17 ..> UC18 : <<include>>
+UC19 ..> UC12 : <<extend>>
+UC19 ..> UC13 : <<extend>>
+UC20 ..> UC10 : <<extend>>
+UC21 ..> UC10 : <<extend>>
+UC24 ..> UC23 : <<extend>>
+UC24 ..> UC26 : <<extend>>
+
+@enduml

@@ -1,0 +1,49 @@
+' AD29 - Giám sát và cấu hình AI
+@startuml
+|Admin|
+|Hệ thống Website|
+|AI Engine|
+|Admin|
+start
+:Mở trang Giám sát và cấu hình AI;
+|Hệ thống Website|
+:Hiển thị lượt gọi, độ trễ, tỷ lệ lỗi, chi phí, tỷ lệ phản hồi bị đánh giá chưa đúng;
+|Admin|
+if (Cấu hình prompt hoặc tham số mô hình?) then (Đúng)
+  :Chỉnh mẫu prompt, mô hình, tham số cho từng tính năng;
+  |Hệ thống Website|
+  :Lưu phiên bản cấu hình mới ở trạng thái Thử nghiệm;
+  |AI Engine|
+  :Chạy bộ kiểm thử chuẩn với cấu hình mới;
+  |Hệ thống Website|
+  if (Đạt ngưỡng chất lượng?) then (Đúng)
+    :Cho phép Admin kích hoạt cấu hình mới;
+  else (Sai)
+    :Giữ cấu hình cũ và hiển thị báo cáo kiểm thử;
+  endif
+else (Sai)
+endif
+|Admin|
+if (Thiết lập hạn mức sử dụng?) then (Đúng)
+  :Đặt hạn mức theo ngày cho từng tính năng và nhóm người dùng;
+  |Hệ thống Website|
+  :Áp dụng hạn mức từ 0 giờ ngày kế tiếp;
+else (Sai)
+endif
+|Admin|
+if (Bật hoặc tắt tính năng AI?) then (Đúng)
+  :Bật hoặc tắt tính năng kèm lý do;
+  |Hệ thống Website|
+  :Chuyển tính năng sang chế độ dự phòng không dùng AI khi tắt;
+else (Sai)
+endif
+|Admin|
+if (Xem nhật ký và chất lượng?) then (Đúng)
+  :Lọc nhật ký theo tính năng, thời gian, đánh giá của học viên;
+  :Đánh dấu phản hồi AI sai và ghi chú cải thiện prompt;
+else (Sai)
+endif
+|Hệ thống Website|
+:Ghi nhật ký thay đổi cấu hình;
+stop
+@enduml
