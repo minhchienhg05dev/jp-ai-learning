@@ -1,0 +1,179 @@
+"""Test trang công khai (UC01), CMS (UC23), ngân hàng câu hỏi (UC26), kiểm duyệt (UC25)."""
+import pytest
+from fastapi.testclient import TestClient
+
+from app.core.security import CurrentUser, get_current_user
+from app.main import app
+from app.modules.admin_content import service as admin_service
+from app.modules.catalog import service as catalog_service
+from app.modules.learning import service as learning_service
+from tests.fake_supabase import FakeSupabase
+from tests.test_learning_quiz_ai import _seed
+
+EDITOR = CurrentUser(id="editor-1", email="bt@x.vn", role="editor")
+EDITOR_2 = CurrentUser(id="editor-2", email="bt2@x.vn", role="editor")
+MODERATOR = CurrentUser(id="mod-1", email="kd@x.vn", role="moderator")
+LEARNER = CurrentUser(id="u1", email="hv@x.vn", role="learner")
+
+
+@pytest.fixture
+def ctx(monkeypatch):
+    db = FakeSupabase()
+    ids = _seed(db)
+    db.tables["lessons"][0]["is_sample"] = True
+    db.tables["profiles"] = [
+        {"id": "editor-1", "display_name": "Biên tập"},
+        {"id": "mod-1", "display_name": "Kiểm duyệt"},
+    ]
+    for mod in (admin_service, catalog_service, learning_service):
+        monkeypatch.setattr(mod, "get_admin_client", lambda: db)
+    client = TestClient(app)
+
+    def as_user(user):
+        app.dependency_overrides[get_current_user] = lambda: user
+        return client
+
+    yield as_user, db, ids
+    app.dependency_overrides.clear()
+
+
+def _option(key, ok=False):
+    return {"key": key, "text": f"phương án {key}", "explain": ("Đúng" if ok else "Sai") + f": vì {key}"}
+
+
+def _question(lesson_id, n=1):
+    return {
+        "lesson_id": lesson_id,
+        "skill": "grammar",
+        "question_text": f"Câu {n}: わたし（　）がくせいです。",
+        "options": [_option("A", True), _option("B"), _option("C"), _option("D")],
+        "correct_key": "A",
+        "explanation": "は đánh dấu chủ đề",
+    }
+
+
+GRAMMAR = [{"pattern": "これは N です", "meaning_vi": "Đây là N", "examples": [{"ja": "これは本です。", "vi": "Đây là sách."}] * 3}]
+VOCAB = [{"word": "本", "furigana": "ほん", "meaning_vi": "sách"}]
+
+
+# ---------------------------------------------------------------- UC01
+def test_catalog_public(ctx):
+    as_user, _, ids = ctx
+    app.dependency_overrides.clear()
+    client = TestClient(app)
+    cards = client.get("/api/catalog/roadmaps").json()
+    assert cards[0]["code"] == "ROADMAP_N5" and cards[0]["lesson_count"] == 2
+    detail = client.get("/api/catalog/roadmaps/ROADMAP_N5").json()
+    assert [l["is_sample"] for l in detail["milestones"][0]["lessons"]] == [True, False]
+    assert "questions" not in str(detail)
+    sample = client.get(f"/api/catalog/sample-lessons/{ids['l1']}")
+    assert sample.status_code == 200 and len(sample.json()["vocabulary"]) == 5
+    assert client.get(f"/api/catalog/sample-lessons/{ids['l2']}").status_code == 403
+    assert client.get("/api/catalog/roadmaps/KHONG_CO").status_code == 404
+
+
+def test_catalog_hides_draft(ctx):
+    _, db, _ = ctx
+    app.dependency_overrides.clear()
+    db.tables["roadmaps"][0]["status"] = "draft"
+    assert TestClient(app).get("/api/catalog/roadmaps").json() == []
+
+
+# ---------------------------------------------------------------- phân quyền
+def test_roles(ctx):
+    as_user, _, _ = ctx
+    assert as_user(LEARNER).get("/api/admin/content/lessons").status_code == 403
+    assert as_user(MODERATOR).post("/api/admin/content/lessons", json={"code": "N5_L06", "title": "Bài 6", "level": "N5"}).status_code == 403
+    assert as_user(EDITOR).post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": "x", "decision": "approve"}).status_code == 403
+
+
+# ---------------------------------------------------------------- UC23 + UC26 + UC25 trọn luồng demo bước 7 - 8
+def test_full_flow_editor_to_learner(ctx):
+    as_user, db, _ = ctx
+    ed = as_user(EDITOR)
+    lesson = ed.post("/api/admin/content/lessons", json={"code": "N5_L03", "title": "Bài 3 - Đồ vật", "level": "N5", "milestone_id": "m1", "order_no": 3}).json()
+    lid = lesson["id"]
+    assert lesson["status"] == "draft"
+
+    # Chưa đủ nội dung -> không gửi duyệt được
+    assert ed.post(f"/api/admin/content/lessons/{lid}/submit").status_code == 422
+
+    assert ed.put(f"/api/admin/content/lessons/{lid}/vocabulary", json={"items": VOCAB}).status_code == 200
+    assert ed.put(f"/api/admin/content/lessons/{lid}/grammar", json={"items": GRAMMAR}).status_code == 200
+    codes = [ed.post("/api/admin/content/questions", json=_question(lid, n)).json()["code"] for n in (1, 2, 3)]
+    assert codes == ["Q_N5_L03_001", "Q_N5_L03_002", "Q_N5_L03_003"]
+
+    detail = ed.post(f"/api/admin/content/lessons/{lid}/submit").json()
+    assert detail["status"] == "pending_review"
+    assert {q["status"] for q in detail["questions"]} == {"pending_review"}
+
+    # Đang chờ duyệt thì không sửa được
+    assert ed.put(f"/api/admin/content/lessons/{lid}", json={"title": "Đổi tên"}).status_code == 409
+
+    # BR13: người soạn tự duyệt -> 403 (dù có quyền superadmin cũng vậy)
+    boss = CurrentUser(id="editor-1", email="bt@x.vn", role="superadmin")
+    assert as_user(boss).post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": lid, "decision": "approve"}).status_code == 403
+
+    mod = as_user(MODERATOR)
+    queue = mod.get("/api/admin/content/reviews/queue").json()
+    assert [(i["entity_type"], i["code"], i["question_count"]) for i in queue] == [("lesson", "N5_L03", 3)]
+
+    # Yêu cầu sửa phải có nhận xét
+    assert mod.post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": lid, "decision": "request_changes"}).status_code == 422
+    assert mod.post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": lid, "decision": "request_changes", "comment": "Thêm nghĩa"}).json()["status"] == "needs_changes"
+
+    # Người soạn thấy nhận xét, sửa rồi gửi lại
+    ed = as_user(EDITOR)
+    assert ed.get(f"/api/admin/content/lessons/{lid}").json()["reviews"][0]["comment"] == "Thêm nghĩa"
+    assert ed.put(f"/api/admin/content/lessons/{lid}", json={"description": "Đã thêm"}).status_code == 200
+    ed.post(f"/api/admin/content/lessons/{lid}/submit")
+
+    mod = as_user(MODERATOR)
+    assert mod.post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": lid, "decision": "approve"}).json()["status"] == "approved"
+    pub = mod.post(f"/api/admin/content/lessons/{lid}/publish").json()
+    assert pub == {"lesson_id": lid, "status": "published", "published_questions": 3}
+    assert len(db.tables["content_reviews"]) == 2
+
+    # Học viên thấy bài mới trong lộ trình (đang khoá vì chưa học bài trước)
+    roadmap = as_user(LEARNER).get("/api/learning/my-roadmap").json()
+    assert "N5_L03" in [l["code"] for l in roadmap["milestones"][0]["lessons"]]
+
+    # Ẩn bài
+    assert as_user(MODERATOR).post(f"/api/admin/content/lessons/{lid}/hide").json()["status"] == "hidden"
+
+
+def test_lesson_rules(ctx):
+    as_user, _, _ = ctx
+    ed = as_user(EDITOR)
+    assert ed.post("/api/admin/content/lessons", json={"code": "sai-ma", "title": "Bài", "level": "N5"}).status_code == 422
+    assert ed.post("/api/admin/content/lessons", json={"code": "N5_L01", "title": "Trùng mã", "level": "N5"}).status_code == 409
+    lid = ed.post("/api/admin/content/lessons", json={"code": "N5_L09", "title": "Bài 9", "level": "N5"}).json()["id"]
+    assert ed.put(f"/api/admin/content/lessons/{lid}/vocabulary", json={"items": VOCAB * 21}).status_code == 422
+    two_examples = [{**GRAMMAR[0], "examples": GRAMMAR[0]["examples"][:2]}]
+    assert ed.put(f"/api/admin/content/lessons/{lid}/grammar", json={"items": two_examples}).status_code == 422
+
+
+def test_question_rules(ctx):
+    as_user, _, _ = ctx
+    ed = as_user(EDITOR)
+    lid = ed.post("/api/admin/content/lessons", json={"code": "N5_L09", "title": "Bài 9", "level": "N5"}).json()["id"]
+    three = {**_question(lid), "options": _question(lid)["options"][:3]}
+    assert ed.post("/api/admin/content/questions", json=three).status_code == 422
+    no_explain = _question(lid)
+    no_explain["options"][1]["explain"] = ""
+    assert ed.post("/api/admin/content/questions", json=no_explain).status_code == 422
+    dup = _question(lid)
+    dup["options"][1]["key"] = "A"
+    assert ed.post("/api/admin/content/questions", json=dup).status_code == 422
+
+    qid = ed.post("/api/admin/content/questions", json=_question(lid)).json()["id"]
+    assert ed.post(f"/api/admin/content/questions/{qid}/archive").json()["status"] == "archived"
+    assert ed.get(f"/api/admin/content/questions?lesson_id={lid}&status=archived").json()[0]["id"] == qid
+
+
+def test_publish_requires_milestone(ctx):
+    as_user, db, _ = ctx
+    ed = as_user(EDITOR)
+    lid = ed.post("/api/admin/content/lessons", json={"code": "N5_L09", "title": "Bài 9", "level": "N5"}).json()["id"]
+    next(l for l in db.tables["lessons"] if l["id"] == lid)["status"] = "approved"
+    assert as_user(MODERATOR).post(f"/api/admin/content/lessons/{lid}/publish").status_code == 422

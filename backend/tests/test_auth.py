@@ -153,7 +153,7 @@ def test_me_returns_role(ctx):
 def test_learner_blocked_from_admin_api(ctx):
     client, _, _ = ctx
     app.dependency_overrides[get_current_user] = lambda: CurrentUser(id="u1", email=None, role="learner")
-    assert client.get("/api/admin/content/_status").status_code == 403
+    assert client.get("/api/admin/content/summary").status_code == 403
 
 
 @pytest.mark.parametrize(

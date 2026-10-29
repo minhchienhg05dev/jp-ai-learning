@@ -7,7 +7,7 @@ import AuthCard, { Field, FormError, SubmitButton } from "./AuthCard";
 import GoogleButton, { OrDivider } from "./GoogleButton";
 
 export default function LoginPage() {
-  const { saveSession, isLoggedIn } = useAuth();
+  const { saveSession, isLoggedIn, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -15,7 +15,8 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (isLoggedIn) return <Navigate to="/hoc" replace />;
+  // Đã đăng nhập (kể cả ngay sau khi bấm Đăng nhập): về trang trước đó, Admin vào /admin, học viên vào /hoc
+  if (isLoggedIn) return <Navigate to={location.state?.from || (isAdmin ? "/admin" : "/hoc")} replace />;
 
   async function onSubmit(e) {
     e.preventDefault();

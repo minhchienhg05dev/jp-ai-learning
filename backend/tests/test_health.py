@@ -18,5 +18,5 @@ def test_every_module_is_mounted():
 
 
 def test_admin_routes_require_login():
-    res = client.get("/api/admin/content/_status")
+    res = client.get("/api/admin/content/summary")
     assert res.status_code == 401
