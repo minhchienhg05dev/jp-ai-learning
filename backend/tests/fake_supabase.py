@@ -63,6 +63,10 @@ class _Query:
         self.n = n
         return self
 
+    def maybe_single(self):
+        self.single = True
+        return self
+
     # ----- chạy
     def _match(self, row):
         return all(f(row) for f in self.filters)
@@ -107,6 +111,8 @@ class _Query:
         count = len(matched) if self.want_count else None
         if self.n is not None:
             matched = matched[: self.n]
+        if getattr(self, "single", False):
+            return _Result(dict(matched[0]), count) if matched else None
         return _Result([dict(r) for r in matched], count)
 
 

@@ -3,6 +3,7 @@
 
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 const TOKEN_KEY = "jp_access_token";
+const REFRESH_KEY = "jp_refresh_token";
 
 export function getToken() {
   try {
@@ -21,6 +22,23 @@ export function setToken(token) {
   }
 }
 
+export function getRefreshToken() {
+  try {
+    return localStorage.getItem(REFRESH_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setRefreshToken(token) {
+  try {
+    if (token) localStorage.setItem(REFRESH_KEY, token);
+    else localStorage.removeItem(REFRESH_KEY);
+  } catch {
+    /* trình duyệt chặn localStorage: bỏ qua */
+  }
+}
+
 export class ApiError extends Error {
   constructor(status, message, data) {
     super(message);
@@ -29,16 +47,47 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, path, body) {
+// Token Supabase sống 1 giờ. Gặp 401 thì đổi token mới bằng refresh token một lần rồi gửi lại request.
+let refreshing = null;
+
+async function refreshSession() {
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return false;
+  refreshing ??= fetch(`${BASE_URL}/auth/refresh`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh_token: refreshToken }),
+  })
+    .then(async (res) => {
+      if (!res.ok) return false;
+      const data = await res.json();
+      setToken(data.access_token);
+      setRefreshToken(data.refresh_token);
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+}
+
+async function send(method, path, body) {
   const headers = { "Content-Type": "application/json" };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-
-  const res = await fetch(`${BASE_URL}${path}`, {
+  return fetch(`${BASE_URL}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+}
+
+async function request(method, path, body) {
+  let res = await send(method, path, body);
+  if (res.status === 401 && getToken() && !path.startsWith("/auth/") && (await refreshSession())) {
+    res = await send(method, path, body);
+  }
 
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;

@@ -1,7 +1,7 @@
-// Trạng thái đăng nhập dùng chung. Phụ trách: Long (UC03, UC04).
-// Việc của Long: gọi API /auth/login, /auth/register, /auth/me (backend module auth) trong các hàm dưới.
+// Trạng thái đăng nhập dùng chung. Phụ trách: Chiến (UC03, UC04).
+// Đăng nhập xong gọi saveSession(access_token, user, refresh_token); mở trang thì tự gọi GET /api/auth/me.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, getToken, setToken } from "../lib/api";
+import { api, getToken, setRefreshToken, setToken } from "../lib/api";
 
 const AuthContext = createContext(null);
 
@@ -17,10 +17,10 @@ export function AuthProvider({ children }) {
       return;
     }
     try {
-      // TODO (Long): backend trả { id, email, display_name, role }
-      setUser(await api.get("/auth/me"));
+      setUser(await api.get("/auth/me")); // { id, email, display_name, role, jlpt_goal, avatar_url }
     } catch {
       setToken(null);
+      setRefreshToken(null);
       setUser(null);
     } finally {
       setLoading(false);
@@ -31,13 +31,16 @@ export function AuthProvider({ children }) {
     loadMe();
   }, [loadMe]);
 
-  const saveSession = useCallback((accessToken, me) => {
+  const saveSession = useCallback((accessToken, me, refreshToken) => {
     setToken(accessToken);
+    setRefreshToken(refreshToken);
     setUser(me);
   }, []);
 
   const logout = useCallback(() => {
+    api.post("/auth/logout").catch(() => {});
     setToken(null);
+    setRefreshToken(null);
     setUser(null);
   }, []);
 

@@ -1,6 +1,6 @@
 """Xác thực token và phân quyền theo vai trò (BR25 trong báo cáo).
 
-Phụ trách: Long (nhóm trưởng).
+Phụ trách: Chiến.
 
 Cách dùng trong router:
     from app.core.security import CurrentUser, get_current_user, require_admin, require_roles

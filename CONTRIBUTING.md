@@ -5,7 +5,7 @@ Ba người code song song trong thời gian ngắn, nên ai cũng theo cùng m�
 ## Git
 
 - Không push thẳng lên `main`.
-- Mỗi việc một nhánh `feature/<tên>-<việc>`, ví dụ `feature/chien-flashcard`, `feature/long-auth`, `feature/son-seed-n5`.
+- Mỗi việc một nhánh `feature/<tên>-<việc>`, ví dụ `feature/chien-flashcard`, `feature/long-cms`, `feature/son-seed-n5`.
 - Bắt đầu làm thì kéo `main` mới nhất về nhánh mình: `git pull origin main`.
 - Commit ghi mã việc trên Notion (cột Mã), ví dụ `JPAI-6: flashcard lật thẻ`.
 - Xong thì mở Pull Request vào `main`. **Long** xem và gộp; PR của Long thì Chiến xem.
@@ -15,8 +15,8 @@ Ba người code song song trong thời gian ngắn, nên ai cũng theo cùng m�
 
 - Mỗi người chỉ sửa thư mục module của mình (bảng trong `README.md`).
 - File dùng chung có chủ, cần sửa thì nhắn chủ file:
-  - **Long:** `backend/app/core/`, `backend/app/main.py`, `backend/app/modules/__init__.py`, `frontend/src/App.jsx`, `frontend/src/features/index.js`, `frontend/src/components/`, `frontend/src/auth/`, `frontend/src/lib/`, `frontend/src/index.css`
-  - **Chiến:** `backend/db/` (schema, migration), `backend/requirements.txt`
+  - **Long:** `backend/app/core/` (trừ `security.py`), `backend/app/main.py`, `backend/app/modules/__init__.py`, `frontend/src/App.jsx`, `frontend/src/features/index.js`, `frontend/src/components/`, `frontend/src/lib/`, `frontend/src/index.css`
+  - **Chiến:** `backend/db/` (schema, migration), `backend/requirements.txt`, `backend/app/core/security.py`, `frontend/src/auth/`
 - Cần thêm thư viện frontend thì nhắn Long, thư viện backend thì nhắn Chiến, để tránh xung đột `package.json` và `requirements.txt`.
 
 ## Backend

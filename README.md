@@ -56,7 +56,7 @@ Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/sch
 ```
 backend/
   app/
-    core/          cấu hình, kết nối Supabase, xác thực và phân quyền (Long)
+    core/          cấu hình, kết nối Supabase (Long); xác thực và phân quyền security.py (Chiến)
     modules/       mỗi chức năng một thư mục: router.py (+ schemas.py, service.py)
   db/
     schema.sql     schema Supabase (Chiến)
@@ -67,7 +67,7 @@ backend/
 frontend/
   src/
     features/      mỗi chức năng một thư mục: các trang + routes.jsx
-    auth/          trạng thái đăng nhập, chặn trang theo quyền (Long)
+    auth/          trạng thái đăng nhập, chặn trang theo quyền (Chiến)
     components/    khung trang dùng chung (Long)
     lib/api.js     gọi API backend (Long)
 docs/              báo cáo phân tích yêu cầu, mã PlantUML
@@ -79,8 +79,8 @@ Mỗi module có cùng tên ở `backend/app/modules/` và `frontend/src/feature
 
 | Module | Người | Use case |
 |---|---|---|
-| `auth`, `catalog`, `admin_content`, `exam`, `admin_ai` | Long | UC01, UC03, UC04, UC11, UC13, UC23 - UC27, UC29 |
-| `learning`, `quiz`, `ai`, `srs` | Chiến | UC07 - UC10, UC12, UC16 - UC22 |
+| `catalog`, `admin_content`, `exam`, `admin_ai` | Long | UC01, UC11, UC13, UC23 - UC27, UC29 |
+| `auth`, `learning`, `quiz`, `ai`, `srs` | Chiến | UC03, UC04, UC07 - UC10, UC12, UC16 - UC22 |
 | `password`, `profile`, `feedback`, `progress`, `guest_test`, `admin_users` | Sơn | UC02, UC05, UC06, UC14, UC15, UC28, UC30, UC31 |
 
 Mỗi trang chưa làm hiện chữ "Chưa làm" kèm mã use case và người phụ trách. Mỗi module backend có sẵn endpoint giữ chỗ `GET /api/<module>/_status`, xoá khi có endpoint thật.

@@ -1,4 +1,4 @@
-// Chặn trang theo quyền: "public" | "learner" | "admin". Phụ trách: Long.
+// Chặn trang theo quyền: "public" | "learner" | "admin". Phụ trách: Chiến.
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 

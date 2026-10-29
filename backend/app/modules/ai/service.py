@@ -16,7 +16,7 @@ from app.core.supabase import get_admin_client
 from app.modules.ai import provider
 
 FEATURE = "explain"
-DAILY_LIMIT = 20                  # số lần giải thích bằng AI mỗi học viên mỗi ngày
+DAILY_LIMIT = 30                  # BR17: số lần giải thích bằng AI mỗi học viên mỗi ngày
 VN_TZ = timezone(timedelta(hours=7))  # ngày tính theo giờ Việt Nam
 
 SYSTEM_PROMPT = (

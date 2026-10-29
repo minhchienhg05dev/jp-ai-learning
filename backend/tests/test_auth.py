@@ -1,0 +1,156 @@
+"""Test đăng ký, đăng nhập (UC03, UC04) với Supabase Auth giả."""
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+from supabase_auth.errors import AuthApiError
+
+from app.core.security import CurrentUser, get_current_user
+from app.main import app
+from app.modules.auth import service
+from tests.fake_supabase import FakeSupabase
+
+
+class FakeAuth:
+    """Giả lập client.auth của Supabase: lưu tài khoản trong bộ nhớ."""
+
+    def __init__(self, db: FakeSupabase, confirm_email: bool = False):
+        self.db, self.confirm_email, self.users = db, confirm_email, {}
+
+    def _session(self, user):
+        return SimpleNamespace(access_token=f"at-{user.id}", refresh_token=f"rt-{user.id}", expires_in=3600)
+
+    def sign_up(self, data):
+        email = data["email"]
+        if email in self.users:
+            raise AuthApiError("User already registered", 422, "user_already_exists")
+        user = SimpleNamespace(id=f"u{len(self.users) + 1}", email=email, identities=[{}])
+        self.users[email] = (user, data["password"])
+        # trigger handle_new_user
+        self.db.tables.setdefault("profiles", []).append(
+            {"id": user.id, "display_name": data["options"]["data"]["display_name"], "role": "learner", "is_locked": False}
+        )
+        session = None if self.confirm_email else self._session(user)
+        return SimpleNamespace(user=user, session=session)
+
+    def sign_in_with_password(self, data):
+        found = self.users.get(data["email"])
+        if not found or found[1] != data["password"]:
+            raise AuthApiError("Invalid login credentials", 400, "invalid_credentials")
+        return SimpleNamespace(user=found[0], session=self._session(found[0]))
+
+    def refresh_session(self, token):
+        for user, _ in self.users.values():
+            if token == f"rt-{user.id}":
+                return SimpleNamespace(user=user, session=self._session(user))
+        raise AuthApiError("Invalid Refresh Token", 400, "refresh_token_not_found")
+
+
+@pytest.fixture
+def ctx(monkeypatch):
+    db = FakeSupabase()
+    auth = FakeAuth(db)
+    monkeypatch.setattr(service, "get_admin_client", lambda: db)
+    monkeypatch.setattr(service, "get_auth_client", lambda: SimpleNamespace(auth=auth))
+    yield TestClient(app), db, auth
+    app.dependency_overrides.clear()
+
+
+GOOD = {"email": "hv@gmail.com", "password": "Matkhau123", "display_name": "Minh", "accept_terms": True}
+
+
+@pytest.mark.parametrize(
+    "password, missing",
+    [("abc", "ít nhất 8 ký tự"), ("matkhau123", "có chữ hoa"), ("MATKHAU123", "có chữ thường"), ("Matkhaumoi", "có chữ số")],
+)
+def test_password_rules(ctx, password, missing):
+    client, _, _ = ctx
+    r = client.post("/api/auth/register", json={**GOOD, "password": password})
+    assert r.status_code == 422 and missing in r.json()["detail"]
+
+
+def test_password_same_as_email():
+    assert "không trùng email" in service.password_problems("Hv12345678", "hv12345678@gmail.com")
+
+
+def test_must_accept_terms(ctx):
+    client, _, _ = ctx
+    r = client.post("/api/auth/register", json={**GOOD, "accept_terms": False})
+    assert r.status_code == 422 and "Điều khoản" in r.json()["detail"]
+
+
+def test_register_logs_in_and_saves_terms(ctx):
+    client, db, _ = ctx
+    r = client.post("/api/auth/register", json=GOOD)
+    assert r.status_code == 201
+    body = r.json()
+    assert body["need_email_confirm"] is False
+    assert body["session"]["user"] == {
+        "id": "u1", "email": "hv@gmail.com", "display_name": "Minh", "role": "learner", "jlpt_goal": None, "avatar_url": None,
+    }
+    assert db.tables["profiles"][0]["terms_version"] == "1.0"
+
+
+def test_register_with_email_confirmation(ctx):
+    client, _, auth = ctx
+    auth.confirm_email = True
+    body = client.post("/api/auth/register", json=GOOD).json()
+    assert body["need_email_confirm"] is True and body["session"] is None
+
+
+def test_register_duplicate_email(ctx):
+    client, _, _ = ctx
+    client.post("/api/auth/register", json=GOOD)
+    r = client.post("/api/auth/register", json=GOOD)
+    assert r.status_code == 409
+
+
+def test_invalid_email(ctx):
+    client, _, _ = ctx
+    assert client.post("/api/auth/register", json={**GOOD, "email": "khong-phai-email"}).status_code == 422
+
+
+def test_login_ok_and_wrong_password(ctx):
+    client, db, _ = ctx
+    client.post("/api/auth/register", json=GOOD)
+    r = client.post("/api/auth/login", json={"email": GOOD["email"], "password": GOOD["password"]})
+    assert r.status_code == 200 and r.json()["access_token"] == "at-u1"
+    assert db.tables["profiles"][0]["last_active_date"]
+
+    wrong = client.post("/api/auth/login", json={"email": GOOD["email"], "password": "Sai123456"})
+    nobody = client.post("/api/auth/login", json={"email": "ai@gmail.com", "password": "Sai123456"})
+    assert wrong.status_code == nobody.status_code == 401
+    assert wrong.json()["detail"] == nobody.json()["detail"] == "Email hoặc mật khẩu không đúng"
+
+
+def test_locked_account(ctx):
+    client, db, _ = ctx
+    client.post("/api/auth/register", json=GOOD)
+    db.tables["profiles"][0]["is_locked"] = True
+    r = client.post("/api/auth/login", json={"email": GOOD["email"], "password": GOOD["password"]})
+    assert r.status_code == 403
+
+
+def test_refresh(ctx):
+    client, _, _ = ctx
+    client.post("/api/auth/register", json=GOOD)
+    assert client.post("/api/auth/refresh", json={"refresh_token": "rt-u1"}).status_code == 200
+    assert client.post("/api/auth/refresh", json={"refresh_token": "sai"}).status_code == 401
+
+
+def test_me_requires_token(ctx):
+    client, _, _ = ctx
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_me_returns_role(ctx):
+    client, db, _ = ctx
+    db.tables["profiles"] = [{"id": "u9", "display_name": "Biên tập", "role": "editor"}]
+    app.dependency_overrides[get_current_user] = lambda: CurrentUser(id="u9", email="bt@gmail.com", role="editor")
+    assert client.get("/api/auth/me").json()["role"] == "editor"
+
+
+def test_learner_blocked_from_admin_api(ctx):
+    client, _, _ = ctx
+    app.dependency_overrides[get_current_user] = lambda: CurrentUser(id="u1", email=None, role="learner")
+    assert client.get("/api/admin/content/_status").status_code == 403
