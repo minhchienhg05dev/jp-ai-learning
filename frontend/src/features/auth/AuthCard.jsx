@@ -1,11 +1,16 @@
 // Khung và ô nhập dùng chung cho trang Đăng nhập, Đăng ký.
+import { LineStripe } from "../../components/transit";
+
 export default function AuthCard({ title, subtitle, children, footer }) {
   return (
-    <section className="mx-auto max-w-md px-4 py-10">
-      <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-        <div className="mt-6">{children}</div>
+    <section className="mx-auto max-w-md px-4 py-12">
+      <div className="overflow-hidden rounded-2xl border border-line bg-white">
+        <LineStripe className="h-1.5" />
+        <div className="p-6 sm:p-8">
+          <h1 className="text-2xl font-bold">{title}</h1>
+          {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
+          <div className="mt-6">{children}</div>
+        </div>
       </div>
       {footer && <div className="mt-4 text-center text-sm text-muted">{footer}</div>}
     </section>
@@ -20,7 +25,7 @@ export function Field({ label, id, error, ...props }) {
       </label>
       <input
         id={id}
-        className="w-full rounded-lg border border-line px-3 py-2 outline-none focus:border-brand"
+        className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
         {...props}
       />
       {error && <p className="mt-1 text-sm text-err">{error}</p>}
@@ -38,7 +43,7 @@ export function SubmitButton({ busy, children }) {
     <button
       type="submit"
       disabled={busy}
-      className="w-full rounded-lg bg-brand py-2.5 font-medium text-white hover:opacity-90 disabled:opacity-60"
+      className="w-full rounded-lg bg-brand py-3 font-semibold text-white hover:bg-brand/90 disabled:opacity-60"
     >
       {busy ? "Đang xử lý..." : children}
     </button>

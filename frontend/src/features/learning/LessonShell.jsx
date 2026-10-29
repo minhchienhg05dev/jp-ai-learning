@@ -1,13 +1,16 @@
-// Khung chung của các trang trong một bài: tiêu đề, đường dẫn quay lại, trạng thái tải và lỗi.
+// Khung chung của các trang trong một bài: đường dẫn quay lại, tiêu đề có mã ga, trạng thái tải và lỗi.
 import { Link } from "react-router-dom";
+import { StationCode } from "../../components/transit";
+
+export const stationNo = (code) => Number(/_L(\d+)/.exec(code || "")?.[1]) || 1;
 
 export function PageState({ loading, error }) {
-  if (loading) return <p className="p-6 text-muted">Đang tải...</p>;
+  if (loading) return <p className="mx-auto max-w-3xl px-4 py-10 text-muted">Đang tải...</p>;
   if (error)
     return (
-      <div className="mx-auto max-w-3xl p-6">
-        <p className="rounded-lg border border-err/30 bg-white p-4 text-err">{error}</p>
-        <Link to="/hoc" className="mt-4 inline-block text-brand underline">
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <p className="rounded-xl border border-err/30 bg-white p-4 text-err">{error}</p>
+        <Link to="/hoc" className="mt-4 inline-block font-semibold text-brand underline">
           Về Lộ trình của tôi
         </Link>
       </div>
@@ -17,18 +20,20 @@ export function PageState({ loading, error }) {
 
 export default function LessonShell({ lesson, title, children }) {
   return (
-    <section className="mx-auto max-w-3xl p-6">
-      <nav className="text-sm text-muted">
+    <section className="mx-auto max-w-3xl px-4 py-8">
+      <nav className="text-sm text-muted" aria-label="Vị trí">
         <Link to="/hoc" className="hover:text-brand">
           Lộ trình của tôi
         </Link>
-        {" / "}
+        <span className="mx-2">/</span>
         <Link to={`/hoc/bai/${lesson.id}`} className="hover:text-brand">
           {lesson.title}
         </Link>
-        {title && ` / ${title}`}
       </nav>
-      <h1 className="mt-2 text-2xl font-semibold">{title || lesson.title}</h1>
+      <div className="mt-3 flex items-center gap-3">
+        <StationCode level={lesson.level} number={stationNo(lesson.code)} size="sm" />
+        <h1 className="text-2xl font-bold">{title || lesson.title}</h1>
+      </div>
       {children}
     </section>
   );
@@ -36,9 +41,9 @@ export default function LessonShell({ lesson, title, children }) {
 
 export function DoneButton({ done, onClick, label = "Đánh dấu đã học xong" }) {
   return done ? (
-    <p className="mt-6 font-medium text-ok">✓ Đã học xong phần này</p>
+    <p className="mt-8 font-semibold text-ok">✓ Đã học xong phần này</p>
   ) : (
-    <button onClick={onClick} className="mt-6 rounded-lg bg-brand px-4 py-2 font-medium text-white hover:opacity-90">
+    <button onClick={onClick} className="mt-8 rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand/90">
       {label}
     </button>
   );

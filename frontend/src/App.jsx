@@ -3,28 +3,20 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext";
 import RequireAccess from "./auth/RequireAccess";
+import HomePage from "./components/HomePage";
 import Layout from "./components/Layout";
 import { featureRoutes } from "./features";
 
-function HomePage() {
+function NotFound() {
   return (
-    <section className="mx-auto max-w-3xl p-6">
-      <h1 className="text-3xl font-semibold">Website Tự Học Tiếng Nhật Tích Hợp AI</h1>
-      <p className="mt-3 text-muted">Lộ trình JLPT N5 - N1, học từ vựng, ngữ pháp, Kanji và luyện với AI.</p>
-      <div className="mt-6 flex gap-3">
-        <Link to="/lo-trinh" className="rounded bg-brand px-4 py-2 text-white">
-          Xem lộ trình
-        </Link>
-        <Link to="/test-thu" className="rounded border border-line px-4 py-2">
-          Test năng lực miễn phí
-        </Link>
-      </div>
+    <section className="mx-auto max-w-3xl px-4 py-16">
+      <h1 className="text-2xl font-bold">Không có ga này</h1>
+      <p className="mt-2 text-muted">Đường dẫn không tồn tại hoặc đã đổi.</p>
+      <Link to="/" className="mt-4 inline-block font-semibold text-brand underline">
+        Về trang chủ
+      </Link>
     </section>
   );
-}
-
-function NotFound() {
-  return <p className="p-6">Không tìm thấy trang.</p>;
 }
 
 export default function App() {

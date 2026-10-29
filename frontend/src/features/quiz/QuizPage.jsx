@@ -2,6 +2,7 @@
 // Bắt đầu -> chọn đáp án -> nộp -> server chấm, hiện kết quả từng câu; đạt ngưỡng thì bài sau mở khoá.
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Stamp } from "../../components/transit";
 import { api } from "../../lib/api";
 import QuestionReview from "./QuestionReview";
 
@@ -68,13 +69,16 @@ export default function QuizPage() {
         <div
           className={`mt-3 rounded-2xl border p-5 ${result.passed ? "border-ok/40 bg-ok/5" : "border-err/40 bg-err/5"}`}
         >
-          <p className="text-3xl font-semibold">
-            {result.correct}/{result.total} câu đúng ({percent}%)
-          </p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-3xl font-bold">
+              {result.correct}/{result.total} câu đúng ({percent}%)
+            </p>
+            {result.passed && <Stamp caption={`${percent}%`} />}
+          </div>
           <p className="mt-1">
             {result.passed
               ? result.newly_completed
-                ? "🎉 Đạt! Bài tiếp theo đã được mở khoá."
+                ? "Đạt. Ga tiếp theo đã mở."
                 : "Đạt! Bạn đã hoàn thành bài này từ trước."
               : `Chưa đạt: cần đúng từ ${Math.round(result.pass_ratio * 100)}%. Xem lại các câu sai rồi làm lại nhé.`}
           </p>

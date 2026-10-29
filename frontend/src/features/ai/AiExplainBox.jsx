@@ -39,7 +39,7 @@ export default function AiExplainBox({ questionId, chosenKey }) {
           onClick={ask}
           className="rounded-lg border border-brand px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand-soft"
         >
-          ✨ Giải thích bằng AI
+          Hỏi AI vì sao sai
         </button>
         {error && <p className="mt-2 text-sm text-err">{error}</p>}
       </div>

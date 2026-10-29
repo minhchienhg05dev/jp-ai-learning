@@ -34,7 +34,7 @@ export default function FlashcardPage() {
           Thẻ {index + 1}/{cards.length}
         </span>
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={showFurigana} onChange={(e) => setShowFurigana(e.target.checked)} />
+          <input type="checkbox" checked={showFurigana} onChange={(e) => setShowFurigana(e.target.checked)} className="accent-brand" />
           Hiện furigana
         </label>
       </div>
@@ -42,11 +42,11 @@ export default function FlashcardPage() {
       <button
         type="button"
         onClick={() => setFlipped((f) => !f)}
-        className="mt-3 flex min-h-64 w-full flex-col items-center justify-center rounded-2xl border border-line bg-white p-6 text-center hover:border-brand"
+        className="mt-3 flex min-h-72 w-full flex-col items-center justify-center rounded-2xl border-2 border-line bg-white p-6 text-center hover:border-brand"
       >
         {!flipped ? (
           <>
-            <p className={`font-jp text-5xl ${showFurigana ? "" : "no-furigana"}`}>
+            <p lang="ja" className={`font-jp text-6xl font-bold ${showFurigana ? "" : "no-furigana"}`}>
               <ruby>
                 {card.word}
                 <rt>{card.furigana}</rt>
@@ -58,7 +58,7 @@ export default function FlashcardPage() {
           <>
             <p className="font-jp text-2xl">{card.furigana}</p>
             {card.han_viet && <p className="mt-1 text-sm tracking-wide text-muted">{card.han_viet}</p>}
-            <p className="mt-3 text-2xl font-semibold text-brand">{card.meaning_vi}</p>
+            <p className="mt-3 text-2xl font-bold text-brand">{card.meaning_vi}</p>
             {card.example_ja && (
               <div className="mt-4 text-sm">
                 <p className="font-jp">{card.example_ja}</p>

@@ -1,27 +1,84 @@
 @import "tailwindcss";
 
-/* Màu và font dùng chung. Phụ trách: Long. Đổi tông màu thì đổi ở đây, không gắn mã màu rời trong từng trang. */
+/*
+  Hệ giao diện "Tuyến tàu JLPT". Phụ trách: Long.
+  Mỗi cấp JLPT là một tuyến tàu (màu riêng), mỗi bài là một ga, bài đã qua được đóng dấu ga (駅スタンプ).
+  Đổi màu, chữ ở đây; trong trang chỉ dùng tên token (text-brand, bg-n5...), không gắn mã màu rời.
+*/
 @theme {
-  --color-brand: #c2185b;
-  --color-brand-soft: #fce4ec;
-  --color-ink: #1f2933;
-  --color-muted: #6b7280;
-  --color-line: #e5e7eb;
-  --color-ok: #15803d;
-  --color-err: #b91c1c;
-  --font-sans: "Inter", "Noto Sans JP", system-ui, sans-serif;
-  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  /* Nền và chữ: bảng chỉ dẫn nhà ga, nền sáng lạnh, chữ xanh đen */
+  --color-platform: #f1f3f5;
+  --color-ink: #1b2230;
+  --color-muted: #5d6573;
+  --color-line: #d8dce1;
+
+  /* Màu chính: xanh biển báo */
+  --color-brand: #1e3a64;
+  --color-brand-soft: #e8eef6;
+
+  /* Màu tuyến theo cấp độ */
+  --color-n5: #00894b;
+  --color-n4: #0073be;
+  --color-n3: #d96c00;
+  --color-n2: #7a57b8;
+  --color-n1: #d3172e;
+
+  /* Trạng thái và dấu ga */
+  --color-ok: #0a7a3e;
+  --color-err: #c8261c;
+  --color-stamp: #c7362b;
+
+  --font-sans: "Be Vietnam Pro", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+
+  /* Bo góc nhỏ như biển chỉ dẫn, không bo tròn đều mọi thứ */
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
 }
 
 html {
   color: var(--color-ink);
-  background: #fafafa;
+  background: var(--color-platform);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-platform);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Chữ Nhật: dòng thoáng hơn, không ngắt trước dấu câu, co khoảng dấu câu */
+.font-jp,
+:lang(ja) {
+  font-family: var(--font-jp);
+  line-height: 1.75;
+  line-break: strict;
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.02em;
 }
 
 /* Furigana: <ruby>漢字<rt>かんじ</rt></ruby>. Thêm class "no-furigana" lên vùng chứa để ẩn. */
 rt {
-  font-size: 0.55em;
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .no-furigana rt {
   visibility: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
