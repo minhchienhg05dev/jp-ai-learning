@@ -4,6 +4,7 @@
 - Supabase Auth lo băm mật khẩu và cấp token; hồ sơ (profiles) do trigger handle_new_user tự tạo.
 - Đăng nhập sai luôn báo một câu chung, không cho biết sai email hay sai mật khẩu.
 """
+import logging
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -11,6 +12,8 @@ from fastapi import HTTPException, status
 from supabase_auth.errors import AuthApiError, AuthError
 
 from app.core.supabase import get_admin_client, get_auth_client
+
+logger = logging.getLogger("uvicorn.error")
 
 TERMS_VERSION = "1.0"
 VN_TZ = timezone(timedelta(hours=7))
@@ -60,6 +63,34 @@ def _session_out(session, user) -> dict:
     }
 
 
+# Lỗi Supabase Auth hay gặp khi đăng ký -> câu báo cho người dùng
+SIGNUP_ERRORS = {
+    "user_already_exists": (409, "Email này đã được đăng ký"),
+    "email_exists": (409, "Email này đã được đăng ký"),
+    "over_email_send_rate_limit": (429, "Hệ thống tạm thời gửi quá nhiều email, vui lòng thử lại sau ít phút"),
+    "over_request_rate_limit": (429, "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút"),
+    "email_address_invalid": (422, "Email không hợp lệ hoặc không được chấp nhận"),
+    "email_address_not_authorized": (422, "Hệ thống chưa gửi được email tới địa chỉ này"),
+    "weak_password": (422, "Mật khẩu quá yếu, hãy chọn mật khẩu khác"),
+    "signup_disabled": (403, "Hệ thống đang tạm khoá đăng ký"),
+}
+
+
+def _signup_error(exc: AuthError) -> HTTPException:
+    code = getattr(exc, "code", None)
+    message = str(getattr(exc, "message", exc))
+    # Ghi lý do thật ra Terminal của backend để người làm biết đường sửa
+    logger.warning("Supabase sign_up lỗi: code=%s status=%s message=%s", code, getattr(exc, "status", None), message)
+    if code in SIGNUP_ERRORS:
+        http_status, text = SIGNUP_ERRORS[code]
+        return HTTPException(http_status, text)
+    if "already" in message.lower():
+        return HTTPException(status.HTTP_409_CONFLICT, "Email này đã được đăng ký")
+    if "sending" in message.lower() and "email" in message.lower():
+        return HTTPException(status.HTTP_502_BAD_GATEWAY, "Không gửi được email xác thực, vui lòng thử lại sau")
+    return HTTPException(status.HTTP_400_BAD_REQUEST, "Không đăng ký được, vui lòng thử lại")
+
+
 # ---------------------------------------------------------------- đăng ký
 def register(email: str, password: str, display_name: str, accept_terms: bool) -> dict:
     if not accept_terms:
@@ -72,12 +103,8 @@ def register(email: str, password: str, display_name: str, accept_terms: bool) -
         res = get_auth_client().auth.sign_up(
             {"email": email, "password": password, "options": {"data": {"display_name": display_name.strip()}}}
         )
-    except AuthApiError as exc:
-        if getattr(exc, "code", None) == "user_already_exists" or "already" in str(exc).lower():
-            raise HTTPException(status.HTTP_409_CONFLICT, "Email này đã được đăng ký") from exc
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Không đăng ký được, vui lòng thử lại") from exc
     except AuthError as exc:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Không đăng ký được, vui lòng thử lại") from exc
+        raise _signup_error(exc) from exc
 
     user = res.user
     # Khi bật xác nhận email, Supabase trả user "giả" không có identities nếu email đã tồn tại

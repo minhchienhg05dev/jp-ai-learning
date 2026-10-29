@@ -154,3 +154,21 @@ def test_learner_blocked_from_admin_api(ctx):
     client, _, _ = ctx
     app.dependency_overrides[get_current_user] = lambda: CurrentUser(id="u1", email=None, role="learner")
     assert client.get("/api/admin/content/_status").status_code == 403
+
+
+@pytest.mark.parametrize(
+    "code, message, http_status",
+    [
+        ("over_email_send_rate_limit", "email rate limit exceeded", 429),
+        ("unexpected_failure", "Error sending confirmation email", 502),
+        ("email_address_invalid", "Email address is invalid", 422),
+    ],
+)
+def test_register_supabase_errors(ctx, monkeypatch, code, message, http_status):
+    client, _, auth = ctx
+
+    def fail(_data):
+        raise AuthApiError(message, 400, code)
+
+    monkeypatch.setattr(auth, "sign_up", fail)
+    assert client.post("/api/auth/register", json=GOOD).status_code == http_status
