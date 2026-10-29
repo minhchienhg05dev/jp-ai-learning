@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ADMIN_ROLES, useAuth } from "../../auth/AuthContext";
 import { api } from "../../lib/api";
 import AuthCard, { Field, FormError, SubmitButton } from "./AuthCard";
+import GoogleButton, { OrDivider } from "./GoogleButton";
 
 export default function LoginPage() {
   const { saveSession, isLoggedIn } = useAuth();
@@ -48,6 +49,8 @@ export default function LoginPage() {
       {location.state?.message && (
         <p className="mb-4 rounded-lg bg-ok/5 px-3 py-2 text-sm text-ok">{location.state.message}</p>
       )}
+      <GoogleButton />
+      <OrDivider />
       <form onSubmit={onSubmit} noValidate>
         <FormError message={error} />
         <Field

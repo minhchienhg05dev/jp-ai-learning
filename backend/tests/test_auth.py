@@ -172,3 +172,47 @@ def test_register_supabase_errors(ctx, monkeypatch, code, message, http_status):
 
     monkeypatch.setattr(auth, "sign_up", fail)
     assert client.post("/api/auth/register", json=GOOD).status_code == http_status
+
+
+# ---------------------------------------------------------------- Google
+def test_google_url(ctx, monkeypatch):
+    client, _, _ = ctx
+    monkeypatch.setattr(service.settings, "supabase_url", "https://abc.supabase.co")
+    monkeypatch.setattr(service.settings, "cors_origins", "http://localhost:5173")
+    url = client.get("/api/auth/google/url").json()["url"]
+    assert url.startswith("https://abc.supabase.co/auth/v1/authorize?provider=google")
+    assert "redirect_to=http%3A%2F%2Flocalhost%3A5173%2Fdang-nhap%2Fgoogle" in url
+
+
+class _AdminWithAuth:
+    def __init__(self, db, users):
+        self.db, self.users = db, users
+        self.auth = SimpleNamespace(get_user=self._get_user)
+
+    def _get_user(self, token):
+        if token not in self.users:
+            raise AuthApiError("invalid JWT", 401, "bad_jwt")
+        return SimpleNamespace(user=self.users[token])
+
+    def table(self, name):
+        return self.db.table(name)
+
+
+def test_google_complete_first_time(ctx, monkeypatch):
+    client, db, _ = ctx
+    gg = SimpleNamespace(id="g1", email="lan.nguyen@gmail.com",
+                         user_metadata={"full_name": "Nguyễn Lan", "avatar_url": "https://img/a.png"})
+    db.tables["profiles"] = [{"id": "g1", "display_name": "lan.nguyen", "role": "learner"}]
+    monkeypatch.setattr(service, "get_admin_client", lambda: _AdminWithAuth(db, {"tok": gg}))
+    r = client.post("/api/auth/oauth/complete", json={"access_token": "tok", "refresh_token": "rt"})
+    assert r.status_code == 200
+    assert r.json()["user"]["display_name"] == "Nguyễn Lan"
+    prof = db.tables["profiles"][0]
+    assert prof["terms_version"] == "1.0" and prof["avatar_url"] == "https://img/a.png"
+
+
+def test_google_complete_bad_token(ctx, monkeypatch):
+    client, db, _ = ctx
+    monkeypatch.setattr(service, "get_admin_client", lambda: _AdminWithAuth(db, {}))
+    r = client.post("/api/auth/oauth/complete", json={"access_token": "sai", "refresh_token": "rt"})
+    assert r.status_code == 401

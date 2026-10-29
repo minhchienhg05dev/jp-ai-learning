@@ -8,9 +8,12 @@ import logging
 import re
 from datetime import datetime, timedelta, timezone
 
+from urllib.parse import urlencode
+
 from fastapi import HTTPException, status
 from supabase_auth.errors import AuthApiError, AuthError
 
+from app.core.config import settings
 from app.core.supabase import get_admin_client, get_auth_client
 
 logger = logging.getLogger("uvicorn.error")
@@ -160,3 +163,58 @@ def refresh(refresh_token: str) -> dict:
     if res.session is None or res.user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại")
     return _session_out(res.session, res.user)
+
+
+# ---------------------------------------------------------------- đăng nhập bằng Google
+GOOGLE_CALLBACK_PATH = "/dang-nhap/google"
+
+
+def google_url() -> dict:
+    """Đường dẫn mở trang chọn tài khoản Google của Supabase.
+
+    Dùng luồng implicit: Google xong thì Supabase chuyển về trang /dang-nhap/google của frontend,
+    kèm access_token và refresh_token sau dấu #. Frontend gửi 2 token đó lên /auth/oauth/complete.
+    Trang này phải có trong Supabase > Authentication > URL Configuration > Redirect URLs.
+    """
+    if not settings.supabase_url:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Backend chưa cấu hình Supabase")
+    frontend = settings.cors_origin_list[0] if settings.cors_origin_list else "http://localhost:5173"
+    query = urlencode({"provider": "google", "redirect_to": frontend.rstrip("/") + GOOGLE_CALLBACK_PATH})
+    return {"url": f"{settings.supabase_url.rstrip('/')}/auth/v1/authorize?{query}"}
+
+
+def oauth_complete(access_token: str, refresh_token: str, expires_in: int) -> dict:
+    """Xác minh token Google trả về, bổ sung hồ sơ lần đầu, trả phiên giống đăng nhập thường."""
+    db = get_admin_client()
+    try:
+        res = db.auth.get_user(access_token)
+    except AuthError as exc:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Đăng nhập Google không thành công, vui lòng thử lại") from exc
+    user = getattr(res, "user", None)
+    if user is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Đăng nhập Google không thành công, vui lòng thử lại")
+
+    profile = _profile(user.id)
+    if profile.get("is_locked"):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Tài khoản đang bị khóa, vui lòng liên hệ quản trị viên")
+
+    meta = getattr(user, "user_metadata", None) or {}
+    update = {"last_active_date": datetime.now(VN_TZ).date().isoformat()}
+    if not profile.get("terms_accepted_at"):
+        # Nút Google ghi rõ "tiếp tục nghĩa là đồng ý Điều khoản", nên ghi nhận như đăng ký thường
+        update["terms_version"] = TERMS_VERSION
+        update["terms_accepted_at"] = datetime.now(timezone.utc).isoformat()
+    google_name = meta.get("full_name") or meta.get("name")
+    local = (user.email or "").split("@")[0]
+    if google_name and profile.get("display_name") in (None, "", local):
+        update["display_name"] = google_name
+    if meta.get("avatar_url") and not profile.get("avatar_url"):
+        update["avatar_url"] = meta["avatar_url"]
+    db.table("profiles").update(update).eq("id", user.id).execute()
+
+    return {
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+        "expires_in": expires_in,
+        "user": _me(user.id, user.email),
+    }

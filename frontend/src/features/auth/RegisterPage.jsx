@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { api } from "../../lib/api";
 import AuthCard, { Field, FormError, SubmitButton } from "./AuthCard";
+import GoogleButton, { OrDivider } from "./GoogleButton";
 import { passwordChecks } from "./passwordRules";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -80,6 +81,8 @@ export default function RegisterPage() {
         </>
       }
     >
+      <GoogleButton note="Tiếp tục với Google nghĩa là bạn đồng ý Điều khoản sử dụng và Chính sách bảo mật" />
+      <OrDivider />
       <form onSubmit={onSubmit} noValidate>
         <FormError message={error} />
         <Field id="display_name" label="Tên hiển thị" value={form.display_name} onChange={set("display_name")} autoComplete="nickname" />

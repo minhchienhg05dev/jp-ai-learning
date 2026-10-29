@@ -21,6 +21,17 @@ class RefreshIn(BaseModel):
     refresh_token: str
 
 
+class OAuthCompleteIn(BaseModel):
+    """Token Supabase trả về trên URL sau khi đăng nhập Google (phần sau dấu #)."""
+    access_token: str
+    refresh_token: str
+    expires_in: int = 3600
+
+
+class OAuthUrlOut(BaseModel):
+    url: str
+
+
 class MeOut(BaseModel):
     id: str
     email: str | None = None
