@@ -1,26 +1,20 @@
-"""Dữ liệu vào/ra của module learning (Pydantic). FastAPI dựa vào đây để kiểm tra dữ liệu và vẽ trang /docs."""
-from typing import Any, Literal
-
+from typing import Literal
 from pydantic import BaseModel
 
 
+#Lo trinh hoc cua toi
 class LessonItem(BaseModel):
-    """Một bài trong danh sách lộ trình."""
-
     id: str
     code: str
     order_no: int
     title: str
     description: str | None = None
-    is_sample: bool = False
-    is_unlocked: bool            # bài trước đã đạt ngưỡng thì mở (UC07)
-    is_completed: bool           # đã đạt ngưỡng của bài kiểm tra cuối bài
+    is_unlocked: bool
+    is_completed: bool
     vocab_done: bool = False
-    kanji_done: bool = False
+    kanji_done:bool = False
     grammar_done: bool = False
-    practice_done: bool = False
     best_ratio: float | None = None
-
 
 class MilestoneItem(BaseModel):
     id: str
@@ -29,37 +23,27 @@ class MilestoneItem(BaseModel):
     pass_ratio: float
     lessons: list[LessonItem]
 
-
-class RoadmapInfo(BaseModel):
+class RoadmapOut(BaseModel):
     id: str
     code: str
     title: str
     level: str
     description: str | None = None
-    estimated_weeks: int | None = None
-
-
-class MyRoadmap(BaseModel):
-    roadmap: RoadmapInfo
     milestones: list[MilestoneItem]
-    total_lessons: int
-    completed_lessons: int
-    next_lesson_id: str | None = None   # bài đầu tiên đã mở mà chưa hoàn thành
 
-
-class VocabularyItem(BaseModel):
+#Chi tiet bai hoc
+class VocabularyOut(BaseModel):
     id: str
     order_no: int
     word: str
     furigana: str
     han_viet: str | None = None
     meaning_vi: str
-    example_ja: str | None = None
+    example_ja:str | None = None
     example_vi: str | None = None
     audio_url: str | None = None
 
-
-class KanjiItem(BaseModel):
+class KanjiOut(BaseModel):
     id: str
     order_no: int
     character: str
@@ -69,49 +53,36 @@ class KanjiItem(BaseModel):
     meaning_vi: str
     radical: str | None = None
     stroke_count: int | None = None
-    stroke_data: Any | None = None
-    compounds: list[dict[str, Any]] = []
-    mnemonic: str | None = None
+    compounds: list[dict] = []
 
-
-class GrammarItem(BaseModel):
+class GrammarOut(BaseModel):
     id: str
     order_no: int
     pattern: str
     meaning_vi: str
     usage: str | None = None
     notes: str | None = None
-    examples: list[dict[str, Any]] = []
+    examples: list[dict] = []
 
-
-class LessonProgress(BaseModel):
+class ProgressOut(BaseModel):
+    lesson_id: str
     vocab_done: bool = False
     kanji_done: bool = False
     grammar_done: bool = False
     practice_done: bool = False
     best_ratio: float | None = None
-    completed: bool = False
-
-
-class LessonInfo(BaseModel):
-    id: str
-    code: str
-    order_no: int
-    title: str
-    level: str
-    description: str | None = None
-    is_sample: bool = False
-
+    is_completed: bool = False
 
 class LessonDetail(BaseModel):
-    lesson: LessonInfo
-    vocabulary: list[VocabularyItem]
-    kanji: list[KanjiItem]
-    grammar: list[GrammarItem]
-    progress: LessonProgress
+    id: str
+    code: str
+    title: str
+    description: str | None
+    level: str
+    vocabulary: list[VocabularyOut]
+    kanji: list[KanjiOut]
+    grammar: list[GrammarOut]
+    progress: ProgressOut
 
-
-class ProgressBody(BaseModel):
-    """Học viên vừa học xong phần nào của bài."""
-
+class ProgressIn(BaseModel):
     part: Literal["vocab", "kanji", "grammar"]

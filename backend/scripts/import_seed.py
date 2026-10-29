@@ -1,15 +1,13 @@
-"""Nạp dữ liệu mẫu (file JSON trong backend/db/seed/) vào Supabase.
+"""Nạp dữ liệu mẫu (JSON trong backend/db/seed/) vào Supabase.
 
-Phụ trách: Chiến. Sơn soạn file JSON, Chiến nạp.
+Phụ trách: Chiến. Chạy ở thư mục `backend`, đã bật `.venv`.
 
-Cách chạy (đứng ở thư mục backend, đã bật .venv và điền .env):
+    python -m scripts.import_seed --check            # chỉ kiểm tra file JSON, không cần .env (Sơn dùng được)
+    python -m scripts.import_seed                    # kiểm tra rồi nạp tất cả file n*_l*.json
+    python -m scripts.import_seed n5_l02.json        # chỉ nạp một file
 
-    python -m scripts.import_seed --check     # chỉ kiểm tra file JSON, không ghi gì vào database
-    python -m scripts.import_seed             # kiểm tra rồi nạp tất cả file n5_l*.json
-    python -m scripts.import_seed n5_l02.json # chỉ nạp một file
-
-Chạy lại bao nhiêu lần cũng an toàn: script dùng "upsert" (có rồi thì cập nhật, chưa có thì thêm),
-riêng từ vựng / Kanji / ngữ pháp của một bài được xoá đi nạp lại để khớp đúng file JSON.
+Chạy lại nhiều lần không bị trùng: roadmap / chặng / bài / câu hỏi được "upsert" (có rồi thì cập nhật,
+chưa có thì thêm), còn từ vựng / Kanji / ngữ pháp của một bài được xoá rồi ghi lại theo file.
 
 Quy tắc kiểm tra lấy từ backend/db/seed/README.md (báo cáo mục 4.6, BR08, BR12).
 """
@@ -19,368 +17,304 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
 
 SEED_DIR = Path(__file__).resolve().parent.parent / "db" / "seed"
 
-MAX_LESSONS_PER_MILESTONE = 5  # BR08
-MAX_VOCAB = 20
-MAX_KANJI = 5
-MAX_GRAMMAR = 3
-MIN_GRAMMAR_EXAMPLES = 3
-OPTION_KEYS = ["A", "B", "C", "D"]
 LEVELS = {"N5", "N4", "N3", "N2", "N1"}
 SKILLS = {"vocabulary", "grammar", "kanji", "listening", "reading"}
+MAX_VOCAB, MAX_KANJI, MAX_GRAMMAR = 20, 5, 3
 
 
-# ---------------------------------------------------------------------------
-# 1. Kiểm tra file JSON (không cần database)
-# ---------------------------------------------------------------------------
-def _blank(value: Any) -> bool:
-    return value is None or (isinstance(value, str) and not value.strip())
-
-
-def validate_seed(data: dict, name: str = "file") -> list[str]:
-    """Trả về danh sách lỗi (tiếng Việt). Danh sách rỗng nghĩa là file hợp lệ."""
+# --------------------------------------------------------------------------- kiểm tra file
+def validate(data: dict, name: str) -> list[str]:
+    """Trả về danh sách lỗi (rỗng nghĩa là file hợp lệ)."""
     errors: list[str] = []
 
     def err(msg: str) -> None:
-        errors.append(f"[{name}] {msg}")
+        errors.append(f"{name}: {msg}")
 
-    # --- lesson ---
     lesson = data.get("lesson")
     if not isinstance(lesson, dict):
         err("thiếu khối 'lesson'")
         return errors
-    for field in ("code", "title", "level"):
-        if _blank(lesson.get(field)):
-            err(f"lesson.{field} đang trống")
+    for key in ("code", "order_no", "title", "level"):
+        if not lesson.get(key):
+            err(f"lesson thiếu '{key}'")
     if lesson.get("level") not in LEVELS:
         err(f"lesson.level phải là một trong {sorted(LEVELS)}")
-    if not isinstance(lesson.get("order_no"), int):
-        err("lesson.order_no phải là số nguyên (thứ tự bài trong chặng)")
 
-    # --- milestone / roadmap ---
-    milestone = data.get("milestone")
-    if not isinstance(milestone, dict) or not isinstance(milestone.get("order_no"), int):
-        err("thiếu 'milestone.order_no' (bài thuộc chặng số mấy)")
-    elif "pass_ratio" in milestone and not (0.6 <= float(milestone["pass_ratio"]) <= 1):
-        err("milestone.pass_ratio phải nằm trong khoảng 0.6 đến 1 (BR07)")
-    roadmap = data.get("roadmap")
-    if roadmap is not None:
-        for field in ("code", "title", "level"):
-            if _blank(roadmap.get(field)):
-                err(f"roadmap.{field} đang trống")
+    ms = data.get("milestone")
+    if not isinstance(ms, dict) or "order_no" not in ms:
+        err("thiếu milestone.order_no (bài thuộc chặng nào)")
+    elif "pass_ratio" in ms and not (0.6 <= float(ms["pass_ratio"]) <= 1):
+        err("milestone.pass_ratio phải từ 0.6 đến 1")
 
-    # --- từ vựng ---
     vocab = data.get("vocabulary", [])
     if len(vocab) > MAX_VOCAB:
-        err(f"có {len(vocab)} từ vựng, tối đa {MAX_VOCAB} từ/bài")
+        err(f"tối đa {MAX_VOCAB} từ vựng/bài, đang có {len(vocab)}")
     for i, v in enumerate(vocab, 1):
-        for field in ("word", "furigana", "meaning_vi"):
-            if _blank(v.get(field)):
-                err(f"vocabulary #{i}: thiếu '{field}'")
-    _check_order(vocab, "vocabulary", err)
+        for key in ("word", "furigana", "meaning_vi"):
+            if not v.get(key):
+                err(f"từ vựng #{i} thiếu '{key}'")
 
-    # --- Kanji ---
     kanji = data.get("kanji", [])
     if len(kanji) > MAX_KANJI:
-        err(f"có {len(kanji)} chữ Kanji, tối đa {MAX_KANJI} chữ/bài")
+        err(f"tối đa {MAX_KANJI} chữ Kanji/bài, đang có {len(kanji)}")
     for i, k in enumerate(kanji, 1):
-        if _blank(k.get("character")) or len(k["character"]) != 1:
-            err(f"kanji #{i}: 'character' phải đúng 1 ký tự")
-        if _blank(k.get("meaning_vi")):
-            err(f"kanji #{i}: thiếu 'meaning_vi'")
-    _check_order(kanji, "kanji", err)
+        for key in ("character", "meaning_vi"):
+            if not k.get(key):
+                err(f"Kanji #{i} thiếu '{key}'")
 
-    # --- ngữ pháp ---
     grammar = data.get("grammar", [])
     if len(grammar) > MAX_GRAMMAR:
-        err(f"có {len(grammar)} mẫu ngữ pháp, tối đa {MAX_GRAMMAR} mẫu/bài")
+        err(f"tối đa {MAX_GRAMMAR} mẫu ngữ pháp/bài, đang có {len(grammar)}")
     for i, g in enumerate(grammar, 1):
-        if _blank(g.get("pattern")) or _blank(g.get("meaning_vi")):
-            err(f"grammar #{i}: thiếu 'pattern' hoặc 'meaning_vi'")
-        examples = g.get("examples", [])
-        if len(examples) < MIN_GRAMMAR_EXAMPLES:
-            err(f"grammar #{i}: chỉ có {len(examples)} câu ví dụ, cần ít nhất {MIN_GRAMMAR_EXAMPLES}")
-        for j, ex in enumerate(examples, 1):
-            if _blank(ex.get("ja")) or _blank(ex.get("vi")):
-                err(f"grammar #{i}, ví dụ #{j}: cần đủ 'ja' và 'vi' (song ngữ)")
-    _check_order(grammar, "grammar", err)
+        for key in ("pattern", "meaning_vi"):
+            if not g.get(key):
+                err(f"ngữ pháp #{i} thiếu '{key}'")
+        if len(g.get("examples", [])) < 3:
+            err(f"ngữ pháp #{i} cần ít nhất 3 câu ví dụ song ngữ")
 
-    # --- câu hỏi ---
     seen_codes: set[str] = set()
     for i, q in enumerate(data.get("questions", []), 1):
         label = q.get("code") or f"#{i}"
-        if _blank(q.get("code")):
-            err(f"question #{i}: thiếu 'code'")
+        if not q.get("code"):
+            err(f"câu hỏi #{i} thiếu 'code'")
         elif q["code"] in seen_codes:
-            err(f"question {label}: trùng mã với câu khác trong file")
+            err(f"câu hỏi {label} bị trùng code trong file")
         seen_codes.add(q.get("code", ""))
         if q.get("skill") not in SKILLS:
-            err(f"question {label}: 'skill' phải là một trong {sorted(SKILLS)}")
-        if _blank(q.get("jlpt_type")) or _blank(q.get("question_text")):
-            err(f"question {label}: thiếu 'jlpt_type' hoặc 'question_text'")
-        if _blank(q.get("explanation")):
-            err(f"question {label}: bắt buộc có 'explanation' (BR12)")
+            err(f"câu hỏi {label}: skill phải là một trong {sorted(SKILLS)}")
+        if not q.get("question_text"):
+            err(f"câu hỏi {label} thiếu 'question_text'")
+        if not str(q.get("explanation", "")).strip():
+            err(f"câu hỏi {label} thiếu 'explanation' (BR12: bắt buộc có giải thích)")
         options = q.get("options", [])
-        if [o.get("key") for o in options] != OPTION_KEYS:
-            err(f"question {label}: phải có đúng 4 phương án với key A, B, C, D theo thứ tự")
+        if len(options) != 4:
+            err(f"câu hỏi {label} phải có đúng 4 phương án, đang có {len(options)}")
+        keys = [o.get("key") for o in options]
+        if len(set(keys)) != len(keys):
+            err(f"câu hỏi {label}: các key phương án bị trùng")
+        if q.get("correct_key") not in keys:
+            err(f"câu hỏi {label}: correct_key '{q.get('correct_key')}' không nằm trong các phương án")
         for o in options:
-            if _blank(o.get("text")) or _blank(o.get("explain")):
-                err(f"question {label}: phương án {o.get('key')} thiếu 'text' hoặc 'explain' (BR12)")
-        if q.get("correct_key") not in OPTION_KEYS:
-            err(f"question {label}: 'correct_key' phải là A, B, C hoặc D")
-        difficulty = q.get("difficulty", 0.5)
-        if not (0 <= float(difficulty) <= 1):
-            err(f"question {label}: 'difficulty' phải trong khoảng 0 đến 1")
+            if not o.get("text") or not str(o.get("explain", "")).strip():
+                err(f"câu hỏi {label}: phương án {o.get('key')} thiếu 'text' hoặc 'explain'")
+        diff = q.get("difficulty", 0.5)
+        if not (0 <= diff <= 1):
+            err(f"câu hỏi {label}: difficulty phải từ 0 đến 1")
     return errors
 
 
-def _check_order(items: list[dict], label: str, err) -> None:
-    orders = [it.get("order_no") for it in items]
-    if orders != list(range(1, len(items) + 1)):
-        err(f"{label}: 'order_no' phải là 1, 2, 3... liên tiếp, không trùng (đang là {orders})")
+# --------------------------------------------------------------------------- nạp vào Supabase
+def _one(result) -> dict:
+    """Lấy dòng đầu tiên của kết quả upsert/insert."""
+    return result.data[0]
 
 
-def validate_all(files: dict[str, dict]) -> list[str]:
-    """Kiểm tra từng file và kiểm tra chéo giữa các file (trùng mã bài, quá 5 bài/chặng)."""
-    errors: list[str] = []
-    lesson_codes: dict[str, str] = {}
-    per_milestone: dict[int, list[str]] = {}
-    for name, data in files.items():
-        errors += validate_seed(data, name)
-        lesson = data.get("lesson") or {}
-        code = lesson.get("code")
-        if code:
-            if code in lesson_codes:
-                errors.append(f"[{name}] trùng mã bài {code} với file {lesson_codes[code]}")
-            lesson_codes[code] = name
-        ms = (data.get("milestone") or {}).get("order_no")
-        if isinstance(ms, int) and code:
-            per_milestone.setdefault(ms, []).append(code)
-    for ms, codes in per_milestone.items():
-        if len(codes) > MAX_LESSONS_PER_MILESTONE:
-            errors.append(f"chặng {ms} có {len(codes)} bài, tối đa {MAX_LESSONS_PER_MILESTONE} bài/chặng (BR08)")
-    return errors
-
-
-# ---------------------------------------------------------------------------
-# 2. Ghi vào Supabase
-# ---------------------------------------------------------------------------
-def _upsert_one(client, table: str, row: dict, on_conflict: str) -> dict:
-    res = client.table(table).upsert(row, on_conflict=on_conflict).execute()
-    if not res.data:
-        raise RuntimeError(f"Ghi bảng {table} không trả về dữ liệu: {row}")
-    return res.data[0]
-
-
-def import_file(client, data: dict) -> dict[str, int]:
-    """Nạp một file JSON. Trả về số dòng đã ghi cho từng bảng."""
-    counts = {"vocabulary": 0, "kanji": 0, "grammar_points": 0, "questions": 0}
+def import_one(db, data: dict, state: dict) -> None:
+    """Nạp một file bài học. `state` giữ roadmap của file trước (file sau có thể không ghi lại roadmap)."""
     lesson = data["lesson"]
-    ms_data = data["milestone"]
+    level = lesson["level"]
 
-    # --- lộ trình: chỉ file đầu tiên của lộ trình có khối "roadmap" ---
-    roadmap_id = None
-    if data.get("roadmap"):
-        r = data["roadmap"]
-        row = _upsert_one(
-            client,
-            "roadmaps",
-            {
-                "code": r["code"],
-                "title": r["title"],
-                "level": r["level"],
-                "description": r.get("description"),
-                "estimated_weeks": r.get("estimated_weeks"),
-                "status": "published",
-            },
-            "code",
-        )
-        roadmap_id = row["id"]
-    else:
-        # file sau không ghi roadmap: dùng lộ trình cùng cấp độ đã có trong database
-        found = (
-            client.table("roadmaps")
-            .select("id")
-            .eq("level", lesson["level"])
-            .eq("status", "published")
-            .limit(1)
+    # 1. Lộ trình: file đầu của chặng có khối 'roadmap'; file sau dùng lại lộ trình đã nạp.
+    rm = data.get("roadmap")
+    if rm:
+        roadmap = _one(
+            db.table("roadmaps")
+            .upsert(
+                {
+                    "code": rm["code"],
+                    "title": rm["title"],
+                    "level": rm["level"],
+                    "description": rm.get("description"),
+                    "estimated_weeks": rm.get("estimated_weeks"),
+                    "status": "published",
+                },
+                on_conflict="code",
+            )
             .execute()
         )
-        if not found.data:
-            raise RuntimeError(
-                f"Chưa có lộ trình {lesson['level']} trong database. Hãy nạp file đầu tiên (n5_l01.json) trước."
+        state["roadmap"] = roadmap
+    elif "roadmap" not in state:
+        code = f"ROADMAP_{level}"
+        found = db.table("roadmaps").select("*").eq("code", code).limit(1).execute().data
+        if not found:
+            raise RuntimeError(f"Chưa có lộ trình {code}: nạp file có khối 'roadmap' (ví dụ n5_l01.json) trước")
+        state["roadmap"] = found[0]
+    roadmap = state["roadmap"]
+
+    # 2. Chặng: khoá là (roadmap_id, order_no). Có 'title' thì tạo/cập nhật, không thì tìm chặng đã có.
+    ms = data["milestone"]
+    if ms.get("title"):
+        milestone = _one(
+            db.table("milestones")
+            .upsert(
+                {
+                    "roadmap_id": roadmap["id"],
+                    "order_no": ms["order_no"],
+                    "title": ms["title"],
+                    "pass_ratio": ms.get("pass_ratio", 0.8),
+                },
+                on_conflict="roadmap_id,order_no",
             )
-        roadmap_id = found.data[0]["id"]
-
-    # --- chặng ---
-    ms_row = {"roadmap_id": roadmap_id, "order_no": ms_data["order_no"]}
-    existing = (
-        client.table("milestones")
-        .select("id,title,pass_ratio")
-        .eq("roadmap_id", roadmap_id)
-        .eq("order_no", ms_data["order_no"])
-        .execute()
-    )
-    if ms_data.get("title"):
-        ms_row["title"] = ms_data["title"]
-        ms_row["pass_ratio"] = ms_data.get("pass_ratio", 0.8)
-    elif existing.data:
-        ms_row["title"] = existing.data[0]["title"]
+            .execute()
+        )
     else:
-        raise RuntimeError(f"Chặng {ms_data['order_no']} chưa có trong database: file này cần ghi đủ 'milestone.title'.")
-    milestone = _upsert_one(client, "milestones", ms_row, "roadmap_id,order_no")
+        found = (
+            db.table("milestones")
+            .select("*")
+            .eq("roadmap_id", roadmap["id"])
+            .eq("order_no", ms["order_no"])
+            .limit(1)
+            .execute()
+            .data
+        )
+        if not found:
+            raise RuntimeError(f"Chưa có chặng số {ms['order_no']}: file đầu của chặng phải ghi 'milestone.title'")
+        milestone = found[0]
 
-    # --- bài học ---
-    lesson_row = _upsert_one(
-        client,
-        "lessons",
-        {
-            "code": lesson["code"],
-            "milestone_id": milestone["id"],
-            "order_no": lesson["order_no"],
-            "title": lesson["title"],
-            "level": lesson["level"],
-            "description": lesson.get("description"),
-            "is_sample": bool(lesson.get("is_sample", False)),
-            "status": "published",
-        },
-        "code",
-    )
-    lesson_id = lesson_row["id"]
-
-    # --- từ vựng, Kanji, ngữ pháp: xoá bản cũ của bài rồi nạp lại ---
-    for table in ("vocabulary", "kanji", "grammar_points"):
-        client.table(table).delete().eq("lesson_id", lesson_id).execute()
-
-    if data.get("vocabulary"):
-        rows = [
+    # 3. Bài học
+    row = _one(
+        db.table("lessons")
+        .upsert(
             {
-                "lesson_id": lesson_id,
-                "order_no": v["order_no"],
-                "word": v["word"],
-                "furigana": v["furigana"],
-                "han_viet": v.get("han_viet"),
-                "meaning_vi": v["meaning_vi"],
-                "example_ja": v.get("example_ja"),
-                "example_vi": v.get("example_vi"),
-                "audio_url": v.get("audio_url"),
-            }
-            for v in data["vocabulary"]
-        ]
-        client.table("vocabulary").insert(rows).execute()
-        counts["vocabulary"] = len(rows)
-
-    if data.get("kanji"):
-        rows = [
-            {
-                "lesson_id": lesson_id,
-                "order_no": k["order_no"],
-                "character": k["character"],
-                "on_reading": k.get("on_reading"),
-                "kun_reading": k.get("kun_reading"),
-                "han_viet": k.get("han_viet"),
-                "meaning_vi": k["meaning_vi"],
-                "radical": k.get("radical"),
-                "stroke_count": k.get("stroke_count"),
-                "stroke_data": k.get("stroke_data"),
-                "compounds": k.get("compounds", []),
-                "mnemonic": k.get("mnemonic"),
-            }
-            for k in data["kanji"]
-        ]
-        client.table("kanji").insert(rows).execute()
-        counts["kanji"] = len(rows)
-
-    if data.get("grammar"):
-        rows = [
-            {
-                "lesson_id": lesson_id,
-                "order_no": g["order_no"],
-                "pattern": g["pattern"],
-                "meaning_vi": g["meaning_vi"],
-                "usage": g.get("usage"),
-                "notes": g.get("notes"),
-                "examples": g.get("examples", []),
-            }
-            for g in data["grammar"]
-        ]
-        client.table("grammar_points").insert(rows).execute()
-        counts["grammar_points"] = len(rows)
-
-    # --- câu hỏi: upsert theo mã câu (giữ nguyên id nên lịch sử làm bài không bị mất) ---
-    for q in data.get("questions", []):
-        _upsert_one(
-            client,
-            "questions",
-            {
-                "code": q["code"],
-                "lesson_id": lesson_id,
-                "level": lesson["level"],
-                "skill": q["skill"],
-                "jlpt_type": q["jlpt_type"],
-                "difficulty": q.get("difficulty", 0.5),
-                "question_text": q["question_text"],
-                "passage": q.get("passage"),
-                "audio_url": q.get("audio_url"),
-                "options": q["options"],
-                "correct_key": q["correct_key"],
-                "explanation": q["explanation"],
+                "code": lesson["code"],
+                "milestone_id": milestone["id"],
+                "order_no": lesson["order_no"],
+                "title": lesson["title"],
+                "level": level,
+                "description": lesson.get("description"),
+                "is_sample": lesson.get("is_sample", False),
                 "status": "published",
             },
-            "code",
+            on_conflict="code",
         )
-        counts["questions"] += 1
-    return counts
+        .execute()
+    )
+    lesson_id = row["id"]
+
+    # 4. Từ vựng, Kanji, ngữ pháp: xoá bản cũ của bài rồi ghi lại đúng theo file.
+    for table in ("vocabulary", "kanji", "grammar_points"):
+        db.table(table).delete().eq("lesson_id", lesson_id).execute()
+
+    vocab_rows = [
+        {
+            "lesson_id": lesson_id,
+            "order_no": v.get("order_no", i),
+            "word": v["word"],
+            "furigana": v["furigana"],
+            "han_viet": v.get("han_viet"),
+            "meaning_vi": v["meaning_vi"],
+            "example_ja": v.get("example_ja"),
+            "example_vi": v.get("example_vi"),
+            "audio_url": v.get("audio_url"),
+        }
+        for i, v in enumerate(data.get("vocabulary", []), 1)
+    ]
+    kanji_rows = [
+        {
+            "lesson_id": lesson_id,
+            "order_no": k.get("order_no", i),
+            "character": k["character"],
+            "on_reading": k.get("on_reading"),
+            "kun_reading": k.get("kun_reading"),
+            "han_viet": k.get("han_viet"),
+            "meaning_vi": k["meaning_vi"],
+            "radical": k.get("radical"),
+            "stroke_count": k.get("stroke_count"),
+            "compounds": k.get("compounds", []),
+        }
+        for i, k in enumerate(data.get("kanji", []), 1)
+    ]
+    grammar_rows = [
+        {
+            "lesson_id": lesson_id,
+            "order_no": g.get("order_no", i),
+            "pattern": g["pattern"],
+            "meaning_vi": g["meaning_vi"],
+            "usage": g.get("usage"),
+            "notes": g.get("notes"),
+            "examples": g.get("examples", []),
+        }
+        for i, g in enumerate(data.get("grammar", []), 1)
+    ]
+    for table, rows in (("vocabulary", vocab_rows), ("kanji", kanji_rows), ("grammar_points", grammar_rows)):
+        if rows:
+            db.table(table).insert(rows).execute()
+
+    # 5. Câu hỏi: khoá là 'code'.
+    question_rows = [
+        {
+            "code": q["code"],
+            "lesson_id": lesson_id,
+            "level": level,
+            "skill": q["skill"],
+            "jlpt_type": q.get("jlpt_type", "multiple_choice"),
+            "difficulty": q.get("difficulty", 0.5),
+            "question_text": q["question_text"],
+            "passage": q.get("passage"),
+            "audio_url": q.get("audio_url"),
+            "options": q["options"],
+            "correct_key": q["correct_key"],
+            "explanation": q["explanation"],
+            "status": "published",
+        }
+        for q in data.get("questions", [])
+    ]
+    if question_rows:
+        db.table("questions").upsert(question_rows, on_conflict="code").execute()
+
+    print(
+        f"  ✓ {lesson['code']}: {len(vocab_rows)} từ vựng, {len(kanji_rows)} Kanji, "
+        f"{len(grammar_rows)} mẫu ngữ pháp, {len(question_rows)} câu hỏi"
+    )
 
 
-# ---------------------------------------------------------------------------
-# 3. Dòng lệnh
-# ---------------------------------------------------------------------------
-def load_files(names: list[str]) -> dict[str, dict]:
+# --------------------------------------------------------------------------- chạy
+def load_files(names: list[str]) -> list[tuple[str, dict]]:
     paths = [SEED_DIR / n for n in names] if names else sorted(SEED_DIR.glob("n*_l*.json"))
-    files: dict[str, dict] = {}
+    if not paths:
+        sys.exit(f"Không thấy file nào trong {SEED_DIR}")
+    files = []
     for p in paths:
         if not p.exists():
-            sys.exit(f"Không tìm thấy file {p}")
+            sys.exit(f"Không thấy file {p}")
         try:
-            files[p.name] = json.loads(p.read_text(encoding="utf-8"))
+            files.append((p.name, json.loads(p.read_text(encoding="utf-8"))))
         except json.JSONDecodeError as exc:
-            sys.exit(f"File {p.name} không phải JSON hợp lệ: {exc}")
-    if not files:
-        sys.exit(f"Không có file seed nào trong {SEED_DIR}")
+            sys.exit(f"{p.name}: JSON sai cú pháp ở dòng {exc.lineno}, cột {exc.colno}: {exc.msg}")
     return files
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Nạp dữ liệu mẫu vào Supabase")
-    parser.add_argument("files", nargs="*", help="Tên file trong db/seed (bỏ trống = tất cả file n*_l*.json)")
-    parser.add_argument("--check", action="store_true", help="Chỉ kiểm tra file, không ghi database")
+    parser.add_argument("files", nargs="*", help="tên file trong db/seed (bỏ trống = tất cả n*_l*.json)")
+    parser.add_argument("--check", action="store_true", help="chỉ kiểm tra file, không nạp")
     args = parser.parse_args()
 
     files = load_files(args.files)
-    errors = validate_all(files)
-    if errors:
-        print("File dữ liệu chưa hợp lệ, chưa ghi gì vào database:\n")
-        for e in errors:
-            print("  -", e)
+    all_errors: list[str] = []
+    for name, data in files:
+        all_errors += validate(data, name)
+    if all_errors:
+        print("Dữ liệu chưa hợp lệ, hãy sửa rồi chạy lại:")
+        for e in all_errors:
+            print("  ✗", e)
         sys.exit(1)
-    print(f"Đã kiểm tra {len(files)} file: hợp lệ ({', '.join(files)})")
+    print(f"Đã kiểm tra {len(files)} file: hợp lệ.")
     if args.check:
         return
 
-    # import muộn để --check chạy được cả khi chưa cấu hình .env
+    # Chỉ import khi thật sự nạp, để --check chạy được mà không cần .env
     from app.core.supabase import get_admin_client
 
-    client = get_admin_client()
-    # file có khối "roadmap" phải nạp trước các file không có
-    ordered = sorted(files.items(), key=lambda kv: (0 if kv[1].get("roadmap") else 1, kv[0]))
-    for name, data in ordered:
-        counts = import_file(client, data)
-        detail = ", ".join(f"{v} {k}" for k, v in counts.items() if v)
-        print(f"  {name}: đã nạp bài {data['lesson']['code']} ({detail})")
+    db = get_admin_client()
+    state: dict = {}
+    print("Đang nạp vào Supabase...")
+    # file đầu của mỗi chặng ghi 'roadmap'/'milestone.title', nên nạp theo thứ tự tên file
+    for name, data in files:
+        import_one(db, data, state)
     print("Xong. Mở Supabase > Table Editor để xem dữ liệu.")
 
 
