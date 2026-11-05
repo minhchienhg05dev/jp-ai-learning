@@ -5,7 +5,7 @@ import KaiwaPage from "./KaiwaPage";
 import PronunciationPage from "./PronunciationPage";
 
 const routes = [
-  { path: "/danh-gia-nang-luc", element: <PlacementPage />, access: "learner", title: "AI Placement Test" },
+  { path: "/danh-gia-nang-luc", element: <PlacementPage />, access: "learner", title: "Test đầu vào" },
   { path: "/ai/kaiwa", element: <KaiwaPage />, access: "learner", title: "AI Kaiwa - Luyện hội thoại" },
   { path: "/ai/phat-am", element: <PronunciationPage />, access: "learner", title: "Luyện phát âm và Pitch Accent" },
 ];

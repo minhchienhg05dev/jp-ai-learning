@@ -53,11 +53,11 @@ export const sound = {
 };
 
 // Đọc tiếng Nhật bằng giọng có sẵn của trình duyệt
-export function speakJa(text) {
+export function speakJa(text, rate = 0.85) {
   if (!("speechSynthesis" in window)) return false;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ja-JP";
-  u.rate = 0.85;
+  u.rate = rate;
   const v = window.speechSynthesis.getVoices().find((x) => x.lang?.startsWith("ja"));
   if (v) u.voice = v;
   window.speechSynthesis.cancel();

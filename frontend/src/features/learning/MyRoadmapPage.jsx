@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ClipboardCheck,
   Flag,
+  Gauge,
   Languages,
   Lock,
   PenLine,
@@ -561,6 +562,22 @@ export default function MyRoadmapPage() {
           }
         />
       </div>
+
+      {done === 0 && all.length > 1 && (
+        <Link
+          to="/danh-gia-nang-luc"
+          className="group mt-4 flex items-center gap-4 rounded-2xl border border-dashed border-brand/60 bg-brand-soft/40 p-4 transition-colors hover:bg-brand-soft"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand transition-transform group-hover:-rotate-6">
+            <Gauge size={22} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Đã biết tiếng Nhật rồi?</span>
+            <span className="block text-sm text-muted">Làm test đầu vào 20 - 30 câu để bỏ qua các ga bạn đã vững.</span>
+          </span>
+          <ChevronRight className="text-muted transition-transform group-hover:translate-x-1" />
+        </Link>
+      )}
 
       <div className="mt-6">
         {next ? (
