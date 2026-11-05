@@ -207,4 +207,8 @@ def mark_progress(user_id: str, lesson_id: str, part: str) -> dict:
         },
         on_conflict="user_id,lesson_id",
     ).execute()
+    # các mục vừa học vào lịch ôn ngắt quãng (UC22)
+    from app.modules.srs.service import enroll_lesson_part
+
+    enroll_lesson_part(user_id, lesson_id, part)
     return _progress_out(lesson_id, {**current, PART_COLUMN[part]: True})

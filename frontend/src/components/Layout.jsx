@@ -1,14 +1,15 @@
 // Khung trang: thanh đầu trang kiểu biển chỉ dẫn nhà ga, dải 5 màu tuyến có "đoàn tàu" chạy qua mỗi lần
 // chuyển trang, nội dung trang hiện dần, chân trang.
-import { MotionConfig, motion, useScroll, useSpring, useTransform } from "motion/react";
-import { LogIn, Palette, TrainFront } from "lucide-react";
-import { Suspense, useEffect, useState } from "react";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, Timer, TrainFront } from "lucide-react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { usePrefs } from "../lib/prefs";
 import { preloadAdmin } from "../features/admin_content/routes";
 import { preloadPractice } from "../features/practice/routes";
-import { prefetch } from "../lib/cache";
+import { prefetch, useApi } from "../lib/cache";
+import { useStudyTimer } from "../lib/useStudyTimer";
 import { BRAND } from "../brand";
 import { LogoMark, Wordmark } from "./brand/Logo";
 import Splash from "./brand/Splash";
@@ -37,6 +38,92 @@ function NavItem({ to, children }) {
         </>
       )}
     </NavLink>
+  );
+}
+
+// Huy hiệu số mục cần ôn hôm nay trên menu
+function DueBadge() {
+  const { data } = useApi("/srs/due");
+  const n = (data?.due || 0) + (data?.mistakes || 0);
+  if (!n) return null;
+  return (
+    <motion.span
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-stamp px-1.5 text-[0.7rem] font-bold leading-5 text-white"
+    >
+      {n > 99 ? "99+" : n}
+    </motion.span>
+  );
+}
+
+const MORE_LINKS = [
+  { to: "/lo-trinh", label: "Các tuyến JLPT", icon: Map, login: true },
+  { to: "/so-tay-loi-sai", label: "Sổ tay lỗi sai", icon: NotebookPen, login: true },
+  { to: "/test-thu", label: "Test năng lực", icon: Gauge, login: true },
+  { to: "/thi-thu", label: "Thi thử JLPT", icon: Timer, guest: true },
+  { to: "/ai/kaiwa", label: "AI Kaiwa", icon: MessagesSquare },
+  { to: "/ai/phat-am", label: "Luyện phát âm", icon: Mic },
+];
+
+function MoreMenu({ isLoggedIn }) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0 });
+  const ref = useRef(null);
+  const location = useLocation();
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => !ref.current?.contains(e.target) && setOpen(false);
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  const links = MORE_LINKS.filter((l) => (isLoggedIn ? !l.guest : !l.login));
+  return (
+    <div ref={ref}>
+      <button
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setPos({ top: r.bottom + 4, left: Math.max(12, Math.min(r.left, window.innerWidth - 268)) });
+          setOpen((o) => !o);
+        }}
+        className={`flex items-center gap-1 whitespace-nowrap px-1 py-4 text-[0.95rem] ${open ? "text-brand" : "text-ink/75 hover:text-ink"}`}
+        aria-expanded={open}
+        aria-haspopup="menu"
+      >
+        Thêm <ChevronDown size={15} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="menu"
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            style={{ top: pos.top, left: pos.left }}
+            className="panel fixed z-40 grid w-64 gap-1 p-2 shadow-xl"
+          >
+            {links.map((l) => {
+              const Icon = l.icon;
+              return (
+                <Link key={l.to} to={l.to} role="menuitem" className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand transition-transform group-hover:scale-110">
+                    <Icon size={16} />
+                  </span>
+                  {l.label}
+                </Link>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -158,6 +245,7 @@ export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  useStudyTimer(isLoggedIn);
 
   // Khi trình duyệt rảnh: tải sẵn code các trang luyện tập và danh sách tuyến JLPT
   useEffect(() => {
@@ -186,12 +274,27 @@ export default function Layout() {
               className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-5 overflow-x-auto border-t border-line px-4 md:order-none md:mx-0 md:w-auto md:min-w-0 md:flex-1 md:border-0 md:px-0"
               aria-label="Điều hướng chính"
             >
-              <NavItem to="/lo-trinh">Các tuyến JLPT</NavItem>
-              <NavItem to="/luyen-tap">Luyện tập</NavItem>
-              {isLoggedIn && <NavItem to="/hoc">Lộ trình của tôi</NavItem>}
-              {isLoggedIn && <NavItem to="/so-tay-loi-sai">Sổ tay lỗi sai</NavItem>}
-              <NavItem to="/tien-do">Tiến độ</NavItem>
+              {isLoggedIn ? (
+                <>
+                  <NavItem to="/hoc">Lộ trình</NavItem>
+                  <NavItem to="/on-tap">
+                    Ôn tập
+                    <DueBadge />
+                  </NavItem>
+                  <NavItem to="/luyen-tap">Luyện tập</NavItem>
+                  <NavItem to="/thi-thu">Thi thử</NavItem>
+                  <NavItem to="/tien-do">Tiến độ</NavItem>
+                </>
+              ) : (
+                <>
+                  <NavItem to="/lo-trinh">Các tuyến JLPT</NavItem>
+                  <NavItem to="/luyen-tap">Luyện tập</NavItem>
+                  <NavItem to="/test-thu">Test năng lực</NavItem>
+                  <NavItem to="/tien-do">Tiến độ</NavItem>
+                </>
+              )}
               {isAdmin && <NavItem to="/admin">Quản trị</NavItem>}
+              <MoreMenu isLoggedIn={isLoggedIn} />
             </nav>
             <div className="ml-auto flex shrink-0 items-center gap-2 text-sm">
               <button

@@ -2,17 +2,17 @@
 // thành tích, các lượt luyện gần đây, và tiến độ lộ trình nếu đã đăng nhập.
 import { motion } from "motion/react";
 import { Lock } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { LineMark, lineColor } from "../../components/transit";
-import { api } from "../../lib/api";
 import { ACHIEVEMENTS } from "./achievements";
 import { DOJO_NAMES, MODES } from "./engine";
 import { KANA } from "./kana";
 import { countLearned, dayKey, dayStreak, useProgress } from "./progress";
 import { AchievementIcon, CountUp, masteryStyle } from "./ui";
 import BackBar, { Crumb } from "../../components/BackButton";
+import LearningDashboard from "../progress/LearningDashboard";
 
 const WEEKS = 18;
 const TOTALS = { kanji: { N5: 80, N4: 167, N3: 370 }, vocab: { N5: 683, N4: 640, N3: 1730 } };
@@ -96,35 +96,6 @@ function Metric({ label, value, suffix, decimals }) {
   );
 }
 
-function RoadmapSummary() {
-  const [data, setData] = useState(null);
-  useEffect(() => {
-    api
-      .get("/learning/my-roadmap")
-      .then(setData)
-      .catch(() => setData(false));
-  }, []);
-  if (!data) return null;
-  const lessons = (data.milestones || []).flatMap((m) => m.lessons || []);
-  const done = lessons.filter((l) => l.is_completed).length;
-  return (
-    <section className="panel mt-8 flex flex-wrap items-center justify-between gap-4 p-5">
-      <div className="flex items-center gap-3">
-        <LineMark level={data.level || "N5"} />
-        <div>
-          <p className="font-semibold">{data.title || "Lộ trình của tôi"}</p>
-          <p className="text-sm text-muted">
-            Đã qua {done}/{lessons.length} ga
-          </p>
-        </div>
-      </div>
-      <Link to="/hoc" className="btn btn-ghost">
-        Mở lộ trình
-      </Link>
-    </section>
-  );
-}
-
 export default function StatsPage() {
   const { user, isLoggedIn } = useAuth();
   const p = useProgress(user?.id);
@@ -138,13 +109,14 @@ export default function StatsPage() {
       </BackBar>
       <h1 className="text-4xl font-extrabold tracking-tight">Tiến độ</h1>
       <p className="mt-2 text-muted">
-        {isLoggedIn ? "Số liệu luyện tập lưu trên trình duyệt này theo tài khoản của bạn." : "Bạn đang xem tiến độ của khách trên trình duyệt này."}
+        {isLoggedIn ? "Lộ trình, ôn tập, kỹ năng và lịch sử thi lưu trên máy chủ; số liệu luyện tập Kana, Kanji, từ vựng lưu trên trình duyệt này." : "Bạn đang xem tiến độ luyện tập của khách trên trình duyệt này. Đăng nhập để theo dõi lộ trình, ôn tập và thi thử."}
       </p>
 
-      {isLoggedIn && <RoadmapSummary />}
+      {isLoggedIn && <LearningDashboard />}
 
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Metric label="Chuỗi ngày học" value={dayStreak(p)} suffix=" ngày" />
+      <h2 className="mt-12 text-2xl font-extrabold tracking-tight">Luyện tập Kana, Kanji, từ vựng</h2>
+      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Metric label="Ngày luyện liên tiếp" value={dayStreak(p)} suffix=" ngày" />
         <Metric label="Câu đã trả lời" value={p.totals.answers} />
         <Metric label="Tỉ lệ đúng" value={acc} suffix="%" decimals={0} />
         <Metric label="Mục đã thuộc" value={learnedAll} />

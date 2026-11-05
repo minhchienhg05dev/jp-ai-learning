@@ -198,6 +198,10 @@ def submit(user_id: str, attempt_id: str, answers: list[dict]) -> dict:
     )
     writes.append(db.table("lesson_progress").upsert(update, on_conflict="user_id,lesson_id").execute)
     parallel(*writes)
+    if newly_completed:
+        from app.modules.progress.activity import record
+
+        record(user_id, lessons=1)  # BR20: hoàn thành 1 bài trong ngày thì tính chuỗi
 
     return {
         "attempt_id": attempt_id,

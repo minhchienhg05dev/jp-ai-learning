@@ -1,0 +1,315 @@
+"""AI Smart Review - ôn tập ngắt quãng (UC22, FR-33, BR19, BR20).
+
+Mô hình nhớ: mỗi thẻ có độ ổn định S (số ngày nhớ được với xác suất 90%). Xác suất còn nhớ sau t ngày
+R = 0.9 ^ (t / S). Phiên ôn ưu tiên thẻ có R thấp nhất (sắp quên) và câu trong Sổ tay lỗi sai.
+Tự đánh giá 4 mức (Quên / Khó / Tốt / Dễ) cập nhật S và ngày ôn kế tiếp. Thẻ mới đi theo lịch dự phòng
+1 - 3 - 7 - 14 - 30 ngày (BR19) cho tới khi có đủ lịch sử. Không cần gọi AI ngoài nên luôn chạy được.
+"""
+import math
+import random
+from datetime import datetime, timedelta, timezone
+
+from fastapi import HTTPException, status
+
+from app.core.security import CurrentUser
+from app.core.supabase import get_admin_client, parallel
+from app.modules.progress import activity
+
+FALLBACK_DAYS = [1, 3, 7, 14, 30]  # lịch dự phòng
+RATINGS = ("again", "hard", "good", "easy")
+MATURE_DAYS = 21  # S từ 21 ngày trở lên coi là "đã thuộc" (dashboard)
+RELEARN_MINUTES = 10
+ITEM_TABLE = {"vocabulary": "vocabulary", "kanji": "kanji", "grammar": "grammar_points"}
+PART_TO_TYPE = {"vocab": "vocabulary", "kanji": "kanji", "grammar": "grammar"}
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _parse(ts) -> datetime | None:
+    if not ts:
+        return None
+    return datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+
+
+def retrievability(item: dict, now: datetime | None = None) -> float:
+    """Xác suất còn nhớ ước lượng (0..1). Thẻ chưa ôn lần nào coi như 0.5."""
+    now = now or _now()
+    last, s = _parse(item.get("last_reviewed_at")), float(item.get("stability") or 0)
+    if not last or s <= 0:
+        return 0.5
+    days = max((now - last).total_seconds() / 86400, 0)
+    return 0.9 ** (days / s)
+
+
+def schedule(item: dict, rating: str, now: datetime | None = None) -> dict:
+    """Tính trạng thái mới của thẻ sau một lần tự đánh giá."""
+    if rating not in RATINGS:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Mức đánh giá không hợp lệ")
+    now = now or _now()
+    reps, lapses = int(item.get("reps") or 0), int(item.get("lapses") or 0)
+    s = float(item.get("stability") or 0)
+    d = float(item.get("difficulty") or 5)  # 1 dễ .. 10 khó
+
+    if rating == "again":
+        lapses += 1
+        d = min(10, d + 1)
+        s = max(0.5, s * 0.3) if s else 0
+        due = now + timedelta(minutes=RELEARN_MINUTES)
+        reps_out = 0
+    else:
+        d = {"hard": min(10, d + 0.5), "good": d, "easy": max(1, d - 0.7)}[rating]
+        if reps < len(FALLBACK_DAYS) and s < FALLBACK_DAYS[min(reps, len(FALLBACK_DAYS) - 1)]:
+            # còn non: đi theo lịch dự phòng, Khó lùi một nấc, Dễ tiến một nấc
+            step = reps + {"hard": -1, "good": 0, "easy": 1}[rating]
+            s = float(FALLBACK_DAYS[max(0, min(step, len(FALLBACK_DAYS) - 1))])
+        else:
+            factor = {"hard": 1.2, "good": 2.5, "easy": 3.5}[rating] * (1.15 - d * 0.03)
+            r = retrievability(item, now)
+            s = s * max(1.1, factor * (1 + (0.9 - r)))  # nhớ được khi đã gần quên thì tăng mạnh hơn
+        s = min(s, 365.0)
+        due = now + timedelta(days=s)
+        reps_out = reps + 1
+
+    return {
+        "stability": round(s, 3),
+        "difficulty": round(d, 2),
+        "reps": reps_out,
+        "lapses": lapses,
+        "due_at": due.isoformat(),
+        "last_reviewed_at": now.isoformat(),
+    }
+
+
+# ---------------------------------------------------------------- đưa mục vào lịch ôn
+def enroll_lesson_part(user_id: str, lesson_id: str, part: str) -> int:
+    """Học xong phần Từ vựng / Kanji / Ngữ pháp của bài thì các mục đó vào lịch ôn, lần ôn đầu vào ngày mai."""
+    item_type = PART_TO_TYPE.get(part)
+    if not item_type:
+        return 0
+    db = get_admin_client()
+    ids = [r["id"] for r in db.table(ITEM_TABLE[item_type]).select("id").eq("lesson_id", lesson_id).execute().data]
+    if not ids:
+        return 0
+    have = {
+        r["item_id"]
+        for r in db.table("srs_items").select("item_id").eq("user_id", user_id).eq("item_type", item_type).in_("item_id", ids).execute().data
+    }
+    due = (_now() + timedelta(hours=20)).isoformat()
+    rows = [{"user_id": user_id, "item_type": item_type, "item_id": i, "due_at": due, "reps": 0, "lapses": 0} for i in ids if i not in have]
+    if rows:
+        db.table("srs_items").insert(rows).execute()
+    return len(rows)
+
+
+# ---------------------------------------------------------------- nội dung thẻ
+def _cards(db, items: list[dict]) -> list[dict]:
+    by_type: dict[str, list[str]] = {}
+    for it in items:
+        by_type.setdefault(it["item_type"], []).append(it["item_id"])
+    jobs = {t: (lambda t=t, ids=ids: db.table(ITEM_TABLE[t]).select("*").in_("id", ids).execute().data) for t, ids in by_type.items()}
+    results = dict(zip(jobs, parallel(*jobs.values()))) if jobs else {}
+    content = {(t, r["id"]): r for t, rows in results.items() for r in rows}
+
+    out = []
+    for it in items:
+        c = content.get((it["item_type"], it["item_id"]))
+        if not c:
+            continue
+        card = {
+            "item_type": it["item_type"],
+            "item_id": it["item_id"],
+            "reps": it.get("reps") or 0,
+            "recall": round(retrievability(it), 2),
+            "is_new": not it.get("last_reviewed_at"),
+        }
+        if it["item_type"] == "vocabulary":
+            # đổi chiều hỏi để không học thuộc mặt thẻ: lần chẵn nhìn chữ Nhật, lần lẻ nhìn nghĩa
+            card.update(
+                mode="recall" if card["reps"] % 2 else "recognize",
+                front={"jp": c["word"], "furigana": c.get("furigana")},
+                back={"meaning": c["meaning_vi"], "han_viet": c.get("han_viet"), "example_ja": c.get("example_ja"), "example_vi": c.get("example_vi")},
+            )
+        elif it["item_type"] == "kanji":
+            card.update(
+                mode="recognize",
+                front={"jp": c["character"]},
+                back={"meaning": c["meaning_vi"], "han_viet": c.get("han_viet"), "on": c.get("on_reading"), "kun": c.get("kun_reading")},
+            )
+        else:
+            ex = (c.get("examples") or [{}])[0]
+            card.update(
+                mode="recognize",
+                front={"jp": c["pattern"]},
+                back={"meaning": c["meaning_vi"], "example_ja": ex.get("ja"), "example_vi": ex.get("vi")},
+            )
+        out.append(card)
+    return out
+
+
+def _mistake_cards(db, user_id: str, limit: int) -> list[dict]:
+    rows = db.table("mistake_items").select("*").eq("user_id", user_id).is_("resolved_at", "null").execute().data
+    rows.sort(key=lambda r: (-int(r.get("wrong_count") or 1), str(r.get("last_wrong_at") or "")))
+    rows = rows[:limit]
+    if not rows:
+        return []
+    qs = {q["id"]: q for q in db.table("questions").select("*").in_("id", [r["question_id"] for r in rows]).execute().data}
+    out = []
+    for r in rows:
+        q = qs.get(r["question_id"])
+        if not q:
+            continue
+        opts = [{"key": o["key"], "text": o["text"]} for o in q["options"]]
+        random.shuffle(opts)  # đổi thứ tự phương án để không nhớ vị trí
+        out.append(
+            {
+                "item_type": "question",
+                "item_id": q["id"],
+                "mode": "choice",
+                "wrong_count": r.get("wrong_count") or 1,
+                "correct_streak": r.get("correct_streak") or 0,
+                "front": {"question": q["question_text"], "options": opts},
+            }
+        )
+    return out
+
+
+def _session_size(db, user_id: str) -> int:
+    rows = db.table("profiles").select("daily_minutes").eq("id", user_id).limit(1).execute().data
+    minutes = int((rows[0] if rows else {}).get("daily_minutes") or 30)
+    return max(15, min(150, minutes * 2))  # khoảng nửa thời gian học dành cho ôn, mỗi thẻ ~15 giây
+
+
+def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) -> dict:
+    """Bộ thẻ hôm nay: thẻ đến hạn xếp theo xác suất nhớ tăng dần, xen câu trong sổ tay lỗi sai.
+    lesson_id: ôn tự chọn theo bài (A1). extra: ôn thêm 10 mục chưa đến hạn (A2)."""
+    db = get_admin_client()
+    now = _now()
+    all_items = db.table("srs_items").select("*").eq("user_id", user.id).execute().data
+    size = _session_size(db, user.id)
+
+    if lesson_id:
+        ids = set()
+        for t, table in ITEM_TABLE.items():
+            ids |= {(t, r["id"]) for r in db.table(table).select("id").eq("lesson_id", lesson_id).execute().data}
+        pool = [i for i in all_items if (i["item_type"], i["item_id"]) in ids]
+        pool.sort(key=retrievability)
+        chosen, mistakes = pool[:size], []
+    elif extra:
+        pool = [i for i in all_items if _parse(i["due_at"]) > now]
+        pool.sort(key=retrievability)
+        chosen, mistakes = pool[:10], []
+    else:
+        due = [i for i in all_items if _parse(i["due_at"]) <= now]
+        due.sort(key=lambda i: (retrievability(i, now), _parse(i["due_at"])))
+        mistakes = _mistake_cards(db, user.id, limit=max(3, size // 5))
+        chosen = due[: max(0, size - len(mistakes))]
+
+    cards = _cards(db, chosen)
+    # xen câu lỗi sai vào giữa các thẻ cho đỡ đơn điệu
+    for i, m in enumerate(mistakes):
+        cards.insert(min(len(cards), (i + 1) * 4), m)
+
+    due_total = sum(1 for i in all_items if _parse(i["due_at"]) <= now)
+    return {
+        "cards": cards,
+        "summary": {
+            "due": due_total,
+            "in_session": len(cards),
+            "mistakes": len(mistakes),
+            "total_items": len(all_items),
+            "minutes": max(1, math.ceil(len(cards) * 15 / 60)),
+        },
+        "forecast": forecast(all_items, now),
+    }
+
+
+def due_count(user_id: str) -> dict:
+    """Số mục đến hạn (thẻ + câu trong sổ tay lỗi sai) cho huy hiệu trên menu."""
+    db = get_admin_client()
+    now = _now()
+    items, mistakes = parallel(
+        lambda: db.table("srs_items").select("due_at").eq("user_id", user_id).execute().data,
+        lambda: db.table("mistake_items").select("question_id").eq("user_id", user_id).is_("resolved_at", "null").execute().data,
+    )
+    return {"due": sum(1 for i in items if _parse(i["due_at"]) <= now), "mistakes": len(mistakes)}
+
+
+def forecast(items: list[dict], now: datetime | None = None, days: int = 7) -> list[dict]:
+    now = now or _now()
+    vn = activity.VN_TZ
+    start = now.astimezone(vn).date()
+    out = []
+    for k in range(days):
+        d = start + timedelta(days=k)
+        n = sum(1 for i in items if (_parse(i["due_at"]).astimezone(vn).date() <= d if k == 0 else _parse(i["due_at"]).astimezone(vn).date() == d))
+        out.append({"day": d.isoformat(), "count": n})
+    return out
+
+
+# ---------------------------------------------------------------- trả lời
+def review(user: CurrentUser, item_type: str, item_id: str, session_id: str, rating: str | None, chosen_key: str | None) -> dict:
+    db = get_admin_client()
+    if item_type == "question":
+        return _review_question(db, user, item_id, session_id, chosen_key)
+
+    rows = db.table("srs_items").select("*").eq("user_id", user.id).eq("item_type", item_type).eq("item_id", item_id).limit(1).execute().data
+    if not rows:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Thẻ không có trong lịch ôn của bạn")
+    new = schedule(rows[0], rating or "")
+    db.table("srs_items").update(new).eq("id", rows[0]["id"]).execute()
+    activity.record(user.id, reviews=1)
+    return {"item_id": item_id, "next_due_at": new["due_at"], "interval_days": new["stability"] if rating != "again" else 0}
+
+
+def _review_question(db, user: CurrentUser, question_id: str, session_id: str, chosen_key: str | None) -> dict:
+    # dùng lại quy tắc sổ tay lỗi sai của module quiz (BR19), phiên ôn là một "lượt" riêng
+    from app.modules.quiz.service import RESOLVE_STREAK, _mistake_write
+
+    q_rows = db.table("questions").select("*").eq("id", question_id).limit(1).execute().data
+    if not q_rows:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Không tìm thấy câu hỏi")
+    q = q_rows[0]
+    m_rows = db.table("mistake_items").select("*").eq("user_id", user.id).eq("question_id", question_id).limit(1).execute().data
+    ok = chosen_key == q["correct_key"]
+    write = _mistake_write(db, user.id, session_id, question_id, ok, m_rows[0] if m_rows else None)
+    if write:
+        write()
+    after = db.table("mistake_items").select("*").eq("user_id", user.id).eq("question_id", question_id).limit(1).execute().data
+    after = after[0] if after else {}
+    activity.record(user.id, reviews=1)
+    return {
+        "item_id": question_id,
+        "is_correct": ok,
+        "correct_key": q["correct_key"],
+        "explanation": q["explanation"],
+        "options": [{"key": o["key"], "text": o["text"], "explain": o.get("explain")} for o in q["options"]],
+        "correct_streak": after.get("correct_streak", 0),
+        "resolved": bool(after.get("resolved_at")),
+        "need": RESOLVE_STREAK,
+    }
+
+
+def finish(user: CurrentUser, reviewed: int) -> dict:
+    """Kết thúc phiên: tính là 1 phiên Smart Review cho chuỗi ngày học (BR20)."""
+    if reviewed > 0:
+        activity.record(user.id, session_done=True)
+    rows = get_admin_client().table("profiles").select("streak_count, streak_date, longest_streak").eq("id", user.id).limit(1).execute().data
+    p = rows[0] if rows else {}
+    return {"streak": activity.current_streak(p), "longest_streak": p.get("longest_streak") or 0}
+
+
+def stats(user_id: str) -> dict:
+    """Số thẻ theo loại và mức thuộc, dùng cho dashboard tiến độ."""
+    items = get_admin_client().table("srs_items").select("*").eq("user_id", user_id).execute().data
+    out: dict[str, dict] = {}
+    for t in ("vocabulary", "kanji", "grammar"):
+        mine = [i for i in items if i["item_type"] == t]
+        out[t] = {
+            "total": len(mine),
+            "mature": sum(1 for i in mine if float(i.get("stability") or 0) >= MATURE_DAYS),
+            "learning": sum(1 for i in mine if 0 < float(i.get("stability") or 0) < MATURE_DAYS),
+            "new": sum(1 for i in mine if not i.get("last_reviewed_at")),
+        }
+    return out

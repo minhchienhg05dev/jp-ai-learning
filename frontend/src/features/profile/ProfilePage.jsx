@@ -1,7 +1,7 @@
 // Hồ sơ và mục tiêu học (UC06): hồ sơ, mục tiêu JLPT và ngày thi, thời lượng mỗi ngày, nhắc học,
 // đổi mật khẩu, xuất dữ liệu cá nhân, rút đồng ý giọng nói, yêu cầu xóa tài khoản (chờ 30 ngày).
 import { AnimatePresence, motion } from "motion/react";
-import { AlarmClock, CalendarDays, Download, KeyRound, Mic, ShieldAlert, Target, Trash2, UserRound } from "lucide-react";
+import { AlarmClock, CalendarDays, Download, Flag, KeyRound, Mic, ShieldAlert, Target, Trash2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../auth/AuthContext";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -18,6 +18,7 @@ const TABS = [
   { id: "profile", label: "Hồ sơ", icon: UserRound },
   { id: "security", label: "Bảo mật", icon: KeyRound },
   { id: "data", label: "Dữ liệu cá nhân", icon: ShieldAlert },
+  { id: "tickets", label: "Phiếu báo lỗi", icon: Flag },
 ];
 const MINUTES = [10, 15, 30, 45, 60, 90];
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
@@ -327,15 +328,42 @@ function DataTab({ p, setData }) {
   );
 }
 
+// ------------------------------------------------------------ Phiếu báo lỗi của tôi
+const TICKET_STATUS = { new: ["Đã nhận", "bg-surface-2"], in_progress: ["Đang xử lý", "bg-n3/15 text-n3"], fixed: ["Đã sửa", "bg-ok/15 text-ok"], not_an_issue: ["Không phải lỗi", "bg-surface-2 text-muted"] };
+
+function TicketsTab() {
+  const { data, loading } = useApi("/feedback/mine");
+  if (loading) return <div className="skeleton h-24" />;
+  if (!data?.length)
+    return <p className="text-muted">Bạn chưa gửi phiếu nào. Thấy nội dung sai, bấm “Báo lỗi” ngay dưới câu hỏi hoặc bài học.</p>;
+  return (
+    <ul className="space-y-3">
+      {data.map((t) => {
+        const [label, cls] = TICKET_STATUS[t.status] || TICKET_STATUS.new;
+        return (
+          <li key={t.id} className="rounded-xl border border-line p-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className={`rounded-md px-1.5 py-0.5 font-semibold ${cls}`}>{label}</span>
+              <span className="text-muted">{t.issue_name} · {new Date(t.created_at).toLocaleDateString("vi-VN")}</span>
+            </div>
+            <p className="mt-2 text-sm">{t.description}</p>
+            {t.response && <p className="mt-2 rounded-lg bg-brand-soft p-3 text-sm"><b>Phản hồi:</b> {t.response}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function ProfilePage() {
   const { data: p, error, loading, setData } = useApi("/profile/me");
-  const [tab, setTab] = useState(() => (window.location.hash.slice(1) in { goal: 1, profile: 1, security: 1, data: 1 } ? window.location.hash.slice(1) : "goal"));
+  const [tab, setTab] = useState(() => (window.location.hash.slice(1) in { goal: 1, profile: 1, security: 1, data: 1, tickets: 1 } ? window.location.hash.slice(1) : "goal"));
   useEffect(() => {
     window.history.replaceState(null, "", `#${tab}`);
   }, [tab]);
   if (loading || error) return <PageState loading={loading} error={error} />;
 
-  const Body = { goal: GoalTab, profile: ProfileTab, security: SecurityTab, data: DataTab }[tab];
+  const Body = { goal: GoalTab, profile: ProfileTab, security: SecurityTab, data: DataTab, tickets: TicketsTab }[tab];
   return (
     <section className="mx-auto max-w-4xl px-4 py-8">
       <BackBar className="mb-5">

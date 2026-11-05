@@ -1,17 +1,48 @@
-"""AI Smart Review - ôn tập ngắt quãng.
+"""AI Smart Review - ôn tập ngắt quãng (UC22). Nghiệp vụ ở service.py."""
+from typing import Literal
+from uuid import UUID
 
-Phụ trách: Chiến · Use case: UC22 (đặc tả ở docs/Bao_cao_phan_tich_yeu_cau.docx, Chương 6)
-Chỉ người phụ trách sửa thư mục này. Cần dữ liệu của module khác thì gọi service của module đó
-hoặc nhắn người phụ trách, không sửa file của người khác.
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
 
-Gợi ý tách file khi code: router.py (endpoint), schemas.py (Pydantic), service.py (nghiệp vụ, gọi Supabase).
-"""
-from fastapi import APIRouter
+from app.core.security import CurrentUser, get_current_user
+from app.modules.srs import service
 
 router = APIRouter(prefix="/srs", tags=["srs"])
 
 
-@router.get("/_status")
-def module_status() -> dict:
-    """Endpoint giữ chỗ để thấy module trong /docs. Xoá khi module có endpoint thật."""
-    return {"module": "srs", "owner": "Chiến", "use_cases": "UC22", "status": "todo"}
+class ReviewIn(BaseModel):
+    item_type: Literal["vocabulary", "kanji", "grammar", "question"]
+    item_id: UUID
+    session_id: UUID                                   # mỗi phiên ôn một mã, để áp dụng BR19 "2 phiên khác nhau"
+    rating: Literal["again", "hard", "good", "easy"] | None = None
+    chosen_key: str | None = Field(default=None, max_length=4)
+
+
+class FinishIn(BaseModel):
+    reviewed: int = Field(ge=0, le=1000)
+
+
+@router.get("/today", summary="Bộ thẻ ôn hôm nay (ưu tiên thẻ sắp quên và lỗi sai)")
+def today(lesson_id: UUID | None = None, extra: bool = False, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.today(user, str(lesson_id) if lesson_id else None, extra)
+
+
+@router.get("/due", summary="Số mục đến hạn hôm nay (huy hiệu trên menu)")
+def due(user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.due_count(user.id)
+
+
+@router.post("/review", summary="Tự đánh giá một thẻ hoặc trả lời câu trong sổ tay lỗi sai")
+def review(body: ReviewIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.review(user, body.item_type, str(body.item_id), str(body.session_id), body.rating, body.chosen_key)
+
+
+@router.post("/finish", summary="Kết thúc phiên ôn, cập nhật chuỗi ngày học (BR20)")
+def finish(body: FinishIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.finish(user, body.reviewed)
+
+
+@router.get("/stats", summary="Số thẻ theo loại và mức thuộc")
+def stats(user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.stats(user.id)

@@ -10,7 +10,9 @@ from app.main import app
 from app.modules.ai import provider
 from app.modules.ai import service as ai_service
 from app.modules.learning import service as learning_service
+from app.modules.progress import activity
 from app.modules.quiz import service as quiz_service
+from app.modules.srs import service as srs_service
 from tests.fake_supabase import FakeSupabase
 
 SEED = json.loads((Path(__file__).resolve().parent.parent / "db/seed/n5_l01.json").read_text(encoding="utf-8"))
@@ -41,7 +43,7 @@ def _seed(db: FakeSupabase) -> dict:
 def ctx(monkeypatch):
     db = FakeSupabase()
     ids = _seed(db)
-    for mod in (learning_service, quiz_service, ai_service):
+    for mod in (learning_service, quiz_service, ai_service, srs_service, activity):
         monkeypatch.setattr(mod, "get_admin_client", lambda: db)
     app.dependency_overrides[get_current_user] = lambda: CurrentUser(id="u1", email="hv@test.vn", role="learner")
     yield TestClient(app), db, ids

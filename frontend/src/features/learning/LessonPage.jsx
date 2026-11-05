@@ -91,7 +91,12 @@ export default function LessonPage() {
           last
         />
       </ol>
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        {(p.vocab_done || p.kanji_done || p.grammar_done) && (
+          <Link to={`/on-tap?lesson=${lesson.id}`} className="btn btn-ghost">
+            Ôn riêng bài này
+          </Link>
+        )}
         <ReportIssueButton entityType="lesson" entityId={lesson.id} />
       </div>
     </section>

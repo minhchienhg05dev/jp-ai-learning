@@ -1,17 +1,17 @@
-"""Dashboard tiến độ học viên.
+"""Dashboard tiến độ học viên (UC14). Nghiệp vụ ở service.py, chuỗi ngày học ở activity.py."""
+from fastapi import APIRouter, Depends
 
-Phụ trách: Sơn · Use case: UC14 (đặc tả ở docs/Bao_cao_phan_tich_yeu_cau.docx, Chương 6)
-Chỉ người phụ trách sửa thư mục này. Cần dữ liệu của module khác thì gọi service của module đó
-hoặc nhắn người phụ trách, không sửa file của người khác.
-
-Gợi ý tách file khi code: router.py (endpoint), schemas.py (Pydantic), service.py (nghiệp vụ, gọi Supabase).
-"""
-from fastapi import APIRouter
+from app.core.security import CurrentUser, get_current_user
+from app.modules.progress import service
 
 router = APIRouter(prefix="/progress", tags=["progress"])
 
 
-@router.get("/_status")
-def module_status() -> dict:
-    """Endpoint giữ chỗ để thấy module trong /docs. Xoá khi module có endpoint thật."""
-    return {"module": "progress", "owner": "Sơn", "use_cases": "UC14", "status": "todo"}
+@router.get("/overview", summary="Tổng quan tiến độ: lộ trình, chuỗi ngày, thời gian học, kỹ năng, lịch sử (FR-20)")
+def overview(user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.overview(user)
+
+
+@router.post("/ping", summary="Ghi nhận 1 phút học (frontend gửi mỗi phút khi đang học)")
+def ping(user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.ping(user)

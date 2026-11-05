@@ -38,6 +38,11 @@ const LINKS = [
   { to: "/admin/bai-hoc", label: "Bài học" },
   { to: "/admin/cau-hoi", label: "Ngân hàng câu hỏi" },
   { to: "/admin/kiem-duyet", label: "Kiểm duyệt" },
+  { to: "/admin/bao-loi", label: "Phiếu báo lỗi" },
+  { to: "/admin/lo-trinh", label: "Lộ trình" },
+  { to: "/admin/nguoi-dung", label: "Người dùng" },
+  { to: "/admin/thong-ke", label: "Thống kê" },
+  { to: "/admin/ai", label: "AI" },
 ];
 
 // backTo: trang cha của trang này. Mặc định: trang con về /admin, trang /admin về trang chủ.
