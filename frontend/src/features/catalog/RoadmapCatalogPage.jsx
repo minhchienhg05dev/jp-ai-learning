@@ -1,16 +1,10 @@
 // Các tuyến JLPT (UC01) - Phụ trách: Long - Đợt 1
 // Trang công khai: khách chưa đăng nhập cũng xem được.
-import { useEffect, useState } from "react";
 import { RouteMap } from "../../components/HomePage";
-import { api } from "../../lib/api";
+import { useApi } from "../../lib/cache";
 
 export default function RoadmapCatalogPage() {
-  const [roadmaps, setRoadmaps] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    api.get("/catalog/roadmaps").then(setRoadmaps).catch((e) => setError(e.message));
-  }, []);
+  const { data: roadmaps, error } = useApi("/catalog/roadmaps");
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">

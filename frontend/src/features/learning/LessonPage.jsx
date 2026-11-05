@@ -1,26 +1,18 @@
 // Bài học (UC07) - Phụ trách: Chiến - Đợt 1
 // Đầu trang là biển tên ga (駅名標) của bài: tên bài ở giữa, ga trước và ga sau ở hai bên dải màu tuyến.
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { StationCode, lineColor } from "../../components/transit";
-import { api } from "../../lib/api";
+import { useApi } from "../../lib/cache";
 import ReportIssueButton from "../feedback/ReportIssueButton";
 import { PageState, stationNo } from "./LessonShell";
 import { useLesson } from "./useLesson";
 
 function useNeighbors(lessonId) {
-  const [neighbors, setNeighbors] = useState({});
-  useEffect(() => {
-    api
-      .get("/learning/my-roadmap")
-      .then((r) => {
-        const all = r.milestones.flatMap((m) => m.lessons);
-        const i = all.findIndex((l) => l.id === lessonId);
-        setNeighbors({ prev: all[i - 1], next: all[i + 1] });
-      })
-      .catch(() => {});
-  }, [lessonId]);
-  return neighbors;
+  const { data: roadmap } = useApi("/learning/my-roadmap");
+  if (!roadmap) return {};
+  const all = roadmap.milestones.flatMap((m) => m.lessons);
+  const i = all.findIndex((l) => l.id === lessonId);
+  return { prev: all[i - 1], next: all[i + 1] };
 }
 
 function Neighbor({ lesson, side }) {

@@ -4,7 +4,7 @@ BR14: khách chỉ thấy nội dung Đã xuất bản. Không bao giờ trả c
 """
 from fastapi import HTTPException, status
 
-from app.core.supabase import get_admin_client
+from app.core.supabase import get_admin_client, run_async
 
 LEVEL_ORDER = {"N5": 0, "N4": 1, "N3": 2, "N2": 3, "N1": 4}
 
@@ -91,15 +91,19 @@ def get_roadmap(code: str) -> dict:
 
 def get_sample_lesson(lesson_id: str) -> dict:
     db = get_admin_client()
+
+    def children(table: str):
+        return lambda: db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute().data
+
+    # nội dung tải nền cùng lúc; bài không phải bài mẫu thì bỏ kết quả, không trả về
+    pending = [run_async(children(t)) for t in ("vocabulary", "kanji", "grammar_points")]
     rows = db.table("lessons").select("*").eq("id", lesson_id).eq("status", "published").limit(1).execute().data
     if not rows:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Không tìm thấy bài học")
     lesson = rows[0]
     if not lesson.get("is_sample"):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Đăng ký tài khoản miễn phí để học bài này")
-
-    def children(table: str) -> list[dict]:
-        return db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute().data
+    vocabulary, kanji, grammar = [f.result() for f in pending]
 
     return {
         "id": lesson["id"],
@@ -107,7 +111,7 @@ def get_sample_lesson(lesson_id: str) -> dict:
         "title": lesson["title"],
         "description": lesson.get("description"),
         "level": lesson["level"],
-        "vocabulary": children("vocabulary"),
-        "kanji": children("kanji"),
-        "grammar": children("grammar_points"),
+        "vocabulary": vocabulary,
+        "kanji": kanji,
+        "grammar": grammar,
     }

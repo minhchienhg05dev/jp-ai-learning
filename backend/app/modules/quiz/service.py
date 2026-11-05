@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
 
-from app.core.supabase import get_admin_client
+from app.core.supabase import get_admin_client, parallel, run_async
 from app.modules.learning import service as learning
 
 RESOLVE_STREAK = 2  # BR19: đúng 2 lần liên tiếp ở 2 phiên khác nhau thì gỡ khỏi sổ tay
@@ -48,10 +48,13 @@ def _published_questions(db, lesson_id: str) -> list[dict]:
 
 # ---------------------------------------------------------------- 1. bắt đầu
 def start_lesson_quiz(user_id: str, lesson_id: str) -> dict:
-    learning._require_unlocked(user_id, lesson_id)  # bài còn khoá thì không được làm kiểm tra
     db = get_admin_client()
-    lesson, pass_ratio = _lesson_with_pass_ratio(db, lesson_id)
-    questions = _published_questions(db, lesson_id)
+    # tải bài và câu hỏi chạy nền trong lúc kiểm tra khoá
+    lesson_job = run_async(lambda: _lesson_with_pass_ratio(db, lesson_id))
+    questions_job = run_async(lambda: _published_questions(db, lesson_id))
+    learning._require_unlocked(user_id, lesson_id)  # bài còn khoá thì không được làm kiểm tra
+    lesson, pass_ratio = lesson_job.result()
+    questions = questions_job.result()
     if not questions:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Bài này chưa có câu hỏi kiểm tra")
 
@@ -83,40 +86,51 @@ def start_lesson_quiz(user_id: str, lesson_id: str) -> dict:
 
 
 # ---------------------------------------------------------------- 2. nộp bài
-def _update_mistakes(db, user_id: str, attempt_id: str, question_id: str, is_correct: bool) -> None:
-    rows = (
-        db.table("mistake_items").select("*").eq("user_id", user_id).eq("question_id", question_id).limit(1).execute().data
-    )
-    item = rows[0] if rows else None
+def _mistake_write(db, user_id: str, attempt_id: str, question_id: str, is_correct: bool, item: dict | None):
+    """Trả về hàm ghi sổ tay lỗi sai cho một câu (None nếu không cần ghi). item: dòng mistake_items hiện có."""
     if not is_correct:
         if item:
-            db.table("mistake_items").update(
-                {
-                    "wrong_count": item["wrong_count"] + 1,
-                    "correct_streak": 0,
-                    "last_session_id": attempt_id,
-                    "last_wrong_at": _now(),
-                    "resolved_at": None,  # sai lại thì quay về sổ tay
-                }
-            ).eq("user_id", user_id).eq("question_id", question_id).execute()
-        else:
-            db.table("mistake_items").insert(
-                {"user_id": user_id, "question_id": question_id, "last_session_id": attempt_id}
-            ).execute()
-        return
+            return (
+                db.table("mistake_items")
+                .update(
+                    {
+                        "wrong_count": item["wrong_count"] + 1,
+                        "correct_streak": 0,
+                        "last_session_id": attempt_id,
+                        "last_wrong_at": _now(),
+                        "resolved_at": None,  # sai lại thì quay về sổ tay
+                    }
+                )
+                .eq("user_id", user_id)
+                .eq("question_id", question_id)
+                .execute
+            )
+        return (
+            db.table("mistake_items")
+            .insert({"user_id": user_id, "question_id": question_id, "last_session_id": attempt_id})
+            .execute
+        )
     # Trả lời đúng: chỉ đáng kể khi câu đang nằm trong sổ tay và là lượt làm khác lượt trước
     if item and item.get("resolved_at") is None and item.get("last_session_id") != attempt_id:
         streak = item["correct_streak"] + 1
-        db.table("mistake_items").update(
-            {
-                "correct_streak": streak,
-                "last_session_id": attempt_id,
-                "resolved_at": _now() if streak >= RESOLVE_STREAK else None,
-            }
-        ).eq("user_id", user_id).eq("question_id", question_id).execute()
+        return (
+            db.table("mistake_items")
+            .update(
+                {
+                    "correct_streak": streak,
+                    "last_session_id": attempt_id,
+                    "resolved_at": _now() if streak >= RESOLVE_STREAK else None,
+                }
+            )
+            .eq("user_id", user_id)
+            .eq("question_id", question_id)
+            .execute
+        )
+    return None
 
 
 def submit(user_id: str, attempt_id: str, answers: list[dict]) -> dict:
+    # Các truy vấn độc lập được gửi cùng lúc: đọc 1 nhịp, đọc song song 1 nhịp, ghi song song 1 nhịp.
     db = get_admin_client()
     rows = db.table("quiz_attempts").select("*").eq("id", attempt_id).limit(1).execute().data
     if not rows or rows[0]["user_id"] != user_id:
@@ -126,11 +140,22 @@ def submit(user_id: str, attempt_id: str, answers: list[dict]) -> dict:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Lượt làm bài này đã nộp rồi")
 
     lesson_id = attempt["lesson_id"]
-    _, pass_ratio = _lesson_with_pass_ratio(db, lesson_id)
-    questions = _published_questions(db, lesson_id)
+    (_, pass_ratio), questions, mistake_rows, prog = parallel(
+        lambda: _lesson_with_pass_ratio(db, lesson_id),
+        lambda: _published_questions(db, lesson_id),
+        lambda: db.table("mistake_items").select("*").eq("user_id", user_id).execute().data,
+        lambda: db.table("lesson_progress")
+        .select("*")
+        .eq("user_id", user_id)
+        .eq("lesson_id", lesson_id)
+        .limit(1)
+        .execute()
+        .data,
+    )
+    mistakes = {m["question_id"]: m for m in mistake_rows}
     chosen = {a["question_id"]: a.get("chosen_key") for a in answers}
 
-    details, answer_rows = [], []
+    details, answer_rows, writes = [], [], []
     for q in questions:
         key = chosen.get(q["id"])
         ok = key == q["correct_key"]
@@ -146,30 +171,33 @@ def submit(user_id: str, attempt_id: str, answers: list[dict]) -> dict:
                 "options": [{"key": o["key"], "text": o["text"], "explain": o.get("explain")} for o in q["options"]],
             }
         )
-        _update_mistakes(db, user_id, attempt_id, q["id"], ok)
+        write = _mistake_write(db, user_id, attempt_id, q["id"], ok, mistakes.get(q["id"]))
+        if write:
+            writes.append(write)
 
     total = len(questions)
     correct = sum(1 for d in details if d["is_correct"])
     ratio = round(correct / total, 3) if total else 0.0
     passed = ratio >= pass_ratio
 
-    if answer_rows:
-        db.table("attempt_answers").insert(answer_rows).execute()
-    db.table("quiz_attempts").update(
-        {"finished_at": _now(), "total": total, "correct": correct, "correct_ratio": ratio, "passed": passed}
-    ).eq("id", attempt_id).execute()
-
     # Cập nhật tiến độ bài: giữ điểm cao nhất; lần đầu đạt ngưỡng thì ghi completed_at để mở bài sau
-    prog = (
-        db.table("lesson_progress").select("*").eq("user_id", user_id).eq("lesson_id", lesson_id).limit(1).execute().data
-    )
     old = prog[0] if prog else {}
     best = max(float(old["best_ratio"]), ratio) if old.get("best_ratio") is not None else ratio
     newly_completed = passed and old.get("completed_at") is None
     update = {"user_id": user_id, "lesson_id": lesson_id, "practice_done": True, "best_ratio": best, "updated_at": _now()}
     if newly_completed:
         update["completed_at"] = _now()
-    db.table("lesson_progress").upsert(update, on_conflict="user_id,lesson_id").execute()
+
+    if answer_rows:
+        writes.append(db.table("attempt_answers").insert(answer_rows).execute)
+    writes.append(
+        db.table("quiz_attempts")
+        .update({"finished_at": _now(), "total": total, "correct": correct, "correct_ratio": ratio, "passed": passed})
+        .eq("id", attempt_id)
+        .execute
+    )
+    writes.append(db.table("lesson_progress").upsert(update, on_conflict="user_id,lesson_id").execute)
+    parallel(*writes)
 
     return {
         "attempt_id": attempt_id,

@@ -1,9 +1,9 @@
 // Lộ trình của tôi (UC07) - Phụ trách: Chiến - Đợt 1
 // Vẽ lộ trình như một tuyến tàu: mỗi bài là một ga, ga đã qua có dấu đỏ, ga còn khoá nằm sau đoạn ray xám.
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { LineMark, StationCode, StationRow, Stamp, lineColor } from "../../components/transit";
-import { api } from "../../lib/api";
+import { prefetch, useApi } from "../../lib/cache";
 import { PageState } from "./LessonShell";
 
 const stationNumber = (code, fallback) => Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
@@ -45,17 +45,15 @@ function NextStation({ level, lesson, number }) {
 }
 
 export default function MyRoadmapPage() {
-  const [roadmap, setRoadmap] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const { data: roadmap, error, loading } = useApi("/learning/my-roadmap");
 
+  // Tải trước nội dung các bài đã mở khoá: bấm vào là hiện ngay
   useEffect(() => {
-    api
-      .get("/learning/my-roadmap")
-      .then(setRoadmap)
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false));
-  }, []);
+    roadmap?.milestones
+      .flatMap((m) => m.lessons)
+      .filter((l) => l.is_unlocked)
+      .forEach((l) => prefetch(`/learning/lessons/${l.id}`));
+  }, [roadmap]);
 
   if (loading || error) return <PageState loading={loading} error={error} />;
 

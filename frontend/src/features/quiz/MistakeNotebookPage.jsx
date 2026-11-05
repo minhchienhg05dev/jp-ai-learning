@@ -1,17 +1,11 @@
 // Sổ tay lỗi sai (UC12, BR19) - Phụ trách: Chiến - Đợt 1
 // Câu làm sai tự vào sổ; đúng 2 lần liên tiếp ở 2 lượt kiểm tra khác nhau thì tự gỡ.
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../../lib/api";
+import { useApi } from "../../lib/cache";
 import QuestionReview from "./QuestionReview";
 
 export default function MistakeNotebookPage() {
-  const [items, setItems] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    api.get("/quiz/mistakes").then(setItems).catch((e) => setError(e.message));
-  }, []);
+  const { data: items, error } = useApi("/quiz/mistakes");
 
   if (error) return <p className="mx-auto max-w-3xl p-6 text-err">{error}</p>;
   if (!items) return <p className="p-6 text-muted">Đang tải...</p>;

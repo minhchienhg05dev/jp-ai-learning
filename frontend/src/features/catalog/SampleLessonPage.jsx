@@ -1,8 +1,8 @@
 // Học thử bài mẫu (UC01) - Phụ trách: Long - Đợt 1
 // Khách xem từ vựng (thẻ lật, phát âm), Kanji, ngữ pháp của bài mẫu; không có bài kiểm tra.
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../../lib/api";
+import { useApi } from "../../lib/cache";
 import { speakJa } from "../learning/useLesson";
 
 const TABS = [
@@ -95,13 +95,8 @@ function Grammar({ items }) {
 
 export default function SampleLessonPage() {
   const { code, lessonId } = useParams();
-  const [lesson, setLesson] = useState(null);
-  const [error, setError] = useState("");
+  const { data: lesson, error } = useApi(`/catalog/sample-lessons/${lessonId}`);
   const [tab, setTab] = useState("vocabulary");
-
-  useEffect(() => {
-    api.get(`/catalog/sample-lessons/${lessonId}`).then(setLesson).catch((e) => setError(e.message));
-  }, [lessonId]);
 
   if (error)
     return (

@@ -11,6 +11,8 @@ Cách dùng trong router:
     @router.post("/publish", dependencies=[Depends(require_roles("moderator", "superadmin"))])
     def publish(...): ...
 """
+import threading
+import time
 from dataclasses import dataclass
 
 from fastapi import Depends, Header, HTTPException, status
@@ -41,10 +43,51 @@ def _unauthorized(msg: str) -> HTTPException:
     return HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=msg)
 
 
-def get_current_user(authorization: str | None = Header(default=None)) -> CurrentUser:
+# Kiểm tra token với Supabase tốn 2 lượt đi mạng. Token đã kiểm tra thì nhớ trong CACHE_SECONDS giây
+# để các request sau (chuyển trang, bấm nút) không phải hỏi lại. Đổi vai trò có hiệu lực sau tối đa chừng ấy giây.
+CACHE_SECONDS = 60
+_CACHE_MAX = 2000
+_cache: dict[str, tuple[float, CurrentUser]] = {}
+_cache_lock = threading.Lock()
+
+
+def _cached(token: str) -> CurrentUser | None:
+    with _cache_lock:
+        hit = _cache.get(token)
+        if hit and hit[0] > time.monotonic():
+            return hit[1]
+        _cache.pop(token, None)
+    return None
+
+
+def _remember(token: str, user: CurrentUser) -> None:
+    with _cache_lock:
+        if len(_cache) >= _CACHE_MAX:
+            now = time.monotonic()
+            for k in [k for k, (exp, _) in _cache.items() if exp <= now] or list(_cache)[: _CACHE_MAX // 2]:
+                _cache.pop(k, None)
+        _cache[token] = (time.monotonic() + CACHE_SECONDS, user)
+
+
+def forget_token(token: str | None) -> None:
+    """Gọi khi đăng xuất để token đó không còn được nhận từ bộ nhớ tạm."""
+    if token:
+        with _cache_lock:
+            _cache.pop(token, None)
+
+
+def bearer_token(authorization: str | None) -> str | None:
     if not authorization or not authorization.lower().startswith("bearer "):
+        return None
+    return authorization.split(" ", 1)[1].strip() or None
+
+
+def get_current_user(authorization: str | None = Header(default=None)) -> CurrentUser:
+    token = bearer_token(authorization)
+    if not token:
         raise _unauthorized("Thiếu token đăng nhập")
-    token = authorization.split(" ", 1)[1].strip()
+    if (hit := _cached(token)) is not None:
+        return hit
 
     client = get_admin_client()
     try:
@@ -57,7 +100,9 @@ def get_current_user(authorization: str | None = Header(default=None)) -> Curren
 
     prof = client.table("profiles").select("role").eq("id", user.id).maybe_single().execute()
     role = (prof.data or {}).get("role", LEARNER) if prof is not None else LEARNER
-    return CurrentUser(id=user.id, email=user.email, role=role)
+    current = CurrentUser(id=user.id, email=user.email, role=role)
+    _remember(token, current)
+    return current
 
 
 def require_roles(*roles: str):

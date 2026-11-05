@@ -1,14 +1,20 @@
 // Route của module admin_content - Phụ trách: Long (UC23, UC24, UC25, UC26, UC27)
 // access: "public" (ai cũng vào được) | "learner" (đã đăng nhập) | "admin" (vai trò quản trị)
-// Trang quản trị nạp riêng (lazy) vì học viên không cần tải.
-import { lazy } from "react";
+// Trang quản trị nạp riêng vì học viên không cần tải; tài khoản quản trị thì được tải sẵn (preloadAdmin).
+import { lazyPreload } from "../../lib/lazyPreload";
 
-const AdminHomePage = lazy(() => import("./AdminHomePage"));
-const LessonEditorPage = lazy(() => import("./LessonEditorPage"));
-const LessonListPage = lazy(() => import("./LessonListPage"));
-const QuestionBankPage = lazy(() => import("./QuestionBankPage"));
-const ReviewQueuePage = lazy(() => import("./ReviewQueuePage"));
-const RoadmapBuilderPage = lazy(() => import("./RoadmapBuilderPage"));
+const AdminHomePage = lazyPreload(() => import("./AdminHomePage"));
+const LessonEditorPage = lazyPreload(() => import("./LessonEditorPage"));
+const LessonListPage = lazyPreload(() => import("./LessonListPage"));
+const QuestionBankPage = lazyPreload(() => import("./QuestionBankPage"));
+const ReviewQueuePage = lazyPreload(() => import("./ReviewQueuePage"));
+const RoadmapBuilderPage = lazyPreload(() => import("./RoadmapBuilderPage"));
+
+export function preloadAdmin() {
+  [AdminHomePage, LessonEditorPage, LessonListPage, QuestionBankPage, ReviewQueuePage, RoadmapBuilderPage].forEach((page) =>
+    page.preload(),
+  );
+}
 
 const routes = [
   { path: "/admin", element: <AdminHomePage />, access: "admin", title: "Trang quản trị" },

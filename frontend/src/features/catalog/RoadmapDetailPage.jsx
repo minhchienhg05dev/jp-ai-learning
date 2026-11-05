@@ -1,21 +1,15 @@
 // Chi tiết tuyến công khai (UC01) - Phụ trách: Long - Đợt 1
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { LineMark, StationCode, StationRow, lineColor } from "../../components/transit";
-import { api } from "../../lib/api";
+import { useApi } from "../../lib/cache";
 
 const stationNo = (code, fallback) => Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
 
 export default function RoadmapDetailPage() {
   const { code } = useParams();
   const { isLoggedIn } = useAuth();
-  const [roadmap, setRoadmap] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    api.get(`/catalog/roadmaps/${code}`).then(setRoadmap).catch((e) => setError(e.message));
-  }, [code]);
+  const { data: roadmap, error } = useApi(`/catalog/roadmaps/${code}`);
 
   if (error) return <p className="mx-auto max-w-3xl px-4 py-10 text-err">{error}</p>;
   if (!roadmap) return <p className="mx-auto max-w-3xl px-4 py-10 text-muted">Đang tải...</p>;

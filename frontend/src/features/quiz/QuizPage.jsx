@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Stamp } from "../../components/transit";
 import { api } from "../../lib/api";
+import { refresh } from "../../lib/cache";
 import { celebrate } from "../../lib/celebrate";
 import { sound } from "../../lib/sound";
 import QuestionReview from "./QuestionReview";
@@ -48,6 +49,9 @@ export default function QuizPage() {
         answers: quiz.questions.map((q) => ({ question_id: q.id, chosen_key: answers[q.id] ?? null })),
       };
       setResult(await api.post(`/quiz/attempts/${quiz.attempt_id}/submit`, body));
+      // tiến độ, khoá bài, sổ tay lỗi sai đã đổi: các trang đó tải lại khi mở
+      refresh("/learning/");
+      refresh("/quiz/mistakes");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       setError(e.message);

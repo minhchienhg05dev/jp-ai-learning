@@ -1,33 +1,28 @@
 // Tải chi tiết bài học + hàm đánh dấu tiến độ. Dùng chung cho LessonPage, Flashcard, Grammar, Kanji.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { api } from "../../lib/api";
+import { refresh, useApi } from "../../lib/cache";
 
+// Dữ liệu bài dùng chung giữa trang bài, Từ vựng, Kanji, Ngữ pháp: chuyển qua lại không phải tải lại.
 export function useLesson(lessonId) {
-  const [lesson, setLesson] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    setLoading(true);
-    api
-      .get(`/learning/lessons/${lessonId}`)
-      .then((data) => alive && setLesson(data))
-      .catch((e) => alive && setError(e.message))
-      .finally(() => alive && setLoading(false));
-    return () => {
-      alive = false;
-    };
-  }, [lessonId]);
+  const { data: lesson, error, loading, setData } = useApi(`/learning/lessons/${lessonId}`);
 
   // part: "vocab" | "kanji" | "grammar"
   const markDone = useCallback(
     async (part) => {
-      const progress = await api.post(`/learning/lessons/${lessonId}/progress`, { part });
-      setLesson((l) => (l ? { ...l, progress } : l));
-      return progress;
+      const col = `${part}_done`;
+      setData((l) => (l ? { ...l, progress: { ...l.progress, [col]: true } } : l)); // hiện ngay, không chờ server
+      try {
+        const progress = await api.post(`/learning/lessons/${lessonId}/progress`, { part });
+        setData((l) => (l ? { ...l, progress } : l));
+        refresh("/learning/my-roadmap");
+        return progress;
+      } catch {
+        setData((l) => (l ? { ...l, progress: { ...l.progress, [col]: false } } : l)); // lưu không được thì trả lại
+        return null;
+      }
     },
-    [lessonId],
+    [lessonId, setData],
   );
 
   return { lesson, error, loading, markDone };

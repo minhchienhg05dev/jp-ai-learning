@@ -216,3 +216,32 @@ def test_google_complete_bad_token(ctx, monkeypatch):
     monkeypatch.setattr(service, "get_admin_client", lambda: _AdminWithAuth(db, {}))
     r = client.post("/api/auth/oauth/complete", json={"access_token": "sai", "refresh_token": "rt"})
     assert r.status_code == 401
+
+
+def test_token_checked_once_then_cached_and_forgotten_on_logout(monkeypatch):
+    """Token đã kiểm tra được nhớ tạm, request sau không hỏi lại Supabase; đăng xuất thì quên."""
+    from app.core import security
+
+    db = FakeSupabase()
+    db.tables["profiles"] = [{"id": "u9", "role": "learner"}]
+    calls = []
+
+    def get_user(token):
+        calls.append(token)
+        return SimpleNamespace(user=SimpleNamespace(id="u9", email="a@b.vn"))
+
+    db.auth = SimpleNamespace(get_user=get_user)
+    monkeypatch.setattr(security, "get_admin_client", lambda: db)
+    security.forget_token("tok-cache")
+    client = TestClient(app)
+    h = {"Authorization": "Bearer tok-cache"}
+    monkeypatch.setattr(service, "get_admin_client", lambda: db)
+
+    assert client.get("/api/auth/me", headers=h).status_code == 200
+    assert client.get("/api/auth/me", headers=h).status_code == 200
+    assert calls == ["tok-cache"]
+
+    assert client.post("/api/auth/logout", headers=h).status_code == 204
+    client.get("/api/auth/me", headers=h)
+    assert calls == ["tok-cache", "tok-cache"]
+    security.forget_token("tok-cache")

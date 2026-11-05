@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
 
-from app.core.supabase import get_admin_client
+from app.core.supabase import get_admin_client, parallel, run_async
 
 DEFAULT_ROADMAP_CODE = "ROADMAP_N5"  # Đợt 1 chưa có AI xếp lộ trình (UC16) nên ai cũng bắt đầu từ N5
 
@@ -22,42 +22,52 @@ def _not_found(msg: str) -> HTTPException:
 
 
 # ---------------------------------------------------------------- lộ trình đang học
-def _get_or_assign_roadmap(db, user_id: str) -> dict:
-    """Lấy lộ trình đang học của người dùng; chưa có thì gán lộ trình N5."""
-    active = (
-        db.table("user_roadmaps").select("roadmap_id").eq("user_id", user_id).eq("is_active", True).limit(1).execute().data
+# Mỗi truy vấn Supabase là một lượt đi mạng, nên truy vấn nào không cần kết quả của truy vấn khác thì gửi cùng lúc
+# (parallel). Dựng lộ trình chỉ còn 3 nhịp: [lộ trình đang học + lộ trình N5 + tiến độ] -> chặng -> bài.
+def _load_roadmap(db, user_id: str) -> tuple[dict, list[dict], list[dict], list[dict]]:
+    """Lấy lộ trình đang học (chưa có thì gán N5), các chặng, các bài đã xuất bản và tiến độ của người dùng."""
+    active, default, progress = parallel(
+        lambda: db.table("user_roadmaps")
+        .select("roadmap_id")
+        .eq("user_id", user_id)
+        .eq("is_active", True)
+        .limit(1)
+        .execute()
+        .data,
+        lambda: db.table("roadmaps")
+        .select("*")
+        .eq("code", DEFAULT_ROADMAP_CODE)
+        .eq("status", "published")
+        .limit(1)
+        .execute()
+        .data,
+        lambda: db.table("lesson_progress").select("*").eq("user_id", user_id).execute().data,
     )
     if active:
         roadmap_id = active[0]["roadmap_id"]
-        rows = db.table("roadmaps").select("*").eq("id", roadmap_id).limit(1).execute().data
+        if default and default[0]["id"] == roadmap_id:
+            rows = default
+        else:
+            rows = db.table("roadmaps").select("*").eq("id", roadmap_id).limit(1).execute().data
     else:
-        rows = (
-            db.table("roadmaps")
-            .select("*")
-            .eq("code", DEFAULT_ROADMAP_CODE)
-            .eq("status", "published")
-            .limit(1)
-            .execute()
-            .data
-        )
+        rows = default
         if rows:
             db.table("user_roadmaps").insert({"user_id": user_id, "roadmap_id": rows[0]["id"], "is_active": True}).execute()
     if not rows:
         raise _not_found("Chưa có lộ trình học nào được xuất bản")
-    return rows[0]
-
-
-def build_roadmap(user_id: str) -> dict:
-    """Dựng lộ trình: chặng -> bài, kèm tiến độ và trạng thái mở khoá của từng bài."""
-    db = get_admin_client()
-    roadmap = _get_or_assign_roadmap(db, user_id)
+    roadmap = rows[0]
 
     milestones = db.table("milestones").select("*").eq("roadmap_id", roadmap["id"]).order("order_no").execute().data
     ms_ids = [m["id"] for m in milestones]
     lessons = (
         db.table("lessons").select("*").in_("milestone_id", ms_ids).eq("status", "published").execute().data if ms_ids else []
     )
-    progress = db.table("lesson_progress").select("*").eq("user_id", user_id).execute().data
+    return roadmap, milestones, lessons, progress
+
+
+def build_roadmap(user_id: str) -> dict:
+    """Dựng lộ trình: chặng -> bài, kèm tiến độ và trạng thái mở khoá của từng bài."""
+    roadmap, milestones, lessons, progress = _load_roadmap(get_admin_client(), user_id)
     progress_by_lesson = {p["lesson_id"]: p for p in progress}
 
     lessons_by_ms: dict[str, list[dict]] = {}
@@ -111,24 +121,29 @@ def get_my_roadmap(user_id: str) -> dict:
 
 
 # ---------------------------------------------------------------- kiểm tra quyền vào bài
-def _require_unlocked(user_id: str, lesson_id: str) -> None:
-    """Chặn ở backend: người dùng gõ thẳng URL của bài còn khoá vẫn bị từ chối."""
-    roadmap = build_roadmap(user_id)
-    for m in roadmap["milestones"]:
-        for item in m["lessons"]:
-            if item["id"] == lesson_id:
-                if not item["is_unlocked"]:
-                    raise HTTPException(
-                        status_code=status.HTTP_403_FORBIDDEN,
-                        detail="Bạn cần hoàn thành bài trước để mở khoá bài này",
-                    )
-                return
+def _require_unlocked(user_id: str, lesson_id: str) -> dict:
+    """Chặn ở backend: người dùng gõ thẳng URL của bài còn khoá vẫn bị từ chối.
+    Trả về dòng lesson_progress của bài đó (rỗng nếu chưa học) để khỏi phải truy vấn lại."""
+    _, milestones, lessons, progress = _load_roadmap(get_admin_client(), user_id)
+    progress_by_lesson = {p["lesson_id"]: p for p in progress}
+    ms_order = {m["id"]: i for i, m in enumerate(milestones)}
+    ordered = sorted(lessons, key=lambda x: (ms_order.get(x["milestone_id"], 0), x["order_no"]))
+
+    previous_completed = True
+    for lesson in ordered:
+        p = progress_by_lesson.get(lesson["id"], {})
+        if lesson["id"] == lesson_id:
+            if not previous_completed:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Bạn cần hoàn thành bài trước để mở khoá bài này",
+                )
+            return p
+        previous_completed = p.get("completed_at") is not None
     raise _not_found("Bài học không có trong lộ trình của bạn")
 
 
-def _progress_row(db, user_id: str, lesson_id: str) -> dict:
-    rows = db.table("lesson_progress").select("*").eq("user_id", user_id).eq("lesson_id", lesson_id).limit(1).execute().data
-    p = rows[0] if rows else {}
+def _progress_out(lesson_id: str, p: dict) -> dict:
     return {
         "lesson_id": lesson_id,
         "vocab_done": p.get("vocab_done", False),
@@ -140,18 +155,30 @@ def _progress_row(db, user_id: str, lesson_id: str) -> dict:
     }
 
 
+def _progress_row(db, user_id: str, lesson_id: str) -> dict:
+    rows = db.table("lesson_progress").select("*").eq("user_id", user_id).eq("lesson_id", lesson_id).limit(1).execute().data
+    return _progress_out(lesson_id, rows[0] if rows else {})
+
+
 # ---------------------------------------------------------------- chi tiết bài học
 def get_lesson_detail(user_id: str, lesson_id: str) -> dict:
-    _require_unlocked(user_id, lesson_id)
     db = get_admin_client()
 
-    rows = db.table("lessons").select("*").eq("id", lesson_id).eq("status", "published").limit(1).execute().data
+    def children(table: str):
+        return lambda: db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute().data
+
+    # Nội dung bài tải nền cùng lúc với bước kiểm tra khoá; bài còn khoá thì bỏ kết quả, không trả về.
+    pending = [
+        run_async(lambda: db.table("lessons").select("*").eq("id", lesson_id).eq("status", "published").limit(1).execute().data),
+        run_async(children("vocabulary")),
+        run_async(children("kanji")),
+        run_async(children("grammar_points")),
+    ]
+    progress = _require_unlocked(user_id, lesson_id)
+    rows, vocabulary, kanji, grammar = [f.result() for f in pending]
     if not rows:
         raise _not_found("Không tìm thấy bài học")
     lesson = rows[0]
-
-    def children(table: str) -> list[dict]:
-        return db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute().data
 
     return {
         "id": lesson["id"],
@@ -159,16 +186,16 @@ def get_lesson_detail(user_id: str, lesson_id: str) -> dict:
         "title": lesson["title"],
         "description": lesson.get("description"),
         "level": lesson["level"],
-        "vocabulary": children("vocabulary"),
-        "kanji": children("kanji"),
-        "grammar": children("grammar_points"),
-        "progress": _progress_row(db, user_id, lesson_id),
+        "vocabulary": vocabulary,
+        "kanji": kanji,
+        "grammar": grammar,
+        "progress": _progress_out(lesson_id, progress),
     }
 
 
 # ---------------------------------------------------------------- đánh dấu tiến độ
 def mark_progress(user_id: str, lesson_id: str, part: str) -> dict:
-    _require_unlocked(user_id, lesson_id)
+    current = _require_unlocked(user_id, lesson_id)
     db = get_admin_client()
     # upsert chỉ ghi các cột được gửi, nên các cột khác (best_ratio, completed_at...) không bị xoá
     db.table("lesson_progress").upsert(
@@ -180,4 +207,4 @@ def mark_progress(user_id: str, lesson_id: str, part: str) -> dict:
         },
         on_conflict="user_id,lesson_id",
     ).execute()
-    return _progress_row(db, user_id, lesson_id)
+    return _progress_out(lesson_id, {**current, PART_COLUMN[part]: True})

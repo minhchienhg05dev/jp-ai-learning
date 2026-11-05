@@ -4,7 +4,7 @@ import { ArrowUpRight, Headphones, Keyboard, MousePointerClick, Repeat } from "l
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
-import { api } from "../lib/api";
+import { useApi } from "../lib/cache";
 import DepartureBoard from "./DepartureBoard";
 import { LINES, LineMark, lineColor } from "./transit";
 
@@ -191,11 +191,11 @@ function LessonRoute() {
 
 export default function HomePage() {
   const { isLoggedIn } = useAuth();
-  const [roadmaps, setRoadmaps] = useState(null);
+  const { data: roadmapsData, error: roadmapsError } = useApi("/catalog/roadmaps");
+  const roadmaps = roadmapsError ? [] : roadmapsData;
   const [words, setWords] = useState([]);
 
   useEffect(() => {
-    api.get("/catalog/roadmaps").then(setRoadmaps).catch(() => setRoadmaps([]));
     fetch("/data/vocab-n5.json")
       .then((r) => r.json())
       .then((all) => {

@@ -2,10 +2,13 @@
 // chuyển trang, nội dung trang hiện dần, chân trang.
 import { MotionConfig, motion } from "motion/react";
 import { LogIn, Palette } from "lucide-react";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { usePrefs } from "../lib/prefs";
+import { preloadAdmin } from "../features/admin_content/routes";
+import { preloadPractice } from "../features/practice/routes";
+import { prefetch } from "../lib/cache";
 import SettingsPanel from "./SettingsPanel";
 import { LineStripe } from "./transit";
 
@@ -68,6 +71,22 @@ export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  // Khi trình duyệt rảnh: tải sẵn code các trang luyện tập và danh sách tuyến JLPT
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+    const id = idle(() => {
+      preloadPractice();
+      prefetch("/catalog/roadmaps");
+      if (isLoggedIn) {
+        prefetch("/learning/my-roadmap");
+        prefetch("/quiz/mistakes");
+      }
+      if (isAdmin) preloadAdmin();
+    });
+    return () => cancel(id);
+  }, [isLoggedIn, isAdmin]);
 
   return (
     <MotionConfig reducedMotion={prefs.motion === "reduce" ? "always" : "user"}>
