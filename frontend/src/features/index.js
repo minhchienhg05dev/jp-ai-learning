@@ -1,5 +1,4 @@
-// Gom route của mọi module. Phụ trách: Long (nhóm trưởng).
-// Mỗi người chỉ sửa features/<module của mình>/routes.jsx; thêm module mới thì nhắn Long.
+// Gom route của mọi module. Route của từng module khai báo trong features/<module>/routes.jsx.
 import authRoutes from "./auth/routes";
 import passwordRoutes from "./password/routes";
 import catalogRoutes from "./catalog/routes";
@@ -10,7 +9,7 @@ import aiRoutes from "./ai/routes";
 import srsRoutes from "./srs/routes";
 import examRoutes from "./exam/routes";
 import profileRoutes from "./profile/routes";
-import progressRoutes from "./progress/routes";
+import practiceRoutes from "./practice/routes";
 import feedbackRoutes from "./feedback/routes";
 import admin_contentRoutes from "./admin_content/routes";
 import admin_aiRoutes from "./admin_ai/routes";
@@ -27,7 +26,7 @@ export const featureRoutes = [
   ...srsRoutes,
   ...examRoutes,
   ...profileRoutes,
-  ...progressRoutes,
+  ...practiceRoutes,
   ...feedbackRoutes,
   ...admin_contentRoutes,
   ...admin_aiRoutes,

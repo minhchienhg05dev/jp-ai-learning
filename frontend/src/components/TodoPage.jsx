@@ -1,14 +1,19 @@
-// Trang giữ chỗ cho chức năng chưa làm. Người phụ trách thay nội dung file trang của mình.
-export default function TodoPage({ title, useCase, owner, wave }) {
+// Trang giữ chỗ cho chức năng đang phát triển. Thay nội dung bằng trang thật khi làm xong use case.
+import { Link } from "react-router-dom";
+
+export default function TodoPage({ title, useCase, wave }) {
   return (
-    <section className="mx-auto max-w-3xl p-6">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+    <section className="mx-auto max-w-3xl px-4 py-16">
+      <p className="font-jp text-6xl text-muted" lang="ja" aria-hidden="true">
+        工事中
+      </p>
+      <h1 className="mt-4 text-3xl font-bold">{title}</h1>
       <p className="mt-2 text-muted">
-        {useCase} · Phụ trách: {owner} · Đợt {wave}
+        Ga này đang được xây dựng ({useCase}, đợt {wave}). Trong lúc chờ, bạn có thể luyện Kana, Kanji và từ vựng.
       </p>
-      <p className="mt-4 rounded-lg border border-line bg-white p-4 text-sm">
-        Chưa làm. Đặc tả use case và sơ đồ hoạt động ở docs/Bao_cao_phan_tich_yeu_cau.docx (Chương 6 và 7).
-      </p>
+      <Link to="/luyen-tap" className="btn btn-primary mt-6">
+        Đi tới Luyện tập
+      </Link>
     </section>
   );
 }
