@@ -1,0 +1,17 @@
+# Dữ liệu luyện tập Kanji và từ vựng
+
+| File | Nội dung | Số mục |
+|---|---|---|
+| `kanji-n5.json`, `kanji-n4.json`, `kanji-n3.json` | Kanji theo cấp: chữ (`c`), âm Hán Việt (`hv`), nghĩa tiếng Việt (`vi`), âm On (`on`), âm Kun (`kun`), nghĩa tiếng Anh gốc (`en`) | 80, 167, 370 |
+| `vocab-n5.json`, `vocab-n4.json`, `vocab-n3.json` | Từ vựng theo cấp: từ (`w`), cách đọc (`r`), nghĩa tiếng Việt (`vi`), nghĩa tiếng Anh gốc (`en`) | 683, 640, 1730 |
+
+## Nguồn
+
+- Danh sách Kanji, từ vựng theo cấp lấy từ bản tổng hợp của dự án KanaDojo (https://github.com/lingdojo/kana-dojo).
+- Cách đọc và nghĩa tiếng Anh của Kanji: KANJIDIC2; mã và nghĩa từ vựng: JMdict. Cả hai thuộc Electronic Dictionary Research and Development Group (EDRDG), giấy phép Creative Commons Attribution-ShareAlike 4.0 (https://www.edrdg.org/edrdg/licence.html).
+- Phân cấp từ vựng JLPT: danh sách của Jonathan Waller (https://www.tanos.co.uk/jlpt/), giấy phép Creative Commons Attribution.
+- Âm Hán Việt và nghĩa tiếng Việt: nhóm dự án dịch và bổ sung.
+
+## Giấy phép
+
+Các file JSON trong thư mục này phát hành theo Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), đúng điều kiện của dữ liệu gốc. Dùng lại thì ghi nguồn như trên.
