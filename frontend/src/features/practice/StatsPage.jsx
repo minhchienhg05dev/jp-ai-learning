@@ -12,6 +12,7 @@ import { DOJO_NAMES, MODES } from "./engine";
 import { KANA } from "./kana";
 import { countLearned, dayKey, dayStreak, useProgress } from "./progress";
 import { AchievementIcon, CountUp, masteryStyle } from "./ui";
+import BackBar, { Crumb } from "../../components/BackButton";
 
 const WEEKS = 18;
 const TOTALS = { kanji: { N5: 80, N4: 167, N3: 370 }, vocab: { N5: 683, N4: 640, N3: 1730 } };
@@ -132,6 +133,9 @@ export default function StatsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      <BackBar className="mb-5">
+        <Crumb last>Tiến độ</Crumb>
+      </BackBar>
       <h1 className="text-4xl font-extrabold tracking-tight">Tiến độ</h1>
       <p className="mt-2 text-muted">
         {isLoggedIn ? "Số liệu luyện tập lưu trên trình duyệt này theo tài khoản của bạn." : "Bạn đang xem tiến độ của khách trên trình duyệt này."}

@@ -354,7 +354,7 @@ export default function LessonEditorPage() {
     api.get("/admin/content/milestones").then(setMilestones).catch(() => {});
   }, [load]);
 
-  if (!lesson) return <AdminShell title="Bài học">{error ? <Notice error={error} /> : <p className="text-muted">Đang tải...</p>}</AdminShell>;
+  if (!lesson) return <AdminShell backTo="/admin/bai-hoc" title="Bài học">{error ? <Notice error={error} /> : <p className="text-muted">Đang tải...</p>}</AdminShell>;
 
   const readOnly = !canEdit || !EDITABLE.includes(lesson.status);
   const lastReview = lesson.reviews[0];
@@ -371,7 +371,7 @@ export default function LessonEditorPage() {
   }
 
   return (
-    <AdminShell
+    <AdminShell backTo="/admin/bai-hoc"
       title={
         <span>
           <span className="mr-2 font-mono text-base text-muted">{lesson.code}</span>
@@ -389,10 +389,7 @@ export default function LessonEditorPage() {
         </div>
       }
     >
-      <Link to="/admin/bai-hoc" className="text-sm text-muted hover:text-brand">
-        ← Danh sách bài
-      </Link>
-      <div className="mt-3">
+      <div>
         <Notice error={error} message={message} />
       </div>
       {lastReview && lastReview.decision !== "approve" && (

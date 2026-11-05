@@ -1,5 +1,6 @@
 // Khung chung của các trang trong một bài: đường dẫn quay lại, tiêu đề có mã ga, trạng thái tải và lỗi.
 import { Link } from "react-router-dom";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { StationCode } from "../../components/transit";
 
 export const stationNo = (code) => Number(/_L(\d+)/.exec(code || "")?.[1]) || 1;
@@ -21,16 +22,20 @@ export function PageState({ loading, error }) {
 export default function LessonShell({ lesson, title, children }) {
   return (
     <section className="mx-auto max-w-3xl px-4 py-8">
-      <nav className="text-sm text-muted" aria-label="Vị trí">
-        <Link to="/hoc" className="hover:text-brand">
-          Lộ trình của tôi
-        </Link>
-        <span className="mx-2">/</span>
-        <Link to={`/hoc/bai/${lesson.id}`} className="hover:text-brand">
-          {lesson.title}
-        </Link>
-      </nav>
-      <div className="mt-3 flex items-center gap-3">
+      <BackBar to={`/hoc/bai/${lesson.id}`}>
+        <Crumb>
+          <Link to="/hoc" className="hover:text-brand">
+            Lộ trình của tôi
+          </Link>
+        </Crumb>
+        <Crumb>
+          <Link to={`/hoc/bai/${lesson.id}`} className="hover:text-brand">
+            {lesson.title}
+          </Link>
+        </Crumb>
+        <Crumb last>{title}</Crumb>
+      </BackBar>
+      <div className="mt-4 flex items-center gap-3">
         <StationCode level={lesson.level} number={stationNo(lesson.code)} size="sm" />
         <h1 className="text-2xl font-bold">{title || lesson.title}</h1>
       </div>

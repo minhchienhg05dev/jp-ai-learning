@@ -1,9 +1,22 @@
 // Trang giữ chỗ cho chức năng đang phát triển. Thay nội dung bằng trang thật khi làm xong use case.
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import BackBar, { Crumb } from "./BackButton";
 
 export default function TodoPage({ title, useCase, wave }) {
+  const { pathname } = useLocation();
+  const inAdmin = pathname.startsWith("/admin/");
   return (
-    <section className="mx-auto max-w-3xl px-4 py-16">
+    <section className="mx-auto max-w-3xl px-4 py-8">
+      <BackBar to={inAdmin ? "/admin" : undefined} className="mb-8">
+        {inAdmin && (
+          <Crumb>
+            <Link to="/admin" className="hover:text-brand">
+              Quản trị
+            </Link>
+          </Crumb>
+        )}
+        <Crumb last>{title}</Crumb>
+      </BackBar>
       <p className="font-jp text-6xl text-muted" lang="ja" aria-hidden="true">
         工事中
       </p>

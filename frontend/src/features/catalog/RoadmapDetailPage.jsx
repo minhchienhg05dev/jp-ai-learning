@@ -1,6 +1,7 @@
 // Chi tiết tuyến công khai (UC01) - Phụ trách: Long - Đợt 1
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { LineMark, StationCode, StationRow, lineColor } from "../../components/transit";
 import { useApi } from "../../lib/cache";
 
@@ -20,10 +21,15 @@ export default function RoadmapDetailPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8">
-      <Link to="/lo-trinh" className="text-sm text-muted hover:text-brand">
-        ◀ Các tuyến JLPT
-      </Link>
-      <div className="mt-3 flex items-center gap-3">
+      <BackBar to="/lo-trinh">
+        <Crumb>
+          <Link to="/lo-trinh" className="hover:text-brand">
+            Các tuyến JLPT
+          </Link>
+        </Crumb>
+        <Crumb last>Tuyến {level}</Crumb>
+      </BackBar>
+      <div className="mt-4 flex items-center gap-3">
         <LineMark level={level} />
         <h1 className="text-3xl font-bold">{roadmap.title}</h1>
       </div>

@@ -1,6 +1,7 @@
 // Chuẩn bị một lượt luyện: chọn nhóm chữ, chọn chế độ, chọn số câu, rồi xuất phát.
 import { motion } from "motion/react";
-import { ChevronLeft, Hourglass, Play } from "lucide-react";
+import { Hourglass, Play } from "lucide-react";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
@@ -196,10 +197,15 @@ function SetupPage({ slug }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Link to="/luyen-tap" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
-        <ChevronLeft size={16} /> Luyện tập
-      </Link>
-      <h1 className="mt-2 text-4xl font-extrabold tracking-tight">Luyện {DOJO_NAMES[dojo]}</h1>
+      <BackBar to="/luyen-tap">
+        <Crumb>
+          <Link to="/luyen-tap" className="hover:text-brand">
+            Luyện tập
+          </Link>
+        </Crumb>
+        <Crumb last>{DOJO_NAMES[dojo]}</Crumb>
+      </BackBar>
+      <h1 className="mt-4 text-4xl font-extrabold tracking-tight">Luyện {DOJO_NAMES[dojo]}</h1>
       <p className="mt-1 text-muted">
         {dojo === "kana"
           ? "Bấm vào từng hàng để chọn. Ô càng đậm màu là chữ bạn càng thuộc."

@@ -2,6 +2,7 @@
 // Khách xem từ vựng (thẻ lật, phát âm), Kanji, ngữ pháp của bài mẫu; không có bài kiểm tra.
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { useApi } from "../../lib/cache";
 import { speakJa } from "../learning/useLesson";
 
@@ -111,10 +112,20 @@ export default function SampleLessonPage() {
 
   return (
     <section className="mx-auto max-w-3xl p-6">
-      <Link to={`/lo-trinh/${code}`} className="text-sm text-muted hover:text-brand">
-        ← Lộ trình
-      </Link>
-      <p className="mt-2 text-sm text-muted">Học thử · {lesson.code}</p>
+      <BackBar to={`/lo-trinh/${code}`}>
+        <Crumb>
+          <Link to="/lo-trinh" className="hover:text-brand">
+            Các tuyến JLPT
+          </Link>
+        </Crumb>
+        <Crumb>
+          <Link to={`/lo-trinh/${code}`} className="hover:text-brand">
+            Tuyến {lesson.level}
+          </Link>
+        </Crumb>
+        <Crumb last>Học thử</Crumb>
+      </BackBar>
+      <p className="mt-4 text-sm text-muted">Học thử · {lesson.code}</p>
       <h1 className="text-2xl font-semibold">{lesson.title}</h1>
       <div className="mt-4 flex gap-2 border-b border-line">
         {TABS.map((t) => (

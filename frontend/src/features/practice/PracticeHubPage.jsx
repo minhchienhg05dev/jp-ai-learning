@@ -8,6 +8,7 @@ import { ACHIEVEMENTS } from "./achievements";
 import { DOJO_NAMES, MODES } from "./engine";
 import { ALL_KANA } from "./kana";
 import { countLearned, dayKey, dayStreak, useProgress } from "./progress";
+import BackBar, { Crumb } from "../../components/BackButton";
 
 const TOTALS = { kanji: { N5: 80, N4: 167, N3: 370 }, vocab: { N5: 683, N4: 640, N3: 1730 } };
 
@@ -71,6 +72,9 @@ export default function PracticeHubPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      <BackBar className="mb-5">
+        <Crumb last>Luyện tập</Crumb>
+      </BackBar>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="text-4xl font-extrabold tracking-tight">Luyện tập</h1>

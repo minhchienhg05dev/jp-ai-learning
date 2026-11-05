@@ -2,6 +2,7 @@
 // Bắt đầu -> chọn đáp án -> nộp -> server chấm, hiện kết quả từng câu; đạt ngưỡng thì bài sau mở khoá.
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { Stamp } from "../../components/transit";
 import { api } from "../../lib/api";
 import { refresh } from "../../lib/cache";
@@ -63,10 +64,8 @@ export default function QuizPage() {
   if (error)
     return (
       <section className="mx-auto max-w-3xl p-6">
-        <p className="rounded-lg border border-err/30 bg-surface p-4 text-err">{error}</p>
-        <Link to={`/hoc/bai/${lessonId}`} className="mt-4 inline-block text-brand underline">
-          Quay lại bài học
-        </Link>
+        <BackBar to={`/hoc/bai/${lessonId}`} />
+        <p className="mt-4 rounded-lg border border-err/30 bg-surface p-4 text-err">{error}</p>
       </section>
     );
   if (!quiz) return <p className="p-6 text-muted">Đang tải câu hỏi...</p>;
@@ -76,11 +75,21 @@ export default function QuizPage() {
     const percent = Math.round(result.correct_ratio * 100);
     return (
       <section className="mx-auto max-w-3xl p-6">
-        <Link to={`/hoc/bai/${lessonId}`} className="text-sm text-muted hover:text-brand">
-          ← {quiz.lesson_title}
-        </Link>
+        <BackBar to={`/hoc/bai/${lessonId}`}>
+          <Crumb>
+            <Link to="/hoc" className="hover:text-brand">
+              Lộ trình của tôi
+            </Link>
+          </Crumb>
+          <Crumb>
+            <Link to={`/hoc/bai/${lessonId}`} className="hover:text-brand">
+              {quiz.lesson_title}
+            </Link>
+          </Crumb>
+          <Crumb last>Kiểm tra cuối bài</Crumb>
+        </BackBar>
         <div
-          className={`mt-3 rounded-2xl border p-5 ${result.passed ? "border-ok/40 bg-ok/5" : "border-err/40 bg-err/5"}`}
+          className={`mt-4 rounded-2xl border p-5 ${result.passed ? "border-ok/40 bg-ok/5" : "border-err/40 bg-err/5"}`}
         >
           <div className="flex items-center justify-between gap-4">
             <p className="text-3xl font-bold">
@@ -122,10 +131,20 @@ export default function QuizPage() {
   const answered = Object.keys(answers).length;
   return (
     <section className="mx-auto max-w-3xl p-6">
-      <Link to={`/hoc/bai/${lessonId}`} className="text-sm text-muted hover:text-brand">
-        ← {quiz.lesson_title}
-      </Link>
-      <h1 className="mt-2 text-2xl font-semibold">Kiểm tra cuối bài</h1>
+      <BackBar to={`/hoc/bai/${lessonId}`}>
+        <Crumb>
+          <Link to="/hoc" className="hover:text-brand">
+            Lộ trình của tôi
+          </Link>
+        </Crumb>
+        <Crumb>
+          <Link to={`/hoc/bai/${lessonId}`} className="hover:text-brand">
+            {quiz.lesson_title}
+          </Link>
+        </Crumb>
+        <Crumb last>Kiểm tra cuối bài</Crumb>
+      </BackBar>
+      <h1 className="mt-4 text-2xl font-semibold">Kiểm tra cuối bài</h1>
       <p className="text-sm text-muted">
         {quiz.questions.length} câu · cần đúng từ {Math.round(quiz.pass_ratio * 100)}% để mở bài sau
       </p>

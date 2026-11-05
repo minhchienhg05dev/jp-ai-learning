@@ -1,6 +1,7 @@
 // Bài học (UC07) - Phụ trách: Chiến - Đợt 1
 // Đầu trang là biển tên ga (駅名標) của bài: tên bài ở giữa, ga trước và ga sau ở hai bên dải màu tuyến.
 import { Link, useParams } from "react-router-dom";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { StationCode, lineColor } from "../../components/transit";
 import { useApi } from "../../lib/cache";
 import ReportIssueButton from "../feedback/ReportIssueButton";
@@ -55,9 +56,14 @@ export default function LessonPage() {
   const base = `/hoc/bai/${lesson.id}`;
   return (
     <section className="mx-auto max-w-3xl px-4 py-8">
-      <Link to="/hoc" className="text-sm text-muted hover:text-brand">
-        ◀ Lộ trình của tôi
-      </Link>
+      <BackBar to="/hoc">
+        <Crumb>
+          <Link to="/hoc" className="hover:text-brand">
+            Lộ trình của tôi
+          </Link>
+        </Crumb>
+        <Crumb last>{lesson.title}</Crumb>
+      </BackBar>
 
       <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-surface">
         <div className="flex flex-col items-center px-6 pt-7 pb-5 text-center">

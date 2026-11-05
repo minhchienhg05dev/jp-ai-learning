@@ -1,9 +1,11 @@
 // Khung và ô nhập dùng chung cho trang Đăng nhập, Đăng ký.
+import BackBar from "../../components/BackButton";
 import { LineStripe } from "../../components/transit";
 
 export default function AuthCard({ title, subtitle, children, footer }) {
   return (
-    <section className="mx-auto max-w-md px-4 py-12">
+    <section className="mx-auto max-w-md px-4 py-8">
+      <BackBar className="mb-5" />
       <div className="overflow-hidden rounded-2xl border border-line bg-surface">
         <LineStripe className="h-1.5" />
         <div className="p-6 sm:p-8">

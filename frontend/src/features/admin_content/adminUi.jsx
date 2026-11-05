@@ -1,5 +1,6 @@
 // Thành phần dùng chung cho các trang quản trị nội dung. Phụ trách: Long.
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
+import BackBar, { Crumb } from "../../components/BackButton";
 import { useAuth } from "../../auth/AuthContext";
 
 export const STATUS = {
@@ -39,9 +40,22 @@ const LINKS = [
   { to: "/admin/kiem-duyet", label: "Kiểm duyệt" },
 ];
 
-export default function AdminShell({ title, actions, children }) {
+// backTo: trang cha của trang này. Mặc định: trang con về /admin, trang /admin về trang chủ.
+export default function AdminShell({ title, actions, children, backTo }) {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/admin";
   return (
     <section className="mx-auto max-w-6xl p-6">
+      <BackBar to={backTo ?? (isHome ? undefined : "/admin")} className="mb-4">
+        {!isHome && (
+          <Crumb>
+            <NavLink to="/admin" end className="hover:text-brand">
+              Quản trị
+            </NavLink>
+          </Crumb>
+        )}
+        <Crumb last>{title}</Crumb>
+      </BackBar>
       <nav className="mb-4 flex flex-wrap gap-1 border-b border-line">
         {LINKS.map((l) => (
           <NavLink

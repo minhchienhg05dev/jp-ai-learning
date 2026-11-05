@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import { useApi } from "../../lib/cache";
 import QuestionReview from "./QuestionReview";
+import BackBar, { Crumb } from "../../components/BackButton";
 
 export default function MistakeNotebookPage() {
   const { data: items, error } = useApi("/quiz/mistakes");
@@ -12,6 +13,9 @@ export default function MistakeNotebookPage() {
 
   return (
     <section className="mx-auto max-w-3xl p-6">
+      <BackBar className="mb-5">
+        <Crumb last>Sổ tay lỗi sai</Crumb>
+      </BackBar>
       <h1 className="text-2xl font-semibold">Sổ tay lỗi sai</h1>
       <p className="mt-1 text-sm text-muted">
         Câu bạn làm sai sẽ nằm ở đây. Làm đúng 2 lần liên tiếp ở 2 lượt kiểm tra khác nhau thì câu tự được gỡ.

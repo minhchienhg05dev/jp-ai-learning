@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { LineMark, StationCode, StationRow, Stamp, lineColor } from "../../components/transit";
 import { prefetch, useApi } from "../../lib/cache";
 import { PageState } from "./LessonShell";
+import BackBar, { Crumb } from "../../components/BackButton";
 
 const stationNumber = (code, fallback) => Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
 
@@ -65,6 +66,9 @@ export default function MyRoadmapPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-8">
+      <BackBar className="mb-5">
+        <Crumb last>Lộ trình của tôi</Crumb>
+      </BackBar>
       <div className="flex items-center gap-3">
         <LineMark level={level} />
         <h1 className="text-2xl font-bold">{roadmap.title}</h1>

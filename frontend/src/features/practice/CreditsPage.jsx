@@ -1,7 +1,12 @@
 // Nguồn dữ liệu và giấy phép của dữ liệu Kanji, từ vựng dùng trong khu luyện tập.
+import BackBar, { Crumb } from "../../components/BackButton";
+
 export default function CreditsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
+      <BackBar className="mb-5">
+        <Crumb last>Nguồn dữ liệu</Crumb>
+      </BackBar>
       <h1 className="text-4xl font-extrabold tracking-tight">Nguồn dữ liệu</h1>
       <p className="mt-3 text-lg text-ink/80">
         Bài học trong lộ trình do nhóm biên soạn và kiểm duyệt. Khu luyện tập Kanji và từ vựng dùng các danh sách công khai dưới đây,

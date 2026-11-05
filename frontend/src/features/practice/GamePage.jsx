@@ -1,9 +1,10 @@
 // Màn chơi luyện tập: câu hỏi lần lượt, phản hồi ngay, chuỗi đúng liên tiếp, kết thúc thì đóng dấu ga.
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, CornerDownLeft, Flame, Hourglass, Volume2, X } from "lucide-react";
+import { ChevronLeft, CornerDownLeft, Flame, Hourglass, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
+import BackBar, { BackButton, Crumb } from "../../components/BackButton";
 import { Stamp } from "../../components/transit";
 import { celebrate } from "../../lib/celebrate";
 import { hasJaVoice, sound, speakJa } from "../../lib/sound";
@@ -377,7 +378,8 @@ function Game({ dojo, slug, mode, groups, length, timeLimit }) {
 
   if (error)
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+      <div className="mx-auto max-w-xl px-4 py-8 text-center">
+        <BackBar to={setupUrl} className="mb-10" />
         <p className="text-err">{error}</p>
         <Link to={setupUrl} className="btn btn-ghost mt-4">
           Chọn lại
@@ -388,7 +390,20 @@ function Game({ dojo, slug, mode, groups, length, timeLimit }) {
 
   if (finished)
     return (
-      <div className="px-4 py-10">
+      <div className="px-4 py-8">
+        <BackBar to={setupUrl} className="mx-auto mb-6 max-w-3xl">
+          <Crumb>
+            <Link to="/luyen-tap" className="hover:text-brand">
+              Luyện tập
+            </Link>
+          </Crumb>
+          <Crumb>
+            <Link to={setupUrl} className="hover:text-brand">
+              {DOJO_NAMES[dojo]}
+            </Link>
+          </Crumb>
+          <Crumb last>Kết quả</Crumb>
+        </BackBar>
         <Results {...finished} setupUrl={setupUrl} onRetry={() => setRun((r) => r + 1)} />
       </div>
     );
@@ -399,14 +414,10 @@ function Game({ dojo, slug, mode, groups, length, timeLimit }) {
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-3xl flex-col px-4 py-6">
       {/* Thanh trên: thoát, tiến độ, chuỗi đúng */}
       <div className="flex items-center gap-4">
-        <button
+        <BackButton
           onClick={() => (stats.done ? finish(stats) : navigate(setupUrl))}
-          className="rounded-lg p-2 text-muted hover:bg-surface-2 hover:text-ink"
-          aria-label={stats.done ? "Dừng và xem kết quả" : "Thoát"}
-          title={stats.done ? "Dừng và xem kết quả" : "Thoát"}
-        >
-          <X size={22} />
-        </button>
+          title={stats.done ? "Dừng và xem kết quả" : "Về chọn nhóm"}
+        />
         {timeLimit ? (
           <div className="flex flex-1 items-center gap-3">
             <Hourglass size={18} className="text-brand" />
