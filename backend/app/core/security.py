@@ -105,8 +105,11 @@ def get_current_user(authorization: str | None = Header(default=None)) -> Curren
     if user is None:
         raise _unauthorized("Token không hợp lệ hoặc đã hết hạn")
 
-    prof = client.table("profiles").select("role").eq("id", user.id).maybe_single().execute()
-    role = (prof.data or {}).get("role", LEARNER) if prof is not None else LEARNER
+    prof = client.table("profiles").select("role, is_locked").eq("id", user.id).maybe_single().execute()
+    data = (prof.data or {}) if prof is not None else {}
+    if data.get("is_locked"):  # bị khoá (UC28): chặn ngay cả khi token còn hạn
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Tài khoản đã bị khoá. Liên hệ quản trị viên để biết thêm.")
+    role = data.get("role", LEARNER)
     current = CurrentUser(id=user.id, email=user.email, role=role)
     _remember(token, current)
     return current

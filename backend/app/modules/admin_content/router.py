@@ -12,9 +12,10 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
 
 from app.core.security import CurrentUser, require_admin, require_roles
-from app.modules.admin_content import service
+from app.modules.admin_content import roadmap, service
 from app.modules.admin_content.schemas import (
     GrammarListIn,
     KanjiListIn,
@@ -138,3 +139,79 @@ def publish_question(question_id: UUID, user: CurrentUser = Depends(moderator)):
 @router.post("/lessons/{lesson_id}/hide", summary="Ẩn bài đang xuất bản")
 def hide_lesson(lesson_id: UUID, user: CurrentUser = Depends(moderator)):
     return service.hide_lesson(str(lesson_id))
+
+
+# ---------------------------------------------------------------- thiết kế lộ trình (UC27)
+class RoadmapIn(BaseModel):
+    code: str = Field(min_length=3, max_length=40)
+    title: str = Field(min_length=3, max_length=120)
+    level: Literal["N5", "N4", "N3", "N2", "N1"]
+    description: str | None = Field(None, max_length=1000)
+    estimated_weeks: int | None = Field(None, ge=1, le=104)
+
+
+class RoadmapUpdate(BaseModel):
+    title: str | None = Field(None, min_length=3, max_length=120)
+    description: str | None = Field(None, max_length=1000)
+    estimated_weeks: int | None = Field(None, ge=1, le=104)
+
+
+class MilestoneIn(BaseModel):
+    title: str = Field(min_length=2, max_length=120)
+    description: str | None = Field(None, max_length=500)
+    pass_ratio: float = 0.8
+
+
+class MilestoneUpdate(BaseModel):
+    title: str | None = Field(None, min_length=2, max_length=120)
+    description: str | None = Field(None, max_length=500)
+    pass_ratio: float | None = None
+
+
+class LayoutItem(BaseModel):
+    id: str
+    lesson_ids: list[str] = []
+
+
+class LayoutIn(BaseModel):
+    milestones: list[LayoutItem]
+
+
+@router.get("/roadmaps", summary="Các lộ trình kèm chặng, bài trong chặng và bài chưa xếp (UC27)")
+def list_roadmaps():
+    return roadmap.list_roadmaps()
+
+
+@router.post("/roadmaps", status_code=201, summary="Tạo lộ trình nháp")
+def create_roadmap(body: RoadmapIn, user: CurrentUser = Depends(editor)):
+    return roadmap.create_roadmap(user, body.model_dump())
+
+
+@router.put("/roadmaps/{roadmap_id}", summary="Sửa tên, mô tả, số tuần dự kiến")
+def update_roadmap(roadmap_id: str, body: RoadmapUpdate, user: CurrentUser = Depends(editor)):
+    return roadmap.update_roadmap(user, roadmap_id, body.model_dump(exclude_none=True))
+
+
+@router.post("/roadmaps/{roadmap_id}/milestones", status_code=201, summary="Thêm chặng vào cuối lộ trình (BR07)")
+def add_milestone(roadmap_id: str, body: MilestoneIn, user: CurrentUser = Depends(editor)):
+    return roadmap.add_milestone(user, roadmap_id, body.model_dump())
+
+
+@router.put("/milestones/{milestone_id}", summary="Sửa tên, mô tả, ngưỡng qua chặng")
+def update_milestone(milestone_id: str, body: MilestoneUpdate, user: CurrentUser = Depends(editor)):
+    return roadmap.update_milestone(user, milestone_id, body.model_dump(exclude_none=True))
+
+
+@router.delete("/milestones/{milestone_id}", summary="Xoá chặng trống")
+def delete_milestone(milestone_id: str, user: CurrentUser = Depends(editor)):
+    return roadmap.delete_milestone(user, milestone_id)
+
+
+@router.put("/roadmaps/{roadmap_id}/layout", summary="Lưu thứ tự chặng và bài trong chặng (BR08: tối đa 5 bài/chặng)")
+def save_layout(roadmap_id: str, body: LayoutIn, user: CurrentUser = Depends(editor)):
+    return roadmap.save_layout(user, roadmap_id, [m.model_dump() for m in body.milestones])
+
+
+@router.post("/roadmaps/{roadmap_id}/publish", summary="Xuất bản lộ trình")
+def publish_roadmap(roadmap_id: str, user: CurrentUser = Depends(moderator)):
+    return roadmap.publish_roadmap(user, roadmap_id)

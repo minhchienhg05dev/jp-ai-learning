@@ -13,10 +13,10 @@ from fastapi import HTTPException, status
 
 from app.core.config import settings
 from app.core.supabase import get_admin_client
+from app.modules.ai import config as ai_config
 from app.modules.ai import provider
 
 FEATURE = "explain"
-DAILY_LIMIT = 30                  # BR17: số lần giải thích bằng AI mỗi học viên mỗi ngày
 VN_TZ = timezone(timedelta(hours=7))  # ngày tính theo giờ Việt Nam
 
 SYSTEM_PROMPT = (
@@ -107,14 +107,18 @@ def explain(user_id: str, question_id: str, chosen_key: str | None) -> dict:
         return {"content": cached[0]["content"], "source": "cache", "ai_generated": True, "log_id": None}
 
     # 2. Hạn mức
-    if settings.ai_configured and _used_today(db, user_id) >= DAILY_LIMIT:
+    ai_on = settings.ai_configured and ai_config.enabled(db, FEATURE)  # Admin có thể tắt riêng tính năng này (UC29)
+    limit = ai_config.daily_limit(db, FEATURE)  # BR17, mặc định 30 lượt mỗi ngày
+    if ai_on and _used_today(db, user_id) >= limit:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail=f"Bạn đã dùng hết {DAILY_LIMIT} lượt giải thích bằng AI hôm nay. Xem lời giải thích có sẵn bên dưới nhé.",
+            detail=f"Bạn đã dùng hết {limit} lượt giải thích bằng AI hôm nay. Xem lời giải thích có sẵn bên dưới nhé.",
         )
 
     # 3. Gọi AI, lỗi thì dự phòng
     try:
+        if not ai_on:
+            raise provider.AIUnavailable("AI tắt")
         content = provider.ask(SYSTEM_PROMPT, _prompt(q, chosen_key))
         if not content:
             raise provider.AIUnavailable("AI trả về rỗng")

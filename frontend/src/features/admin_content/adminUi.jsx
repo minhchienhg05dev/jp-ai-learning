@@ -29,6 +29,8 @@ export function useRoles() {
     role,
     canEdit: role === "editor" || role === "superadmin",
     canReview: role === "moderator" || role === "superadmin",
+    canManageSystem: role === "sysadmin" || role === "superadmin",
+    isSuper: role === "superadmin",
     userId: user?.id,
   };
 }
@@ -88,6 +90,10 @@ export function Notice({ error, message }) {
   if (error) return <p className="mb-3 rounded-lg bg-err/5 px-3 py-2 text-sm text-err">{error}</p>;
   if (message) return <p className="mb-3 rounded-lg bg-ok/5 px-3 py-2 text-sm text-ok">{message}</p>;
   return null;
+}
+
+export function NeedRole({ text = "Trang này dành cho Quản trị hệ thống và Super Admin." }) {
+  return <p className="rounded-xl border border-line bg-surface-2 px-4 py-6 text-center text-muted">{text}</p>;
 }
 
 export const inputCls = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-brand";

@@ -51,7 +51,10 @@ Mở http://localhost:5173.
 
 ### 3. Database (làm một lần)
 
-Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run. Dữ liệu mẫu nằm ở [`backend/db/seed/`](backend/db/seed/).
+1. Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run.
+2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...`, `002_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
+3. Nạp 25 bài N5: `cd backend && python -m scripts.import_seed --review` (nạp dạng chờ duyệt; bỏ `--review` để xuất bản ngay). Dữ liệu nằm ở [`backend/db/seed/`](backend/db/seed/).
+4. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
 
 ## Chức năng chính
 
@@ -60,7 +63,14 @@ Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/sch
 - **Luyện tập (`/luyen-tap`):** Kana (208 chữ), Kanji N5 - N3 (617 chữ, có âm Hán Việt), từ vựng N5 - N3 (3.053 từ, nghĩa tiếng Việt). Năm chế độ: chọn đáp án, chọn ngược, gõ đáp án, gõ ngược, nghe và chọn. Có thử thách 60 giây, chuỗi đúng liên tiếp, chuỗi ngày học, 24 thành tích. Tiến độ luyện tập lưu ở trình duyệt theo tài khoản (khách dùng chung một ngăn).
 - **Tiến độ (`/tien-do`):** lịch hoạt động, bảng Kana tô theo mức thuộc, Kanji và từ vựng theo cấp, thành tích.
 - **Giao diện:** 8 theme (Ga đêm, Sân ga ban ngày, Shinkansen, Sakura, Matcha, Núi Phú Sĩ, Ginza, Đêm Shibuya), 4 font chữ Nhật, bật tắt âm thanh và hiệu ứng.
-- **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản.
+- **Ôn tập hôm nay (`/on-tap`):** lặp lại ngắt quãng theo độ nhớ, xen câu trong sổ tay lỗi sai; câu sai được gỡ khi đúng 2 lần ở 2 phiên khác nhau.
+- **Test năng lực và thi thử:** test thích ứng cho khách (`/test-thu`) và test đầu vào để bỏ qua bài đã vững; thi thử JLPT có đồng hồ theo máy chủ, tự lưu, F5 không mất bài; luyện Nghe - Đọc.
+- **AI Kaiwa (`/ai/kaiwa`):** 5 tình huống N5, nói bằng micro hoặc gõ romaji, nhận xét từng lượt, bảng điểm 5 tiêu chí. Không có khoá AI thì chạy theo kịch bản mẫu.
+- **Luyện phát âm (`/ai/phat-am`):** chấm từng mora, nhắc trường âm, っ, ん, âm đục; đồ thị cao độ giọng Tokyo và giọng người học. Âm thanh xử lý trên trình duyệt (cần Chrome hoặc Edge), máy chủ chỉ nhận chữ.
+- **Tài khoản:** quên / đặt lại mật khẩu, hồ sơ và mục tiêu học, xuất dữ liệu cá nhân, yêu cầu xoá tài khoản (chờ 30 ngày), báo lỗi nội dung.
+- **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản, xử lý phiếu báo lỗi, thiết kế lộ trình (kéo thả bài vào chặng, tối đa 5 bài mỗi chặng).
+- **Quản trị hệ thống:** quản lý người dùng (tìm, khoá kèm lý do, đổi vai trò, lịch sử thao tác), báo cáo thống kê (xuất CSV), giám sát AI (lượt gọi, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo) và bật / tắt, đổi hạn mức từng tính năng AI.
+- **Bộ nhận diện Ekigo (`/thuong-hieu`):** logo, màu tuyến, chữ, giọng văn.
 
 ## Cấu trúc thư mục
 
@@ -96,7 +106,5 @@ Mỗi module có cùng tên ở `backend/app/modules/` và `frontend/src/feature
 | `auth`, `learning`, `quiz`, `ai`, `srs` | UC03, UC04, UC07 - UC10, UC12, UC16 - UC22 |
 | `password`, `profile`, `feedback`, `progress`, `guest_test`, `admin_users` | UC02, UC05, UC06, UC14, UC15, UC28, UC30, UC31 |
 | `practice` (chỉ frontend) | Luyện Kana, Kanji, từ vựng; tiến độ và thành tích (một phần UC14) |
-
-Trang chưa làm hiện thông báo "đang xây dựng" kèm mã use case. Mỗi module backend chưa làm có endpoint giữ chỗ `GET /api/<module>/_status`, xoá khi có endpoint thật.
 
 Quy tắc làm việc chung: xem [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -14,11 +14,12 @@ from datetime import datetime, timezone
 from fastapi import HTTPException, status
 
 from app.core.supabase import get_admin_client
+from app.modules.ai import config as ai_config
 from app.modules.ai import provider
 from app.modules.ai.kaiwa_data import SCENARIOS
 from app.modules.ai.service import VN_TZ
 
-SESSIONS_PER_DAY = 3
+SESSIONS_PER_DAY = 3  # mặc định; Admin đổi ở UC29 (ai_configs)
 TURNS_PER_SESSION = 20
 POLITE_ENDINGS = ("です", "ます", "ください", "ませんか", "ましょう", "でした", "ました", "ません", "します", "ですね", "ですか", "ますか")
 BLOCKLIST = ("http://", "https://", "ばか", "死ね", "殺", "くそ")
@@ -40,6 +41,14 @@ def _today_count(db, user_id: str, feature: str) -> int:
     return len(rows)
 
 
+def _ai_on(db) -> bool:
+    return provider.settings.ai_configured and ai_config.enabled(db, "kaiwa")
+
+
+def _sessions_per_day(db) -> int:
+    return ai_config.daily_limit(db, "kaiwa")
+
+
 def _scenario(key: str) -> dict:
     s = SCENARIOS.get(key)
     if not s:
@@ -51,8 +60,9 @@ def scenarios(user_id: str) -> dict:
     db = get_admin_client()
     used = _today_count(db, user_id, "kaiwa_session")
     return {
-        "ai_enabled": provider.settings.ai_configured,
-        "sessions_left": max(0, SESSIONS_PER_DAY - used),
+        "ai_enabled": _ai_on(db),
+        "sessions_per_day": _sessions_per_day(db),
+        "sessions_left": max(0, _sessions_per_day(db) - used),
         "turns_per_session": TURNS_PER_SESSION,
         "scenarios": [
             {"key": k, "title": s["title"], "level": s["level"], "role": s["role"], "goal": s["goal"], "icon": s["icon"], "steps": len(s["steps"])}
@@ -64,13 +74,14 @@ def scenarios(user_id: str) -> dict:
 def start(user_id: str, key: str) -> dict:
     s = _scenario(key)
     db = get_admin_client()
-    if _today_count(db, user_id, "kaiwa_session") >= SESSIONS_PER_DAY:
-        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, f"Bạn đã dùng hết {SESSIONS_PER_DAY} phiên Kaiwa hôm nay. Hẹn bạn ngày mai nhé!")
+    limit = _sessions_per_day(db)
+    if _today_count(db, user_id, "kaiwa_session") >= limit:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, f"Bạn đã dùng hết {limit} phiên Kaiwa hôm nay. Hẹn bạn ngày mai nhé!")
     _log(db, user_id, "kaiwa_session", "ok", _now_ms())
     first = s["steps"][0]
     return {
         "scenario": {"key": key, "title": s["title"], "role": s["role"], "goal": s["goal"]},
-        "mode": "ai" if provider.settings.ai_configured else "script",
+        "mode": "ai" if _ai_on(db) else "script",
         "reply": {**first["ai"], "ai_generated": False},
         "suggestions": first["suggest"],
         "turn_limit": TURNS_PER_SESSION,
@@ -159,7 +170,7 @@ def turn(user_id: str, key: str, history: list[dict], text: str) -> dict:
     cur = steps[min(matched, len(steps) - 1)]
     started = _now_ms()
 
-    if provider.settings.ai_configured:
+    if _ai_on(db):
         try:
             nxt = steps[matched + 1] if matched + 1 < len(steps) else None
             out = _ai_turn(s, history, text, nxt)
@@ -213,7 +224,8 @@ def summary(user_id: str, key: str, history: list[dict], used_suggestions: int) 
     ]
     ai_note = None
     started = _now_ms()
-    if provider.settings.ai_configured:
+    db = get_admin_client()
+    if _ai_on(db):
         try:
             raw = provider.ask(
                 "Bạn là giáo viên tiếng Nhật. Nhận xét ngắn (tối đa 60 từ, tiếng Việt) về phần hội thoại của người học: điểm tốt và 1 - 2 lỗi cần sửa kèm câu đúng.",
@@ -222,9 +234,9 @@ def summary(user_id: str, key: str, history: list[dict], used_suggestions: int) 
             )
             if raw and _safe(raw):
                 ai_note = raw.strip()
-                _log(get_admin_client(), user_id, "kaiwa_summary", "ok", started)
+                _log(db, user_id, "kaiwa_summary", "ok", started)
         except provider.AIUnavailable:
-            _log(get_admin_client(), user_id, "kaiwa_summary", "error", started)
+            _log(db, user_id, "kaiwa_summary", "error", started)
     return {
         "criteria": [{"key": k, "name": n, "score": scores[k]} for k, n in CRITERIA],
         "average": round(sum(scores.values()) / len(scores), 1),

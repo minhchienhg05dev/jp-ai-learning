@@ -171,7 +171,7 @@ def test_explain_daily_limit(ctx, monkeypatch):
     client, db, _ = ctx
     monkeypatch.setattr(provider.settings, "ai_provider", "anthropic")
     monkeypatch.setattr(provider.settings, "ai_api_key", "test")
-    monkeypatch.setattr(ai_service, "_used_today", lambda db, uid: ai_service.DAILY_LIMIT)
+    monkeypatch.setattr(ai_service, "_used_today", lambda db, uid: 30)
     qid, wrong = _wrong_q()
     assert client.post("/api/ai/explain", json={"question_id": qid, "chosen_key": wrong}).status_code == 429
 

@@ -1,21 +1,30 @@
-"""Giám sát và cấu hình AI.
+"""Giám sát và cấu hình AI (UC29).
 
-Phụ trách: Long · Use case: UC29 (đặc tả ở docs/Bao_cao_phan_tich_yeu_cau.docx, Chương 6)
-Chỉ người phụ trách sửa thư mục này. Cần dữ liệu của module khác thì gọi service của module đó
-hoặc nhắn người phụ trách, không sửa file của người khác.
-
-Mọi endpoint trong module này yêu cầu tài khoản Admin (đã gắn sẵn ở router).
-
-Gợi ý tách file khi code: router.py (endpoint), schemas.py (Pydantic), service.py (nghiệp vụ, gọi Supabase).
+Xem: mọi tài khoản quản trị hệ thống. Đổi cấu hình (bật / tắt, hạn mức): sysadmin, superadmin.
 """
-from fastapi import APIRouter, Depends
+from typing import Literal
 
-from app.core.security import require_admin
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel, Field
 
-router = APIRouter(prefix="/admin/ai", tags=["admin_ai"], dependencies=[Depends(require_admin)])
+from app.core.security import CurrentUser, require_roles
+from app.modules.admin_ai import service
+
+admin = require_roles("sysadmin", "superadmin")
+router = APIRouter(prefix="/admin/ai", tags=["admin_ai"], dependencies=[Depends(admin)])
 
 
-@router.get("/_status")
-def module_status() -> dict:
-    """Endpoint giữ chỗ để thấy module trong /docs. Xoá khi module có endpoint thật."""
-    return {"module": "admin_ai", "owner": "Long", "use_cases": "UC29", "status": "todo"}
+class ConfigIn(BaseModel):
+    enabled: bool
+    daily_limit: int = Field(ge=0, le=1000)
+    note: str | None = Field(None, max_length=300)
+
+
+@router.get("/overview", summary="Số lượt, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo và cấu hình đang áp dụng")
+def overview(days: int = Query(7, ge=1, le=90)):
+    return service.overview(days)
+
+
+@router.put("/configs/{feature}", summary="Lưu cấu hình mới cho một tính năng (tạo phiên bản mới)")
+def save_config(feature: Literal["explain", "kaiwa", "pronunciation"], body: ConfigIn, user: CurrentUser = Depends(admin)):
+    return service.save_config(user, feature, body.enabled, body.daily_limit, body.note)

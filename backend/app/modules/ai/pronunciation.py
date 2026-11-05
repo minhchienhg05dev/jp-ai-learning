@@ -12,9 +12,9 @@ import unicodedata
 from fastapi import HTTPException, status
 
 from app.core.supabase import get_admin_client
+from app.modules.ai import config as ai_config
 from app.modules.ai.kaiwa import _log, _now_ms, _today_count
 
-DAILY_LIMIT = 50  # BR17: chấm phát âm 50 lượt mỗi ngày
 SMALL = set("ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ")
 
 
@@ -119,8 +119,10 @@ def pitch_pattern(n_morae: int, accent: int | None) -> list[str] | None:
 
 
 def items() -> dict:
+    db = get_admin_client()
     return {
-        "daily_limit": DAILY_LIMIT,
+        "enabled": ai_config.enabled(db, "pronunciation"),
+        "daily_limit": ai_config.daily_limit(db, "pronunciation"),
         "groups": [
             {
                 **{k: g[k] for k in ("key", "title", "note")},
@@ -201,8 +203,11 @@ def score(user_id: str, item_id: str, alternatives: list[str]) -> dict:
     if not target:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Không có câu luyện này")
     db = get_admin_client()
-    if _today_count(db, user_id, "pronunciation") >= DAILY_LIMIT:
-        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, f"Bạn đã chấm {DAILY_LIMIT} lượt hôm nay. Mai luyện tiếp nhé!")
+    if not ai_config.enabled(db, "pronunciation"):
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Chấm phát âm đang tạm tắt để bảo trì. Bạn vẫn nghe mẫu và luyện nói theo được.")
+    limit = ai_config.daily_limit(db, "pronunciation")  # BR17, mặc định 50 lượt mỗi ngày
+    if _today_count(db, user_id, "pronunciation") >= limit:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, f"Bạn đã chấm {limit} lượt hôm nay. Mai luyện tiếp nhé!")
     started = _now_ms()
     want = morae(to_hira(target["kana"]))
     best = None
