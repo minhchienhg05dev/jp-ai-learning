@@ -1,4 +1,6 @@
-# Website Tự Học Tiếng Nhật Tích Hợp AI
+# Ekigo 駅語 - Website Tự Học Tiếng Nhật Tích Hợp AI
+
+> Mỗi ga một bước tiếng Nhật. Bộ nhận diện (logo, màu, chữ, giọng văn): trang `/thuong-hieu`, tên và màu khai báo ở `frontend/src/brand.js`.
 
 Website tự học tiếng Nhật theo lộ trình JLPT N5 - N1, không có giáo viên: nội dung chuẩn do nhóm biên soạn và kiểm duyệt, cộng các tính năng AI (xếp lộ trình cá nhân, luyện hội thoại, chấm phát âm, giải thích lỗi sai, Kanji viết tay, ôn tập ngắt quãng).
 

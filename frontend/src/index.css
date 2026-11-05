@@ -454,3 +454,101 @@ html[data-motion="reduce"] *::after {
 [data-jpfont="mincho"] {
   --jp-font: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
+
+/* ---------- Hiệu ứng tương tác chung (bộ nhận diện Ekigo) ---------- */
+@layer components {
+  .btn {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  /* Nút chính: vệt sáng lướt qua khi rê chuột, như đèn tàu chạy ngang */
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 22px -10px var(--brand);
+  }
+  /* Thẻ nổi lên khi rê chuột */
+  .lift {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.45);
+  }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: float-y 4s ease-in-out infinite; }
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+/* Khung chờ tải: vệt sáng chạy ngang */
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in srgb, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+[data-motion="reduce"] .btn-primary::after,
+[data-motion="reduce"] .animate-float,
+[data-motion="reduce"] .skeleton { animation: none; transition: none; }
+[data-motion="reduce"] .lift:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after, .animate-float, .skeleton { animation: none; transition: none; }
+  .lift:hover { transform: none; }
+}
+
+/* Dải chữ chạy ngang vô tận (khối kêu gọi cuối trang chủ) */
+.marquee {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 40s linear infinite;
+}
+.marquee > span {
+  padding-right: 3rem;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+[data-motion="reduce"] .marquee {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}

@@ -1,11 +1,26 @@
 // Trang chủ: bảng giờ tàu các tuyến JLPT, ba phòng luyện tập, sơ đồ năm tuyến, thứ tự đi qua một ga.
 import { motion } from "motion/react";
-import { ArrowUpRight, Headphones, Keyboard, MousePointerClick, Repeat } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarCheck,
+  Gauge,
+  Headphones,
+  Keyboard,
+  MessagesSquare,
+  Mic,
+  MousePointerClick,
+  NotebookPen,
+  Repeat,
+  Timer,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useApi } from "../lib/cache";
+import { BRAND } from "../brand";
+import { LogoMark } from "./brand/Logo";
 import DepartureBoard from "./DepartureBoard";
+import { CountUp, Reveal, Stagger, TiltCard, staggerItem } from "./fx";
 import { LINES, LineMark, lineColor } from "./transit";
 
 export function RouteMap({ roadmaps }) {
@@ -103,6 +118,35 @@ const DOJOS = [
   },
 ];
 
+const HERO_WORDS = [
+  { t: "Lên" },
+  { t: "tàu" },
+  { t: "học" },
+  { t: "tiếng", hl: true },
+  { t: "Nhật,", hl: true },
+  { t: "từng" },
+  { t: "ga" },
+  { t: "một" },
+];
+
+const STATS = [
+  { glyph: "駅", value: 25, suffix: " ga", label: "bài học tuyến N5" },
+  { glyph: "字", value: 617, suffix: "", label: "Kanji N5 - N3 có Hán Việt" },
+  { glyph: "語", value: 3053, suffix: "", label: "từ vựng nghĩa tiếng Việt" },
+  { glyph: "あ", value: 208, suffix: "", label: "chữ Hiragana, Katakana" },
+];
+
+const TOOLS = [
+  { to: "/on-tap", icon: CalendarCheck, title: "Ôn tập hôm nay", text: "Lịch ôn ngắt quãng: thẻ nào sắp quên thì ôn trước." },
+  { to: "/thi-thu", icon: Timer, title: "Thi thử JLPT", text: "Đề theo cấu trúc chuẩn, đồng hồ đếm ngược, tự lưu bài." },
+  { to: "/test-thu", icon: Gauge, title: "Test năng lực", text: "15 câu xác định nên bắt đầu từ ga nào.", ai: false },
+  { to: "/ai/kaiwa", icon: MessagesSquare, title: "AI Kaiwa", text: "Nói chuyện theo tình huống: gọi món, hỏi đường, tự giới thiệu.", ai: true },
+  { to: "/ai/phat-am", icon: Mic, title: "Luyện phát âm", text: "Đọc theo câu mẫu, máy nghe và chấm từng âm.", ai: true },
+  { to: "/so-tay-loi-sai", icon: NotebookPen, title: "Sổ tay lỗi sai", text: "Câu sai tự vào sổ, đúng 2 lần ở 2 phiên thì gỡ ra." },
+];
+
+const MARQUEE = "あいうえお かきくけこ さしすせそ 日本語 駅 電車 学校 先生 友達 ";
+
 const MODE_CHIPS = [
   { icon: MousePointerClick, label: "Chọn đáp án" },
   { icon: Repeat, label: "Chọn ngược" },
@@ -120,13 +164,15 @@ function DojoPanel({ dojo }) {
   const stop = () => clearInterval(timer.current);
   useEffect(() => () => clearInterval(timer.current), []);
   return (
+    <motion.div variants={staggerItem} className={dojo.span}>
+    <TiltCard className="h-full rounded-2xl" max={4}>
     <Link
       to={`/luyen-tap/${dojo.id}`}
       onMouseEnter={start}
       onMouseLeave={stop}
       onFocus={start}
       onBlur={stop}
-      className={`group panel relative flex min-h-64 flex-col justify-between overflow-hidden p-6 transition-colors hover:border-brand ${dojo.span}`}
+      className="group panel relative flex h-full min-h-64 flex-col justify-between overflow-hidden p-6 transition-colors hover:border-brand"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -149,6 +195,8 @@ function DojoPanel({ dojo }) {
       </div>
       <p className="max-w-sm text-ink/80">{dojo.text}</p>
     </Link>
+    </TiltCard>
+    </motion.div>
   );
 }
 
@@ -212,9 +260,33 @@ export default function HomePage() {
     <>
       <section className="bg-dots border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 md:grid-cols-[1.1fr_1fr] md:py-16">
-          <DepartureBoard roadmaps={roadmaps} words={words} />
+          <div className="animate-float min-w-0">
+            <DepartureBoard roadmaps={roadmaps} words={words} />
+          </div>
           <div>
-            <h1 className="text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl">Lên tàu học tiếng Nhật, từng ga một</h1>
+            <motion.p
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-sm"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <LogoMark size={22} />
+              <b>{BRAND.name}</b>
+              <span className="font-jp text-brand">{BRAND.jp}</span>
+              <span className="text-muted">· {BRAND.tagline}</span>
+            </motion.p>
+            <h1 className="text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl">
+              {HERO_WORDS.map((w, i) => (
+                <motion.span
+                  key={i}
+                  className={`mr-[0.25em] inline-block ${w.hl ? "text-brand" : ""}`}
+                  initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ delay: 0.15 + i * 0.07, duration: 0.45 }}
+                >
+                  {w.t}
+                </motion.span>
+              ))}
+            </h1>
             <p className="mt-5 max-w-prose text-lg text-ink/80">
               Lộ trình JLPT từ N5 đến N1 chia thành từng bài ngắn. Luyện Kana, Kanji và từ vựng như chơi game. Làm sai câu nào có giải
               thích từng phương án, và bạn có thể hỏi thêm AI.
@@ -237,6 +309,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-line bg-surface">
+        <Stagger className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4">
+          {STATS.map((st) => (
+            <motion.div key={st.label} variants={staggerItem} className="flex items-center gap-3">
+              <span className="font-jp text-4xl font-bold text-brand" aria-hidden="true">
+                {st.glyph}
+              </span>
+              <span>
+                <span className="block text-3xl font-extrabold tracking-tight">
+                  <CountUp value={st.value} />
+                  {st.suffix}
+                </span>
+                <span className="text-sm text-muted">{st.label}</span>
+              </span>
+            </motion.div>
+          ))}
+        </Stagger>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -254,11 +345,11 @@ export default function HomePage() {
             })}
           </ul>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-7">
+        <Stagger className="mt-8 grid gap-4 md:grid-cols-7">
           {DOJOS.map((d) => (
             <DojoPanel key={d.id} dojo={d} />
           ))}
-        </div>
+        </Stagger>
       </section>
 
       <section className="border-y border-line bg-surface-2/60">
@@ -276,6 +367,56 @@ export default function HomePage() {
         <p className="mt-1 text-muted">Thứ tự học trong mỗi bài của lộ trình.</p>
         <div className="mt-8">
           <LessonRoute />
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-surface-2/60">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <Reveal>
+            <h2 className="text-3xl font-bold tracking-tight">Trợ lý trên từng chặng</h2>
+            <p className="mt-1 text-muted">Ôn đúng lúc sắp quên, thi thử như thật, nói chuyện và luyện phát âm với AI.</p>
+          </Reveal>
+          <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <motion.div key={t.to} variants={staggerItem}>
+                  <TiltCard className="h-full rounded-2xl" max={5}>
+                    <Link to={t.to} className="group panel flex h-full flex-col p-6 transition-colors hover:border-brand">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform group-hover:-rotate-6 group-hover:scale-110">
+                        <Icon size={22} />
+                      </span>
+                      <p className="mt-4 flex items-center gap-2 text-lg font-bold">
+                        {t.title}
+                        {t.ai && <span className="rounded-md bg-ink px-1.5 py-0.5 text-[0.65rem] font-bold text-surface">AI</span>}
+                      </p>
+                      <p className="mt-1 text-sm text-muted">{t.text}</p>
+                    </Link>
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-board py-16 text-center">
+        <div className="marquee pointer-events-none absolute inset-x-0 top-6 font-jp text-5xl font-bold text-led/10" aria-hidden="true">
+          <span>{MARQUEE}</span>
+          <span>{MARQUEE}</span>
+        </div>
+        <div className="relative mx-auto max-w-2xl px-4 pt-10">
+          <p className="font-led text-led">{"次は\u3000あなたの駅"}</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Tàu sắp chạy. Lên tàu thôi.</h2>
+          <p className="mt-2 text-white/70">Bắt đầu từ ga N5 số 01, mỗi ngày 15 phút.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link to={isLoggedIn ? "/hoc" : "/dang-ky"} className="btn btn-primary px-6 py-3.5 text-base">
+              {isLoggedIn ? "Học tiếp lộ trình" : "Tạo tài khoản miễn phí"}
+            </Link>
+            <Link to="/test-thu" className="btn border border-white/25 px-6 py-3.5 text-base text-white hover:border-white/60">
+              Làm test năng lực
+            </Link>
+          </div>
         </div>
       </section>
     </>

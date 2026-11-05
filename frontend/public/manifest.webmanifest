@@ -1,0 +1,15 @@
+{
+  "name": "Ekigo 駅語 - Tự học tiếng Nhật cùng AI",
+  "short_name": "Ekigo",
+  "description": "Mỗi ga một bước tiếng Nhật. Lộ trình JLPT N5 - N1, luyện Kana, Kanji, từ vựng, ôn tập ngắt quãng và AI hỗ trợ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1424",
+  "theme_color": "#0D1424",
+  "lang": "vi",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
