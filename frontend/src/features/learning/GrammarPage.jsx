@@ -13,7 +13,7 @@ export default function GrammarPage() {
     <LessonShell lesson={lesson} title="Ngữ pháp">
       <div className="mt-4 space-y-4">
         {lesson.grammar.map((g, i) => (
-          <article key={g.id} className="rounded-xl border border-line bg-white p-5">
+          <article key={g.id} className="rounded-xl border border-line bg-surface p-5">
             <p className="text-xs text-muted">Mẫu {i + 1}</p>
             <h2 className="font-jp text-xl font-semibold text-brand">{g.pattern}</h2>
             <p className="mt-1 font-medium">{g.meaning_vi}</p>

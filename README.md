@@ -4,13 +4,13 @@ Website tự học tiếng Nhật theo lộ trình JLPT N5 - N1, không có giá
 
 - **Nhóm:** Long (nhóm trưởng), Chiến, Sơn
 - **Tài liệu yêu cầu:** [`docs/Bao_cao_phan_tich_yeu_cau.docx`](docs/Bao_cao_phan_tich_yeu_cau.docx). Đặc tả use case ở Chương 6, sơ đồ ở Chương 7, mã PlantUML ở [`docs/plantuml/`](docs/plantuml/)
-- **Phân công và tiến độ:** trang Notion "Kế hoạch dự án Website Tự Học Tiếng Nhật AI" (xin Chiến quyền xem)
+- **Nguồn dữ liệu luyện tập:** xem [`frontend/public/data/README.md`](frontend/public/data/README.md) và trang `/nguon-du-lieu`
 
 ## Công nghệ
 
 | Phần | Công nghệ |
 |---|---|
-| Frontend | React 19 + Vite, React Router, Tailwind CSS 4 |
+| Frontend | React 19 + Vite, React Router, Tailwind CSS 4, Motion (hiệu ứng), WanaKana (romaji sang kana) |
 | Backend | FastAPI (Python 3.11+) |
 | Database, đăng nhập | Supabase (Postgres + Supabase Auth) |
 | AI | Gọi qua `backend/app/modules/ai`, nhà cung cấp cấu hình bằng biến môi trường |
@@ -28,7 +28,7 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # điền key Supabase Chiến gửi trong nhóm chat
+cp .env.example .env             # điền key Supabase của nhóm (gửi riêng, không đưa lên GitHub)
 uvicorn app.main:app --reload
 ```
 
@@ -40,49 +40,61 @@ Chạy test: `pytest`.
 
 ```bash
 cd frontend
-npm install
+npm ci                           # cài đúng phiên bản trong package-lock.json
 cp .env.example .env
 npm run dev
 ```
 
 Mở http://localhost:5173.
 
-### 3. Database (chỉ Chiến làm, một lần)
+### 3. Database (làm một lần)
 
 Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run. Dữ liệu mẫu nằm ở [`backend/db/seed/`](backend/db/seed/).
+
+## Chức năng chính
+
+- **Lộ trình JLPT:** mỗi cấp là một tuyến tàu, mỗi bài là một ga. Học từ vựng, Kanji, ngữ pháp, làm bài kiểm tra; đúng từ 80% thì mở bài sau.
+- **Kiểm tra và sổ tay lỗi sai:** chấm ở backend, giải thích từng phương án, AI giải thích lỗi sai (có hạn mức và dự phòng).
+- **Luyện tập (`/luyen-tap`):** Kana (208 chữ), Kanji N5 - N3 (617 chữ, có âm Hán Việt), từ vựng N5 - N3 (3.053 từ, nghĩa tiếng Việt). Năm chế độ: chọn đáp án, chọn ngược, gõ đáp án, gõ ngược, nghe và chọn. Có thử thách 60 giây, chuỗi đúng liên tiếp, chuỗi ngày học, 24 thành tích. Tiến độ luyện tập lưu ở trình duyệt theo tài khoản (khách dùng chung một ngăn).
+- **Tiến độ (`/tien-do`):** lịch hoạt động, bảng Kana tô theo mức thuộc, Kanji và từ vựng theo cấp, thành tích.
+- **Giao diện:** 8 theme (Ga đêm, Sân ga ban ngày, Shinkansen, Sakura, Matcha, Núi Phú Sĩ, Ginza, Đêm Shibuya), 4 font chữ Nhật, bật tắt âm thanh và hiệu ứng.
+- **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản.
 
 ## Cấu trúc thư mục
 
 ```
 backend/
   app/
-    core/          cấu hình, kết nối Supabase (Long); xác thực và phân quyền security.py (Chiến)
+    core/          cấu hình, kết nối Supabase, xác thực và phân quyền (security.py)
     modules/       mỗi chức năng một thư mục: router.py (+ schemas.py, service.py)
   db/
-    schema.sql     schema Supabase (Chiến)
-    migrations/    thay đổi schema sau khi đã chạy (Chiến)
-    seed/          dữ liệu mẫu JSON (Sơn soạn, Chiến nạp)
+    schema.sql     schema Supabase
+    migrations/    thay đổi schema sau khi đã chạy
+    seed/          dữ liệu bài học mẫu (JSON)
   scripts/         script hỗ trợ (nạp dữ liệu mẫu...)
   tests/
 frontend/
+  public/data/     dữ liệu Kanji, từ vựng N5 - N3 cho khu luyện tập
   src/
     features/      mỗi chức năng một thư mục: các trang + routes.jsx
-    auth/          trạng thái đăng nhập, chặn trang theo quyền (Chiến)
-    components/    khung trang dùng chung (Long)
-    lib/api.js     gọi API backend (Long)
+      practice/    khu luyện tập: dữ liệu Kana, bộ máy câu hỏi, tiến độ, thành tích
+    auth/          trạng thái đăng nhập, chặn trang theo quyền
+    components/    khung trang, trang chủ, bảng giờ tàu, ngăn tuỳ chỉnh giao diện
+    lib/           gọi API backend, tuỳ chọn giao diện, âm thanh, pháo giấy
 docs/              báo cáo phân tích yêu cầu, mã PlantUML
 ```
 
-## Ai làm module nào
+## Module và use case
 
-Mỗi module có cùng tên ở `backend/app/modules/` và `frontend/src/features/`. Ai làm backend chức năng nào thì làm luôn frontend chức năng đó.
+Mỗi module có cùng tên ở `backend/app/modules/` và `frontend/src/features/`.
 
-| Module | Người | Use case |
-|---|---|---|
-| `catalog`, `admin_content`, `exam`, `admin_ai` | Long | UC01, UC11, UC13, UC23 - UC27, UC29 |
-| `auth`, `learning`, `quiz`, `ai`, `srs` | Chiến | UC03, UC04, UC07 - UC10, UC12, UC16 - UC22 |
-| `password`, `profile`, `feedback`, `progress`, `guest_test`, `admin_users` | Sơn | UC02, UC05, UC06, UC14, UC15, UC28, UC30, UC31 |
+| Module | Use case |
+|---|---|
+| `catalog`, `admin_content`, `exam`, `admin_ai` | UC01, UC11, UC13, UC23 - UC27, UC29 |
+| `auth`, `learning`, `quiz`, `ai`, `srs` | UC03, UC04, UC07 - UC10, UC12, UC16 - UC22 |
+| `password`, `profile`, `feedback`, `progress`, `guest_test`, `admin_users` | UC02, UC05, UC06, UC14, UC15, UC28, UC30, UC31 |
+| `practice` (chỉ frontend) | Luyện Kana, Kanji, từ vựng; tiến độ và thành tích (một phần UC14) |
 
-Mỗi trang chưa làm hiện chữ "Chưa làm" kèm mã use case và người phụ trách. Mỗi module backend có sẵn endpoint giữ chỗ `GET /api/<module>/_status`, xoá khi có endpoint thật.
+Trang chưa làm hiện thông báo "đang xây dựng" kèm mã use case. Mỗi module backend chưa làm có endpoint giữ chỗ `GET /api/<module>/_status`, xoá khi có endpoint thật.
 
 Quy tắc làm việc chung: xem [`CONTRIBUTING.md`](CONTRIBUTING.md).

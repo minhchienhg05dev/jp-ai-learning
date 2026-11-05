@@ -1,4 +1,4 @@
-// Bảng route của toàn app. Phụ trách: Long.
+// Bảng route của toàn app.
 // Route của từng chức năng nằm ở src/features/<module>/routes.jsx, người phụ trách module tự thêm ở đó.
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext";
@@ -10,9 +10,15 @@ import { featureRoutes } from "./features";
 function NotFound() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-2xl font-bold">Không có ga này</h1>
+      <div className="inline-flex items-baseline gap-4 rounded-2xl border border-[#232a36] bg-board px-6 py-4">
+        <span className="font-led text-4xl text-led" lang="ja">
+          回送
+        </span>
+        <span className="text-sm text-[#cfc6b4]">Tàu không chở khách</span>
+      </div>
+      <h1 className="mt-6 text-3xl font-bold">Không có ga này</h1>
       <p className="mt-2 text-muted">Đường dẫn không tồn tại hoặc đã đổi.</p>
-      <Link to="/" className="mt-4 inline-block font-semibold text-brand underline">
+      <Link to="/" className="btn btn-primary mt-6">
         Về trang chủ
       </Link>
     </section>

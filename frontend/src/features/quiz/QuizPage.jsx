@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Stamp } from "../../components/transit";
 import { api } from "../../lib/api";
+import { celebrate } from "../../lib/celebrate";
+import { sound } from "../../lib/sound";
 import QuestionReview from "./QuestionReview";
 
 export default function QuizPage() {
@@ -24,6 +26,13 @@ export default function QuizPage() {
       setError(e.message);
     }
   }
+
+  // Đạt: nhạc báo tàu đến; vừa mở ga mới thì thêm pháo giấy
+  useEffect(() => {
+    if (!result?.passed) return;
+    sound.arrive();
+    if (result.newly_completed) setTimeout(() => celebrate(1.4), 300);
+  }, [result]);
 
   useEffect(() => {
     start();
@@ -50,7 +59,7 @@ export default function QuizPage() {
   if (error)
     return (
       <section className="mx-auto max-w-3xl p-6">
-        <p className="rounded-lg border border-err/30 bg-white p-4 text-err">{error}</p>
+        <p className="rounded-lg border border-err/30 bg-surface p-4 text-err">{error}</p>
         <Link to={`/hoc/bai/${lessonId}`} className="mt-4 inline-block text-brand underline">
           Quay lại bài học
         </Link>
@@ -73,7 +82,7 @@ export default function QuizPage() {
             <p className="text-3xl font-bold">
               {result.correct}/{result.total} câu đúng ({percent}%)
             </p>
-            {result.passed && <Stamp caption={`${percent}%`} />}
+            {result.passed && <Stamp animate size="lg" caption={`${percent}%`} />}
           </div>
           <p className="mt-1">
             {result.passed
@@ -83,14 +92,14 @@ export default function QuizPage() {
               : `Chưa đạt: cần đúng từ ${Math.round(result.pass_ratio * 100)}%. Xem lại các câu sai rồi làm lại nhé.`}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button onClick={start} className="rounded-lg border border-line bg-white px-4 py-2 hover:border-brand">
+            <button onClick={start} className="rounded-lg border border-line bg-surface px-4 py-2 hover:border-brand">
               Làm lại
             </button>
-            <Link to="/hoc" className="rounded-lg bg-brand px-4 py-2 font-medium text-white">
+            <Link to="/hoc" className="rounded-lg bg-brand px-4 py-2 font-medium text-on-brand">
               Về lộ trình
             </Link>
             {!result.passed && (
-              <Link to="/so-tay-loi-sai" className="rounded-lg border border-line bg-white px-4 py-2 hover:border-brand">
+              <Link to="/so-tay-loi-sai" className="rounded-lg border border-line bg-surface px-4 py-2 hover:border-brand">
                 Sổ tay lỗi sai
               </Link>
             )}
@@ -119,7 +128,7 @@ export default function QuizPage() {
 
       <div className="mt-6 space-y-4">
         {quiz.questions.map((q, i) => (
-          <fieldset key={q.id} className="rounded-xl border border-line bg-white p-4">
+          <fieldset key={q.id} className="rounded-xl border border-line bg-surface p-4">
             <legend className="sr-only">Câu {i + 1}</legend>
             {q.passage && <p className="mb-2 whitespace-pre-line rounded-lg bg-line/40 p-3 font-jp text-sm">{q.passage}</p>}
             <p className="font-jp font-medium">
@@ -155,14 +164,14 @@ export default function QuizPage() {
         ))}
       </div>
 
-      <div className="sticky bottom-0 mt-6 flex items-center justify-between border-t border-line bg-white/95 py-3">
+      <div className="sticky bottom-0 mt-6 flex items-center justify-between border-t border-line bg-surface/95 py-3">
         <span className="text-sm text-muted">
           Đã trả lời {answered}/{quiz.questions.length}
         </span>
         <button
           onClick={submit}
           disabled={busy}
-          className="rounded-lg bg-brand px-5 py-2 font-medium text-white disabled:opacity-60"
+          className="rounded-lg bg-brand px-5 py-2 font-medium text-on-brand disabled:opacity-60"
         >
           {busy ? "Đang chấm..." : "Nộp bài"}
         </button>

@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="ga-dem" data-jpfont="kaku">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1e3a64" />
+    <meta name="theme-color" content="#0d1424" />
+    <meta name="description" content="Tự học tiếng Nhật theo lộ trình JLPT N5 - N1, luyện Kana, Kanji và từ vựng, có AI giải thích lỗi sai." />
     <title>JP AI Learning - Tự học tiếng Nhật</title>
+    <script>
+      // Áp theme đã chọn trước khi vẽ trang để không bị nháy màu
+      try {
+        var p = JSON.parse(localStorage.getItem("jp_prefs") || "{}");
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.jpFont) document.documentElement.dataset.jpfont = p.jpFont;
+        if (p.motion === "reduce") document.documentElement.dataset.motion = "reduce";
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

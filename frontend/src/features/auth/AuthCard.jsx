@@ -4,7 +4,7 @@ import { LineStripe } from "../../components/transit";
 export default function AuthCard({ title, subtitle, children, footer }) {
   return (
     <section className="mx-auto max-w-md px-4 py-12">
-      <div className="overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
         <LineStripe className="h-1.5" />
         <div className="p-6 sm:p-8">
           <h1 className="text-2xl font-bold">{title}</h1>
@@ -25,7 +25,7 @@ export function Field({ label, id, error, ...props }) {
       </label>
       <input
         id={id}
-        className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+        className="w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
         {...props}
       />
       {error && <p className="mt-1 text-sm text-err">{error}</p>}
@@ -43,7 +43,7 @@ export function SubmitButton({ busy, children }) {
     <button
       type="submit"
       disabled={busy}
-      className="w-full rounded-lg bg-brand py-3 font-semibold text-white hover:bg-brand/90 disabled:opacity-60"
+      className="w-full rounded-lg bg-brand py-3 font-semibold text-on-brand hover:bg-brand/90 disabled:opacity-60"
     >
       {busy ? "Đang xử lý..." : children}
     </button>

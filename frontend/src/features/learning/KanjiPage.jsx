@@ -13,7 +13,7 @@ export default function KanjiPage() {
     <LessonShell lesson={lesson} title="Kanji">
       <div className="mt-4 grid gap-4">
         {lesson.kanji.map((k) => (
-          <article key={k.id} className="flex gap-5 rounded-xl border border-line bg-white p-4">
+          <article key={k.id} className="flex gap-5 rounded-xl border border-line bg-surface p-4">
             <div className="flex w-24 shrink-0 flex-col items-center">
               <span className="font-jp text-6xl">{k.character}</span>
               {k.han_viet && <span className="mt-1 text-sm font-medium tracking-wide text-brand">{k.han_viet}</span>}

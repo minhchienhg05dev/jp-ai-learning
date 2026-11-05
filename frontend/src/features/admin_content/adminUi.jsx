@@ -4,9 +4,9 @@ import { useAuth } from "../../auth/AuthContext";
 
 export const STATUS = {
   draft: { label: "Nháp", cls: "bg-line text-ink" },
-  pending_review: { label: "Chờ duyệt", cls: "bg-amber-100 text-amber-800" },
-  needs_changes: { label: "Cần sửa", cls: "bg-orange-100 text-orange-800" },
-  approved: { label: "Đã duyệt", cls: "bg-sky-100 text-sky-800" },
+  pending_review: { label: "Chờ duyệt", cls: "bg-n3/15 text-n3" },
+  needs_changes: { label: "Cần sửa", cls: "bg-n1/15 text-n1" },
+  approved: { label: "Đã duyệt", cls: "bg-n4/15 text-n4" },
   published: { label: "Đã xuất bản", cls: "bg-ok/10 text-ok" },
   hidden: { label: "Đã ẩn", cls: "bg-line text-muted" },
   rejected: { label: "Từ chối", cls: "bg-err/10 text-err" },
@@ -71,6 +71,6 @@ export function Notice({ error, message }) {
   return null;
 }
 
-export const inputCls = "w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-brand";
-export const btnCls = "rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50";
-export const btnGhostCls = "rounded-lg border border-line bg-white px-4 py-2 text-sm hover:border-brand disabled:opacity-50";
+export const inputCls = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-brand";
+export const btnCls = "rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:opacity-90 disabled:opacity-50";
+export const btnGhostCls = "rounded-lg border border-line bg-surface px-4 py-2 text-sm hover:border-brand disabled:opacity-50";

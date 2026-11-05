@@ -6,7 +6,7 @@ import ReportIssueButton from "../feedback/ReportIssueButton";
 export default function QuestionReview({ index, item, notebook = false }) {
   return (
     <article
-      className={`rounded-xl border bg-white p-4 ${item.is_correct ? "border-ok/40" : "border-err/40"}`}
+      className={`rounded-xl border bg-surface p-4 ${item.is_correct ? "border-ok/40" : "border-err/40"}`}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="font-jp font-medium">

@@ -83,7 +83,7 @@ export default function QuestionBankPage() {
       {!questions ? (
         <p className="text-muted">Đang tải...</p>
       ) : (
-        <div className="rounded-2xl border border-line bg-white">
+        <div className="rounded-2xl border border-line bg-surface">
           {questions.map((q) => (
             <div key={q.id} className="border-b border-line p-4 last:border-b-0">
               {editing?.id === q.id ? (

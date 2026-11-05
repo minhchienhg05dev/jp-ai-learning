@@ -26,7 +26,7 @@ function CreateForm({ milestones, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="mb-6 rounded-2xl border border-line bg-white p-5">
+    <form onSubmit={submit} className="mb-6 rounded-2xl border border-line bg-surface p-5">
       <h2 className="font-semibold">Tạo bài mới</h2>
       <Notice error={error} />
       <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -128,7 +128,7 @@ export default function LessonListPage() {
       {!lessons ? (
         <p className="text-muted">Đang tải...</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
           <table className="w-full text-sm">
             <thead className="bg-line/30 text-left text-muted">
               <tr>

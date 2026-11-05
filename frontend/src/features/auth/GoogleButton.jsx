@@ -35,7 +35,7 @@ export default function GoogleButton({ note }) {
         type="button"
         onClick={onClick}
         disabled={busy}
-        className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-white py-2.5 font-medium hover:border-brand disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface py-2.5 font-medium hover:border-brand disabled:opacity-60"
       >
         <GoogleIcon />
         {busy ? "Đang chuyển sang Google..." : "Tiếp tục với Google"}

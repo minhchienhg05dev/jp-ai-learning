@@ -30,14 +30,14 @@ function Parts({ lesson }) {
 
 function NextStation({ level, lesson, number }) {
   return (
-    <div className="flex flex-wrap items-center gap-5 rounded-2xl border-2 bg-white p-5" style={{ borderColor: lineColor(level) }}>
+    <div className="flex flex-wrap items-center gap-5 rounded-2xl border-2 bg-surface p-5" style={{ borderColor: lineColor(level) }}>
       <StationCode level={level} number={number} size="lg" />
       <div className="min-w-0 flex-1">
         <p className="text-sm text-muted">Ga tiếp theo</p>
         <p className="text-xl font-bold">{lesson.title}</p>
         <Parts lesson={lesson} />
       </div>
-      <Link to={`/hoc/bai/${lesson.id}`} className="rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand/90">
+      <Link to={`/hoc/bai/${lesson.id}`} className="rounded-lg bg-brand px-5 py-3 font-semibold text-on-brand hover:bg-brand/90">
         Vào học
       </Link>
     </div>
@@ -87,7 +87,7 @@ export default function MyRoadmapPage() {
         </div>
       )}
       {!next && all.length > 0 && (
-        <p className="mt-6 rounded-2xl border border-line bg-white p-5 font-medium">Bạn đã qua mọi ga hiện có trên tuyến này. Bài mới sẽ được mở thêm.</p>
+        <p className="mt-6 rounded-2xl border border-line bg-surface p-5 font-medium">Bạn đã qua mọi ga hiện có trên tuyến này. Bài mới sẽ được mở thêm.</p>
       )}
 
       {roadmap.milestones.map((m) => (
@@ -105,7 +105,7 @@ export default function MyRoadmapPage() {
                 const state = l.is_completed ? "done" : l.is_unlocked ? "current" : "locked";
                 const number = stationNumber(l.code, index);
                 const row = (
-                  <div className={`flex items-start gap-4 rounded-xl px-3 py-2.5 sm:items-center ${state === "locked" ? "" : "hover:bg-white"}`}>
+                  <div className={`flex items-start gap-4 rounded-xl px-3 py-2.5 sm:items-center ${state === "locked" ? "" : "hover:bg-surface"}`}>
                     <StationCode level={level} number={number} muted={state === "locked"} />
                     <div className="min-w-0 flex-1">
                       <p className={`font-semibold ${state === "locked" ? "text-muted" : ""}`}>{l.title}</p>
@@ -117,7 +117,7 @@ export default function MyRoadmapPage() {
                     </div>
                     {state === "done" && <Stamp caption={l.best_ratio != null ? `${Math.round(l.best_ratio * 100)}%` : undefined} />}
                     {state === "current" && (
-                      <span className="rounded-md px-2 py-1 text-xs font-semibold text-white" style={{ background: lineColor(level) }}>
+                      <span className="rounded-md px-2 py-1 text-xs font-semibold text-on-line" style={{ background: lineColor(level) }}>
                         Đang học
                       </span>
                     )}

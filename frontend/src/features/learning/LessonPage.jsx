@@ -67,7 +67,7 @@ export default function LessonPage() {
         ◀ Lộ trình của tôi
       </Link>
 
-      <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-surface">
         <div className="flex flex-col items-center px-6 pt-7 pb-5 text-center">
           <StationCode level={lesson.level} number={stationNo(lesson.code)} size="lg" />
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{lesson.title}</h1>
@@ -81,7 +81,7 @@ export default function LessonPage() {
       </div>
 
       <h2 className="mt-8 text-lg font-bold">Học theo thứ tự</h2>
-      <ol className="mt-3 rounded-2xl border border-line bg-white">
+      <ol className="mt-3 rounded-2xl border border-line bg-surface">
         <Part to={`${base}/tu-vung`} title="Từ vựng" detail={`${lesson.vocabulary.length} từ, thẻ lật có phát âm`} done={p.vocab_done} />
         <Part to={`${base}/kanji`} title="Kanji" detail={`${lesson.kanji.length} chữ, âm On, Kun, Hán Việt`} done={p.kanji_done} />
         <Part to={`${base}/ngu-phap`} title="Ngữ pháp" detail={`${lesson.grammar.length} mẫu câu, ví dụ song ngữ`} done={p.grammar_done} />

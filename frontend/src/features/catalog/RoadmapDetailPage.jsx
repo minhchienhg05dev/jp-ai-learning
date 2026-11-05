@@ -38,7 +38,7 @@ export default function RoadmapDetailPage() {
         {roadmap.milestones.length} chặng, {total} ga{roadmap.estimated_weeks ? `, khoảng ${roadmap.estimated_weeks} tuần` : ""}
       </p>
 
-      <div className="mt-5 rounded-xl border-l-4 bg-white p-4" style={{ borderColor: lineColor(level) }}>
+      <div className="mt-5 rounded-xl border-l-4 bg-surface p-4" style={{ borderColor: lineColor(level) }}>
         {isLoggedIn ? (
           <p>
             Bạn đã có tài khoản.{" "}
@@ -77,7 +77,7 @@ export default function RoadmapDetailPage() {
                       {l.is_sample ? (
                         <Link
                           to={`/lo-trinh/${roadmap.code}/hoc-thu/${l.id}`}
-                          className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90"
+                          className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-brand/90"
                         >
                           Học thử
                         </Link>

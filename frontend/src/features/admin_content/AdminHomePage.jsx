@@ -6,7 +6,7 @@ import AdminShell, { STATUS, useRoles } from "./adminUi";
 
 function Counts({ title, data }) {
   return (
-    <div className="rounded-2xl border border-line bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <h2 className="font-semibold">{title}</h2>
       <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
         {Object.entries(STATUS).map(([key, s]) => (
@@ -38,18 +38,18 @@ export default function AdminHomePage() {
       {error && <p className="mt-3 text-err">{error}</p>}
       <div className="mt-4 flex flex-wrap gap-3">
         {canEdit && (
-          <Link to="/admin/bai-hoc?moi=1" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white">
+          <Link to="/admin/bai-hoc?moi=1" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand">
             + Tạo bài mới
           </Link>
         )}
         {canEdit && (
-          <Link to="/admin/cau-hoi" className="rounded-lg border border-line bg-white px-4 py-2 text-sm">
+          <Link to="/admin/cau-hoi" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm">
             Ngân hàng câu hỏi
           </Link>
         )}
         {canReview && (
-          <Link to="/admin/kiem-duyet" className="rounded-lg border border-line bg-white px-4 py-2 text-sm">
-            Kiểm duyệt {pending > 0 && <span className="ml-1 rounded-full bg-brand px-2 text-xs text-white">{pending}</span>}
+          <Link to="/admin/kiem-duyet" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm">
+            Kiểm duyệt {pending > 0 && <span className="ml-1 rounded-full bg-brand px-2 text-xs text-on-brand">{pending}</span>}
           </Link>
         )}
       </div>

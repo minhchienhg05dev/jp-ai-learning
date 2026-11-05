@@ -16,7 +16,7 @@ function Vocabulary({ items }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((v) => (
-        <div key={v.id} className="rounded-xl border border-line bg-white p-4">
+        <div key={v.id} className="rounded-xl border border-line bg-surface p-4">
           <button
             type="button"
             onClick={() => setOpen((o) => ({ ...o, [v.id]: !o[v.id] }))}
@@ -53,7 +53,7 @@ function Kanji({ items }) {
   return (
     <div className="grid gap-3">
       {items.map((k) => (
-        <div key={k.id} className="flex gap-4 rounded-xl border border-line bg-white p-4">
+        <div key={k.id} className="flex gap-4 rounded-xl border border-line bg-surface p-4">
           <span className="font-jp text-5xl">{k.character}</span>
           <div className="text-sm">
             <p className="font-medium">
@@ -76,7 +76,7 @@ function Grammar({ items }) {
   return (
     <div className="space-y-3">
       {items.map((g) => (
-        <div key={g.id} className="rounded-xl border border-line bg-white p-4">
+        <div key={g.id} className="rounded-xl border border-line bg-surface p-4">
           <p className="font-jp text-lg font-semibold text-brand">{g.pattern}</p>
           <p className="font-medium">{g.meaning_vi}</p>
           {g.usage && <p className="mt-1 text-sm">{g.usage}</p>}
@@ -139,7 +139,7 @@ export default function SampleLessonPage() {
       </div>
       <div className="mt-8 rounded-2xl bg-brand-soft p-5 text-center">
         <p className="font-medium">Muốn làm bài kiểm tra, lưu tiến độ và mở khoá bài tiếp theo?</p>
-        <Link to="/dang-ky" className="mt-3 inline-block rounded-lg bg-brand px-5 py-2 font-medium text-white">
+        <Link to="/dang-ky" className="mt-3 inline-block rounded-lg bg-brand px-5 py-2 font-medium text-on-brand">
           Đăng ký miễn phí
         </Link>
       </div>

@@ -23,7 +23,7 @@ export default function MistakeNotebookPage() {
         Câu bạn làm sai sẽ nằm ở đây. Làm đúng 2 lần liên tiếp ở 2 lượt kiểm tra khác nhau thì câu tự được gỡ.
       </p>
       {items.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-line bg-white p-5">
+        <p className="mt-6 rounded-xl border border-line bg-surface p-5">
           Sổ tay đang trống. <Link to="/hoc" className="text-brand underline">Tiếp tục học</Link>
         </p>
       ) : (

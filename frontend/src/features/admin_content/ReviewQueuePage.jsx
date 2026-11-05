@@ -82,10 +82,10 @@ function ReviewPanel({ item, onDone }) {
     }
   }
 
-  if (!detail) return <div className="rounded-2xl border border-line bg-white p-5">{error ? <Notice error={error} /> : "Đang tải..."}</div>;
+  if (!detail) return <div className="rounded-2xl border border-line bg-surface p-5">{error ? <Notice error={error} /> : "Đang tải..."}</div>;
 
   return (
-    <div className="rounded-2xl border border-line bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-sm text-muted">{detail.code}</span>
         <StatusBadge status={detail.status} />
@@ -174,7 +174,7 @@ export default function ReviewQueuePage() {
   const Item = ({ it }) => (
     <button
       onClick={() => setSelected(it)}
-      className={`w-full rounded-xl border p-3 text-left text-sm ${selected?.id === it.id ? "border-brand bg-brand-soft" : "border-line bg-white hover:border-brand"}`}
+      className={`w-full rounded-xl border p-3 text-left text-sm ${selected?.id === it.id ? "border-brand bg-brand-soft" : "border-line bg-surface hover:border-brand"}`}
     >
       <p className="text-xs text-muted">
         {it.entity_type === "lesson" ? "Bài học" : `Câu hỏi${it.lesson_code ? ` · ${it.lesson_code}` : ""}`} · {it.code}

@@ -9,7 +9,7 @@ export function PageState({ loading, error }) {
   if (error)
     return (
       <div className="mx-auto max-w-3xl px-4 py-10">
-        <p className="rounded-xl border border-err/30 bg-white p-4 text-err">{error}</p>
+        <p className="rounded-xl border border-err/30 bg-surface p-4 text-err">{error}</p>
         <Link to="/hoc" className="mt-4 inline-block font-semibold text-brand underline">
           Về Lộ trình của tôi
         </Link>
@@ -43,7 +43,7 @@ export function DoneButton({ done, onClick, label = "Đánh dấu đã học xon
   return done ? (
     <p className="mt-8 font-semibold text-ok">✓ Đã học xong phần này</p>
   ) : (
-    <button onClick={onClick} className="mt-8 rounded-lg bg-brand px-5 py-3 font-semibold text-white hover:bg-brand/90">
+    <button onClick={onClick} className="mt-8 rounded-lg bg-brand px-5 py-3 font-semibold text-on-brand hover:bg-brand/90">
       {label}
     </button>
   );

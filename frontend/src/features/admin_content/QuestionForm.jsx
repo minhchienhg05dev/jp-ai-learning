@@ -20,7 +20,7 @@ function emptyQuestion(lessonId) {
 
 export function QuestionPreview({ q }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-4">
+    <div className="rounded-xl border border-line bg-surface p-4">
       {q.passage && <p className="mb-2 whitespace-pre-line rounded-lg bg-line/40 p-3 font-jp text-sm">{q.passage}</p>}
       <p className="font-jp font-medium">{q.question_text || "(chưa có nội dung câu hỏi)"}</p>
       <ul className="mt-2 space-y-1 text-sm">
@@ -94,7 +94,7 @@ export default function QuestionForm({ lessonId, initial, onSaved, onCancel }) {
   }
 
   return (
-    <form onSubmit={save} className="rounded-2xl border border-brand/40 bg-white p-5">
+    <form onSubmit={save} className="rounded-2xl border border-brand/40 bg-surface p-5">
       <h3 className="font-semibold">{initial?.id ? `Sửa câu ${initial.code}` : "Câu hỏi mới"}</h3>
       <Notice error={error} />
       <div className="mt-3 grid gap-3 md:grid-cols-4">
