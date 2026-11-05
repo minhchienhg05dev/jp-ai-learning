@@ -16,6 +16,28 @@ class FakeAuth:
 
     def __init__(self, db: FakeSupabase, confirm_email: bool = False):
         self.db, self.confirm_email, self.users = db, confirm_email, {}
+        self.reset_mails: list[tuple[str, dict]] = []
+        self.signed_out: list[str] = []
+        self.admin = SimpleNamespace(update_user_by_id=self._update_user, sign_out=self._sign_out)
+
+    def get_user(self, token):
+        for user, _ in self.users.values():
+            if token == f"at-{user.id}":
+                return SimpleNamespace(user=user)
+        raise AuthApiError("invalid JWT", 401, "bad_jwt")
+
+    def reset_password_for_email(self, email, options=None):
+        self.reset_mails.append((email, options or {}))
+
+    def _update_user(self, uid, attrs):
+        for email, (user, pw) in list(self.users.items()):
+            if user.id == uid:
+                self.users[email] = (user, attrs.get("password", pw))
+                return SimpleNamespace(user=user)
+        raise AuthApiError("User not found", 404, "user_not_found")
+
+    def _sign_out(self, jwt, scope="global"):
+        self.signed_out.append(jwt)
 
     def _session(self, user):
         return SimpleNamespace(access_token=f"at-{user.id}", refresh_token=f"rt-{user.id}", expires_in=3600)

@@ -98,7 +98,25 @@ async function request(method, path, body) {
   return data;
 }
 
+// Tải file về máy (xuất dữ liệu...): gửi kèm token, nhận blob rồi bấm link ẩn
+async function download(path, filename) {
+  let res = await send("GET", path);
+  if (res.status === 401 && getToken() && (await refreshSession())) res = await send("GET", path);
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new ApiError(res.status, data?.detail || `Lỗi ${res.status}`, data);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const api = {
+  download,
   get: (path) => request("GET", path),
   post: (path, body) => request("POST", path, body ?? {}),
   put: (path, body) => request("PUT", path, body ?? {}),

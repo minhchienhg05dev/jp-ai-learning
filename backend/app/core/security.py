@@ -76,6 +76,13 @@ def forget_token(token: str | None) -> None:
             _cache.pop(token, None)
 
 
+def forget_user(user_id: str) -> None:
+    """Quên mọi token đã nhớ của một người (đổi mật khẩu, bị khóa, đổi vai trò)."""
+    with _cache_lock:
+        for k in [k for k, (_, u) in _cache.items() if u.id == user_id]:
+            _cache.pop(k, None)
+
+
 def bearer_token(authorization: str | None) -> str | None:
     if not authorization or not authorization.lower().startswith("bearer "):
         return None

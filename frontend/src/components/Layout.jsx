@@ -13,6 +13,7 @@ import { BRAND } from "../brand";
 import { LogoMark, Wordmark } from "./brand/Logo";
 import Splash from "./brand/Splash";
 import SettingsPanel from "./SettingsPanel";
+import Toaster from "./Toaster";
 import { LineStripe } from "./transit";
 
 const navClass = ({ isActive }) =>
@@ -239,6 +240,7 @@ export default function Layout() {
         <SiteFooter />
       </div>
       <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <Toaster />
     </MotionConfig>
   );
 }

@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { api } from "../../lib/api";
 import AuthCard, { Field, FormError, SubmitButton } from "./AuthCard";
 import GoogleButton, { OrDivider } from "./GoogleButton";
+import PasswordChecklist from "./PasswordChecklist";
 import { passwordChecks } from "./passwordRules";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -95,13 +96,7 @@ export default function RegisterPage() {
           onChange={set("password")}
           autoComplete="new-password"
         />
-        <ul className="-mt-2 mb-4 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-          {checks.map((c) => (
-            <li key={c.label} className={c.ok ? "text-ok" : "text-muted"}>
-              {c.ok ? "✓" : "○"} {c.label}
-            </li>
-          ))}
-        </ul>
+        <PasswordChecklist password={form.password} email={form.email.trim()} />
         <Field
           id="confirm"
           label="Nhập lại mật khẩu"

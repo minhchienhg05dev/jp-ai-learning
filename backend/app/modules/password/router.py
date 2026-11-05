@@ -1,17 +1,27 @@
-"""Khôi phục mật khẩu qua email.
-
-Phụ trách: Sơn · Use case: UC05 (đặc tả ở docs/Bao_cao_phan_tich_yeu_cau.docx, Chương 6)
-Chỉ người phụ trách sửa thư mục này. Cần dữ liệu của module khác thì gọi service của module đó
-hoặc nhắn người phụ trách, không sửa file của người khác.
-
-Gợi ý tách file khi code: router.py (endpoint), schemas.py (Pydantic), service.py (nghiệp vụ, gọi Supabase).
-"""
+"""Khôi phục mật khẩu qua email (UC05). Nghiệp vụ ở service.py."""
 from fastapi import APIRouter
+from pydantic import BaseModel, Field
+
+from app.modules.auth.schemas import EMAIL_PATTERN
+from app.modules.password import service
 
 router = APIRouter(prefix="/auth/password", tags=["password"])
 
 
-@router.get("/_status")
-def module_status() -> dict:
-    """Endpoint giữ chỗ để thấy module trong /docs. Xoá khi module có endpoint thật."""
-    return {"module": "password", "owner": "Sơn", "use_cases": "UC05", "status": "todo"}
+class ForgotIn(BaseModel):
+    email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
+
+
+class ResetIn(BaseModel):
+    access_token: str = Field(min_length=1, max_length=4096)
+    new_password: str = Field(min_length=1, max_length=128)
+
+
+@router.post("/forgot", summary="Gửi thư có liên kết đặt lại mật khẩu (UC05)")
+def forgot(body: ForgotIn) -> dict:
+    return service.forgot(body.email)
+
+
+@router.post("/reset", summary="Đặt mật khẩu mới bằng token trong liên kết, thu hồi mọi phiên (FR-08)")
+def reset(body: ResetIn) -> dict:
+    return service.reset(body.access_token, body.new_password)
