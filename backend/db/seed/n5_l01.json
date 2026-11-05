@@ -3,8 +3,8 @@
     "code": "ROADMAP_N5",
     "title": "Lộ trình JLPT N5 cơ bản",
     "level": "N5",
-    "description": "Từ chào hỏi, giới thiệu bản thân đến sinh hoạt hằng ngày.",
-    "estimated_weeks": 12
+    "description": "25 bài trong 5 chặng: từ chào hỏi, giới thiệu bản thân đến nói chuyện tự nhiên với thể thông thường.",
+    "estimated_weeks": 20
   },
   "milestone": { "order_no": 1, "title": "Chặng 1 - Làm quen", "pass_ratio": 0.8 },
   "lesson": {

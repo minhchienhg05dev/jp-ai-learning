@@ -1,0 +1,393 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N5_L20",
+    "order_no": 5,
+    "title": "Bài 20 - Thể た và kinh nghiệm",
+    "level": "N5",
+    "description": "Thể た, ～たことがあります, ～たり～たりします, ～になります."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "国",
+      "furigana": "くに",
+      "han_viet": "QUỐC",
+      "meaning_vi": "đất nước, quê hương",
+      "example_ja": "お国はどちらですか。",
+      "example_vi": "Bạn đến từ nước nào?"
+    },
+    {
+      "order_no": 2,
+      "word": "外国",
+      "furigana": "がいこく",
+      "han_viet": "NGOẠI QUỐC",
+      "meaning_vi": "nước ngoài",
+      "example_ja": "外国へ行ったことがありますか。",
+      "example_vi": "Bạn đã từng ra nước ngoài chưa?"
+    },
+    {
+      "order_no": 3,
+      "word": "旅行",
+      "furigana": "りょこう",
+      "han_viet": "LỮ HÀNH",
+      "meaning_vi": "du lịch",
+      "example_ja": "去年、家族と旅行しました。",
+      "example_vi": "Năm ngoái tôi đi du lịch với gia đình."
+    },
+    {
+      "order_no": 4,
+      "word": "会います",
+      "furigana": "あいます",
+      "han_viet": "HỘI",
+      "meaning_vi": "gặp",
+      "example_ja": "有名な人に会ったことがあります。",
+      "example_vi": "Tôi từng gặp người nổi tiếng."
+    },
+    {
+      "order_no": 5,
+      "word": "掃除します",
+      "furigana": "そうじします",
+      "han_viet": "TẢO TRỪ",
+      "meaning_vi": "dọn dẹp",
+      "example_ja": "日曜日は掃除したり、洗濯したりします。",
+      "example_vi": "Chủ nhật tôi dọn dẹp, giặt giũ."
+    },
+    {
+      "order_no": 6,
+      "word": "洗濯します",
+      "furigana": "せんたくします",
+      "han_viet": "TẨY TRẠC",
+      "meaning_vi": "giặt giũ",
+      "example_ja": "毎朝、洗濯します。",
+      "example_vi": "Sáng nào tôi cũng giặt đồ."
+    },
+    {
+      "order_no": 7,
+      "word": "なります",
+      "furigana": "なります",
+      "meaning_vi": "trở nên, trở thành",
+      "example_ja": "暖かくなりました。",
+      "example_vi": "Trời đã ấm lên."
+    },
+    {
+      "order_no": 8,
+      "word": "医者",
+      "furigana": "いしゃ",
+      "han_viet": "Y GIẢ",
+      "meaning_vi": "bác sĩ",
+      "example_ja": "医者になりたいです。",
+      "example_vi": "Tôi muốn trở thành bác sĩ."
+    },
+    {
+      "order_no": 9,
+      "word": "馬",
+      "furigana": "うま",
+      "han_viet": "MÃ",
+      "meaning_vi": "con ngựa",
+      "example_ja": "馬に乗ったことがありません。",
+      "example_vi": "Tôi chưa từng cưỡi ngựa."
+    },
+    {
+      "order_no": 10,
+      "word": "一度",
+      "furigana": "いちど",
+      "han_viet": "NHẤT ĐỘ",
+      "meaning_vi": "một lần",
+      "example_ja": "一度すしを食べたことがあります。",
+      "example_vi": "Tôi đã ăn sushi một lần."
+    },
+    {
+      "order_no": 11,
+      "word": "一度も",
+      "furigana": "いちども",
+      "han_viet": "NHẤT ĐỘ",
+      "meaning_vi": "chưa một lần nào (đi với phủ định)",
+      "example_ja": "一度も雪を見たことがありません。",
+      "example_vi": "Tôi chưa một lần thấy tuyết."
+    },
+    {
+      "order_no": 12,
+      "word": "ぜひ",
+      "furigana": "ぜひ",
+      "meaning_vi": "nhất định",
+      "example_ja": "ぜひ日本へ行きたいです。",
+      "example_vi": "Tôi nhất định muốn đi Nhật."
+    },
+    {
+      "order_no": 13,
+      "word": "眠い",
+      "furigana": "ねむい",
+      "han_viet": "MIÊN",
+      "meaning_vi": "buồn ngủ",
+      "example_ja": "眠くなりました。",
+      "example_vi": "Tôi thấy buồn ngủ rồi."
+    },
+    {
+      "order_no": 14,
+      "word": "上手になります",
+      "furigana": "じょうずになります",
+      "han_viet": "THƯỢNG THỦ",
+      "meaning_vi": "trở nên giỏi",
+      "example_ja": "日本語が上手になりました。",
+      "example_vi": "Tiếng Nhật của bạn giỏi lên rồi."
+    },
+    {
+      "order_no": 15,
+      "word": "夜",
+      "furigana": "よる",
+      "han_viet": "DẠ",
+      "meaning_vi": "đêm, buổi tối",
+      "example_ja": "夜は本を読んだり、音楽を聞いたりします。",
+      "example_vi": "Buổi tối tôi đọc sách, nghe nhạc."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "国",
+      "on_reading": "コク",
+      "kun_reading": "くに",
+      "han_viet": "QUỐC",
+      "meaning_vi": "đất nước, quốc gia",
+      "radical": "囗",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "国",
+          "furigana": "くに",
+          "meaning_vi": "đất nước"
+        },
+        {
+          "word": "外国",
+          "furigana": "がいこく",
+          "meaning_vi": "nước ngoài"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể た của động từ",
+      "meaning_vi": "Dạng quá khứ thân mật",
+      "usage": "Cách chia giống thể て, chỉ đổi て → た, で → だ: 書いて → 書いた, 読んで → 読んだ, 食べて → 食べた.",
+      "notes": "行きます → 行った.",
+      "examples": [
+        {
+          "ja": "書きます → 書いた / 泳ぎます → 泳いだ",
+          "vi": "đã viết / đã bơi"
+        },
+        {
+          "ja": "飲みます → 飲んだ / 待ちます → 待った",
+          "vi": "đã uống / đã đợi"
+        },
+        {
+          "ja": "見ます → 見た / します → した / 来ます → 来た",
+          "vi": "đã xem / đã làm / đã đến"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V た こと が あります",
+      "meaning_vi": "Đã từng làm V",
+      "usage": "Nói về kinh nghiệm trong quá khứ. Chưa từng: ～たことがありません.",
+      "notes": "Không dùng cho việc vừa làm gần đây (hôm qua đi Kyoto: 京都へ行きました).",
+      "examples": [
+        {
+          "ja": "北海道へ行ったことがあります。",
+          "vi": "Tôi đã từng đi Hokkaido."
+        },
+        {
+          "ja": "すしを食べたことがありますか。",
+          "vi": "Bạn từng ăn sushi chưa?"
+        },
+        {
+          "ja": "一度も富士山を見たことがありません。",
+          "vi": "Tôi chưa một lần thấy núi Phú Sĩ."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V1 たり、V2 たり します / Aく・Aに・N に なります",
+      "meaning_vi": "Làm những việc như V1, V2 / Trở nên …",
+      "usage": "～たり～たりします liệt kê vài hành động tiêu biểu. なります: tính từ い bỏ い + くなります; tính từ な, danh từ + になります.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "日曜日は買い物したり、映画を見たりします。",
+          "vi": "Chủ nhật tôi mua sắm, xem phim, v.v."
+        },
+        {
+          "ja": "寒くなりました。",
+          "vi": "Trời đã lạnh rồi."
+        },
+        {
+          "ja": "ミンさんは医者になりました。",
+          "vi": "Minh đã trở thành bác sĩ."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L20_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "「泳ぎます」のた形はどれですか。",
+      "correct_key": "C",
+      "explanation": "ぎ → いだ: 泳いだ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "泳った",
+          "explain": "Sai: って/った dùng cho い・ち・り."
+        },
+        {
+          "key": "B",
+          "text": "泳んだ",
+          "explain": "Sai: んだ dùng cho み・び・に."
+        },
+        {
+          "key": "C",
+          "text": "泳いだ",
+          "explain": "Đúng: 泳いだ."
+        },
+        {
+          "key": "D",
+          "text": "泳ぎた",
+          "explain": "Sai: nhóm I phải chuyển âm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L20_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Chọn câu đúng: \"Tôi đã từng đi nước ngoài.\"",
+      "correct_key": "A",
+      "explanation": "Kinh nghiệm: ～たことがあります.",
+      "options": [
+        {
+          "key": "A",
+          "text": "外国へ行ったことがあります。",
+          "explain": "Đúng: 行った + ことがあります."
+        },
+        {
+          "key": "B",
+          "text": "外国へ行くことがあります。",
+          "explain": "Sai: nghĩa là ‘thỉnh thoảng có đi’."
+        },
+        {
+          "key": "C",
+          "text": "外国へ行ってことがあります。",
+          "explain": "Sai: không dùng thể て."
+        },
+        {
+          "key": "D",
+          "text": "外国へ行きましたことがあります。",
+          "explain": "Sai: không dùng ました trước こと."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L20_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "暖かい → 暖かく（　）。 (Trời đã ấm lên.)",
+      "correct_key": "B",
+      "explanation": "Tính từ い + くなりました.",
+      "options": [
+        {
+          "key": "A",
+          "text": "でした",
+          "explain": "Sai: không ghép くでした."
+        },
+        {
+          "key": "B",
+          "text": "なりました",
+          "explain": "Đúng: 暖かくなりました."
+        },
+        {
+          "key": "C",
+          "text": "しました",
+          "explain": "Sai: không dùng します ở đây."
+        },
+        {
+          "key": "D",
+          "text": "ありました",
+          "explain": "Sai: không có nghĩa ‘trở nên’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L20_004",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.35,
+      "question_text": "医者（　）なりたいです。",
+      "correct_key": "D",
+      "explanation": "Danh từ + になります.",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Sai: なります đi với に."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: なります không đi với を."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で không dùng ở đây."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Đúng: 医者になりたいです."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L20_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「外国」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "外国 = がいこく.",
+      "options": [
+        {
+          "key": "A",
+          "text": "がいこく",
+          "explain": "Đúng: 外国 = がいこく."
+        },
+        {
+          "key": "B",
+          "text": "そとくに",
+          "explain": "Sai: đọc âm On trong từ ghép."
+        },
+        {
+          "key": "C",
+          "text": "がいごく",
+          "explain": "Sai: không có dấu ゛ ở こ."
+        },
+        {
+          "key": "D",
+          "text": "かいこく",
+          "explain": "Sai: thiếu dấu ゛ ở が."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N5_L02",
+    "order_no": 2,
+    "title": "Bài 2 - Đồ vật quanh ta",
+    "level": "N5",
+    "description": "これ・それ・あれ, この・その・あの, sở hữu với の."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "これ",
+      "furigana": "これ",
+      "meaning_vi": "cái này (gần người nói)",
+      "example_ja": "これは本です。",
+      "example_vi": "Đây là quyển sách."
+    },
+    {
+      "order_no": 2,
+      "word": "それ",
+      "furigana": "それ",
+      "meaning_vi": "cái đó (gần người nghe)",
+      "example_ja": "それは何ですか。",
+      "example_vi": "Đó là cái gì?"
+    },
+    {
+      "order_no": 3,
+      "word": "あれ",
+      "furigana": "あれ",
+      "meaning_vi": "cái kia (xa cả hai người)",
+      "example_ja": "あれは時計です。",
+      "example_vi": "Kia là cái đồng hồ."
+    },
+    {
+      "order_no": 4,
+      "word": "この",
+      "furigana": "この",
+      "meaning_vi": "… này (đứng trước danh từ)",
+      "example_ja": "この本は私のです。",
+      "example_vi": "Quyển sách này là của tôi."
+    },
+    {
+      "order_no": 5,
+      "word": "本",
+      "furigana": "ほん",
+      "han_viet": "BẢN",
+      "meaning_vi": "sách",
+      "example_ja": "日本語の本です。",
+      "example_vi": "Đây là sách tiếng Nhật."
+    },
+    {
+      "order_no": 6,
+      "word": "辞書",
+      "furigana": "じしょ",
+      "han_viet": "TỪ THƯ",
+      "meaning_vi": "từ điển",
+      "example_ja": "これは辞書です。",
+      "example_vi": "Đây là từ điển."
+    },
+    {
+      "order_no": 7,
+      "word": "雑誌",
+      "furigana": "ざっし",
+      "han_viet": "TẠP CHÍ",
+      "meaning_vi": "tạp chí",
+      "example_ja": "それは車の雑誌です。",
+      "example_vi": "Đó là tạp chí về ô tô."
+    },
+    {
+      "order_no": 8,
+      "word": "新聞",
+      "furigana": "しんぶん",
+      "han_viet": "TÂN VĂN",
+      "meaning_vi": "báo",
+      "example_ja": "あれは新聞ですか。",
+      "example_vi": "Kia là tờ báo à?"
+    },
+    {
+      "order_no": 9,
+      "word": "鉛筆",
+      "furigana": "えんぴつ",
+      "han_viet": "DUYÊN BÚT",
+      "meaning_vi": "bút chì",
+      "example_ja": "この鉛筆はだれのですか。",
+      "example_vi": "Cây bút chì này của ai?"
+    },
+    {
+      "order_no": 10,
+      "word": "かばん",
+      "furigana": "かばん",
+      "meaning_vi": "cặp, túi xách",
+      "example_ja": "そのかばんは私のです。",
+      "example_vi": "Cái cặp đó là của tôi."
+    },
+    {
+      "order_no": 11,
+      "word": "傘",
+      "furigana": "かさ",
+      "han_viet": "TẢN",
+      "meaning_vi": "cái ô, dù",
+      "example_ja": "これはミンさんの傘です。",
+      "example_vi": "Đây là cái ô của Minh."
+    },
+    {
+      "order_no": 12,
+      "word": "時計",
+      "furigana": "とけい",
+      "han_viet": "THỜI KẾ",
+      "meaning_vi": "đồng hồ",
+      "example_ja": "あの時計は高いです。",
+      "example_vi": "Cái đồng hồ kia đắt."
+    },
+    {
+      "order_no": 13,
+      "word": "名前",
+      "furigana": "なまえ",
+      "han_viet": "DANH TIỀN",
+      "meaning_vi": "tên",
+      "example_ja": "お名前は何ですか。",
+      "example_vi": "Tên bạn là gì?"
+    },
+    {
+      "order_no": 14,
+      "word": "何",
+      "furigana": "なん",
+      "han_viet": "HÀ",
+      "meaning_vi": "cái gì",
+      "example_ja": "これは何ですか。",
+      "example_vi": "Cái này là cái gì?"
+    },
+    {
+      "order_no": 15,
+      "word": "だれ",
+      "furigana": "だれ",
+      "meaning_vi": "ai",
+      "example_ja": "あの人はだれですか。",
+      "example_vi": "Người kia là ai?"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "何",
+      "on_reading": "カ",
+      "kun_reading": "なに、なん",
+      "han_viet": "HÀ",
+      "meaning_vi": "cái gì",
+      "radical": "亻",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "何",
+          "furigana": "なに",
+          "meaning_vi": "cái gì"
+        },
+        {
+          "word": "何人",
+          "furigana": "なんにん",
+          "meaning_vi": "mấy người"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "名",
+      "on_reading": "メイ、ミョウ",
+      "kun_reading": "な",
+      "han_viet": "DANH",
+      "meaning_vi": "tên, nổi tiếng",
+      "radical": "口",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "名前",
+          "furigana": "なまえ",
+          "meaning_vi": "tên"
+        },
+        {
+          "word": "有名",
+          "furigana": "ゆうめい",
+          "meaning_vi": "nổi tiếng"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "書",
+      "on_reading": "ショ",
+      "kun_reading": "か.く",
+      "han_viet": "THƯ",
+      "meaning_vi": "viết, sách",
+      "radical": "曰",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "辞書",
+          "furigana": "じしょ",
+          "meaning_vi": "từ điển"
+        },
+        {
+          "word": "書く",
+          "furigana": "かく",
+          "meaning_vi": "viết"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "これ / それ / あれ は N です",
+      "meaning_vi": "Cái này / cái đó / cái kia là N",
+      "usage": "これ chỉ vật gần người nói, それ gần người nghe, あれ xa cả hai. Ba từ này đứng một mình, thay cho danh từ.",
+      "notes": "Hỏi đồ vật: これは何ですか (đọc なん trước です).",
+      "examples": [
+        {
+          "ja": "これは辞書です。",
+          "vi": "Đây là từ điển."
+        },
+        {
+          "ja": "それは私の傘です。",
+          "vi": "Đó là cái ô của tôi."
+        },
+        {
+          "ja": "あれは何ですか。",
+          "vi": "Kia là cái gì?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "この / その / あの + N",
+      "meaning_vi": "N này / N đó / N kia",
+      "usage": "この・その・あの luôn đứng ngay trước một danh từ, không đứng một mình.",
+      "notes": "Sai: この は本です. Đúng: これは本です hoặc この本は…",
+      "examples": [
+        {
+          "ja": "この本は日本語の本です。",
+          "vi": "Quyển sách này là sách tiếng Nhật."
+        },
+        {
+          "ja": "その時計はいくらですか。",
+          "vi": "Cái đồng hồ đó bao nhiêu tiền?"
+        },
+        {
+          "ja": "あの人は先生です。",
+          "vi": "Người kia là giáo viên."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N1 の N2",
+      "meaning_vi": "N2 của N1 / N2 về N1",
+      "usage": "の nối hai danh từ: chỉ sở hữu (của ai) hoặc nội dung (về cái gì). Khi đã rõ vật gì, có thể bỏ N2: これは私のです.",
+      "notes": "Thứ tự ngược tiếng Việt: 私の本 = sách của tôi.",
+      "examples": [
+        {
+          "ja": "これは私の本です。",
+          "vi": "Đây là sách của tôi."
+        },
+        {
+          "ja": "それは車の雑誌です。",
+          "vi": "Đó là tạp chí về ô tô."
+        },
+        {
+          "ja": "このかばんはミンさんのです。",
+          "vi": "Cái cặp này là của Minh."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L02_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.2,
+      "question_text": "これは私（　）本です。",
+      "correct_key": "B",
+      "explanation": "N1 の N2: sách của tôi.",
+      "options": [
+        {
+          "key": "A",
+          "text": "は",
+          "explain": "Sai: は đánh dấu chủ đề, câu đã có は ở これは."
+        },
+        {
+          "key": "B",
+          "text": "の",
+          "explain": "Đúng: の nối 私 và 本, nghĩa là sách của tôi."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を đi với động từ, câu này không có động từ."
+        },
+        {
+          "key": "D",
+          "text": "か",
+          "explain": "Sai: か đặt cuối câu để hỏi."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L02_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.3,
+      "question_text": "Chọn câu đúng: \"Quyển sách này là của tôi.\"",
+      "correct_key": "C",
+      "explanation": "この phải đứng trước danh từ: この本; bỏ N2 sau の khi đã rõ: 私のです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "これ本は私のです。",
+          "explain": "Sai: これ đứng một mình, không đứng trước danh từ."
+        },
+        {
+          "key": "B",
+          "text": "この は本です。",
+          "explain": "Sai: この không đứng một mình."
+        },
+        {
+          "key": "C",
+          "text": "この本は私のです。",
+          "explain": "Đúng: この + 本, và 私のです = là của tôi."
+        },
+        {
+          "key": "D",
+          "text": "あの本は私です。",
+          "explain": "Sai: あの là ‘kia’, và thiếu の nên thành ‘quyển sách là tôi’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L02_003",
+      "skill": "vocabulary",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「辞書」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "辞書 đọc là じしょ, nghĩa là từ điển.",
+      "options": [
+        {
+          "key": "A",
+          "text": "じしょ",
+          "explain": "Đúng: 辞書 = じしょ, từ điển."
+        },
+        {
+          "key": "B",
+          "text": "じしょう",
+          "explain": "Sai: thừa trường âm う."
+        },
+        {
+          "key": "C",
+          "text": "しじょ",
+          "explain": "Sai: đảo âm, phải là じしょ."
+        },
+        {
+          "key": "D",
+          "text": "じょしょ",
+          "explain": "Sai: không có cách đọc này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L02_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「かさ」の意味はどれですか。",
+      "correct_key": "D",
+      "explanation": "かさ (傘) là cái ô, cái dù.",
+      "options": [
+        {
+          "key": "A",
+          "text": "cái cặp",
+          "explain": "Sai: cái cặp là かばん."
+        },
+        {
+          "key": "B",
+          "text": "đồng hồ",
+          "explain": "Sai: đồng hồ là とけい."
+        },
+        {
+          "key": "C",
+          "text": "bút chì",
+          "explain": "Sai: bút chì là えんぴつ."
+        },
+        {
+          "key": "D",
+          "text": "cái ô",
+          "explain": "Đúng: かさ = cái ô."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L02_005",
+      "skill": "grammar",
+      "jlpt_type": "question_word",
+      "difficulty": 0.35,
+      "question_text": "A: あの人は（　）ですか。 B: 田中さんです。",
+      "correct_key": "C",
+      "explanation": "Hỏi người: だれ (ai).",
+      "options": [
+        {
+          "key": "A",
+          "text": "何",
+          "explain": "Sai: 何 hỏi đồ vật, câu trả lời là tên người."
+        },
+        {
+          "key": "B",
+          "text": "どこ",
+          "explain": "Sai: どこ hỏi nơi chốn."
+        },
+        {
+          "key": "C",
+          "text": "だれ",
+          "explain": "Đúng: だれ hỏi ‘ai’, trả lời bằng tên người."
+        },
+        {
+          "key": "D",
+          "text": "いくら",
+          "explain": "Sai: いくら hỏi giá tiền."
+        }
+      ]
+    }
+  ]
+}

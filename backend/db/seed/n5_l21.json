@@ -1,0 +1,435 @@
+{
+  "milestone": {
+    "order_no": 5,
+    "title": "Chặng 5 - Giao tiếp tự nhiên",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N5_L21",
+    "order_no": 1,
+    "title": "Bài 21 - Thể thông thường",
+    "level": "N5",
+    "description": "Nói chuyện thân mật với bạn bè: động từ, tính từ, danh từ ở thể thông thường."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "男",
+      "furigana": "おとこ",
+      "han_viet": "NAM",
+      "meaning_vi": "đàn ông, nam",
+      "example_ja": "あの男の人はだれ？",
+      "example_vi": "Người đàn ông kia là ai?"
+    },
+    {
+      "order_no": 2,
+      "word": "女",
+      "furigana": "おんな",
+      "han_viet": "NỮ",
+      "meaning_vi": "phụ nữ, nữ",
+      "example_ja": "女の人が二人いる。",
+      "example_vi": "Có hai người phụ nữ."
+    },
+    {
+      "order_no": 3,
+      "word": "男の子",
+      "furigana": "おとこのこ",
+      "han_viet": "NAM TỬ",
+      "meaning_vi": "bé trai",
+      "example_ja": "男の子が公園で遊んでいる。",
+      "example_vi": "Bé trai đang chơi ở công viên."
+    },
+    {
+      "order_no": 4,
+      "word": "女の子",
+      "furigana": "おんなのこ",
+      "han_viet": "NỮ TỬ",
+      "meaning_vi": "bé gái",
+      "example_ja": "女の子が歌っている。",
+      "example_vi": "Bé gái đang hát."
+    },
+    {
+      "order_no": 5,
+      "word": "学生",
+      "furigana": "がくせい",
+      "han_viet": "HỌC SINH",
+      "meaning_vi": "học sinh, sinh viên",
+      "example_ja": "私は学生だ。",
+      "example_vi": "Tôi là sinh viên."
+    },
+    {
+      "order_no": 6,
+      "word": "生活",
+      "furigana": "せいかつ",
+      "han_viet": "SINH HOẠT",
+      "meaning_vi": "cuộc sống",
+      "example_ja": "日本の生活はどう？",
+      "example_vi": "Cuộc sống ở Nhật thế nào?"
+    },
+    {
+      "order_no": 7,
+      "word": "誕生日",
+      "furigana": "たんじょうび",
+      "han_viet": "ĐẢN SINH NHẬT",
+      "meaning_vi": "sinh nhật",
+      "example_ja": "あしたは私の誕生日だよ。",
+      "example_vi": "Mai là sinh nhật tớ đấy."
+    },
+    {
+      "order_no": 8,
+      "word": "暇",
+      "furigana": "ひま",
+      "han_viet": "HẠ",
+      "meaning_vi": "rảnh (tính từ な)",
+      "example_ja": "あした、暇？",
+      "example_vi": "Mai rảnh không?"
+    },
+    {
+      "order_no": 9,
+      "word": "忙しい",
+      "furigana": "いそがしい",
+      "han_viet": "MANG",
+      "meaning_vi": "bận",
+      "example_ja": "今週はちょっと忙しい。",
+      "example_vi": "Tuần này hơi bận."
+    },
+    {
+      "order_no": 10,
+      "word": "うん",
+      "furigana": "うん",
+      "meaning_vi": "ừ (thân mật của はい)",
+      "example_ja": "うん、行く。",
+      "example_vi": "Ừ, tớ đi."
+    },
+    {
+      "order_no": 11,
+      "word": "ううん",
+      "furigana": "ううん",
+      "meaning_vi": "không (thân mật của いいえ)",
+      "example_ja": "ううん、行かない。",
+      "example_vi": "Không, tớ không đi."
+    },
+    {
+      "order_no": 12,
+      "word": "もう",
+      "furigana": "もう",
+      "meaning_vi": "đã … rồi",
+      "example_ja": "もう食べた？",
+      "example_vi": "Ăn chưa?"
+    },
+    {
+      "order_no": 13,
+      "word": "まだ",
+      "furigana": "まだ",
+      "meaning_vi": "chưa, vẫn",
+      "example_ja": "ううん、まだ。",
+      "example_vi": "Chưa."
+    },
+    {
+      "order_no": 14,
+      "word": "いっしょに",
+      "furigana": "いっしょに",
+      "meaning_vi": "cùng nhau",
+      "example_ja": "いっしょに帰ろう。",
+      "example_vi": "Cùng về đi."
+    },
+    {
+      "order_no": 15,
+      "word": "きょう",
+      "furigana": "きょう",
+      "meaning_vi": "hôm nay",
+      "example_ja": "きょうは寒いね。",
+      "example_vi": "Hôm nay lạnh nhỉ."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "男",
+      "on_reading": "ダン、ナン",
+      "kun_reading": "おとこ、お",
+      "han_viet": "NAM",
+      "meaning_vi": "nam giới",
+      "radical": "田",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "男の人",
+          "furigana": "おとこのひと",
+          "meaning_vi": "người đàn ông"
+        },
+        {
+          "word": "長男",
+          "furigana": "ちょうなん",
+          "meaning_vi": "con trai trưởng"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "女",
+      "on_reading": "ジョ",
+      "kun_reading": "おんな、め",
+      "han_viet": "NỮ",
+      "meaning_vi": "nữ, phụ nữ",
+      "radical": "女",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "女の人",
+          "furigana": "おんなのひと",
+          "meaning_vi": "người phụ nữ"
+        },
+        {
+          "word": "彼女",
+          "furigana": "かのじょ",
+          "meaning_vi": "cô ấy; bạn gái"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "生",
+      "on_reading": "セイ、ショウ",
+      "kun_reading": "い、む、お、は、なま",
+      "han_viet": "SINH",
+      "meaning_vi": "sống, sinh ra",
+      "radical": "生",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "学生",
+          "furigana": "がくせい",
+          "meaning_vi": "học sinh"
+        },
+        {
+          "word": "生まれます",
+          "furigana": "うまれます",
+          "meaning_vi": "được sinh ra"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Động từ ở thể thông thường",
+      "meaning_vi": "Thay ます bằng thể từ điển, ない, た, なかった",
+      "usage": "行きます → 行く, 行きません → 行かない, 行きました → 行った, 行きませんでした → 行かなかった. Dùng với bạn bè, gia đình.",
+      "notes": "Câu hỏi thân mật thường bỏ か và lên giọng: 行く？",
+      "examples": [
+        {
+          "ja": "あした、映画を見に行く？",
+          "vi": "Mai đi xem phim không?"
+        },
+        {
+          "ja": "ううん、行かない。",
+          "vi": "Không, tớ không đi."
+        },
+        {
+          "ja": "きのう、何をした？",
+          "vi": "Hôm qua cậu làm gì?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "Tính từ và danh từ ở thể thông thường",
+      "meaning_vi": "Bỏ です, dùng だ cho tính từ な và danh từ",
+      "usage": "Tính từ い: bỏ です (寒いです → 寒い). Tính từ な, danh từ: です → だ, でした → だった, じゃありません → じゃない.",
+      "notes": "Trong câu hỏi thân mật thường bỏ だ: 暇？",
+      "examples": [
+        {
+          "ja": "きょうは暑いね。",
+          "vi": "Hôm nay nóng nhỉ."
+        },
+        {
+          "ja": "あしたは休みだ。",
+          "vi": "Mai là ngày nghỉ."
+        },
+        {
+          "ja": "きのうは暇じゃなかった。",
+          "vi": "Hôm qua tớ không rảnh."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(ます bỏ ます) → V(thể ý chí) よう / おう",
+      "meaning_vi": "Cùng làm V nhé (thân mật của ましょう)",
+      "usage": "Nhóm I: âm cuối hàng う → hàng お + う (行く → 行こう). Nhóm II: bỏ る + よう (食べよう). Nhóm III: しよう, 来よう.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "いっしょに帰ろう。",
+          "vi": "Cùng về đi."
+        },
+        {
+          "ja": "ちょっと休もう。",
+          "vi": "Nghỉ chút đi."
+        },
+        {
+          "ja": "晩ご飯を食べよう。",
+          "vi": "Ăn tối thôi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L21_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "「行きませんでした」の普通形はどれですか。",
+      "correct_key": "D",
+      "explanation": "Quá khứ phủ định thân mật: 行かなかった.",
+      "options": [
+        {
+          "key": "A",
+          "text": "行かない",
+          "explain": "Sai: đây là hiện tại phủ định."
+        },
+        {
+          "key": "B",
+          "text": "行った",
+          "explain": "Sai: đây là quá khứ khẳng định."
+        },
+        {
+          "key": "C",
+          "text": "行きなかった",
+          "explain": "Sai: không giữ き."
+        },
+        {
+          "key": "D",
+          "text": "行かなかった",
+          "explain": "Đúng: 行かなかった."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L21_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "「休みです」の普通形はどれですか。",
+      "correct_key": "A",
+      "explanation": "Danh từ: です → だ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "休みだ",
+          "explain": "Đúng: 休み + だ."
+        },
+        {
+          "key": "B",
+          "text": "休みい",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "C",
+          "text": "休みな",
+          "explain": "Sai: な dùng trước danh từ."
+        },
+        {
+          "key": "D",
+          "text": "休む",
+          "explain": "Sai: đó là động từ ‘nghỉ’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L21_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "「暇じゃありませんでした」の普通形はどれですか。",
+      "correct_key": "C",
+      "explanation": "Tính từ な quá khứ phủ định: じゃなかった.",
+      "options": [
+        {
+          "key": "A",
+          "text": "暇くなかった",
+          "explain": "Sai: くなかった dùng cho tính từ い."
+        },
+        {
+          "key": "B",
+          "text": "暇じゃない",
+          "explain": "Sai: thiếu thì quá khứ."
+        },
+        {
+          "key": "C",
+          "text": "暇じゃなかった",
+          "explain": "Đúng: 暇じゃなかった."
+        },
+        {
+          "key": "D",
+          "text": "暇だった",
+          "explain": "Sai: đây là quá khứ khẳng định."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L21_004",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "いっしょに（　）。 (Cùng về đi.)",
+      "correct_key": "B",
+      "explanation": "Thể ý chí của 帰る là 帰ろう.",
+      "options": [
+        {
+          "key": "A",
+          "text": "帰よう",
+          "explain": "Sai: 帰る là nhóm I, đổi る → ろう."
+        },
+        {
+          "key": "B",
+          "text": "帰ろう",
+          "explain": "Đúng: 帰ろう."
+        },
+        {
+          "key": "C",
+          "text": "帰りよう",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "D",
+          "text": "帰るう",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L21_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「女の人」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "女の人 = おんなのひと.",
+      "options": [
+        {
+          "key": "A",
+          "text": "おんなのひと",
+          "explain": "Đúng: 女の人 = おんなのひと."
+        },
+        {
+          "key": "B",
+          "text": "じょのひと",
+          "explain": "Sai: 女 đứng một mình đọc おんな."
+        },
+        {
+          "key": "C",
+          "text": "おとこのひと",
+          "explain": "Sai: đó là 男の人."
+        },
+        {
+          "key": "D",
+          "text": "めのひと",
+          "explain": "Sai: không có cách đọc này."
+        }
+      ]
+    }
+  ]
+}

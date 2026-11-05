@@ -1,0 +1,481 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N5_L07",
+    "order_no": 2,
+    "title": "Bài 7 - Ăn uống",
+    "level": "N5",
+    "description": "Tân ngữ を, rủ rê ～ませんか, đề nghị ～ましょう, nơi hành động で."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "食べます",
+      "furigana": "たべます",
+      "han_viet": "THỰC",
+      "meaning_vi": "ăn",
+      "example_ja": "朝ごはんを食べます。",
+      "example_vi": "Tôi ăn sáng."
+    },
+    {
+      "order_no": 2,
+      "word": "飲みます",
+      "furigana": "のみます",
+      "han_viet": "ẨM",
+      "meaning_vi": "uống",
+      "example_ja": "水を飲みます。",
+      "example_vi": "Tôi uống nước."
+    },
+    {
+      "order_no": 3,
+      "word": "買います",
+      "furigana": "かいます",
+      "han_viet": "MÃI",
+      "meaning_vi": "mua",
+      "example_ja": "スーパーで野菜を買います。",
+      "example_vi": "Tôi mua rau ở siêu thị."
+    },
+    {
+      "order_no": 4,
+      "word": "水",
+      "furigana": "みず",
+      "han_viet": "THỦY",
+      "meaning_vi": "nước",
+      "example_ja": "水をください。",
+      "example_vi": "Cho tôi nước."
+    },
+    {
+      "order_no": 5,
+      "word": "お茶",
+      "furigana": "おちゃ",
+      "han_viet": "TRÀ",
+      "meaning_vi": "trà",
+      "example_ja": "お茶を飲みませんか。",
+      "example_vi": "Uống trà không?"
+    },
+    {
+      "order_no": 6,
+      "word": "ご飯",
+      "furigana": "ごはん",
+      "han_viet": "PHẠN",
+      "meaning_vi": "cơm, bữa ăn",
+      "example_ja": "いっしょにご飯を食べましょう。",
+      "example_vi": "Cùng ăn cơm nhé."
+    },
+    {
+      "order_no": 7,
+      "word": "朝ごはん",
+      "furigana": "あさごはん",
+      "han_viet": "TRIÊU PHẠN",
+      "meaning_vi": "bữa sáng",
+      "example_ja": "朝ごはんを食べませんでした。",
+      "example_vi": "Tôi đã không ăn sáng."
+    },
+    {
+      "order_no": 8,
+      "word": "昼ごはん",
+      "furigana": "ひるごはん",
+      "han_viet": "TRÚ PHẠN",
+      "meaning_vi": "bữa trưa",
+      "example_ja": "食堂で昼ごはんを食べます。",
+      "example_vi": "Tôi ăn trưa ở nhà ăn."
+    },
+    {
+      "order_no": 9,
+      "word": "晩ごはん",
+      "furigana": "ばんごはん",
+      "han_viet": "VÃN PHẠN",
+      "meaning_vi": "bữa tối",
+      "example_ja": "うちで晩ごはんを食べます。",
+      "example_vi": "Tôi ăn tối ở nhà."
+    },
+    {
+      "order_no": 10,
+      "word": "肉",
+      "furigana": "にく",
+      "han_viet": "NHỤC",
+      "meaning_vi": "thịt",
+      "example_ja": "肉を食べません。",
+      "example_vi": "Tôi không ăn thịt."
+    },
+    {
+      "order_no": 11,
+      "word": "魚",
+      "furigana": "さかな",
+      "han_viet": "NGƯ",
+      "meaning_vi": "cá",
+      "example_ja": "魚が好きです。",
+      "example_vi": "Tôi thích cá."
+    },
+    {
+      "order_no": 12,
+      "word": "野菜",
+      "furigana": "やさい",
+      "han_viet": "DÃ THÁI",
+      "meaning_vi": "rau",
+      "example_ja": "毎日野菜を食べます。",
+      "example_vi": "Ngày nào tôi cũng ăn rau."
+    },
+    {
+      "order_no": 13,
+      "word": "レストラン",
+      "furigana": "レストラン",
+      "meaning_vi": "nhà hàng",
+      "example_ja": "レストランで晩ごはんを食べました。",
+      "example_vi": "Tôi đã ăn tối ở nhà hàng."
+    },
+    {
+      "order_no": 14,
+      "word": "いっしょに",
+      "furigana": "いっしょに",
+      "meaning_vi": "cùng nhau",
+      "example_ja": "いっしょに行きませんか。",
+      "example_vi": "Đi cùng không?"
+    },
+    {
+      "order_no": 15,
+      "word": "何も",
+      "furigana": "なにも",
+      "han_viet": "HÀ",
+      "meaning_vi": "không … gì cả (đi với phủ định)",
+      "example_ja": "けさは何も食べませんでした。",
+      "example_vi": "Sáng nay tôi không ăn gì cả."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "食",
+      "on_reading": "ショク、ジキ",
+      "kun_reading": "く、た、む",
+      "han_viet": "THỰC",
+      "meaning_vi": "ăn, đồ ăn",
+      "radical": "食",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "食べます",
+          "furigana": "たべます",
+          "meaning_vi": "ăn"
+        },
+        {
+          "word": "食堂",
+          "furigana": "しょくどう",
+          "meaning_vi": "nhà ăn"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "水",
+      "on_reading": "スイ",
+      "kun_reading": "みず",
+      "han_viet": "THỦY",
+      "meaning_vi": "nước",
+      "radical": "水",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "水",
+          "furigana": "みず",
+          "meaning_vi": "nước"
+        },
+        {
+          "word": "水曜日",
+          "furigana": "すいようび",
+          "meaning_vi": "thứ Tư"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "午",
+      "on_reading": "ゴ",
+      "kun_reading": "うま",
+      "han_viet": "NGỌ",
+      "meaning_vi": "buổi trưa",
+      "radical": "十",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "午前",
+          "furigana": "ごぜん",
+          "meaning_vi": "buổi sáng"
+        },
+        {
+          "word": "午後",
+          "furigana": "ごご",
+          "meaning_vi": "buổi chiều"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "前",
+      "on_reading": "ゼン",
+      "kun_reading": "まえ",
+      "han_viet": "TIỀN",
+      "meaning_vi": "trước, phía trước",
+      "radical": "刂",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "前",
+          "furigana": "まえ",
+          "meaning_vi": "phía trước, trước"
+        },
+        {
+          "word": "名前",
+          "furigana": "なまえ",
+          "meaning_vi": "tên"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "後",
+      "on_reading": "ゴ、コウ",
+      "kun_reading": "のち、うし、あと",
+      "han_viet": "HẬU",
+      "meaning_vi": "sau, phía sau",
+      "radical": "彳",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "後ろ",
+          "furigana": "うしろ",
+          "meaning_vi": "phía sau"
+        },
+        {
+          "word": "午後",
+          "furigana": "ごご",
+          "meaning_vi": "buổi chiều"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N を V",
+      "meaning_vi": "Làm V (tác động lên N)",
+      "usage": "を (đọc là お) đánh dấu tân ngữ trực tiếp của động từ: ăn cái gì, uống cái gì, mua cái gì.",
+      "notes": "Hỏi: 何を食べますか. Phủ định hoàn toàn: 何も食べません.",
+      "examples": [
+        {
+          "ja": "パンを食べます。",
+          "vi": "Tôi ăn bánh mì."
+        },
+        {
+          "ja": "何を飲みますか。",
+          "vi": "Bạn uống gì?"
+        },
+        {
+          "ja": "きのうは何も買いませんでした。",
+          "vi": "Hôm qua tôi không mua gì cả."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N(nơi chốn) で V",
+      "meaning_vi": "Làm V ở N",
+      "usage": "で chỉ nơi diễn ra hành động.",
+      "notes": "Khác へ (hướng đi): 食堂へ行きます (đi đến nhà ăn) / 食堂で食べます (ăn ở nhà ăn).",
+      "examples": [
+        {
+          "ja": "食堂で昼ごはんを食べます。",
+          "vi": "Tôi ăn trưa ở nhà ăn."
+        },
+        {
+          "ja": "スーパーで肉を買いました。",
+          "vi": "Tôi đã mua thịt ở siêu thị."
+        },
+        {
+          "ja": "どこでお茶を飲みますか。",
+          "vi": "Bạn uống trà ở đâu?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V ませんか / V ましょう",
+      "meaning_vi": "Làm V cùng không? / Cùng làm V nhé",
+      "usage": "ませんか là lời rủ lịch sự, để người nghe tự chọn. ましょう là đề nghị cùng làm, hoặc đồng ý với lời rủ.",
+      "notes": "Từ chối khéo: ちょっと… (không nói thẳng いいえ).",
+      "examples": [
+        {
+          "ja": "いっしょに昼ごはんを食べませんか。",
+          "vi": "Cùng ăn trưa không?"
+        },
+        {
+          "ja": "ええ、食べましょう。",
+          "vi": "Ừ, cùng ăn nhé."
+        },
+        {
+          "ja": "ちょっと休みましょう。",
+          "vi": "Nghỉ một chút nhé."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L07_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.2,
+      "question_text": "毎朝コーヒー（　）飲みます。",
+      "correct_key": "B",
+      "explanation": "Tân ngữ của 飲みます dùng を.",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Sai: に chỉ thời điểm hoặc đích đến."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Đúng: コーヒーを飲みます = uống cà phê."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hoặc phương tiện."
+        },
+        {
+          "key": "D",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng đi."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L07_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.35,
+      "question_text": "食堂（　）昼ごはんを食べます。",
+      "correct_key": "C",
+      "explanation": "Nơi diễn ra hành động dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "へ",
+          "explain": "Sai: へ dùng với động từ di chuyển."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を đã có ở 昼ごはんを."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Đúng: 食堂で = ở nhà ăn."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に dùng cho nơi tồn tại (あります・います)."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L07_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Rủ bạn một cách lịch sự: \"Cùng uống trà không?\"",
+      "correct_key": "A",
+      "explanation": "Lời rủ lịch sự: V ませんか.",
+      "options": [
+        {
+          "key": "A",
+          "text": "いっしょにお茶を飲みませんか。",
+          "explain": "Đúng: ませんか = rủ nhẹ nhàng."
+        },
+        {
+          "key": "B",
+          "text": "いっしょにお茶を飲みませんでした。",
+          "explain": "Sai: đây là ‘đã không uống’."
+        },
+        {
+          "key": "C",
+          "text": "いっしょにお茶を飲みますか。",
+          "explain": "Sai: đây chỉ là hỏi ‘có uống không’, không phải lời rủ."
+        },
+        {
+          "key": "D",
+          "text": "いっしょにお茶を飲みましたか。",
+          "explain": "Sai: đây là hỏi ‘đã uống chưa’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L07_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「水」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "水 đứng một mình đọc là みず.",
+      "options": [
+        {
+          "key": "A",
+          "text": "すい",
+          "explain": "Sai: すい là âm On, dùng trong 水曜日."
+        },
+        {
+          "key": "B",
+          "text": "みづ",
+          "explain": "Sai: chính tả hiện đại là みず."
+        },
+        {
+          "key": "C",
+          "text": "みつ",
+          "explain": "Sai: thiếu dấu ゛."
+        },
+        {
+          "key": "D",
+          "text": "みず",
+          "explain": "Đúng: 水 = みず, nước."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L07_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「やさい」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "野菜 = rau.",
+      "options": [
+        {
+          "key": "A",
+          "text": "thịt",
+          "explain": "Sai: thịt là 肉."
+        },
+        {
+          "key": "B",
+          "text": "rau",
+          "explain": "Đúng: 野菜 = rau."
+        },
+        {
+          "key": "C",
+          "text": "cá",
+          "explain": "Sai: cá là 魚."
+        },
+        {
+          "key": "D",
+          "text": "trà",
+          "explain": "Sai: trà là お茶."
+        }
+      ]
+    }
+  ]
+}

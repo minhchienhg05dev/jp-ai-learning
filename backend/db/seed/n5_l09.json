@@ -1,0 +1,478 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N5_L09",
+    "order_no": 4,
+    "title": "Bài 9 - Tính từ",
+    "level": "N5",
+    "description": "Tính từ い và な, câu miêu tả, とても・あまり, hỏi どう・どんな."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "大きい",
+      "furigana": "おおきい",
+      "han_viet": "ĐẠI",
+      "meaning_vi": "to, lớn",
+      "example_ja": "大きいかばんです。",
+      "example_vi": "Đây là cái cặp to."
+    },
+    {
+      "order_no": 2,
+      "word": "小さい",
+      "furigana": "ちいさい",
+      "han_viet": "TIỂU",
+      "meaning_vi": "nhỏ, bé",
+      "example_ja": "この部屋は小さいです。",
+      "example_vi": "Căn phòng này nhỏ."
+    },
+    {
+      "order_no": 3,
+      "word": "高い",
+      "furigana": "たかい",
+      "han_viet": "CAO",
+      "meaning_vi": "cao; đắt",
+      "example_ja": "東京の物は高いです。",
+      "example_vi": "Đồ ở Tokyo đắt."
+    },
+    {
+      "order_no": 4,
+      "word": "安い",
+      "furigana": "やすい",
+      "han_viet": "AN",
+      "meaning_vi": "rẻ",
+      "example_ja": "この店は安いです。",
+      "example_vi": "Cửa hàng này rẻ."
+    },
+    {
+      "order_no": 5,
+      "word": "長い",
+      "furigana": "ながい",
+      "han_viet": "TRƯỜNG",
+      "meaning_vi": "dài",
+      "example_ja": "日本の夏休みは長くないです。",
+      "example_vi": "Kỳ nghỉ hè ở Nhật không dài."
+    },
+    {
+      "order_no": 6,
+      "word": "白い",
+      "furigana": "しろい",
+      "han_viet": "BẠCH",
+      "meaning_vi": "trắng",
+      "example_ja": "白い車です。",
+      "example_vi": "Đây là chiếc xe màu trắng."
+    },
+    {
+      "order_no": 7,
+      "word": "新しい",
+      "furigana": "あたらしい",
+      "han_viet": "TÂN",
+      "meaning_vi": "mới",
+      "example_ja": "新しい時計を買いました。",
+      "example_vi": "Tôi đã mua đồng hồ mới."
+    },
+    {
+      "order_no": 8,
+      "word": "古い",
+      "furigana": "ふるい",
+      "han_viet": "CỔ",
+      "meaning_vi": "cũ",
+      "example_ja": "古い本です。",
+      "example_vi": "Đây là quyển sách cũ."
+    },
+    {
+      "order_no": 9,
+      "word": "いい",
+      "furigana": "いい",
+      "meaning_vi": "tốt",
+      "example_ja": "いい天気ですね。",
+      "example_vi": "Trời đẹp nhỉ."
+    },
+    {
+      "order_no": 10,
+      "word": "おいしい",
+      "furigana": "おいしい",
+      "meaning_vi": "ngon",
+      "example_ja": "このラーメンはおいしいです。",
+      "example_vi": "Món ramen này ngon."
+    },
+    {
+      "order_no": 11,
+      "word": "きれい",
+      "furigana": "きれい",
+      "meaning_vi": "đẹp; sạch (tính từ な)",
+      "example_ja": "きれいな花ですね。",
+      "example_vi": "Hoa đẹp quá nhỉ."
+    },
+    {
+      "order_no": 12,
+      "word": "静か",
+      "furigana": "しずか",
+      "han_viet": "TĨNH",
+      "meaning_vi": "yên tĩnh (tính từ な)",
+      "example_ja": "この町は静かです。",
+      "example_vi": "Thị trấn này yên tĩnh."
+    },
+    {
+      "order_no": 13,
+      "word": "有名",
+      "furigana": "ゆうめい",
+      "han_viet": "HỮU DANH",
+      "meaning_vi": "nổi tiếng (tính từ な)",
+      "example_ja": "富士山は有名な山です。",
+      "example_vi": "Núi Phú Sĩ là ngọn núi nổi tiếng."
+    },
+    {
+      "order_no": 14,
+      "word": "とても",
+      "furigana": "とても",
+      "meaning_vi": "rất",
+      "example_ja": "とてもおいしいです。",
+      "example_vi": "Rất ngon."
+    },
+    {
+      "order_no": 15,
+      "word": "あまり",
+      "furigana": "あまり",
+      "meaning_vi": "không … lắm (đi với phủ định)",
+      "example_ja": "あまり高くないです。",
+      "example_vi": "Không đắt lắm."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "大",
+      "on_reading": "ダイ、タイ",
+      "kun_reading": "おお、きい",
+      "han_viet": "ĐẠI",
+      "meaning_vi": "to, lớn",
+      "radical": "大",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "大きい",
+          "furigana": "おおきい",
+          "meaning_vi": "to"
+        },
+        {
+          "word": "大学",
+          "furigana": "だいがく",
+          "meaning_vi": "đại học"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "小",
+      "on_reading": "ショウ",
+      "kun_reading": "ちい(さい)、こ-、お-、さ-",
+      "han_viet": "TIỂU",
+      "meaning_vi": "nhỏ",
+      "radical": "小",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "小さい",
+          "furigana": "ちいさい",
+          "meaning_vi": "nhỏ"
+        },
+        {
+          "word": "小学校",
+          "furigana": "しょうがっこう",
+          "meaning_vi": "trường tiểu học"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "高",
+      "on_reading": "コウ",
+      "kun_reading": "たか(い)",
+      "han_viet": "CAO",
+      "meaning_vi": "cao, đắt",
+      "radical": "高",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "高い",
+          "furigana": "たかい",
+          "meaning_vi": "cao, đắt"
+        },
+        {
+          "word": "高校",
+          "furigana": "こうこう",
+          "meaning_vi": "trường cấp ba"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "長",
+      "on_reading": "チョウ",
+      "kun_reading": "なが、おさ",
+      "han_viet": "TRƯỜNG",
+      "meaning_vi": "dài, người đứng đầu",
+      "radical": "長",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "長い",
+          "furigana": "ながい",
+          "meaning_vi": "dài"
+        },
+        {
+          "word": "社長",
+          "furigana": "しゃちょう",
+          "meaning_vi": "giám đốc"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "白",
+      "on_reading": "ハク、ビャク",
+      "kun_reading": "しろ",
+      "han_viet": "BẠCH",
+      "meaning_vi": "màu trắng",
+      "radical": "白",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "白い",
+          "furigana": "しろい",
+          "meaning_vi": "trắng"
+        },
+        {
+          "word": "白人",
+          "furigana": "はくじん",
+          "meaning_vi": "người da trắng"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N は Aい です / Aくないです",
+      "meaning_vi": "N thì A / N không A",
+      "usage": "Tính từ い giữ đuôi い khi khẳng định. Phủ định: bỏ い, thêm くないです.",
+      "notes": "Ngoại lệ: いい → よくないです.",
+      "examples": [
+        {
+          "ja": "この本はおもしろいです。",
+          "vi": "Quyển sách này hay."
+        },
+        {
+          "ja": "きょうは寒くないです。",
+          "vi": "Hôm nay không lạnh."
+        },
+        {
+          "ja": "この映画はあまりよくないです。",
+          "vi": "Bộ phim này không hay lắm."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N は Aな です / Aじゃ ありません",
+      "meaning_vi": "N thì A / N không A (tính từ な)",
+      "usage": "Tính từ な bỏ な khi đứng trước です. Phủ định: じゃ ありません.",
+      "notes": "きれい, 有名 trông như tính từ い nhưng là tính từ な.",
+      "examples": [
+        {
+          "ja": "この町は静かです。",
+          "vi": "Thị trấn này yên tĩnh."
+        },
+        {
+          "ja": "この部屋はきれいじゃありません。",
+          "vi": "Căn phòng này không sạch."
+        },
+        {
+          "ja": "ミンさんは元気です。",
+          "vi": "Minh khỏe."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "Aい + N / Aな + N",
+      "meaning_vi": "N (có tính chất) A",
+      "usage": "Tính từ đứng trước danh từ để bổ nghĩa. Tính từ な giữ な khi đứng trước danh từ.",
+      "notes": "Hỏi kiểu gì: どんな N ですか. Hỏi thế nào: N は どうですか.",
+      "examples": [
+        {
+          "ja": "高い時計を買いました。",
+          "vi": "Tôi đã mua cái đồng hồ đắt tiền."
+        },
+        {
+          "ja": "富士山は有名な山です。",
+          "vi": "Núi Phú Sĩ là ngọn núi nổi tiếng."
+        },
+        {
+          "ja": "日本の生活はどうですか。…とても楽しいです。",
+          "vi": "Cuộc sống ở Nhật thế nào? … Rất vui."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L09_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.3,
+      "question_text": "このかばんは（　）。 (Cái cặp này không đắt.)",
+      "correct_key": "C",
+      "explanation": "Phủ định tính từ い: bỏ い, thêm くないです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "高いじゃありません",
+          "explain": "Sai: じゃ ありません dùng cho tính từ な và danh từ."
+        },
+        {
+          "key": "B",
+          "text": "高いないです",
+          "explain": "Sai: phải bỏ い trước khi thêm くない."
+        },
+        {
+          "key": "C",
+          "text": "高くないです",
+          "explain": "Đúng: 高い → 高くないです."
+        },
+        {
+          "key": "D",
+          "text": "高くです",
+          "explain": "Sai: thiếu ない."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L09_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Chọn cách nói đúng: \"ngọn núi nổi tiếng\".",
+      "correct_key": "B",
+      "explanation": "Tính từ な giữ な trước danh từ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "有名山",
+          "explain": "Sai: thiếu な."
+        },
+        {
+          "key": "B",
+          "text": "有名な山",
+          "explain": "Đúng: 有名な + 山."
+        },
+        {
+          "key": "C",
+          "text": "有名い山",
+          "explain": "Sai: 有名 là tính từ な, không có đuôi い."
+        },
+        {
+          "key": "D",
+          "text": "有名の山",
+          "explain": "Sai: không dùng の với tính từ な."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L09_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "「いい」の否定形はどれですか。",
+      "correct_key": "D",
+      "explanation": "いい là ngoại lệ: phủ định là よくないです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "いくないです",
+          "explain": "Sai: いい biến đổi theo gốc よい."
+        },
+        {
+          "key": "B",
+          "text": "いいじゃありません",
+          "explain": "Sai: いい là tính từ い."
+        },
+        {
+          "key": "C",
+          "text": "いいないです",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "D",
+          "text": "よくないです",
+          "explain": "Đúng: いい → よくないです."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L09_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「長い」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "長い = ながい, dài.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ながい",
+          "explain": "Đúng: 長い = ながい."
+        },
+        {
+          "key": "B",
+          "text": "ちょうい",
+          "explain": "Sai: ちょう là âm On."
+        },
+        {
+          "key": "C",
+          "text": "たかい",
+          "explain": "Sai: たかい là 高い."
+        },
+        {
+          "key": "D",
+          "text": "なかい",
+          "explain": "Sai: thiếu dấu ゛."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L09_005",
+      "skill": "vocabulary",
+      "jlpt_type": "antonym",
+      "difficulty": 0.3,
+      "question_text": "「新しい」の反対はどれですか。",
+      "correct_key": "C",
+      "explanation": "Trái nghĩa với mới (新しい) là cũ (古い).",
+      "options": [
+        {
+          "key": "A",
+          "text": "高い",
+          "explain": "Sai: 高い trái nghĩa với 安い hoặc 低い."
+        },
+        {
+          "key": "B",
+          "text": "大きい",
+          "explain": "Sai: 大きい trái nghĩa với 小さい."
+        },
+        {
+          "key": "C",
+          "text": "古い",
+          "explain": "Đúng: 古い = cũ."
+        },
+        {
+          "key": "D",
+          "text": "長い",
+          "explain": "Sai: 長い trái nghĩa với 短い."
+        }
+      ]
+    }
+  ]
+}

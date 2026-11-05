@@ -1,0 +1,463 @@
+{
+  "milestone": {
+    "order_no": 4,
+    "title": "Chặng 4 - Các thể của động từ",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N5_L16",
+    "order_no": 1,
+    "title": "Bài 16 - Được phép và không được",
+    "level": "N5",
+    "description": "～てもいいです, ～てはいけません, ～ています (trạng thái, nơi ở, nghề)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "住みます",
+      "furigana": "すみます",
+      "han_viet": "TRÚ",
+      "meaning_vi": "sống, ở",
+      "example_ja": "東京に住んでいます。",
+      "example_vi": "Tôi sống ở Tokyo."
+    },
+    {
+      "order_no": 2,
+      "word": "知ります",
+      "furigana": "しります",
+      "han_viet": "TRI",
+      "meaning_vi": "biết",
+      "example_ja": "田中さんの住所を知っていますか。",
+      "example_vi": "Bạn có biết địa chỉ anh Tanaka không?"
+    },
+    {
+      "order_no": 3,
+      "word": "座ります",
+      "furigana": "すわります",
+      "han_viet": "TỌA",
+      "meaning_vi": "ngồi",
+      "example_ja": "ここに座ってもいいですか。",
+      "example_vi": "Tôi ngồi đây được không?"
+    },
+    {
+      "order_no": 4,
+      "word": "立ちます",
+      "furigana": "たちます",
+      "han_viet": "LẬP",
+      "meaning_vi": "đứng",
+      "example_ja": "立ってください。",
+      "example_vi": "Xin hãy đứng lên."
+    },
+    {
+      "order_no": 5,
+      "word": "置きます",
+      "furigana": "おきます",
+      "han_viet": "TRÍ",
+      "meaning_vi": "đặt, để",
+      "example_ja": "ここに荷物を置いてもいいですか。",
+      "example_vi": "Tôi để hành lý ở đây được không?"
+    },
+    {
+      "order_no": 6,
+      "word": "吸います",
+      "furigana": "すいます",
+      "han_viet": "HẤP",
+      "meaning_vi": "hút (thuốc)",
+      "example_ja": "ここでたばこを吸ってはいけません。",
+      "example_vi": "Không được hút thuốc ở đây."
+    },
+    {
+      "order_no": 7,
+      "word": "撮ります",
+      "furigana": "とります",
+      "han_viet": "TOÁT",
+      "meaning_vi": "chụp (ảnh)",
+      "example_ja": "写真を撮ってもいいですか。",
+      "example_vi": "Tôi chụp ảnh được không?"
+    },
+    {
+      "order_no": 8,
+      "word": "売ります",
+      "furigana": "うります",
+      "han_viet": "MẠI",
+      "meaning_vi": "bán",
+      "example_ja": "あの店で切手を売っています。",
+      "example_vi": "Cửa hàng kia có bán tem."
+    },
+    {
+      "order_no": 9,
+      "word": "結婚します",
+      "furigana": "けっこんします",
+      "han_viet": "KẾT HÔN",
+      "meaning_vi": "kết hôn",
+      "example_ja": "姉は結婚しています。",
+      "example_vi": "Chị tôi đã lập gia đình."
+    },
+    {
+      "order_no": 10,
+      "word": "東",
+      "furigana": "ひがし",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "phía đông",
+      "example_ja": "駅の東に公園があります。",
+      "example_vi": "Phía đông nhà ga có công viên."
+    },
+    {
+      "order_no": 11,
+      "word": "西",
+      "furigana": "にし",
+      "han_viet": "TÂY",
+      "meaning_vi": "phía tây",
+      "example_ja": "西の空がきれいです。",
+      "example_vi": "Bầu trời phía tây đẹp quá."
+    },
+    {
+      "order_no": 12,
+      "word": "南",
+      "furigana": "みなみ",
+      "han_viet": "NAM",
+      "meaning_vi": "phía nam",
+      "example_ja": "南の国へ行きたいです。",
+      "example_vi": "Tôi muốn đến một nước phương nam."
+    },
+    {
+      "order_no": 13,
+      "word": "北",
+      "furigana": "きた",
+      "han_viet": "BẮC",
+      "meaning_vi": "phía bắc",
+      "example_ja": "北海道は日本の北にあります。",
+      "example_vi": "Hokkaido ở phía bắc Nhật Bản."
+    },
+    {
+      "order_no": 14,
+      "word": "住所",
+      "furigana": "じゅうしょ",
+      "han_viet": "TRÚ SỞ",
+      "meaning_vi": "địa chỉ",
+      "example_ja": "住所を書いてください。",
+      "example_vi": "Hãy viết địa chỉ."
+    },
+    {
+      "order_no": 15,
+      "word": "美術館",
+      "furigana": "びじゅつかん",
+      "han_viet": "MỸ THUẬT QUÁN",
+      "meaning_vi": "bảo tàng mỹ thuật",
+      "example_ja": "美術館で写真を撮ってはいけません。",
+      "example_vi": "Không được chụp ảnh trong bảo tàng mỹ thuật."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "東",
+      "on_reading": "トウ",
+      "kun_reading": "ひがし",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "phía đông",
+      "radical": "木",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "東",
+          "furigana": "ひがし",
+          "meaning_vi": "phía đông"
+        },
+        {
+          "word": "東京",
+          "furigana": "とうきょう",
+          "meaning_vi": "Tokyo"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "西",
+      "on_reading": "セイ、サイ",
+      "kun_reading": "にし",
+      "han_viet": "TÂY",
+      "meaning_vi": "phía tây",
+      "radical": "襾",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "西",
+          "furigana": "にし",
+          "meaning_vi": "phía tây"
+        },
+        {
+          "word": "関西",
+          "furigana": "かんさい",
+          "meaning_vi": "vùng Kansai"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "南",
+      "on_reading": "ナン、ナ",
+      "kun_reading": "みなみ",
+      "han_viet": "NAM",
+      "meaning_vi": "phía nam",
+      "radical": "十",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "南",
+          "furigana": "みなみ",
+          "meaning_vi": "phía nam"
+        },
+        {
+          "word": "南米",
+          "furigana": "なんべい",
+          "meaning_vi": "Nam Mỹ"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "北",
+      "on_reading": "ホク",
+      "kun_reading": "キタ",
+      "han_viet": "BẮC",
+      "meaning_vi": "phía bắc",
+      "radical": "匕",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "北",
+          "furigana": "きた",
+          "meaning_vi": "phía bắc"
+        },
+        {
+          "word": "北海道",
+          "furigana": "ほっかいどう",
+          "meaning_vi": "Hokkaido"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V て も いいです (か)",
+      "meaning_vi": "Được phép làm V / Làm V có được không?",
+      "usage": "Xin phép hoặc cho phép. Trả lời đồng ý: ええ、いいですよ / どうぞ.",
+      "notes": "Từ chối khéo: すみません、ちょっと…",
+      "examples": [
+        {
+          "ja": "ここで写真を撮ってもいいですか。",
+          "vi": "Tôi chụp ảnh ở đây được không?"
+        },
+        {
+          "ja": "この辞書を借りてもいいですか。…ええ、どうぞ。",
+          "vi": "Tôi mượn từ điển này được không? … Vâng, xin mời."
+        },
+        {
+          "ja": "あしたは休んでもいいです。",
+          "vi": "Mai bạn được nghỉ."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て は いけません",
+      "meaning_vi": "Không được làm V",
+      "usage": "Cấm đoán; thường dùng cho quy định, hoặc người trên nói với người dưới.",
+      "notes": "Với người trên, tránh nói thẳng; dùng すみません、ちょっと…",
+      "examples": [
+        {
+          "ja": "ここでたばこを吸ってはいけません。",
+          "vi": "Không được hút thuốc ở đây."
+        },
+        {
+          "ja": "教室で食べてはいけません。",
+          "vi": "Không được ăn trong lớp."
+        },
+        {
+          "ja": "ここに車を止めてはいけません。",
+          "vi": "Không được đỗ xe ở đây."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て います (trạng thái, thói quen lâu dài)",
+      "meaning_vi": "Đang ở trạng thái V / làm V (lâu dài)",
+      "usage": "Kết quả của hành động còn kéo dài: 結婚しています, 住んでいます, 知っています. Nghề nghiệp, việc làm thường xuyên: 会社で働いています.",
+      "notes": "Phủ định của 知っています là 知りません (không nói 知っていません).",
+      "examples": [
+        {
+          "ja": "私は大阪に住んでいます。",
+          "vi": "Tôi sống ở Osaka."
+        },
+        {
+          "ja": "ミンさんの電話番号を知っていますか。…いいえ、知りません。",
+          "vi": "Bạn biết số điện thoại của Minh không? … Không, tôi không biết."
+        },
+        {
+          "ja": "兄は銀行で働いています。",
+          "vi": "Anh tôi làm ở ngân hàng."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L16_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.3,
+      "question_text": "Xin phép: \"Tôi ngồi đây được không?\"",
+      "correct_key": "C",
+      "explanation": "Xin phép: ～てもいいですか.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ここに座ってください。",
+          "explain": "Sai: đây là ‘hãy ngồi đây’."
+        },
+        {
+          "key": "B",
+          "text": "ここに座ってはいけません。",
+          "explain": "Sai: đây là ‘không được ngồi đây’."
+        },
+        {
+          "key": "C",
+          "text": "ここに座ってもいいですか。",
+          "explain": "Đúng: ～てもいいですか = làm … có được không."
+        },
+        {
+          "key": "D",
+          "text": "ここに座っていますか。",
+          "explain": "Sai: đây là ‘bạn đang ngồi đây à’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L16_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Biển báo trong bảo tàng: \"Không được chụp ảnh.\"",
+      "correct_key": "A",
+      "explanation": "Cấm: ～てはいけません.",
+      "options": [
+        {
+          "key": "A",
+          "text": "写真を撮ってはいけません。",
+          "explain": "Đúng: ～てはいけません = không được."
+        },
+        {
+          "key": "B",
+          "text": "写真を撮ってもいいです。",
+          "explain": "Sai: nghĩa là ‘được chụp ảnh’."
+        },
+        {
+          "key": "C",
+          "text": "写真を撮りません。",
+          "explain": "Sai: chỉ là ‘tôi không chụp’, không phải lệnh cấm."
+        },
+        {
+          "key": "D",
+          "text": "写真を撮ってください。",
+          "explain": "Sai: nghĩa là ‘hãy chụp ảnh’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L16_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "A: 田中さんの住所を知っていますか。 B: いいえ、（　）。",
+      "correct_key": "D",
+      "explanation": "Phủ định của 知っています là 知りません.",
+      "options": [
+        {
+          "key": "A",
+          "text": "知っていません",
+          "explain": "Sai: không dùng dạng này."
+        },
+        {
+          "key": "B",
+          "text": "知っていないです",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "C",
+          "text": "知りませんでした",
+          "explain": "Sai: đây là ‘đã không biết’."
+        },
+        {
+          "key": "D",
+          "text": "知りません",
+          "explain": "Đúng: いいえ、知りません."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L16_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「東京」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "東京 = とうきょう.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ひがしきょう",
+          "explain": "Sai: 東 trong từ này đọc とう."
+        },
+        {
+          "key": "B",
+          "text": "とうきょう",
+          "explain": "Đúng: 東京 = とうきょう."
+        },
+        {
+          "key": "C",
+          "text": "ときょう",
+          "explain": "Sai: thiếu trường âm う."
+        },
+        {
+          "key": "D",
+          "text": "とうきょ",
+          "explain": "Sai: thiếu trường âm cuối."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L16_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「すんでいます」の意味はどれですか。",
+      "correct_key": "C",
+      "explanation": "住んでいます = đang sống (ở đâu).",
+      "options": [
+        {
+          "key": "A",
+          "text": "đang ngồi",
+          "explain": "Sai: đang ngồi là 座っています."
+        },
+        {
+          "key": "B",
+          "text": "đang đứng",
+          "explain": "Sai: đang đứng là 立っています."
+        },
+        {
+          "key": "C",
+          "text": "đang sống (ở)",
+          "explain": "Đúng: 住んでいます."
+        },
+        {
+          "key": "D",
+          "text": "đã kết hôn",
+          "explain": "Sai: đã kết hôn là 結婚しています."
+        }
+      ]
+    }
+  ]
+}

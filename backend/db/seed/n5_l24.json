@@ -1,0 +1,436 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N5_L24",
+    "order_no": 4,
+    "title": "Bài 24 - Khi nào và nếu như",
+    "level": "N5",
+    "description": "～とき, ～たら, ～ても; ôn Kanji 時・雨・休."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "～とき",
+      "furigana": "～とき",
+      "han_viet": "THỜI",
+      "meaning_vi": "khi …",
+      "example_ja": "子どものとき、田舎に住んでいました。",
+      "example_vi": "Hồi nhỏ tôi sống ở quê."
+    },
+    {
+      "order_no": 2,
+      "word": "雨",
+      "furigana": "あめ",
+      "han_viet": "VŨ",
+      "meaning_vi": "mưa",
+      "example_ja": "雨が降ったら、行きません。",
+      "example_vi": "Nếu trời mưa thì tôi không đi."
+    },
+    {
+      "order_no": 3,
+      "word": "休み",
+      "furigana": "やすみ",
+      "han_viet": "HƯU",
+      "meaning_vi": "ngày nghỉ",
+      "example_ja": "休みのとき、何をしますか。",
+      "example_vi": "Lúc nghỉ bạn làm gì?"
+    },
+    {
+      "order_no": 4,
+      "word": "困ります",
+      "furigana": "こまります",
+      "han_viet": "KHỐN",
+      "meaning_vi": "gặp khó khăn, rắc rối",
+      "example_ja": "困ったとき、友達に相談します。",
+      "example_vi": "Khi gặp khó khăn, tôi hỏi ý kiến bạn."
+    },
+    {
+      "order_no": 5,
+      "word": "相談します",
+      "furigana": "そうだんします",
+      "han_viet": "TƯƠNG ĐÀM",
+      "meaning_vi": "trao đổi, xin ý kiến",
+      "example_ja": "先生に相談してください。",
+      "example_vi": "Hãy trao đổi với giáo viên."
+    },
+    {
+      "order_no": 6,
+      "word": "着きます",
+      "furigana": "つきます",
+      "han_viet": "TRƯỚC",
+      "meaning_vi": "đến nơi",
+      "example_ja": "駅に着いたら、電話してください。",
+      "example_vi": "Đến ga thì gọi cho tôi."
+    },
+    {
+      "order_no": 7,
+      "word": "考えます",
+      "furigana": "かんがえます",
+      "han_viet": "KHẢO",
+      "meaning_vi": "suy nghĩ",
+      "example_ja": "いくら考えても、わかりません。",
+      "example_vi": "Nghĩ mãi vẫn không hiểu."
+    },
+    {
+      "order_no": 8,
+      "word": "押します",
+      "furigana": "おします",
+      "han_viet": "ÁP",
+      "meaning_vi": "ấn, đẩy",
+      "example_ja": "このボタンを押したら、お釣りが出ます。",
+      "example_vi": "Nhấn nút này thì tiền thừa sẽ ra."
+    },
+    {
+      "order_no": 9,
+      "word": "田舎",
+      "furigana": "いなか",
+      "han_viet": "ĐIỀN XÁ",
+      "meaning_vi": "quê, nông thôn",
+      "example_ja": "田舎へ帰ったとき、家族に会います。",
+      "example_vi": "Khi về quê tôi gặp gia đình."
+    },
+    {
+      "order_no": 10,
+      "word": "お釣り",
+      "furigana": "おつり",
+      "han_viet": "ĐIẾU",
+      "meaning_vi": "tiền thừa",
+      "example_ja": "お釣りをください。",
+      "example_vi": "Cho tôi tiền thừa."
+    },
+    {
+      "order_no": 11,
+      "word": "ボタン",
+      "furigana": "ボタン",
+      "meaning_vi": "nút bấm",
+      "example_ja": "このボタンを押してください。",
+      "example_vi": "Hãy nhấn nút này."
+    },
+    {
+      "order_no": 12,
+      "word": "もし",
+      "furigana": "もし",
+      "meaning_vi": "nếu như",
+      "example_ja": "もし雨が降ったら、うちにいます。",
+      "example_vi": "Nếu trời mưa thì tôi ở nhà."
+    },
+    {
+      "order_no": 13,
+      "word": "いくら",
+      "furigana": "いくら",
+      "meaning_vi": "dù … bao nhiêu (đi với ても)",
+      "example_ja": "いくら食べても、太りません。",
+      "example_vi": "Ăn bao nhiêu cũng không béo."
+    },
+    {
+      "order_no": 14,
+      "word": "時々",
+      "furigana": "ときどき",
+      "han_viet": "THỜI",
+      "meaning_vi": "thỉnh thoảng",
+      "example_ja": "時々、田舎へ帰ります。",
+      "example_vi": "Thỉnh thoảng tôi về quê."
+    },
+    {
+      "order_no": 15,
+      "word": "安い",
+      "furigana": "やすい",
+      "han_viet": "AN",
+      "meaning_vi": "rẻ",
+      "example_ja": "安くても、買いません。",
+      "example_vi": "Dù rẻ tôi cũng không mua."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "時",
+      "on_reading": "ジ",
+      "kun_reading": "とき、どき",
+      "han_viet": "THỜI",
+      "meaning_vi": "thời gian, giờ",
+      "radical": "日",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "時",
+          "furigana": "とき",
+          "meaning_vi": "khi, lúc"
+        },
+        {
+          "word": "時々",
+          "furigana": "ときどき",
+          "meaning_vi": "thỉnh thoảng"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "雨",
+      "on_reading": "ウ",
+      "kun_reading": "あめ、あま",
+      "han_viet": "VŨ",
+      "meaning_vi": "mưa",
+      "radical": "雨",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "雨",
+          "furigana": "あめ",
+          "meaning_vi": "mưa"
+        },
+        {
+          "word": "梅雨",
+          "furigana": "つゆ",
+          "meaning_vi": "mùa mưa"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "休",
+      "on_reading": "キュウ",
+      "kun_reading": "やす、む",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ ngơi",
+      "radical": "亻",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "休み",
+          "furigana": "やすみ",
+          "meaning_vi": "ngày nghỉ"
+        },
+        {
+          "word": "夏休み",
+          "furigana": "なつやすみ",
+          "meaning_vi": "kỳ nghỉ hè"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "(thể thông thường) / Aな / Nの + とき、～",
+      "meaning_vi": "Khi …",
+      "usage": "Nói thời điểm xảy ra sự việc. Tính từ な giữ な, danh từ thêm の.",
+      "notes": "Vる とき: trước khi làm xong; Vた とき: sau khi đã làm (日本へ行くとき / 日本へ行ったとき).",
+      "examples": [
+        {
+          "ja": "図書館で本を借りるとき、カードが要ります。",
+          "vi": "Khi mượn sách ở thư viện cần có thẻ."
+        },
+        {
+          "ja": "暇なとき、映画を見ます。",
+          "vi": "Lúc rảnh tôi xem phim."
+        },
+        {
+          "ja": "子どものとき、よく川で遊びました。",
+          "vi": "Hồi nhỏ tôi hay chơi ở sông."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V た ら、～ / もし ～たら",
+      "meaning_vi": "Nếu …, thì … / Sau khi …, thì …",
+      "usage": "Thêm ら sau thể た. Tính từ い: かったら; tính từ な, danh từ: だったら. Dùng cho điều kiện hoặc thứ tự (làm xong A thì B).",
+      "notes": "Phủ định: ～なかったら.",
+      "examples": [
+        {
+          "ja": "雨が降ったら、出かけません。",
+          "vi": "Nếu trời mưa thì tôi không ra ngoài."
+        },
+        {
+          "ja": "駅に着いたら、電話してください。",
+          "vi": "Đến ga thì gọi cho tôi."
+        },
+        {
+          "ja": "安かったら、買います。",
+          "vi": "Nếu rẻ thì tôi mua."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て も / Aくても / Aな・N でも、～",
+      "meaning_vi": "Dù … cũng …",
+      "usage": "Điều kiện ngược: dù có A thì kết quả vẫn không như mong đợi.",
+      "notes": "Nhấn mạnh: いくら～ても, どんなに～ても.",
+      "examples": [
+        {
+          "ja": "雨が降っても、行きます。",
+          "vi": "Dù trời mưa tôi cũng đi."
+        },
+        {
+          "ja": "高くても、この本を買いたいです。",
+          "vi": "Dù đắt tôi vẫn muốn mua quyển này."
+        },
+        {
+          "ja": "いくら考えても、わかりません。",
+          "vi": "Nghĩ mãi vẫn không hiểu."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L24_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "雨が（　）、出かけません。 (Nếu trời mưa thì không ra ngoài.)",
+      "correct_key": "B",
+      "explanation": "Điều kiện: thể た + ら.",
+      "options": [
+        {
+          "key": "A",
+          "text": "降るら",
+          "explain": "Sai: ら gắn sau thể た."
+        },
+        {
+          "key": "B",
+          "text": "降ったら",
+          "explain": "Đúng: 降った + ら."
+        },
+        {
+          "key": "C",
+          "text": "降ってら",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "D",
+          "text": "降りたら",
+          "explain": "Sai: 降りたら là ‘xuống xe’, không phải ‘mưa rơi’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L24_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "暇（　）とき、本を読みます。",
+      "correct_key": "C",
+      "explanation": "Tính từ な trước とき giữ な.",
+      "options": [
+        {
+          "key": "A",
+          "text": "の",
+          "explain": "Sai: の dùng cho danh từ."
+        },
+        {
+          "key": "B",
+          "text": "だ",
+          "explain": "Sai: không dùng だ trước とき."
+        },
+        {
+          "key": "C",
+          "text": "な",
+          "explain": "Đúng: 暇なとき = lúc rảnh."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で không dùng ở đây."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L24_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Dù đắt tôi vẫn muốn mua.\"",
+      "correct_key": "A",
+      "explanation": "Tính từ い: bỏ い + くても.",
+      "options": [
+        {
+          "key": "A",
+          "text": "高くても、買いたいです。",
+          "explain": "Đúng: 高くても = dù đắt."
+        },
+        {
+          "key": "B",
+          "text": "高いでも、買いたいです。",
+          "explain": "Sai: でも dùng cho tính từ な và danh từ."
+        },
+        {
+          "key": "C",
+          "text": "高かったら、買いたいです。",
+          "explain": "Sai: nghĩa là ‘nếu đắt thì muốn mua’."
+        },
+        {
+          "key": "D",
+          "text": "高くて、買いたいです。",
+          "explain": "Sai: nghĩa là ‘đắt và muốn mua’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L24_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「夏休み」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "夏休み = なつやすみ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "かやすみ",
+          "explain": "Sai: 夏 trong từ này đọc なつ."
+        },
+        {
+          "key": "B",
+          "text": "なつきゅう",
+          "explain": "Sai: 休み đọc やすみ."
+        },
+        {
+          "key": "C",
+          "text": "なつやすむ",
+          "explain": "Sai: danh từ là やすみ."
+        },
+        {
+          "key": "D",
+          "text": "なつやすみ",
+          "explain": "Đúng: 夏休み = なつやすみ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L24_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「こまります」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "困ります = gặp khó khăn, rắc rối.",
+      "options": [
+        {
+          "key": "A",
+          "text": "suy nghĩ",
+          "explain": "Sai: suy nghĩ là 考えます."
+        },
+        {
+          "key": "B",
+          "text": "gặp khó khăn",
+          "explain": "Đúng: 困ります."
+        },
+        {
+          "key": "C",
+          "text": "đến nơi",
+          "explain": "Sai: đến nơi là 着きます."
+        },
+        {
+          "key": "D",
+          "text": "trao đổi",
+          "explain": "Sai: trao đổi là 相談します."
+        }
+      ]
+    }
+  ]
+}

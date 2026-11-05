@@ -1,0 +1,455 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N5_L03",
+    "order_no": 3,
+    "title": "Bài 3 - Nơi chốn và giá cả",
+    "level": "N5",
+    "description": "ここ・そこ・あそこ, hỏi nơi chốn どこ, hỏi giá いくら."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "ここ",
+      "furigana": "ここ",
+      "meaning_vi": "chỗ này, ở đây",
+      "example_ja": "ここは教室です。",
+      "example_vi": "Đây là phòng học."
+    },
+    {
+      "order_no": 2,
+      "word": "そこ",
+      "furigana": "そこ",
+      "meaning_vi": "chỗ đó",
+      "example_ja": "トイレはそこです。",
+      "example_vi": "Nhà vệ sinh ở chỗ đó."
+    },
+    {
+      "order_no": 3,
+      "word": "あそこ",
+      "furigana": "あそこ",
+      "meaning_vi": "chỗ kia",
+      "example_ja": "食堂はあそこです。",
+      "example_vi": "Nhà ăn ở đằng kia."
+    },
+    {
+      "order_no": 4,
+      "word": "どこ",
+      "furigana": "どこ",
+      "meaning_vi": "ở đâu",
+      "example_ja": "受付はどこですか。",
+      "example_vi": "Quầy lễ tân ở đâu?"
+    },
+    {
+      "order_no": 5,
+      "word": "教室",
+      "furigana": "きょうしつ",
+      "han_viet": "GIÁO THẤT",
+      "meaning_vi": "phòng học",
+      "example_ja": "教室は三階です。",
+      "example_vi": "Phòng học ở tầng 3."
+    },
+    {
+      "order_no": 6,
+      "word": "食堂",
+      "furigana": "しょくどう",
+      "han_viet": "THỰC ĐƯỜNG",
+      "meaning_vi": "nhà ăn",
+      "example_ja": "食堂はどこですか。",
+      "example_vi": "Nhà ăn ở đâu?"
+    },
+    {
+      "order_no": 7,
+      "word": "受付",
+      "furigana": "うけつけ",
+      "han_viet": "THỤ PHÓ",
+      "meaning_vi": "quầy lễ tân",
+      "example_ja": "受付はあそこです。",
+      "example_vi": "Lễ tân ở đằng kia."
+    },
+    {
+      "order_no": 8,
+      "word": "トイレ",
+      "furigana": "トイレ",
+      "meaning_vi": "nhà vệ sinh",
+      "example_ja": "すみません、トイレはどこですか。",
+      "example_vi": "Xin lỗi, nhà vệ sinh ở đâu?"
+    },
+    {
+      "order_no": 9,
+      "word": "売り場",
+      "furigana": "うりば",
+      "han_viet": "MẠI TRÀNG",
+      "meaning_vi": "quầy bán",
+      "example_ja": "時計の売り場は二階です。",
+      "example_vi": "Quầy đồng hồ ở tầng 2."
+    },
+    {
+      "order_no": 10,
+      "word": "～階",
+      "furigana": "～かい",
+      "han_viet": "GIAI",
+      "meaning_vi": "tầng …",
+      "example_ja": "私の部屋は五階です。",
+      "example_vi": "Phòng tôi ở tầng 5."
+    },
+    {
+      "order_no": 11,
+      "word": "いくら",
+      "furigana": "いくら",
+      "meaning_vi": "bao nhiêu tiền",
+      "example_ja": "このかばんはいくらですか。",
+      "example_vi": "Cái cặp này bao nhiêu tiền?"
+    },
+    {
+      "order_no": 12,
+      "word": "～円",
+      "furigana": "～えん",
+      "han_viet": "VIÊN",
+      "meaning_vi": "… yên (tiền Nhật)",
+      "example_ja": "この本は千円です。",
+      "example_vi": "Quyển sách này 1.000 yên."
+    },
+    {
+      "order_no": 13,
+      "word": "百",
+      "furigana": "ひゃく",
+      "han_viet": "BÁCH",
+      "meaning_vi": "một trăm",
+      "example_ja": "このペンは百円です。",
+      "example_vi": "Cây bút này 100 yên."
+    },
+    {
+      "order_no": 14,
+      "word": "千",
+      "furigana": "せん",
+      "han_viet": "THIÊN",
+      "meaning_vi": "một nghìn",
+      "example_ja": "傘は三千円です。",
+      "example_vi": "Cái ô 3.000 yên."
+    },
+    {
+      "order_no": 15,
+      "word": "万",
+      "furigana": "まん",
+      "han_viet": "VẠN",
+      "meaning_vi": "mười nghìn",
+      "example_ja": "この時計は二万円です。",
+      "example_vi": "Cái đồng hồ này 20.000 yên."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "円",
+      "on_reading": "エン",
+      "kun_reading": "まる(い)",
+      "han_viet": "VIÊN",
+      "meaning_vi": "tròn, yên (tiền Nhật)",
+      "radical": "冂",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "百円",
+          "furigana": "ひゃくえん",
+          "meaning_vi": "100 yên"
+        },
+        {
+          "word": "円い",
+          "furigana": "まるい",
+          "meaning_vi": "tròn"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "百",
+      "on_reading": "ヒャク、ビャク",
+      "kun_reading": "もも",
+      "han_viet": "BÁCH",
+      "meaning_vi": "một trăm",
+      "radical": "白",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "三百",
+          "furigana": "さんびゃく",
+          "meaning_vi": "ba trăm"
+        },
+        {
+          "word": "百円",
+          "furigana": "ひゃくえん",
+          "meaning_vi": "100 yên"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "千",
+      "on_reading": "セン",
+      "kun_reading": "ち",
+      "han_viet": "THIÊN",
+      "meaning_vi": "một nghìn",
+      "radical": "十",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "三千",
+          "furigana": "さんぜん",
+          "meaning_vi": "ba nghìn"
+        },
+        {
+          "word": "千円",
+          "furigana": "せんえん",
+          "meaning_vi": "1.000 yên"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "万",
+      "on_reading": "マン、バン",
+      "kun_reading": null,
+      "han_viet": "VẠN",
+      "meaning_vi": "mười nghìn, vạn",
+      "radical": "一",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "一万円",
+          "furigana": "いちまんえん",
+          "meaning_vi": "10.000 yên"
+        },
+        {
+          "word": "万年筆",
+          "furigana": "まんねんひつ",
+          "meaning_vi": "bút máy"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "ここ / そこ / あそこ は N です",
+      "meaning_vi": "Chỗ này / chỗ đó / chỗ kia là N",
+      "usage": "Giống これ・それ・あれ nhưng chỉ nơi chốn. ここ gần người nói, そこ gần người nghe, あそこ xa cả hai.",
+      "notes": "Cách nói lịch sự: こちら・そちら・あちら・どちら.",
+      "examples": [
+        {
+          "ja": "ここは教室です。",
+          "vi": "Đây là phòng học."
+        },
+        {
+          "ja": "そこは受付です。",
+          "vi": "Đó là quầy lễ tân."
+        },
+        {
+          "ja": "あそこは食堂です。",
+          "vi": "Đằng kia là nhà ăn."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N は (nơi chốn) です / N は どこですか",
+      "meaning_vi": "N ở (nơi chốn) / N ở đâu?",
+      "usage": "Dùng です để nói vị trí của người hoặc vật. Hỏi vị trí bằng どこ.",
+      "notes": "Ở bài 11 sẽ học cách nói đầy đủ hơn với あります・います.",
+      "examples": [
+        {
+          "ja": "トイレはあそこです。",
+          "vi": "Nhà vệ sinh ở đằng kia."
+        },
+        {
+          "ja": "先生はどこですか。",
+          "vi": "Thầy giáo ở đâu?"
+        },
+        {
+          "ja": "時計の売り場は二階です。",
+          "vi": "Quầy đồng hồ ở tầng 2."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N は いくらですか",
+      "meaning_vi": "N bao nhiêu tiền?",
+      "usage": "Hỏi giá. Trả lời bằng số + 円.",
+      "notes": "Âm biến: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん, 八千 はっせん.",
+      "examples": [
+        {
+          "ja": "この本はいくらですか。",
+          "vi": "Quyển sách này bao nhiêu tiền?"
+        },
+        {
+          "ja": "それは八百円です。",
+          "vi": "Cái đó 800 yên."
+        },
+        {
+          "ja": "その時計は三万円です。",
+          "vi": "Cái đồng hồ đó 30.000 yên."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L03_001",
+      "skill": "grammar",
+      "jlpt_type": "question_word",
+      "difficulty": 0.2,
+      "question_text": "すみません、トイレは（　）ですか。",
+      "correct_key": "B",
+      "explanation": "Hỏi vị trí dùng どこ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "なん",
+          "explain": "Sai: なん hỏi ‘cái gì’."
+        },
+        {
+          "key": "B",
+          "text": "どこ",
+          "explain": "Đúng: どこ hỏi ‘ở đâu’."
+        },
+        {
+          "key": "C",
+          "text": "だれ",
+          "explain": "Sai: だれ hỏi ‘ai’."
+        },
+        {
+          "key": "D",
+          "text": "いくら",
+          "explain": "Sai: いくら hỏi giá tiền."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L03_002",
+      "skill": "vocabulary",
+      "jlpt_type": "number_reading",
+      "difficulty": 0.35,
+      "question_text": "「300円」の読み方はどれですか。",
+      "correct_key": "C",
+      "explanation": "三百 đọc biến âm thành さんびゃく.",
+      "options": [
+        {
+          "key": "A",
+          "text": "さんひゃくえん",
+          "explain": "Sai: sau さん, ひゃく biến thành びゃく."
+        },
+        {
+          "key": "B",
+          "text": "さんぴゃくえん",
+          "explain": "Sai: ぴゃく dùng cho 六百, 八百."
+        },
+        {
+          "key": "C",
+          "text": "さんびゃくえん",
+          "explain": "Đúng: 300 yên = さんびゃくえん."
+        },
+        {
+          "key": "D",
+          "text": "みっつひゃくえん",
+          "explain": "Sai: không dùng みっつ khi đếm tiền."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L03_003",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「食堂」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "食堂 = しょくどう, nhà ăn.",
+      "options": [
+        {
+          "key": "A",
+          "text": "しょくどう",
+          "explain": "Đúng: しょくどう = nhà ăn."
+        },
+        {
+          "key": "B",
+          "text": "しょくど",
+          "explain": "Sai: thiếu trường âm う."
+        },
+        {
+          "key": "C",
+          "text": "たべどう",
+          "explain": "Sai: 食 trong từ ghép đọc âm On しょく."
+        },
+        {
+          "key": "D",
+          "text": "しょどう",
+          "explain": "Sai: しょどう là thư pháp (書道)."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L03_004",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.3,
+      "question_text": "Chọn câu đúng: \"Quầy lễ tân ở đằng kia.\"",
+      "correct_key": "D",
+      "explanation": "N は あそこです: N ở đằng kia.",
+      "options": [
+        {
+          "key": "A",
+          "text": "あそこは受付ですか。",
+          "explain": "Sai: đây là câu hỏi ‘Đằng kia là quầy lễ tân à?’."
+        },
+        {
+          "key": "B",
+          "text": "受付はあれです。",
+          "explain": "Sai: あれ chỉ đồ vật, nơi chốn dùng あそこ."
+        },
+        {
+          "key": "C",
+          "text": "受付のあそこです。",
+          "explain": "Sai: không dùng の ở đây."
+        },
+        {
+          "key": "D",
+          "text": "受付はあそこです。",
+          "explain": "Đúng: 受付 là chủ đề, あそこです chỉ vị trí."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L03_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「売り場」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "売り場 (うりば) là quầy bán hàng.",
+      "options": [
+        {
+          "key": "A",
+          "text": "phòng học",
+          "explain": "Sai: phòng học là 教室."
+        },
+        {
+          "key": "B",
+          "text": "quầy bán",
+          "explain": "Đúng: 売り場 = quầy bán."
+        },
+        {
+          "key": "C",
+          "text": "nhà ăn",
+          "explain": "Sai: nhà ăn là 食堂."
+        },
+        {
+          "key": "D",
+          "text": "tầng",
+          "explain": "Sai: tầng là ～階."
+        }
+      ]
+    }
+  ]
+}

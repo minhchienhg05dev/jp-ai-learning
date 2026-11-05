@@ -1,0 +1,438 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N5_L18",
+    "order_no": 3,
+    "title": "Bài 18 - Thể ない và nghĩa vụ",
+    "level": "N5",
+    "description": "Thể ない, ～ないでください, ～なければなりません, ～なくてもいいです."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "電車",
+      "furigana": "でんしゃ",
+      "han_viet": "ĐIỆN XA",
+      "meaning_vi": "tàu điện",
+      "example_ja": "電車の中で電話をしないでください。",
+      "example_vi": "Xin đừng gọi điện trên tàu."
+    },
+    {
+      "order_no": 2,
+      "word": "車",
+      "furigana": "くるま",
+      "han_viet": "XA",
+      "meaning_vi": "ô tô",
+      "example_ja": "車を運転しなければなりません。",
+      "example_vi": "Tôi phải lái xe."
+    },
+    {
+      "order_no": 3,
+      "word": "お金",
+      "furigana": "おかね",
+      "han_viet": "KIM",
+      "meaning_vi": "tiền",
+      "example_ja": "お金を払わなければなりません。",
+      "example_vi": "Phải trả tiền."
+    },
+    {
+      "order_no": 4,
+      "word": "払います",
+      "furigana": "はらいます",
+      "han_viet": "PHẤT",
+      "meaning_vi": "trả (tiền)",
+      "example_ja": "ここで払ってください。",
+      "example_vi": "Xin trả tiền ở đây."
+    },
+    {
+      "order_no": 5,
+      "word": "返します",
+      "furigana": "かえします",
+      "han_viet": "PHẢN",
+      "meaning_vi": "trả lại",
+      "example_ja": "本を返さなければなりません。",
+      "example_vi": "Tôi phải trả sách."
+    },
+    {
+      "order_no": 6,
+      "word": "出します",
+      "furigana": "だします",
+      "han_viet": "XUẤT",
+      "meaning_vi": "nộp; đưa ra",
+      "example_ja": "レポートを出さなければなりません。",
+      "example_vi": "Tôi phải nộp báo cáo."
+    },
+    {
+      "order_no": 7,
+      "word": "忘れます",
+      "furigana": "わすれます",
+      "han_viet": "VONG",
+      "meaning_vi": "quên",
+      "example_ja": "宿題を忘れないでください。",
+      "example_vi": "Đừng quên bài tập."
+    },
+    {
+      "order_no": 8,
+      "word": "心配します",
+      "furigana": "しんぱいします",
+      "han_viet": "TÂM PHỐI",
+      "meaning_vi": "lo lắng",
+      "example_ja": "心配しないでください。",
+      "example_vi": "Đừng lo."
+    },
+    {
+      "order_no": 9,
+      "word": "急ぎます",
+      "furigana": "いそぎます",
+      "han_viet": "CẤP",
+      "meaning_vi": "vội, gấp",
+      "example_ja": "急がなくてもいいです。",
+      "example_vi": "Không cần vội."
+    },
+    {
+      "order_no": 10,
+      "word": "脱ぎます",
+      "furigana": "ぬぎます",
+      "han_viet": "THOÁT",
+      "meaning_vi": "cởi (giày, áo)",
+      "example_ja": "ここで靴を脱がなければなりません。",
+      "example_vi": "Phải cởi giày ở đây."
+    },
+    {
+      "order_no": 11,
+      "word": "薬",
+      "furigana": "くすり",
+      "han_viet": "DƯỢC",
+      "meaning_vi": "thuốc",
+      "example_ja": "毎日薬を飲まなければなりません。",
+      "example_vi": "Hằng ngày phải uống thuốc."
+    },
+    {
+      "order_no": 12,
+      "word": "病院",
+      "furigana": "びょういん",
+      "han_viet": "BỆNH VIỆN",
+      "meaning_vi": "bệnh viện",
+      "example_ja": "病院へ行かなければなりません。",
+      "example_vi": "Tôi phải đi bệnh viện."
+    },
+    {
+      "order_no": 13,
+      "word": "大切",
+      "furigana": "たいせつ",
+      "han_viet": "ĐẠI THIẾT",
+      "meaning_vi": "quan trọng (tính từ な)",
+      "example_ja": "大切な書類です。",
+      "example_vi": "Đây là giấy tờ quan trọng."
+    },
+    {
+      "order_no": 14,
+      "word": "までに",
+      "furigana": "までに",
+      "meaning_vi": "trước (hạn chót)",
+      "example_ja": "金曜日までにレポートを出してください。",
+      "example_vi": "Hãy nộp báo cáo trước thứ Sáu."
+    },
+    {
+      "order_no": 15,
+      "word": "電話",
+      "furigana": "でんわ",
+      "han_viet": "ĐIỆN THOẠI",
+      "meaning_vi": "điện thoại",
+      "example_ja": "あとで電話しなくてもいいです。",
+      "example_vi": "Lát nữa không cần gọi điện."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "電",
+      "on_reading": "デン",
+      "kun_reading": null,
+      "han_viet": "ĐIỆN",
+      "meaning_vi": "điện",
+      "radical": "雨",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "電車",
+          "furigana": "でんしゃ",
+          "meaning_vi": "tàu điện"
+        },
+        {
+          "word": "電話",
+          "furigana": "でんわ",
+          "meaning_vi": "điện thoại"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "車",
+      "on_reading": "シャ",
+      "kun_reading": "くるま",
+      "han_viet": "XA",
+      "meaning_vi": "xe, bánh xe",
+      "radical": "車",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "車",
+          "furigana": "くるま",
+          "meaning_vi": "ô tô"
+        },
+        {
+          "word": "自転車",
+          "furigana": "じてんしゃ",
+          "meaning_vi": "xe đạp"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "金",
+      "on_reading": "キン、コン、ゴン",
+      "kun_reading": "カネ、カナ、ガネ",
+      "han_viet": "KIM",
+      "meaning_vi": "vàng, tiền",
+      "radical": "金",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "お金",
+          "furigana": "おかね",
+          "meaning_vi": "tiền"
+        },
+        {
+          "word": "金曜日",
+          "furigana": "きんようび",
+          "meaning_vi": "thứ Sáu"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể ない của động từ",
+      "meaning_vi": "Cách chia thể phủ định thường (ない)",
+      "usage": "Nhóm I: đổi âm cuối hàng い sang hàng あ + ない (書き → 書かない); đuôi い → わない (買い → 買わない). Nhóm II: bỏ ます + ない. Nhóm III: しない, 来ない (こない).",
+      "notes": "あります → ない (không phải あらない).",
+      "examples": [
+        {
+          "ja": "行きます → 行かない / 飲みます → 飲まない",
+          "vi": "đi / uống"
+        },
+        {
+          "ja": "買います → 買わない / 待ちます → 待たない",
+          "vi": "mua / đợi"
+        },
+        {
+          "ja": "食べます → 食べない / します → しない",
+          "vi": "ăn / làm"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V ない で ください",
+      "meaning_vi": "Xin đừng làm V",
+      "usage": "Nhờ người nghe không làm việc gì.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "ここで写真を撮らないでください。",
+          "vi": "Xin đừng chụp ảnh ở đây."
+        },
+        {
+          "ja": "心配しないでください。",
+          "vi": "Đừng lo nhé."
+        },
+        {
+          "ja": "電車の中で大きい声で話さないでください。",
+          "vi": "Xin đừng nói to trên tàu."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V なければ なりません / V なくても いいです",
+      "meaning_vi": "Phải làm V / Không cần làm V",
+      "usage": "なければなりません: bỏ ない, thêm なければなりません. なくてもいいです: bỏ い, thêm くてもいいです.",
+      "notes": "Hai mẫu này là cặp hỏi đáp: ～なければなりませんか。…いいえ、～なくてもいいです.",
+      "examples": [
+        {
+          "ja": "毎日薬を飲まなければなりません。",
+          "vi": "Hằng ngày phải uống thuốc."
+        },
+        {
+          "ja": "あした来なくてもいいです。",
+          "vi": "Mai bạn không cần đến."
+        },
+        {
+          "ja": "靴を脱がなければなりませんか。…いいえ、脱がなくてもいいです。",
+          "vi": "Có phải cởi giày không? … Không, không cần cởi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L18_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "「買います」のない形はどれですか。",
+      "correct_key": "C",
+      "explanation": "Đuôi い → わない: 買わない.",
+      "options": [
+        {
+          "key": "A",
+          "text": "買あない",
+          "explain": "Sai: âm い chuyển thành わ, không phải あ."
+        },
+        {
+          "key": "B",
+          "text": "買いない",
+          "explain": "Sai: động từ nhóm I phải chuyển âm."
+        },
+        {
+          "key": "C",
+          "text": "買わない",
+          "explain": "Đúng: 買わない."
+        },
+        {
+          "key": "D",
+          "text": "買らない",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L18_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "「来ます」のない形はどれですか。",
+      "correct_key": "A",
+      "explanation": "来ます là bất quy tắc: 来ない (こない).",
+      "options": [
+        {
+          "key": "A",
+          "text": "来ない（こない）",
+          "explain": "Đúng: 来ない đọc là こない."
+        },
+        {
+          "key": "B",
+          "text": "来ない（きない）",
+          "explain": "Sai: không đọc きない."
+        },
+        {
+          "key": "C",
+          "text": "来らない",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "D",
+          "text": "来まない",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L18_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "A: レポートを出さなければなりませんか。 B: いいえ、（　）。",
+      "correct_key": "B",
+      "explanation": "Trả lời ‘không cần’: ～なくてもいいです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "出してはいけません",
+          "explain": "Sai: nghĩa là ‘không được nộp’."
+        },
+        {
+          "key": "B",
+          "text": "出さなくてもいいです",
+          "explain": "Đúng: không cần nộp."
+        },
+        {
+          "key": "C",
+          "text": "出さないでください",
+          "explain": "Sai: nghĩa là ‘xin đừng nộp’."
+        },
+        {
+          "key": "D",
+          "text": "出しません",
+          "explain": "Sai: chỉ là ‘tôi không nộp’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L18_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「電話」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "電話 = でんわ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "でんはな",
+          "explain": "Sai: 話 trong từ này đọc わ."
+        },
+        {
+          "key": "B",
+          "text": "てんわ",
+          "explain": "Sai: thiếu dấu ゛ ở で."
+        },
+        {
+          "key": "C",
+          "text": "でんか",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "D",
+          "text": "でんわ",
+          "explain": "Đúng: 電話 = でんわ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L18_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「わすれます」の意味はどれですか。",
+      "correct_key": "A",
+      "explanation": "忘れます = quên.",
+      "options": [
+        {
+          "key": "A",
+          "text": "quên",
+          "explain": "Đúng: 忘れます = quên."
+        },
+        {
+          "key": "B",
+          "text": "trả lại",
+          "explain": "Sai: trả lại là 返します."
+        },
+        {
+          "key": "C",
+          "text": "lo lắng",
+          "explain": "Sai: lo lắng là 心配します."
+        },
+        {
+          "key": "D",
+          "text": "vội",
+          "explain": "Sai: vội là 急ぎます."
+        }
+      ]
+    }
+  ]
+}

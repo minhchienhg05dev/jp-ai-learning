@@ -1,0 +1,481 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N5_L15",
+    "order_no": 5,
+    "title": "Bài 15 - Thể て: nhờ và đang làm",
+    "level": "N5",
+    "description": "Cách chia thể て, ～てください, ～ています (đang), ～ましょうか."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "書きます",
+      "furigana": "かきます",
+      "han_viet": "THƯ",
+      "meaning_vi": "viết",
+      "example_ja": "ここに名前を書いてください。",
+      "example_vi": "Hãy viết tên vào đây."
+    },
+    {
+      "order_no": 2,
+      "word": "読みます",
+      "furigana": "よみます",
+      "han_viet": "ĐỘC",
+      "meaning_vi": "đọc",
+      "example_ja": "今、新聞を読んでいます。",
+      "example_vi": "Bây giờ tôi đang đọc báo."
+    },
+    {
+      "order_no": 3,
+      "word": "聞きます",
+      "furigana": "ききます",
+      "han_viet": "VĂN",
+      "meaning_vi": "nghe; hỏi",
+      "example_ja": "先生に聞いてください。",
+      "example_vi": "Hãy hỏi giáo viên."
+    },
+    {
+      "order_no": 4,
+      "word": "待ちます",
+      "furigana": "まちます",
+      "han_viet": "ĐÃI",
+      "meaning_vi": "đợi",
+      "example_ja": "ちょっと待ってください。",
+      "example_vi": "Xin đợi một chút."
+    },
+    {
+      "order_no": 5,
+      "word": "教えます",
+      "furigana": "おしえます",
+      "han_viet": "GIÁO",
+      "meaning_vi": "dạy; chỉ, nói cho biết",
+      "example_ja": "住所を教えてください。",
+      "example_vi": "Hãy cho tôi biết địa chỉ."
+    },
+    {
+      "order_no": 6,
+      "word": "見せます",
+      "furigana": "みせます",
+      "han_viet": "KIẾN",
+      "meaning_vi": "cho xem",
+      "example_ja": "パスポートを見せてください。",
+      "example_vi": "Cho tôi xem hộ chiếu."
+    },
+    {
+      "order_no": 7,
+      "word": "開けます",
+      "furigana": "あけます",
+      "han_viet": "KHAI",
+      "meaning_vi": "mở",
+      "example_ja": "窓を開けましょうか。",
+      "example_vi": "Tôi mở cửa sổ nhé?"
+    },
+    {
+      "order_no": 8,
+      "word": "閉めます",
+      "furigana": "しめます",
+      "han_viet": "BẾ",
+      "meaning_vi": "đóng",
+      "example_ja": "ドアを閉めてください。",
+      "example_vi": "Hãy đóng cửa lại."
+    },
+    {
+      "order_no": 9,
+      "word": "つけます",
+      "furigana": "つけます",
+      "meaning_vi": "bật (điện, máy)",
+      "example_ja": "電気をつけましょうか。",
+      "example_vi": "Tôi bật đèn nhé?"
+    },
+    {
+      "order_no": 10,
+      "word": "消します",
+      "furigana": "けします",
+      "han_viet": "TIÊU",
+      "meaning_vi": "tắt; xóa",
+      "example_ja": "テレビを消してください。",
+      "example_vi": "Hãy tắt tivi."
+    },
+    {
+      "order_no": 11,
+      "word": "学校",
+      "furigana": "がっこう",
+      "han_viet": "HỌC HIỆU",
+      "meaning_vi": "trường học",
+      "example_ja": "学校で日本語を勉強しています。",
+      "example_vi": "Tôi đang học tiếng Nhật ở trường."
+    },
+    {
+      "order_no": 12,
+      "word": "先生",
+      "furigana": "せんせい",
+      "han_viet": "TIÊN SINH",
+      "meaning_vi": "thầy, cô giáo",
+      "example_ja": "先生、もう一度言ってください。",
+      "example_vi": "Thưa cô, xin nói lại một lần nữa."
+    },
+    {
+      "order_no": 13,
+      "word": "宿題",
+      "furigana": "しゅくだい",
+      "han_viet": "TÚC ĐỀ",
+      "meaning_vi": "bài tập về nhà",
+      "example_ja": "宿題をしています。",
+      "example_vi": "Tôi đang làm bài tập."
+    },
+    {
+      "order_no": 14,
+      "word": "ゆっくり",
+      "furigana": "ゆっくり",
+      "meaning_vi": "chậm rãi, thong thả",
+      "example_ja": "ゆっくり話してください。",
+      "example_vi": "Xin hãy nói chậm."
+    },
+    {
+      "order_no": 15,
+      "word": "もう一度",
+      "furigana": "もういちど",
+      "han_viet": "NHẤT ĐỘ",
+      "meaning_vi": "một lần nữa",
+      "example_ja": "もう一度読んでください。",
+      "example_vi": "Hãy đọc lại một lần nữa."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "学",
+      "on_reading": "ガク",
+      "kun_reading": "まな(ぶ)",
+      "han_viet": "HỌC",
+      "meaning_vi": "học",
+      "radical": "子",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "学生",
+          "furigana": "がくせい",
+          "meaning_vi": "học sinh, sinh viên"
+        },
+        {
+          "word": "大学",
+          "furigana": "だいがく",
+          "meaning_vi": "đại học"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "校",
+      "on_reading": "コウ",
+      "kun_reading": null,
+      "han_viet": "HIỆU",
+      "meaning_vi": "trường học",
+      "radical": "木",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "学校",
+          "furigana": "がっこう",
+          "meaning_vi": "trường học"
+        },
+        {
+          "word": "高校",
+          "furigana": "こうこう",
+          "meaning_vi": "trường cấp ba"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "先",
+      "on_reading": "セン",
+      "kun_reading": "さき、ま(ず)",
+      "han_viet": "TIÊN",
+      "meaning_vi": "trước, phía trước",
+      "radical": "儿",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "先生",
+          "furigana": "せんせい",
+          "meaning_vi": "giáo viên"
+        },
+        {
+          "word": "先週",
+          "furigana": "せんしゅう",
+          "meaning_vi": "tuần trước"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "読",
+      "on_reading": "ドク、トク、トウ",
+      "kun_reading": "よ",
+      "han_viet": "ĐỘC",
+      "meaning_vi": "đọc",
+      "radical": "言",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "読みます",
+          "furigana": "よみます",
+          "meaning_vi": "đọc"
+        },
+        {
+          "word": "読書",
+          "furigana": "どくしょ",
+          "meaning_vi": "đọc sách"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "聞",
+      "on_reading": "ブン、モン",
+      "kun_reading": "き、く",
+      "han_viet": "VĂN",
+      "meaning_vi": "nghe, hỏi",
+      "radical": "耳",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "聞きます",
+          "furigana": "ききます",
+          "meaning_vi": "nghe, hỏi"
+        },
+        {
+          "word": "新聞",
+          "furigana": "しんぶん",
+          "meaning_vi": "báo"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể て của động từ",
+      "meaning_vi": "Cách chia động từ sang thể て",
+      "usage": "Nhóm I: い・ち・り → って; み・び・に → んで; き → いて; ぎ → いで; し → して. Nhóm II: bỏ ます, thêm て. Nhóm III: します → して, 来ます → 来て.",
+      "notes": "Ngoại lệ: 行きます → 行って.",
+      "examples": [
+        {
+          "ja": "書きます → 書いて / 読みます → 読んで",
+          "vi": "viết / đọc"
+        },
+        {
+          "ja": "待ちます → 待って / 話します → 話して",
+          "vi": "đợi / nói"
+        },
+        {
+          "ja": "食べます → 食べて / 来ます → 来て",
+          "vi": "ăn / đến"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て ください",
+      "meaning_vi": "Hãy làm V / Xin làm V",
+      "usage": "Nhờ, yêu cầu hoặc mời người nghe làm gì một cách lịch sự.",
+      "notes": "Với người trên, mềm hơn: すみませんが、～てください.",
+      "examples": [
+        {
+          "ja": "ここに住所を書いてください。",
+          "vi": "Hãy viết địa chỉ vào đây."
+        },
+        {
+          "ja": "すみませんが、ゆっくり話してください。",
+          "vi": "Xin lỗi, xin hãy nói chậm."
+        },
+        {
+          "ja": "どうぞ、たくさん食べてください。",
+          "vi": "Xin mời ăn nhiều vào."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て います (đang) / V ましょうか",
+      "meaning_vi": "Đang làm V / Tôi làm V giúp nhé?",
+      "usage": "～ています diễn tả hành động đang diễn ra. ～ましょうか là đề nghị làm giúp người nghe.",
+      "notes": "Trả lời đề nghị: ええ、お願いします / いいえ、けっこうです.",
+      "examples": [
+        {
+          "ja": "ミンさんは今、宿題をしています。",
+          "vi": "Minh đang làm bài tập."
+        },
+        {
+          "ja": "雨が降っていますか。",
+          "vi": "Trời đang mưa à?"
+        },
+        {
+          "ja": "窓を開けましょうか。…ええ、お願いします。",
+          "vi": "Tôi mở cửa sổ nhé? … Vâng, nhờ bạn."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L15_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "「読みます」のて形はどれですか。",
+      "correct_key": "B",
+      "explanation": "み → んで: 読みます → 読んで.",
+      "options": [
+        {
+          "key": "A",
+          "text": "読みて",
+          "explain": "Sai: động từ nhóm I đuôi み đổi thành んで."
+        },
+        {
+          "key": "B",
+          "text": "読んで",
+          "explain": "Đúng: 読んで."
+        },
+        {
+          "key": "C",
+          "text": "読いて",
+          "explain": "Sai: いて dùng cho đuôi き."
+        },
+        {
+          "key": "D",
+          "text": "読って",
+          "explain": "Sai: って dùng cho い・ち・り."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L15_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "「行きます」のて形はどれですか。",
+      "correct_key": "C",
+      "explanation": "行きます là ngoại lệ: 行って.",
+      "options": [
+        {
+          "key": "A",
+          "text": "行いて",
+          "explain": "Sai: 行きます là ngoại lệ, không theo quy tắc き → いて."
+        },
+        {
+          "key": "B",
+          "text": "行きて",
+          "explain": "Sai: không giữ き."
+        },
+        {
+          "key": "C",
+          "text": "行って",
+          "explain": "Đúng: 行って."
+        },
+        {
+          "key": "D",
+          "text": "行んで",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L15_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Nhờ người khác: \"Xin hãy đợi một chút.\"",
+      "correct_key": "A",
+      "explanation": "Nhờ lịch sự: ～てください.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ちょっと待ってください。",
+          "explain": "Đúng: 待って + ください."
+        },
+        {
+          "key": "B",
+          "text": "ちょっと待ちてください。",
+          "explain": "Sai: て形 của 待ちます là 待って."
+        },
+        {
+          "key": "C",
+          "text": "ちょっと待ちましょうか。",
+          "explain": "Sai: ましょうか là đề nghị làm giúp."
+        },
+        {
+          "key": "D",
+          "text": "ちょっと待っています。",
+          "explain": "Sai: nghĩa là ‘đang đợi’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L15_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「新聞」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "新聞 = しんぶん, tờ báo.",
+      "options": [
+        {
+          "key": "A",
+          "text": "しんもん",
+          "explain": "Sai: 聞 trong từ này đọc ぶん."
+        },
+        {
+          "key": "B",
+          "text": "あたらぶん",
+          "explain": "Sai: 新 ở đây đọc しん."
+        },
+        {
+          "key": "C",
+          "text": "しんきき",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "D",
+          "text": "しんぶん",
+          "explain": "Đúng: 新聞 = しんぶん."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L15_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「けします」の意味はどれですか。",
+      "correct_key": "C",
+      "explanation": "消します = tắt (đèn, máy); xóa.",
+      "options": [
+        {
+          "key": "A",
+          "text": "bật",
+          "explain": "Sai: bật là つけます."
+        },
+        {
+          "key": "B",
+          "text": "mở",
+          "explain": "Sai: mở là 開けます."
+        },
+        {
+          "key": "C",
+          "text": "tắt",
+          "explain": "Đúng: 消します = tắt."
+        },
+        {
+          "key": "D",
+          "text": "đóng",
+          "explain": "Sai: đóng là 閉めます."
+        }
+      ]
+    }
+  ]
+}

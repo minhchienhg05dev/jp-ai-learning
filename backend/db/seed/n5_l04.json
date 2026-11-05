@@ -1,0 +1,482 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N5_L04",
+    "order_no": 4,
+    "title": "Bài 4 - Số đếm và giờ giấc",
+    "level": "N5",
+    "description": "Đếm số, nói giờ 今～時～分です, khoảng thời gian から・まで."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "一",
+      "furigana": "いち",
+      "han_viet": "NHẤT",
+      "meaning_vi": "một",
+      "example_ja": "一時です。",
+      "example_vi": "Bây giờ là 1 giờ."
+    },
+    {
+      "order_no": 2,
+      "word": "二",
+      "furigana": "に",
+      "han_viet": "NHỊ",
+      "meaning_vi": "hai",
+      "example_ja": "二時に起きます。",
+      "example_vi": "Tôi dậy lúc 2 giờ."
+    },
+    {
+      "order_no": 3,
+      "word": "三",
+      "furigana": "さん",
+      "han_viet": "TAM",
+      "meaning_vi": "ba",
+      "example_ja": "三時から会議です。",
+      "example_vi": "Họp từ 3 giờ."
+    },
+    {
+      "order_no": 4,
+      "word": "四",
+      "furigana": "よん / し",
+      "han_viet": "TỨ",
+      "meaning_vi": "bốn",
+      "example_ja": "今、四時です。",
+      "example_vi": "Bây giờ là 4 giờ (đọc よじ)."
+    },
+    {
+      "order_no": 5,
+      "word": "五",
+      "furigana": "ご",
+      "han_viet": "NGŨ",
+      "meaning_vi": "năm",
+      "example_ja": "五時に終わります。",
+      "example_vi": "Kết thúc lúc 5 giờ."
+    },
+    {
+      "order_no": 6,
+      "word": "今",
+      "furigana": "いま",
+      "han_viet": "KIM",
+      "meaning_vi": "bây giờ",
+      "example_ja": "今、何時ですか。",
+      "example_vi": "Bây giờ là mấy giờ?"
+    },
+    {
+      "order_no": 7,
+      "word": "～時",
+      "furigana": "～じ",
+      "han_viet": "THỜI",
+      "meaning_vi": "… giờ",
+      "example_ja": "今、三時です。",
+      "example_vi": "Bây giờ là 3 giờ."
+    },
+    {
+      "order_no": 8,
+      "word": "～分",
+      "furigana": "～ふん / ～ぷん",
+      "han_viet": "PHÂN",
+      "meaning_vi": "… phút",
+      "example_ja": "今、四時十分です。",
+      "example_vi": "Bây giờ là 4 giờ 10 phút."
+    },
+    {
+      "order_no": 9,
+      "word": "半",
+      "furigana": "はん",
+      "han_viet": "BÁN",
+      "meaning_vi": "rưỡi",
+      "example_ja": "今、五時半です。",
+      "example_vi": "Bây giờ là 5 giờ rưỡi."
+    },
+    {
+      "order_no": 10,
+      "word": "午前",
+      "furigana": "ごぜん",
+      "han_viet": "NGỌ TIỀN",
+      "meaning_vi": "buổi sáng (AM)",
+      "example_ja": "午前九時です。",
+      "example_vi": "Bây giờ là 9 giờ sáng."
+    },
+    {
+      "order_no": 11,
+      "word": "午後",
+      "furigana": "ごご",
+      "han_viet": "NGỌ HẬU",
+      "meaning_vi": "buổi chiều (PM)",
+      "example_ja": "午後二時です。",
+      "example_vi": "Bây giờ là 2 giờ chiều."
+    },
+    {
+      "order_no": 12,
+      "word": "休み",
+      "furigana": "やすみ",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ, ngày nghỉ",
+      "example_ja": "休みは何曜日ですか。",
+      "example_vi": "Ngày nghỉ là thứ mấy?"
+    },
+    {
+      "order_no": 13,
+      "word": "銀行",
+      "furigana": "ぎんこう",
+      "han_viet": "NGÂN HÀNH",
+      "meaning_vi": "ngân hàng",
+      "example_ja": "銀行は九時からです。",
+      "example_vi": "Ngân hàng mở từ 9 giờ."
+    },
+    {
+      "order_no": 14,
+      "word": "図書館",
+      "furigana": "としょかん",
+      "han_viet": "ĐỒ THƯ QUÁN",
+      "meaning_vi": "thư viện",
+      "example_ja": "図書館は何時までですか。",
+      "example_vi": "Thư viện mở đến mấy giờ?"
+    },
+    {
+      "order_no": 15,
+      "word": "～から ～まで",
+      "furigana": "～から ～まで",
+      "meaning_vi": "từ … đến …",
+      "example_ja": "九時から五時までです。",
+      "example_vi": "Từ 9 giờ đến 5 giờ."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "一",
+      "on_reading": "イチ",
+      "kun_reading": "ひと、つ",
+      "han_viet": "NHẤT",
+      "meaning_vi": "một",
+      "radical": "一",
+      "stroke_count": 1,
+      "compounds": [
+        {
+          "word": "一つ",
+          "furigana": "ひとつ",
+          "meaning_vi": "một cái"
+        },
+        {
+          "word": "一時",
+          "furigana": "いちじ",
+          "meaning_vi": "1 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "二",
+      "on_reading": "ニ、ジ",
+      "kun_reading": "ふた、つ",
+      "han_viet": "NHỊ",
+      "meaning_vi": "hai",
+      "radical": "二",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "二つ",
+          "furigana": "ふたつ",
+          "meaning_vi": "hai cái"
+        },
+        {
+          "word": "二時",
+          "furigana": "にじ",
+          "meaning_vi": "2 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "三",
+      "on_reading": "サン",
+      "kun_reading": "み、つ",
+      "han_viet": "TAM",
+      "meaning_vi": "ba",
+      "radical": "一",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "三つ",
+          "furigana": "みっつ",
+          "meaning_vi": "ba cái"
+        },
+        {
+          "word": "三時",
+          "furigana": "さんじ",
+          "meaning_vi": "3 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "四",
+      "on_reading": "シ",
+      "kun_reading": "よ(つ)、よん",
+      "han_viet": "TỨ",
+      "meaning_vi": "bốn",
+      "radical": "囗",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "四つ",
+          "furigana": "よっつ",
+          "meaning_vi": "bốn cái"
+        },
+        {
+          "word": "四時",
+          "furigana": "よじ",
+          "meaning_vi": "4 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "五",
+      "on_reading": "ゴ",
+      "kun_reading": "いつ、つ",
+      "han_viet": "NGŨ",
+      "meaning_vi": "năm (số 5)",
+      "radical": "二",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "五つ",
+          "furigana": "いつつ",
+          "meaning_vi": "năm cái"
+        },
+        {
+          "word": "五時",
+          "furigana": "ごじ",
+          "meaning_vi": "5 giờ"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "今 ～時～分 です",
+      "meaning_vi": "Bây giờ là … giờ … phút",
+      "usage": "Nói giờ: số + 時 (じ), số + 分 (ふん hoặc ぷん). Hỏi giờ: 今、何時ですか.",
+      "notes": "Đọc đặc biệt: 4時 よじ, 7時 しちじ, 9時 くじ; 1分 いっぷん, 3分 さんぷん, 4分 よんぷん, 6分 ろっぷん, 10分 じゅっぷん.",
+      "examples": [
+        {
+          "ja": "今、何時ですか。",
+          "vi": "Bây giờ là mấy giờ?"
+        },
+        {
+          "ja": "今、九時十分です。",
+          "vi": "Bây giờ là 9 giờ 10 phút."
+        },
+        {
+          "ja": "ニューヨークは今、午後四時です。",
+          "vi": "Ở New York bây giờ là 4 giờ chiều."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N1 から N2 まで",
+      "meaning_vi": "Từ N1 đến N2",
+      "usage": "Chỉ điểm bắt đầu và điểm kết thúc của thời gian hoặc nơi chốn. Có thể dùng riêng từng trợ từ.",
+      "notes": "Hỏi: 何時から何時までですか.",
+      "examples": [
+        {
+          "ja": "銀行は九時から三時までです。",
+          "vi": "Ngân hàng mở từ 9 giờ đến 3 giờ."
+        },
+        {
+          "ja": "休みは土曜日から月曜日までです。",
+          "vi": "Nghỉ từ thứ Bảy đến thứ Hai."
+        },
+        {
+          "ja": "昼休みは十二時からです。",
+          "vi": "Nghỉ trưa từ 12 giờ."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N は ～時～分 です (giờ mở cửa, giờ học)",
+      "meaning_vi": "N bắt đầu / mở lúc …",
+      "usage": "Dùng です để nói giờ của sự việc mà không cần động từ.",
+      "notes": "Có thể thêm 午前・午後 trước giờ để rõ sáng hay chiều.",
+      "examples": [
+        {
+          "ja": "図書館は午前十時からです。",
+          "vi": "Thư viện mở từ 10 giờ sáng."
+        },
+        {
+          "ja": "テストは午後一時半です。",
+          "vi": "Bài kiểm tra lúc 1 giờ rưỡi chiều."
+        },
+        {
+          "ja": "会議は何時ですか。",
+          "vi": "Cuộc họp lúc mấy giờ?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L04_001",
+      "skill": "vocabulary",
+      "jlpt_type": "number_reading",
+      "difficulty": 0.35,
+      "question_text": "「4時」の読み方はどれですか。",
+      "correct_key": "C",
+      "explanation": "4時 đọc là よじ (không đọc よんじ, しじ).",
+      "options": [
+        {
+          "key": "A",
+          "text": "しじ",
+          "explain": "Sai: không dùng し cho giờ."
+        },
+        {
+          "key": "B",
+          "text": "よんじ",
+          "explain": "Sai: cách đọc đúng là よじ."
+        },
+        {
+          "key": "C",
+          "text": "よじ",
+          "explain": "Đúng: 4 giờ = よじ."
+        },
+        {
+          "key": "D",
+          "text": "よっじ",
+          "explain": "Sai: không có âm ngắt ở đây."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L04_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.25,
+      "question_text": "銀行は九時（　）三時までです。",
+      "correct_key": "A",
+      "explanation": "N1 から N2 まで: từ N1 đến N2.",
+      "options": [
+        {
+          "key": "A",
+          "text": "から",
+          "explain": "Đúng: から chỉ điểm bắt đầu, đi với まで."
+        },
+        {
+          "key": "B",
+          "text": "まで",
+          "explain": "Sai: まで đã đứng sau 三時."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Sai: に chỉ một thời điểm, không đi với まで."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hoặc cách thức."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L04_003",
+      "skill": "vocabulary",
+      "jlpt_type": "number_reading",
+      "difficulty": 0.4,
+      "question_text": "「10分」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "10分 đọc là じゅっぷん (hoặc じっぷん).",
+      "options": [
+        {
+          "key": "A",
+          "text": "じゅうふん",
+          "explain": "Sai: 分 sau 10 biến âm thành ぷん."
+        },
+        {
+          "key": "B",
+          "text": "じゅっぷん",
+          "explain": "Đúng: 10 phút = じゅっぷん."
+        },
+        {
+          "key": "C",
+          "text": "とおふん",
+          "explain": "Sai: とお là đếm 10 cái, không dùng cho phút."
+        },
+        {
+          "key": "D",
+          "text": "じゅうぷん",
+          "explain": "Sai: phải có âm ngắt っ: じゅっぷん."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L04_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「午後」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "午後 = ごご, buổi chiều.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ごぜん",
+          "explain": "Sai: ごぜん là 午前 (buổi sáng)."
+        },
+        {
+          "key": "B",
+          "text": "ごあと",
+          "explain": "Sai: 後 trong từ này đọc là ご."
+        },
+        {
+          "key": "C",
+          "text": "ここ",
+          "explain": "Sai: ここ là ‘chỗ này’."
+        },
+        {
+          "key": "D",
+          "text": "ごご",
+          "explain": "Đúng: 午後 = ごご."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L04_005",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.3,
+      "question_text": "Chọn câu đúng: \"Bây giờ là 5 giờ rưỡi.\"",
+      "correct_key": "A",
+      "explanation": "半 đứng sau giờ: 五時半.",
+      "options": [
+        {
+          "key": "A",
+          "text": "今、五時半です。",
+          "explain": "Đúng: 5 giờ rưỡi = 五時半."
+        },
+        {
+          "key": "B",
+          "text": "今、半五時です。",
+          "explain": "Sai: 半 phải đứng sau 時."
+        },
+        {
+          "key": "C",
+          "text": "今、五時の半です。",
+          "explain": "Sai: không dùng の."
+        },
+        {
+          "key": "D",
+          "text": "今、五半時です。",
+          "explain": "Sai: thứ tự đúng là 五時半."
+        }
+      ]
+    }
+  ]
+}

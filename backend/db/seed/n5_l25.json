@@ -1,0 +1,434 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N5_L25",
+    "order_no": 5,
+    "title": "Bài 25 - Tổng ôn trợ từ N5",
+    "level": "N5",
+    "description": "Phân biệt は・が, に・で, へ・に, と・や・も, から・まで; ôn Kanji 日・月・年."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "日",
+      "furigana": "ひ",
+      "han_viet": "NHẬT",
+      "meaning_vi": "ngày; mặt trời",
+      "example_ja": "その日は雨でした。",
+      "example_vi": "Ngày đó trời mưa."
+    },
+    {
+      "order_no": 2,
+      "word": "月",
+      "furigana": "つき",
+      "han_viet": "NGUYỆT",
+      "meaning_vi": "mặt trăng; tháng",
+      "example_ja": "月がきれいですね。",
+      "example_vi": "Trăng đẹp nhỉ."
+    },
+    {
+      "order_no": 3,
+      "word": "年",
+      "furigana": "とし",
+      "han_viet": "NIÊN",
+      "meaning_vi": "năm; tuổi",
+      "example_ja": "いい年になりますように。",
+      "example_vi": "Mong một năm tốt đẹp."
+    },
+    {
+      "order_no": 4,
+      "word": "毎月",
+      "furigana": "まいつき",
+      "han_viet": "MỖI NGUYỆT",
+      "meaning_vi": "mỗi tháng",
+      "example_ja": "毎月国へ手紙を書きます。",
+      "example_vi": "Tháng nào tôi cũng viết thư về nước."
+    },
+    {
+      "order_no": 5,
+      "word": "毎年",
+      "furigana": "まいとし",
+      "han_viet": "MỖI NIÊN",
+      "meaning_vi": "mỗi năm",
+      "example_ja": "毎年富士山に登ります。",
+      "example_vi": "Năm nào tôi cũng leo núi Phú Sĩ."
+    },
+    {
+      "order_no": 6,
+      "word": "今年",
+      "furigana": "ことし",
+      "han_viet": "KIM NIÊN",
+      "meaning_vi": "năm nay",
+      "example_ja": "今年日本へ来ました。",
+      "example_vi": "Năm nay tôi sang Nhật."
+    },
+    {
+      "order_no": 7,
+      "word": "来年",
+      "furigana": "らいねん",
+      "han_viet": "LAI NIÊN",
+      "meaning_vi": "năm sau",
+      "example_ja": "来年大学に入ります。",
+      "example_vi": "Năm sau tôi vào đại học."
+    },
+    {
+      "order_no": 8,
+      "word": "～日",
+      "furigana": "～にち / ～か",
+      "han_viet": "NHẬT",
+      "meaning_vi": "ngày …",
+      "example_ja": "五月五日は子どもの日です。",
+      "example_vi": "Ngày 5 tháng 5 là ngày Thiếu nhi."
+    },
+    {
+      "order_no": 9,
+      "word": "誕生日",
+      "furigana": "たんじょうび",
+      "han_viet": "ĐẢN SINH NHẬT",
+      "meaning_vi": "sinh nhật",
+      "example_ja": "誕生日はいつですか。",
+      "example_vi": "Sinh nhật bạn là khi nào?"
+    },
+    {
+      "order_no": 10,
+      "word": "いつ",
+      "furigana": "いつ",
+      "meaning_vi": "khi nào",
+      "example_ja": "いつ国へ帰りますか。",
+      "example_vi": "Khi nào bạn về nước?"
+    },
+    {
+      "order_no": 11,
+      "word": "だれも",
+      "furigana": "だれも",
+      "meaning_vi": "không ai (đi với phủ định)",
+      "example_ja": "教室にだれもいません。",
+      "example_vi": "Trong lớp không có ai."
+    },
+    {
+      "order_no": 12,
+      "word": "どこも",
+      "furigana": "どこも",
+      "meaning_vi": "không đâu (đi với phủ định)",
+      "example_ja": "どこも行きませんでした。",
+      "example_vi": "Tôi đã không đi đâu cả."
+    },
+    {
+      "order_no": 13,
+      "word": "も",
+      "furigana": "も",
+      "meaning_vi": "cũng",
+      "example_ja": "私も学生です。",
+      "example_vi": "Tôi cũng là sinh viên."
+    },
+    {
+      "order_no": 14,
+      "word": "～ごろ",
+      "furigana": "～ごろ",
+      "meaning_vi": "khoảng (thời điểm)",
+      "example_ja": "十時ごろ寝ます。",
+      "example_vi": "Tôi ngủ khoảng 10 giờ."
+    },
+    {
+      "order_no": 15,
+      "word": "試験",
+      "furigana": "しけん",
+      "han_viet": "THÍ NGHIỆM",
+      "meaning_vi": "kỳ thi",
+      "example_ja": "十二月に日本語の試験があります。",
+      "example_vi": "Tháng 12 có kỳ thi tiếng Nhật."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "日",
+      "on_reading": "ニチ、ジツ",
+      "kun_reading": "ひ、-び、-か",
+      "han_viet": "NHẬT",
+      "meaning_vi": "ngày, mặt trời, Nhật Bản",
+      "radical": "日",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "毎日",
+          "furigana": "まいにち",
+          "meaning_vi": "mỗi ngày"
+        },
+        {
+          "word": "誕生日",
+          "furigana": "たんじょうび",
+          "meaning_vi": "sinh nhật"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "月",
+      "on_reading": "ゲツ、ガツ",
+      "kun_reading": "つき",
+      "han_viet": "NGUYỆT",
+      "meaning_vi": "tháng, mặt trăng",
+      "radical": "月",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "毎月",
+          "furigana": "まいつき",
+          "meaning_vi": "mỗi tháng"
+        },
+        {
+          "word": "一月",
+          "furigana": "いちがつ",
+          "meaning_vi": "tháng Một"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "年",
+      "on_reading": "ネン",
+      "kun_reading": "とし",
+      "han_viet": "NIÊN",
+      "meaning_vi": "năm",
+      "radical": "干",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "今年",
+          "furigana": "ことし",
+          "meaning_vi": "năm nay"
+        },
+        {
+          "word": "毎年",
+          "furigana": "まいとし",
+          "meaning_vi": "mỗi năm"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "は và が",
+      "meaning_vi": "Chủ đề (は) và chủ ngữ mới / nhấn mạnh (が)",
+      "usage": "は nêu chủ đề đã biết, thông tin quan trọng ở sau. が đánh dấu chủ ngữ là thông tin mới, sau từ để hỏi (だれが, 何が), và đi với あります・います・好き・わかります・ほしい.",
+      "notes": "Câu trả lời cho だれが～ cũng dùng が: ミンさんが来ました.",
+      "examples": [
+        {
+          "ja": "私はミンです。",
+          "vi": "Tôi là Minh (chủ đề: tôi)."
+        },
+        {
+          "ja": "だれが来ましたか。…田中さんが来ました。",
+          "vi": "Ai đã đến? … Anh Tanaka đã đến."
+        },
+        {
+          "ja": "机の上に本があります。",
+          "vi": "Trên bàn có quyển sách."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "に và で",
+      "meaning_vi": "に: nơi tồn tại, đích, thời điểm, người nhận / で: nơi hành động, phương tiện, dụng cụ",
+      "usage": "教室にいます (ở trong lớp) / 教室で勉強します (học trong lớp). 七時に起きます / 電車で行きます / はしで食べます.",
+      "notes": "Mẹo: có hành động xảy ra ở đó → で; chỉ tồn tại hoặc đích đến → に.",
+      "examples": [
+        {
+          "ja": "公園に子どもがいます。",
+          "vi": "Ở công viên có trẻ con."
+        },
+        {
+          "ja": "公園で子どもが遊んでいます。",
+          "vi": "Trẻ con đang chơi ở công viên."
+        },
+        {
+          "ja": "友達に電話で話しました。",
+          "vi": "Tôi đã nói chuyện với bạn qua điện thoại."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "も・と・や / từ để hỏi + も + phủ định",
+      "meaning_vi": "Cũng / và (đủ) / và (ví dụ) / không … gì, ai, đâu",
+      "usage": "も thay cho は, が, を khi muốn nói ‘cũng’. と liệt kê đủ, や liệt kê ví dụ. 何も, だれも, どこ(へ)も đi với động từ phủ định.",
+      "notes": "Với trợ từ khác, も đứng sau: 東京へも行きます.",
+      "examples": [
+        {
+          "ja": "ミンさんも学生です。",
+          "vi": "Minh cũng là sinh viên."
+        },
+        {
+          "ja": "パンと牛乳を買いました。",
+          "vi": "Tôi đã mua bánh mì và sữa (chỉ hai thứ)."
+        },
+        {
+          "ja": "きのうはどこへも行きませんでした。",
+          "vi": "Hôm qua tôi không đi đâu cả."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L25_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "だれ（　）この絵をかきましたか。",
+      "correct_key": "B",
+      "explanation": "Sau từ để hỏi làm chủ ngữ dùng が.",
+      "options": [
+        {
+          "key": "A",
+          "text": "は",
+          "explain": "Sai: không dùng は sau từ để hỏi làm chủ ngữ."
+        },
+        {
+          "key": "B",
+          "text": "が",
+          "explain": "Đúng: だれが = ai (làm)."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: だれ ở đây là người vẽ, không phải tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に không dùng ở đây."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L25_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "図書館（　）勉強します。",
+      "correct_key": "C",
+      "explanation": "Nơi diễn ra hành động dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Sai: に dùng cho nơi tồn tại hoặc đích đến."
+        },
+        {
+          "key": "B",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng đi."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Đúng: 図書館で勉強します."
+        },
+        {
+          "key": "D",
+          "text": "を",
+          "explain": "Sai: を là tân ngữ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L25_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "部屋にだれ（　）いません。",
+      "correct_key": "A",
+      "explanation": "だれも + phủ định: không có ai.",
+      "options": [
+        {
+          "key": "A",
+          "text": "も",
+          "explain": "Đúng: だれもいません = không có ai."
+        },
+        {
+          "key": "B",
+          "text": "が",
+          "explain": "Sai: だれが dùng trong câu hỏi khẳng định."
+        },
+        {
+          "key": "C",
+          "text": "か",
+          "explain": "Sai: だれか là ‘ai đó’, đi với câu khẳng định."
+        },
+        {
+          "key": "D",
+          "text": "を",
+          "explain": "Sai: いません không đi với を."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L25_004",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.45,
+      "question_text": "（　）に入るものが他と違うのはどれですか。",
+      "correct_key": "D",
+      "explanation": "Ba câu đầu dùng に (thời điểm, nơi tồn tại, người nhận); câu cuối là nơi hành động nên dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "七時（　）起きます。",
+          "explain": "Dùng に: thời điểm có số."
+        },
+        {
+          "key": "B",
+          "text": "机の上（　）本があります。",
+          "explain": "Dùng に: nơi tồn tại."
+        },
+        {
+          "key": "C",
+          "text": "友達（　）手紙を書きます。",
+          "explain": "Dùng に: người nhận."
+        },
+        {
+          "key": "D",
+          "text": "食堂（　）昼ご飯を食べます。",
+          "explain": "Đúng: câu này dùng で (nơi hành động), khác ba câu còn lại."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L25_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.4,
+      "question_text": "「今年」の読み方はどれですか。",
+      "correct_key": "C",
+      "explanation": "今年 đọc đặc biệt là ことし.",
+      "options": [
+        {
+          "key": "A",
+          "text": "いまとし",
+          "explain": "Sai: không ghép âm từng chữ."
+        },
+        {
+          "key": "B",
+          "text": "こんねん",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "C",
+          "text": "ことし",
+          "explain": "Đúng: 今年 = ことし."
+        },
+        {
+          "key": "D",
+          "text": "きんねん",
+          "explain": "Sai: きんねん là 近年 (những năm gần đây)."
+        }
+      ]
+    }
+  ]
+}

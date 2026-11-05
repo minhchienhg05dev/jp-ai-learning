@@ -1,0 +1,480 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N5_L12",
+    "order_no": 2,
+    "title": "Bài 12 - Đếm và thời lượng",
+    "level": "N5",
+    "description": "Lượng từ つ・人・枚・台・回, khoảng thời gian ～時間・～分, ～ぐらい, だけ."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "一つ",
+      "furigana": "ひとつ",
+      "han_viet": "NHẤT",
+      "meaning_vi": "một cái",
+      "example_ja": "りんごを一つください。",
+      "example_vi": "Cho tôi một quả táo."
+    },
+    {
+      "order_no": 2,
+      "word": "二つ",
+      "furigana": "ふたつ",
+      "han_viet": "NHỊ",
+      "meaning_vi": "hai cái",
+      "example_ja": "卵が二つあります。",
+      "example_vi": "Có hai quả trứng."
+    },
+    {
+      "order_no": 3,
+      "word": "一人",
+      "furigana": "ひとり",
+      "han_viet": "NHẤT NHÂN",
+      "meaning_vi": "một người",
+      "example_ja": "兄弟が一人います。",
+      "example_vi": "Tôi có một anh chị em."
+    },
+    {
+      "order_no": 4,
+      "word": "二人",
+      "furigana": "ふたり",
+      "han_viet": "NHỊ NHÂN",
+      "meaning_vi": "hai người",
+      "example_ja": "子どもが二人います。",
+      "example_vi": "Tôi có hai đứa con."
+    },
+    {
+      "order_no": 5,
+      "word": "～枚",
+      "furigana": "～まい",
+      "han_viet": "MAI",
+      "meaning_vi": "… tờ, tấm (vật mỏng)",
+      "example_ja": "切手を五枚買いました。",
+      "example_vi": "Tôi đã mua 5 con tem."
+    },
+    {
+      "order_no": 6,
+      "word": "～台",
+      "furigana": "～だい",
+      "han_viet": "ĐÀI",
+      "meaning_vi": "… chiếc (máy, xe)",
+      "example_ja": "車が二台あります。",
+      "example_vi": "Có hai chiếc ô tô."
+    },
+    {
+      "order_no": 7,
+      "word": "～回",
+      "furigana": "～かい",
+      "han_viet": "HỒI",
+      "meaning_vi": "… lần",
+      "example_ja": "一週間に三回泳ぎます。",
+      "example_vi": "Một tuần tôi bơi ba lần."
+    },
+    {
+      "order_no": 8,
+      "word": "～時間",
+      "furigana": "～じかん",
+      "han_viet": "THỜI GIAN",
+      "meaning_vi": "… tiếng (đồng hồ)",
+      "example_ja": "毎日八時間働きます。",
+      "example_vi": "Ngày nào tôi cũng làm 8 tiếng."
+    },
+    {
+      "order_no": 9,
+      "word": "～分",
+      "furigana": "～ふん",
+      "han_viet": "PHÂN",
+      "meaning_vi": "… phút (thời lượng)",
+      "example_ja": "駅まで十分かかります。",
+      "example_vi": "Mất 10 phút đến ga."
+    },
+    {
+      "order_no": 10,
+      "word": "～週間",
+      "furigana": "～しゅうかん",
+      "han_viet": "CHU GIAN",
+      "meaning_vi": "… tuần",
+      "example_ja": "二週間休みます。",
+      "example_vi": "Tôi nghỉ hai tuần."
+    },
+    {
+      "order_no": 11,
+      "word": "半分",
+      "furigana": "はんぶん",
+      "han_viet": "BÁN PHÂN",
+      "meaning_vi": "một nửa",
+      "example_ja": "ケーキを半分食べました。",
+      "example_vi": "Tôi đã ăn một nửa cái bánh."
+    },
+    {
+      "order_no": 12,
+      "word": "毎週",
+      "furigana": "まいしゅう",
+      "han_viet": "MỖI CHU",
+      "meaning_vi": "mỗi tuần",
+      "example_ja": "毎週テニスをします。",
+      "example_vi": "Tuần nào tôi cũng chơi tennis."
+    },
+    {
+      "order_no": 13,
+      "word": "かかります",
+      "furigana": "かかります",
+      "meaning_vi": "mất, tốn (thời gian, tiền)",
+      "example_ja": "東京まで二時間かかります。",
+      "example_vi": "Đến Tokyo mất 2 tiếng."
+    },
+    {
+      "order_no": 14,
+      "word": "～ぐらい",
+      "furigana": "～ぐらい",
+      "meaning_vi": "khoảng …",
+      "example_ja": "三十分ぐらいかかります。",
+      "example_vi": "Mất khoảng 30 phút."
+    },
+    {
+      "order_no": 15,
+      "word": "だけ",
+      "furigana": "だけ",
+      "meaning_vi": "chỉ",
+      "example_ja": "日曜日だけ休みます。",
+      "example_vi": "Tôi chỉ nghỉ chủ nhật."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "時",
+      "on_reading": "ジ",
+      "kun_reading": "とき、どき",
+      "han_viet": "THỜI",
+      "meaning_vi": "thời gian, giờ",
+      "radical": "日",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "時間",
+          "furigana": "じかん",
+          "meaning_vi": "thời gian"
+        },
+        {
+          "word": "時計",
+          "furigana": "とけい",
+          "meaning_vi": "đồng hồ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "分",
+      "on_reading": "ブン、フン、ブ",
+      "kun_reading": "わ、ケル",
+      "han_viet": "PHÂN",
+      "meaning_vi": "phần, phút, hiểu",
+      "radical": "刀",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "十分",
+          "furigana": "じゅっぷん",
+          "meaning_vi": "10 phút"
+        },
+        {
+          "word": "分かります",
+          "furigana": "わかります",
+          "meaning_vi": "hiểu"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "半",
+      "on_reading": "ハン",
+      "kun_reading": "なか(ば)",
+      "han_viet": "BÁN",
+      "meaning_vi": "một nửa",
+      "radical": "十",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "半分",
+          "furigana": "はんぶん",
+          "meaning_vi": "một nửa"
+        },
+        {
+          "word": "三時半",
+          "furigana": "さんじはん",
+          "meaning_vi": "3 giờ rưỡi"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "間",
+      "on_reading": "カン、ケン",
+      "kun_reading": "あいだ、ま、あい",
+      "han_viet": "GIAN",
+      "meaning_vi": "khoảng, giữa",
+      "radical": "門",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "時間",
+          "furigana": "じかん",
+          "meaning_vi": "thời gian"
+        },
+        {
+          "word": "一週間",
+          "furigana": "いっしゅうかん",
+          "meaning_vi": "một tuần"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "毎",
+      "on_reading": "マイ",
+      "kun_reading": "ごと、に",
+      "han_viet": "MỖI",
+      "meaning_vi": "mỗi",
+      "radical": "毋",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "毎日",
+          "furigana": "まいにち",
+          "meaning_vi": "mỗi ngày"
+        },
+        {
+          "word": "毎週",
+          "furigana": "まいしゅう",
+          "meaning_vi": "mỗi tuần"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N を (số + lượng từ) V",
+      "meaning_vi": "Làm V (số lượng) N",
+      "usage": "Số lượng đứng ngay trước động từ, sau trợ từ. Đồ vật chung: つ (đến 10); người: 人 (một: ひとり, hai: ふたり); vật mỏng: 枚; máy móc, xe: 台.",
+      "notes": "Hỏi: いくつ (mấy cái), 何人 (mấy người), 何枚, 何台.",
+      "examples": [
+        {
+          "ja": "りんごを三つ買いました。",
+          "vi": "Tôi đã mua 3 quả táo."
+        },
+        {
+          "ja": "会社に外国人が五人います。",
+          "vi": "Công ty có 5 người nước ngoài."
+        },
+        {
+          "ja": "はがきを何枚買いますか。",
+          "vi": "Bạn mua mấy tấm bưu thiếp?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thời lượng) V / (thời lượng) に ～回 V",
+      "meaning_vi": "Làm V trong (thời lượng) / … lần trong (thời lượng)",
+      "usage": "Khoảng thời gian (～時間, ～分, ～週間) đứng trước động từ, không dùng に. Tần suất: 一週間に二回.",
+      "notes": "Phân biệt: 二時に (lúc 2 giờ) và 二時間 (2 tiếng).",
+      "examples": [
+        {
+          "ja": "毎日七時間寝ます。",
+          "vi": "Ngày nào tôi cũng ngủ 7 tiếng."
+        },
+        {
+          "ja": "一か月に二回映画を見ます。",
+          "vi": "Một tháng tôi xem phim hai lần."
+        },
+        {
+          "ja": "家から学校まで何分かかりますか。",
+          "vi": "Từ nhà đến trường mất bao nhiêu phút?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "～ぐらい / だけ",
+      "meaning_vi": "Khoảng … / Chỉ …",
+      "usage": "ぐらい (くらい) đứng sau số lượng để nói khoảng chừng. だけ chỉ giới hạn: chỉ có thế.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "駅まで十五分ぐらいかかります。",
+          "vi": "Đến ga mất khoảng 15 phút."
+        },
+        {
+          "ja": "休みは日曜日だけです。",
+          "vi": "Ngày nghỉ chỉ có chủ nhật."
+        },
+        {
+          "ja": "学生が二十人ぐらいいます。",
+          "vi": "Có khoảng 20 học sinh."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L12_001",
+      "skill": "vocabulary",
+      "jlpt_type": "counter_choice",
+      "difficulty": 0.35,
+      "question_text": "切手を五（　）ください。",
+      "correct_key": "C",
+      "explanation": "Vật mỏng (tem, giấy, áo) đếm bằng 枚.",
+      "options": [
+        {
+          "key": "A",
+          "text": "台",
+          "explain": "Sai: 台 dùng cho máy móc, xe cộ."
+        },
+        {
+          "key": "B",
+          "text": "人",
+          "explain": "Sai: 人 dùng cho người."
+        },
+        {
+          "key": "C",
+          "text": "枚",
+          "explain": "Đúng: 切手 là vật mỏng, đếm bằng 枚."
+        },
+        {
+          "key": "D",
+          "text": "回",
+          "explain": "Sai: 回 đếm số lần."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L12_002",
+      "skill": "vocabulary",
+      "jlpt_type": "counter_reading",
+      "difficulty": 0.35,
+      "question_text": "「二人」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "Hai người đọc đặc biệt là ふたり.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ににん",
+          "explain": "Sai: 2 người không đọc ににん."
+        },
+        {
+          "key": "B",
+          "text": "ふたり",
+          "explain": "Đúng: 二人 = ふたり."
+        },
+        {
+          "key": "C",
+          "text": "ふたつ",
+          "explain": "Sai: ふたつ là ‘hai cái’."
+        },
+        {
+          "key": "D",
+          "text": "にじん",
+          "explain": "Sai: không có cách đọc này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L12_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Một tuần tôi bơi 3 lần.\"",
+      "correct_key": "A",
+      "explanation": "Tần suất: 一週間に三回.",
+      "options": [
+        {
+          "key": "A",
+          "text": "一週間に三回泳ぎます。",
+          "explain": "Đúng: khoảng thời gian + に + số lần."
+        },
+        {
+          "key": "B",
+          "text": "一週間で三回に泳ぎます。",
+          "explain": "Sai: không dùng に sau 三回."
+        },
+        {
+          "key": "C",
+          "text": "三回を一週間泳ぎます。",
+          "explain": "Sai: trật tự và trợ từ sai."
+        },
+        {
+          "key": "D",
+          "text": "一週間の三回泳ぎます。",
+          "explain": "Sai: không dùng の."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L12_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「時間」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "時間 = じかん, thời gian / tiếng đồng hồ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "じあいだ",
+          "explain": "Sai: 間 trong từ này đọc âm On かん."
+        },
+        {
+          "key": "B",
+          "text": "ときかん",
+          "explain": "Sai: 時 ở đây đọc じ."
+        },
+        {
+          "key": "C",
+          "text": "じま",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "D",
+          "text": "じかん",
+          "explain": "Đúng: 時間 = じかん."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L12_005",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.35,
+      "question_text": "駅まで十分（　）かかります。 (Đến ga mất khoảng 10 phút.)",
+      "correct_key": "B",
+      "explanation": "Khoảng chừng: ぐらい.",
+      "options": [
+        {
+          "key": "A",
+          "text": "まで",
+          "explain": "Sai: まで nghĩa là ‘đến’, đã có ở 駅まで."
+        },
+        {
+          "key": "B",
+          "text": "ぐらい",
+          "explain": "Đúng: 十分ぐらい = khoảng 10 phút."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Sai: thời lượng không đi với に."
+        },
+        {
+          "key": "D",
+          "text": "を",
+          "explain": "Sai: かかります không đi với を ở đây."
+        }
+      ]
+    }
+  ]
+}

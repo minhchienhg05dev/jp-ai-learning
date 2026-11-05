@@ -1,0 +1,461 @@
+{
+  "milestone": {
+    "order_no": 3,
+    "title": "Chặng 3 - Xung quanh ta",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N5_L11",
+    "order_no": 1,
+    "title": "Bài 11 - Ở đâu có gì",
+    "level": "N5",
+    "description": "あります・います, vị trí 上・下・中・外・右・左, N1 や N2."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "あります",
+      "furigana": "あります",
+      "meaning_vi": "có (đồ vật, cây cối)",
+      "example_ja": "机の上に本があります。",
+      "example_vi": "Trên bàn có quyển sách."
+    },
+    {
+      "order_no": 2,
+      "word": "います",
+      "furigana": "います",
+      "meaning_vi": "có, ở (người, động vật)",
+      "example_ja": "庭に猫がいます。",
+      "example_vi": "Ngoài vườn có con mèo."
+    },
+    {
+      "order_no": 3,
+      "word": "上",
+      "furigana": "うえ",
+      "han_viet": "THƯỢNG",
+      "meaning_vi": "trên",
+      "example_ja": "テレビの上に写真があります。",
+      "example_vi": "Trên tivi có tấm ảnh."
+    },
+    {
+      "order_no": 4,
+      "word": "下",
+      "furigana": "した",
+      "han_viet": "HẠ",
+      "meaning_vi": "dưới",
+      "example_ja": "机の下にかばんがあります。",
+      "example_vi": "Dưới bàn có cái cặp."
+    },
+    {
+      "order_no": 5,
+      "word": "中",
+      "furigana": "なか",
+      "han_viet": "TRUNG",
+      "meaning_vi": "trong",
+      "example_ja": "箱の中に何がありますか。",
+      "example_vi": "Trong hộp có gì?"
+    },
+    {
+      "order_no": 6,
+      "word": "外",
+      "furigana": "そと",
+      "han_viet": "NGOẠI",
+      "meaning_vi": "ngoài",
+      "example_ja": "外に子どもがいます。",
+      "example_vi": "Bên ngoài có trẻ con."
+    },
+    {
+      "order_no": 7,
+      "word": "右",
+      "furigana": "みぎ",
+      "han_viet": "HỮU",
+      "meaning_vi": "bên phải",
+      "example_ja": "銀行の右に郵便局があります。",
+      "example_vi": "Bên phải ngân hàng có bưu điện."
+    },
+    {
+      "order_no": 8,
+      "word": "左",
+      "furigana": "ひだり",
+      "han_viet": "TẢ",
+      "meaning_vi": "bên trái",
+      "example_ja": "ドアの左にトイレがあります。",
+      "example_vi": "Bên trái cửa có nhà vệ sinh."
+    },
+    {
+      "order_no": 9,
+      "word": "前",
+      "furigana": "まえ",
+      "han_viet": "TIỀN",
+      "meaning_vi": "trước",
+      "example_ja": "駅の前に人がいます。",
+      "example_vi": "Trước ga có người."
+    },
+    {
+      "order_no": 10,
+      "word": "後ろ",
+      "furigana": "うしろ",
+      "han_viet": "HẬU",
+      "meaning_vi": "sau, phía sau",
+      "example_ja": "私の後ろにだれがいますか。",
+      "example_vi": "Ai ở sau tôi vậy?"
+    },
+    {
+      "order_no": 11,
+      "word": "隣",
+      "furigana": "となり",
+      "han_viet": "LÂN",
+      "meaning_vi": "bên cạnh, nhà bên",
+      "example_ja": "スーパーの隣に本屋があります。",
+      "example_vi": "Cạnh siêu thị có hiệu sách."
+    },
+    {
+      "order_no": 12,
+      "word": "机",
+      "furigana": "つくえ",
+      "han_viet": "KỶ",
+      "meaning_vi": "bàn",
+      "example_ja": "机の上にパソコンがあります。",
+      "example_vi": "Trên bàn có máy tính."
+    },
+    {
+      "order_no": 13,
+      "word": "箱",
+      "furigana": "はこ",
+      "han_viet": "TƯƠNG",
+      "meaning_vi": "cái hộp",
+      "example_ja": "箱の中にりんごがあります。",
+      "example_vi": "Trong hộp có táo."
+    },
+    {
+      "order_no": 14,
+      "word": "猫",
+      "furigana": "ねこ",
+      "han_viet": "MIÊU",
+      "meaning_vi": "con mèo",
+      "example_ja": "いすの下に猫がいます。",
+      "example_vi": "Dưới ghế có con mèo."
+    },
+    {
+      "order_no": 15,
+      "word": "部屋",
+      "furigana": "へや",
+      "han_viet": "BỘ ỐC",
+      "meaning_vi": "phòng",
+      "example_ja": "部屋にだれもいません。",
+      "example_vi": "Trong phòng không có ai cả."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "中",
+      "on_reading": "チュウ",
+      "kun_reading": "なか、うち、あた",
+      "han_viet": "TRUNG",
+      "meaning_vi": "giữa, bên trong",
+      "radical": "丨",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "中",
+          "furigana": "なか",
+          "meaning_vi": "trong"
+        },
+        {
+          "word": "中国",
+          "furigana": "ちゅうごく",
+          "meaning_vi": "Trung Quốc"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "外",
+      "on_reading": "ガイ、ゲ",
+      "kun_reading": "そと、ほか、はず(す)、と-",
+      "han_viet": "NGOẠI",
+      "meaning_vi": "bên ngoài",
+      "radical": "夕",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "外",
+          "furigana": "そと",
+          "meaning_vi": "ngoài"
+        },
+        {
+          "word": "外国",
+          "furigana": "がいこく",
+          "meaning_vi": "nước ngoài"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "右",
+      "on_reading": "ウ、ユウ",
+      "kun_reading": "みぎ",
+      "han_viet": "HỮU",
+      "meaning_vi": "bên phải",
+      "radical": "口",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "右",
+          "furigana": "みぎ",
+          "meaning_vi": "bên phải"
+        },
+        {
+          "word": "右手",
+          "furigana": "みぎて",
+          "meaning_vi": "tay phải"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "左",
+      "on_reading": "サ、シャ",
+      "kun_reading": "ひだり",
+      "han_viet": "TẢ",
+      "meaning_vi": "bên trái",
+      "radical": "工",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "左",
+          "furigana": "ひだり",
+          "meaning_vi": "bên trái"
+        },
+        {
+          "word": "左手",
+          "furigana": "ひだりて",
+          "meaning_vi": "tay trái"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N(nơi chốn) に N が あります / います",
+      "meaning_vi": "Ở N(nơi chốn) có N",
+      "usage": "あります dùng cho đồ vật, cây cối; います dùng cho người, động vật. Nơi tồn tại đi với に.",
+      "notes": "Hỏi: 何がありますか / だれがいますか. Không có gì: 何もありません.",
+      "examples": [
+        {
+          "ja": "机の上に本があります。",
+          "vi": "Trên bàn có quyển sách."
+        },
+        {
+          "ja": "教室に学生がいます。",
+          "vi": "Trong lớp có học sinh."
+        },
+        {
+          "ja": "箱の中に何もありません。",
+          "vi": "Trong hộp không có gì cả."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N は N(nơi chốn) に あります / います",
+      "meaning_vi": "N ở N(nơi chốn)",
+      "usage": "Khi N đã được nói tới (là chủ đề), dùng は và nói vị trí của nó.",
+      "notes": "Vị trí: N の 上・下・中・外・前・後ろ・右・左・隣.",
+      "examples": [
+        {
+          "ja": "郵便局は銀行の隣にあります。",
+          "vi": "Bưu điện ở cạnh ngân hàng."
+        },
+        {
+          "ja": "ミンさんは部屋にいます。",
+          "vi": "Minh ở trong phòng."
+        },
+        {
+          "ja": "猫はどこにいますか。…いすの下です。",
+          "vi": "Con mèo ở đâu? … Ở dưới ghế."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N1 や N2 (など)",
+      "meaning_vi": "N1, N2 (và những thứ khác)",
+      "usage": "や liệt kê một vài ví dụ tiêu biểu; と liệt kê đầy đủ.",
+      "notes": "など ở cuối nhấn mạnh còn nữa.",
+      "examples": [
+        {
+          "ja": "箱の中に手紙や写真があります。",
+          "vi": "Trong hộp có thư, ảnh (và các thứ khác)."
+        },
+        {
+          "ja": "机の上に本やノートなどがあります。",
+          "vi": "Trên bàn có sách, vở, v.v."
+        },
+        {
+          "ja": "冷蔵庫に肉と魚があります。",
+          "vi": "Trong tủ lạnh có thịt và cá (chỉ hai thứ này)."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L11_001",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.25,
+      "question_text": "庭に犬が（　）。",
+      "correct_key": "B",
+      "explanation": "Động vật dùng います.",
+      "options": [
+        {
+          "key": "A",
+          "text": "あります",
+          "explain": "Sai: あります dùng cho đồ vật, cây cối."
+        },
+        {
+          "key": "B",
+          "text": "います",
+          "explain": "Đúng: 犬 là động vật nên dùng います."
+        },
+        {
+          "key": "C",
+          "text": "です",
+          "explain": "Sai: thiếu động từ chỉ sự tồn tại."
+        },
+        {
+          "key": "D",
+          "text": "いきます",
+          "explain": "Sai: いきます là ‘đi’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L11_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "机の上（　）本があります。",
+      "correct_key": "A",
+      "explanation": "Nơi tồn tại dùng に.",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: 机の上に = ở trên bàn."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi diễn ra hành động, không dùng với あります."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を là tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng đi."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L11_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "かばんの中に本（　）ノートなどがあります。",
+      "correct_key": "C",
+      "explanation": "Liệt kê vài ví dụ, đi với など: や.",
+      "options": [
+        {
+          "key": "A",
+          "text": "と",
+          "explain": "Sai: と liệt kê đầy đủ, thường không đi với など."
+        },
+        {
+          "key": "B",
+          "text": "が",
+          "explain": "Sai: が đã có ở cuối cụm."
+        },
+        {
+          "key": "C",
+          "text": "や",
+          "explain": "Đúng: N1 や N2 など = N1, N2, v.v."
+        },
+        {
+          "key": "D",
+          "text": "の",
+          "explain": "Sai: の nghĩa là ‘của’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L11_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「右」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "右 = みぎ, bên phải.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ひだり",
+          "explain": "Sai: ひだり là 左."
+        },
+        {
+          "key": "B",
+          "text": "う",
+          "explain": "Sai: う là âm On, dùng trong từ ghép như 右折."
+        },
+        {
+          "key": "C",
+          "text": "した",
+          "explain": "Sai: した là 下."
+        },
+        {
+          "key": "D",
+          "text": "みぎ",
+          "explain": "Đúng: 右 = みぎ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L11_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「となり」の意味はどれですか。",
+      "correct_key": "A",
+      "explanation": "隣 = bên cạnh.",
+      "options": [
+        {
+          "key": "A",
+          "text": "bên cạnh",
+          "explain": "Đúng: 隣 = bên cạnh."
+        },
+        {
+          "key": "B",
+          "text": "phía sau",
+          "explain": "Sai: phía sau là 後ろ."
+        },
+        {
+          "key": "C",
+          "text": "bên trong",
+          "explain": "Sai: bên trong là 中."
+        },
+        {
+          "key": "D",
+          "text": "bên trái",
+          "explain": "Sai: bên trái là 左."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N5_L17",
+    "order_no": 2,
+    "title": "Bài 17 - Nối các hành động",
+    "level": "N5",
+    "description": "～て、～て、～; ～てから; nối tính từ và danh từ くて・で."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "山",
+      "furigana": "やま",
+      "han_viet": "SƠN",
+      "meaning_vi": "núi",
+      "example_ja": "週末、山に登りました。",
+      "example_vi": "Cuối tuần tôi đã leo núi."
+    },
+    {
+      "order_no": 2,
+      "word": "川",
+      "furigana": "かわ",
+      "han_viet": "XUYÊN",
+      "meaning_vi": "sông",
+      "example_ja": "川で泳いではいけません。",
+      "example_vi": "Không được bơi ở sông."
+    },
+    {
+      "order_no": 3,
+      "word": "木",
+      "furigana": "き",
+      "han_viet": "MỘC",
+      "meaning_vi": "cây",
+      "example_ja": "庭に大きい木があります。",
+      "example_vi": "Trong vườn có cây to."
+    },
+    {
+      "order_no": 4,
+      "word": "登ります",
+      "furigana": "のぼります",
+      "han_viet": "ĐĂNG",
+      "meaning_vi": "leo (núi)",
+      "example_ja": "富士山に登りたいです。",
+      "example_vi": "Tôi muốn leo núi Phú Sĩ."
+    },
+    {
+      "order_no": 5,
+      "word": "浴びます",
+      "furigana": "あびます",
+      "han_viet": "DỤC",
+      "meaning_vi": "tắm (vòi sen)",
+      "example_ja": "朝シャワーを浴びます。",
+      "example_vi": "Buổi sáng tôi tắm vòi sen."
+    },
+    {
+      "order_no": 6,
+      "word": "乗ります",
+      "furigana": "のります",
+      "han_viet": "THỪA",
+      "meaning_vi": "lên (xe, tàu)",
+      "example_ja": "電車に乗ります。",
+      "example_vi": "Tôi lên tàu điện."
+    },
+    {
+      "order_no": 7,
+      "word": "降ります",
+      "furigana": "おります",
+      "han_viet": "GIÁNG",
+      "meaning_vi": "xuống (xe, tàu)",
+      "example_ja": "次の駅で降ります。",
+      "example_vi": "Tôi xuống ở ga sau."
+    },
+    {
+      "order_no": 8,
+      "word": "始めます",
+      "furigana": "はじめます",
+      "han_viet": "THỦY",
+      "meaning_vi": "bắt đầu",
+      "example_ja": "ご飯を食べてから、勉強を始めます。",
+      "example_vi": "Ăn cơm xong tôi bắt đầu học."
+    },
+    {
+      "order_no": 9,
+      "word": "散歩します",
+      "furigana": "さんぽします",
+      "han_viet": "TẢN BỘ",
+      "meaning_vi": "đi dạo",
+      "example_ja": "毎朝、川のそばを散歩します。",
+      "example_vi": "Sáng nào tôi cũng đi dạo bên sông."
+    },
+    {
+      "order_no": 10,
+      "word": "若い",
+      "furigana": "わかい",
+      "han_viet": "NHƯỢC",
+      "meaning_vi": "trẻ",
+      "example_ja": "あの人は若くて、元気です。",
+      "example_vi": "Người kia trẻ và khỏe."
+    },
+    {
+      "order_no": 11,
+      "word": "明るい",
+      "furigana": "あかるい",
+      "han_viet": "MINH",
+      "meaning_vi": "sáng sủa; vui vẻ",
+      "example_ja": "この部屋は明るくて、広いです。",
+      "example_vi": "Căn phòng này sáng và rộng."
+    },
+    {
+      "order_no": 12,
+      "word": "便利",
+      "furigana": "べんり",
+      "han_viet": "TIỆN LỢI",
+      "meaning_vi": "tiện lợi (tính từ な)",
+      "example_ja": "この町は便利で、静かです。",
+      "example_vi": "Thị trấn này tiện lợi và yên tĩnh."
+    },
+    {
+      "order_no": 13,
+      "word": "自然",
+      "furigana": "しぜん",
+      "han_viet": "TỰ NHIÊN",
+      "meaning_vi": "thiên nhiên",
+      "example_ja": "この町は自然が多いです。",
+      "example_vi": "Thị trấn này có nhiều thiên nhiên."
+    },
+    {
+      "order_no": 14,
+      "word": "週末",
+      "furigana": "しゅうまつ",
+      "han_viet": "CHU MẠT",
+      "meaning_vi": "cuối tuần",
+      "example_ja": "週末は何をしますか。",
+      "example_vi": "Cuối tuần bạn làm gì?"
+    },
+    {
+      "order_no": 15,
+      "word": "それから",
+      "furigana": "それから",
+      "meaning_vi": "sau đó",
+      "example_ja": "勉強しました。それから、寝ました。",
+      "example_vi": "Tôi học. Sau đó tôi đi ngủ."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "山",
+      "on_reading": "サン、セン",
+      "kun_reading": "やま",
+      "han_viet": "SƠN",
+      "meaning_vi": "núi",
+      "radical": "山",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "山",
+          "furigana": "やま",
+          "meaning_vi": "núi"
+        },
+        {
+          "word": "富士山",
+          "furigana": "ふじさん",
+          "meaning_vi": "núi Phú Sĩ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "川",
+      "on_reading": "セン",
+      "kun_reading": "かわ",
+      "han_viet": "XUYÊN",
+      "meaning_vi": "sông",
+      "radical": "川",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "川",
+          "furigana": "かわ",
+          "meaning_vi": "sông"
+        },
+        {
+          "word": "小川",
+          "furigana": "おがわ",
+          "meaning_vi": "suối nhỏ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "木",
+      "on_reading": "ボク、モク",
+      "kun_reading": "き、こ",
+      "han_viet": "MỘC",
+      "meaning_vi": "cây, gỗ",
+      "radical": "木",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "木",
+          "furigana": "き",
+          "meaning_vi": "cây"
+        },
+        {
+          "word": "木曜日",
+          "furigana": "もくようび",
+          "meaning_vi": "thứ Năm"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V1 て、V2 て、V3",
+      "meaning_vi": "Làm V1, rồi V2, rồi V3",
+      "usage": "Nối các hành động theo thứ tự thời gian. Thì của cả câu do động từ cuối quyết định.",
+      "notes": "Thường nối tối đa 2 đến 3 hành động.",
+      "examples": [
+        {
+          "ja": "朝起きて、シャワーを浴びて、会社へ行きます。",
+          "vi": "Sáng tôi dậy, tắm, rồi đi làm."
+        },
+        {
+          "ja": "京都へ行って、お寺を見ました。",
+          "vi": "Tôi đã đi Kyoto và xem chùa."
+        },
+        {
+          "ja": "電車に乗って、次の駅で降りてください。",
+          "vi": "Hãy lên tàu và xuống ở ga sau."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V1 て から、V2",
+      "meaning_vi": "Sau khi làm V1 thì làm V2",
+      "usage": "Nhấn mạnh V1 xong rồi mới đến V2.",
+      "notes": "Khác ～て、～: てから nhấn mạnh thứ tự trước sau.",
+      "examples": [
+        {
+          "ja": "ご飯を食べてから、薬を飲みます。",
+          "vi": "Ăn cơm xong rồi mới uống thuốc."
+        },
+        {
+          "ja": "仕事が終わってから、ジムへ行きます。",
+          "vi": "Xong việc rồi tôi đi tập gym."
+        },
+        {
+          "ja": "国へ帰ってから、何をしますか。",
+          "vi": "Sau khi về nước bạn sẽ làm gì?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "Aい → Aくて、 / Aな・N → Aで、",
+      "meaning_vi": "Nối tính từ, danh từ: … và …",
+      "usage": "Tính từ い: bỏ い, thêm くて. Tính từ な và danh từ: thêm で. Dùng khi nối các ý cùng chiều (tốt + tốt).",
+      "notes": "いい → よくて.",
+      "examples": [
+        {
+          "ja": "この部屋は広くて、明るいです。",
+          "vi": "Căn phòng này rộng và sáng."
+        },
+        {
+          "ja": "この町は便利で、きれいです。",
+          "vi": "Thị trấn này tiện lợi và sạch đẹp."
+        },
+        {
+          "ja": "ミンさんは学生で、二十歳です。",
+          "vi": "Minh là sinh viên, 20 tuổi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L17_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "この部屋は（　）、明るいです。 (rộng và sáng)",
+      "correct_key": "B",
+      "explanation": "Nối tính từ い: 広い → 広くて.",
+      "options": [
+        {
+          "key": "A",
+          "text": "広いで",
+          "explain": "Sai: で dùng cho tính từ な và danh từ."
+        },
+        {
+          "key": "B",
+          "text": "広くて",
+          "explain": "Đúng: bỏ い, thêm くて."
+        },
+        {
+          "key": "C",
+          "text": "広いて",
+          "explain": "Sai: phải bỏ い."
+        },
+        {
+          "key": "D",
+          "text": "広くで",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L17_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "この町は（　）、静かです。 (tiện lợi và yên tĩnh)",
+      "correct_key": "C",
+      "explanation": "Tính từ な nối bằng で: 便利で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "便利くて",
+          "explain": "Sai: くて chỉ dùng cho tính từ い."
+        },
+        {
+          "key": "B",
+          "text": "便利な",
+          "explain": "Sai: な dùng khi đứng trước danh từ."
+        },
+        {
+          "key": "C",
+          "text": "便利で",
+          "explain": "Đúng: tính từ な + で."
+        },
+        {
+          "key": "D",
+          "text": "便利て",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L17_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Ăn cơm xong rồi mới uống thuốc.\"",
+      "correct_key": "A",
+      "explanation": "Làm V1 xong rồi mới V2: V1 てから.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ご飯を食べてから、薬を飲みます。",
+          "explain": "Đúng: 食べてから = sau khi ăn."
+        },
+        {
+          "key": "B",
+          "text": "ご飯を食べるから、薬を飲みます。",
+          "explain": "Sai: から sau thể từ điển là ‘vì’."
+        },
+        {
+          "key": "C",
+          "text": "ご飯を食べましたから、薬を飲みます。",
+          "explain": "Sai: nghĩa là ‘vì đã ăn nên…’."
+        },
+        {
+          "key": "D",
+          "text": "ご飯を食べてまで、薬を飲みます。",
+          "explain": "Sai: không có cấu trúc này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L17_004",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.35,
+      "question_text": "電車（　）乗ります。",
+      "correct_key": "D",
+      "explanation": "乗ります đi với に (lên phương tiện).",
+      "options": [
+        {
+          "key": "A",
+          "text": "を",
+          "explain": "Sai: 乗ります không đi với を."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で dùng khi nói đi bằng phương tiện gì."
+        },
+        {
+          "key": "C",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng đi."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Đúng: 電車に乗ります."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L17_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「木曜日」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "木曜日 = もくようび, thứ Năm.",
+      "options": [
+        {
+          "key": "A",
+          "text": "きようび",
+          "explain": "Sai: 木 trong từ này đọc もく."
+        },
+        {
+          "key": "B",
+          "text": "もくようび",
+          "explain": "Đúng: 木曜日 = もくようび."
+        },
+        {
+          "key": "C",
+          "text": "ぼくようび",
+          "explain": "Sai: không đọc ぼく."
+        },
+        {
+          "key": "D",
+          "text": "もくよび",
+          "explain": "Sai: thiếu trường âm う."
+        }
+      ]
+    }
+  ]
+}

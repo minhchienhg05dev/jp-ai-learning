@@ -1,0 +1,456 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N5_L08",
+    "order_no": 3,
+    "title": "Bài 8 - Gia đình và quà tặng",
+    "level": "N5",
+    "description": "Cho あげます, nhận もらいます, dụng cụ で, もう～ました."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "父",
+      "furigana": "ちち",
+      "han_viet": "PHỤ",
+      "meaning_vi": "bố (của mình)",
+      "example_ja": "父は会社員です。",
+      "example_vi": "Bố tôi là nhân viên công ty."
+    },
+    {
+      "order_no": 2,
+      "word": "母",
+      "furigana": "はは",
+      "han_viet": "MẪU",
+      "meaning_vi": "mẹ (của mình)",
+      "example_ja": "母に花をあげました。",
+      "example_vi": "Tôi đã tặng hoa cho mẹ."
+    },
+    {
+      "order_no": 3,
+      "word": "お父さん",
+      "furigana": "おとうさん",
+      "han_viet": "PHỤ",
+      "meaning_vi": "bố (người khác, hoặc gọi bố)",
+      "example_ja": "お父さんはお元気ですか。",
+      "example_vi": "Bố bạn có khỏe không?"
+    },
+    {
+      "order_no": 4,
+      "word": "お母さん",
+      "furigana": "おかあさん",
+      "han_viet": "MẪU",
+      "meaning_vi": "mẹ (người khác, hoặc gọi mẹ)",
+      "example_ja": "お母さんは先生ですか。",
+      "example_vi": "Mẹ bạn là giáo viên à?"
+    },
+    {
+      "order_no": 5,
+      "word": "子ども",
+      "furigana": "こども",
+      "han_viet": "TỬ",
+      "meaning_vi": "trẻ con, con",
+      "example_ja": "子どもにお菓子をあげます。",
+      "example_vi": "Tôi cho trẻ con kẹo."
+    },
+    {
+      "order_no": 6,
+      "word": "友達",
+      "furigana": "ともだち",
+      "han_viet": "HỮU ĐẠT",
+      "meaning_vi": "bạn bè",
+      "example_ja": "友達に本を借りました。",
+      "example_vi": "Tôi đã mượn sách của bạn."
+    },
+    {
+      "order_no": 7,
+      "word": "家族",
+      "furigana": "かぞく",
+      "han_viet": "GIA TỘC",
+      "meaning_vi": "gia đình",
+      "example_ja": "家族は四人です。",
+      "example_vi": "Gia đình tôi có 4 người."
+    },
+    {
+      "order_no": 8,
+      "word": "あげます",
+      "furigana": "あげます",
+      "meaning_vi": "cho, tặng",
+      "example_ja": "友達に写真をあげました。",
+      "example_vi": "Tôi đã cho bạn ảnh."
+    },
+    {
+      "order_no": 9,
+      "word": "もらいます",
+      "furigana": "もらいます",
+      "meaning_vi": "nhận",
+      "example_ja": "母に手紙をもらいました。",
+      "example_vi": "Tôi đã nhận thư của mẹ."
+    },
+    {
+      "order_no": 10,
+      "word": "貸します",
+      "furigana": "かします",
+      "han_viet": "THẢI",
+      "meaning_vi": "cho mượn",
+      "example_ja": "ミンさんにペンを貸します。",
+      "example_vi": "Tôi cho Minh mượn bút."
+    },
+    {
+      "order_no": 11,
+      "word": "借ります",
+      "furigana": "かります",
+      "han_viet": "TÁ",
+      "meaning_vi": "mượn",
+      "example_ja": "図書館で本を借ります。",
+      "example_vi": "Tôi mượn sách ở thư viện."
+    },
+    {
+      "order_no": 12,
+      "word": "はし",
+      "furigana": "はし",
+      "meaning_vi": "đũa",
+      "example_ja": "はしでご飯を食べます。",
+      "example_vi": "Tôi ăn cơm bằng đũa."
+    },
+    {
+      "order_no": 13,
+      "word": "手紙",
+      "furigana": "てがみ",
+      "han_viet": "THỦ CHỈ",
+      "meaning_vi": "thư",
+      "example_ja": "日本語で手紙を書きます。",
+      "example_vi": "Tôi viết thư bằng tiếng Nhật."
+    },
+    {
+      "order_no": 14,
+      "word": "プレゼント",
+      "furigana": "プレゼント",
+      "meaning_vi": "quà",
+      "example_ja": "誕生日のプレゼントです。",
+      "example_vi": "Đây là quà sinh nhật."
+    },
+    {
+      "order_no": 15,
+      "word": "もう",
+      "furigana": "もう",
+      "meaning_vi": "đã … rồi",
+      "example_ja": "もう晩ごはんを食べましたか。",
+      "example_vi": "Bạn ăn tối chưa?"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "父",
+      "on_reading": "フ",
+      "kun_reading": "ちち、とう",
+      "han_viet": "PHỤ",
+      "meaning_vi": "cha, bố",
+      "radical": "父",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "父",
+          "furigana": "ちち",
+          "meaning_vi": "bố (của mình)"
+        },
+        {
+          "word": "お父さん",
+          "furigana": "おとうさん",
+          "meaning_vi": "bố (người khác)"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "母",
+      "on_reading": "ボ",
+      "kun_reading": "はは、か",
+      "han_viet": "MẪU",
+      "meaning_vi": "mẹ",
+      "radical": "毋",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "母",
+          "furigana": "はは",
+          "meaning_vi": "mẹ (của mình)"
+        },
+        {
+          "word": "お母さん",
+          "furigana": "おかあさん",
+          "meaning_vi": "mẹ (người khác)"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "友",
+      "on_reading": "ユウ",
+      "kun_reading": "とも",
+      "han_viet": "HỮU",
+      "meaning_vi": "bạn bè",
+      "radical": "又",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "友達",
+          "furigana": "ともだち",
+          "meaning_vi": "bạn bè"
+        },
+        {
+          "word": "友人",
+          "furigana": "ゆうじん",
+          "meaning_vi": "bạn (trang trọng)"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "子",
+      "on_reading": "シ、ス、ツ",
+      "kun_reading": "こ、ね",
+      "han_viet": "TỬ",
+      "meaning_vi": "con, trẻ con",
+      "radical": "子",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "子ども",
+          "furigana": "こども",
+          "meaning_vi": "trẻ con"
+        },
+        {
+          "word": "女の子",
+          "furigana": "おんなのこ",
+          "meaning_vi": "bé gái"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N(người) に N(vật) を あげます",
+      "meaning_vi": "Cho / tặng N(người) N(vật)",
+      "usage": "Người cho là chủ ngữ, người nhận đi với に.",
+      "notes": "Cách nói tương tự: 貸します (cho mượn), 教えます (dạy), 書きます (viết thư cho).",
+      "examples": [
+        {
+          "ja": "母に花をあげました。",
+          "vi": "Tôi đã tặng hoa cho mẹ."
+        },
+        {
+          "ja": "友達にペンを貸しました。",
+          "vi": "Tôi đã cho bạn mượn bút."
+        },
+        {
+          "ja": "子どもに日本語を教えます。",
+          "vi": "Tôi dạy tiếng Nhật cho trẻ con."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N(người) に / から N(vật) を もらいます",
+      "meaning_vi": "Nhận N(vật) từ N(người)",
+      "usage": "Người nhận là chủ ngữ, người cho đi với に hoặc から.",
+      "notes": "Tương tự: 借ります (mượn), 習います (học từ ai).",
+      "examples": [
+        {
+          "ja": "父に時計をもらいました。",
+          "vi": "Tôi đã nhận đồng hồ từ bố."
+        },
+        {
+          "ja": "友達から手紙をもらいました。",
+          "vi": "Tôi đã nhận thư từ bạn."
+        },
+        {
+          "ja": "図書館で本を借りました。",
+          "vi": "Tôi đã mượn sách ở thư viện."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N(dụng cụ) で V / もう V ました",
+      "meaning_vi": "Làm V bằng N / Đã làm V rồi",
+      "usage": "で chỉ dụng cụ, cách thức, ngôn ngữ. もう + ました: đã xong. Chưa: まだです.",
+      "notes": "Trả lời ‘chưa’: いいえ、まだです (không nói まだ ～ませんでした).",
+      "examples": [
+        {
+          "ja": "はしでご飯を食べます。",
+          "vi": "Tôi ăn cơm bằng đũa."
+        },
+        {
+          "ja": "日本語でレポートを書きます。",
+          "vi": "Tôi viết báo cáo bằng tiếng Nhật."
+        },
+        {
+          "ja": "もう昼ごはんを食べましたか。…いいえ、まだです。",
+          "vi": "Bạn ăn trưa chưa? … Chưa."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L08_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "私は母（　）花をあげました。",
+      "correct_key": "A",
+      "explanation": "Người nhận khi あげます dùng に.",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: 母に = cho mẹ."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を đã có ở 花を."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で chỉ dụng cụ hoặc nơi chốn."
+        },
+        {
+          "key": "D",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng di chuyển."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L08_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "はし（　）ご飯を食べます。",
+      "correct_key": "C",
+      "explanation": "Dụng cụ dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "を",
+          "explain": "Sai: を là tân ngữ, đã có ở ご飯を."
+        },
+        {
+          "key": "B",
+          "text": "に",
+          "explain": "Sai: に không chỉ dụng cụ."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Đúng: はしで = bằng đũa."
+        },
+        {
+          "key": "D",
+          "text": "と",
+          "explain": "Sai: と chỉ người cùng làm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L08_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.45,
+      "question_text": "A: もう宿題をしましたか。 B: いいえ、（　）。",
+      "correct_key": "B",
+      "explanation": "Chưa làm: いいえ、まだです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "まだしました",
+          "explain": "Sai: まだ không đi với thể khẳng định quá khứ."
+        },
+        {
+          "key": "B",
+          "text": "まだです",
+          "explain": "Đúng: いいえ、まだです = chưa."
+        },
+        {
+          "key": "C",
+          "text": "もうしません",
+          "explain": "Sai: もう～ません là ‘không làm nữa’."
+        },
+        {
+          "key": "D",
+          "text": "しませんでした",
+          "explain": "Sai: nghĩa là ‘đã không làm’, không phải ‘chưa’."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L08_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「かります」の意味はどれですか。",
+      "correct_key": "D",
+      "explanation": "借ります = mượn; 貸します = cho mượn.",
+      "options": [
+        {
+          "key": "A",
+          "text": "cho mượn",
+          "explain": "Sai: cho mượn là 貸します."
+        },
+        {
+          "key": "B",
+          "text": "tặng",
+          "explain": "Sai: tặng là あげます."
+        },
+        {
+          "key": "C",
+          "text": "nhận",
+          "explain": "Sai: nhận là もらいます."
+        },
+        {
+          "key": "D",
+          "text": "mượn",
+          "explain": "Đúng: 借ります = mượn."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L08_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「母」の読み方はどれですか。(nói về mẹ của mình)",
+      "correct_key": "A",
+      "explanation": "Mẹ của mình: 母 (はは).",
+      "options": [
+        {
+          "key": "A",
+          "text": "はは",
+          "explain": "Đúng: 母 = はは."
+        },
+        {
+          "key": "B",
+          "text": "ちち",
+          "explain": "Sai: ちち là 父, bố."
+        },
+        {
+          "key": "C",
+          "text": "ぼ",
+          "explain": "Sai: ぼ là âm On, dùng trong từ ghép."
+        },
+        {
+          "key": "D",
+          "text": "まま",
+          "explain": "Sai: ママ là cách gọi thân mật, viết bằng katakana."
+        }
+      ]
+    }
+  ]
+}

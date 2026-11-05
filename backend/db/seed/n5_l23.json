@@ -1,0 +1,436 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N5_L23",
+    "order_no": 3,
+    "title": "Bài 23 - Bổ nghĩa cho danh từ",
+    "level": "N5",
+    "description": "Mệnh đề bổ nghĩa đứng trước danh từ; chủ ngữ trong mệnh đề dùng が; ôn Kanji 名・書・読."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "着ます",
+      "furigana": "きます",
+      "han_viet": "TRƯỚC",
+      "meaning_vi": "mặc (áo)",
+      "example_ja": "赤いシャツを着ている人はだれですか。",
+      "example_vi": "Người mặc áo đỏ là ai?"
+    },
+    {
+      "order_no": 2,
+      "word": "かぶります",
+      "furigana": "かぶります",
+      "meaning_vi": "đội (mũ)",
+      "example_ja": "帽子をかぶっている人が田中さんです。",
+      "example_vi": "Người đội mũ là anh Tanaka."
+    },
+    {
+      "order_no": 3,
+      "word": "かけます",
+      "furigana": "かけます",
+      "meaning_vi": "đeo (kính)",
+      "example_ja": "眼鏡をかけている人は先生です。",
+      "example_vi": "Người đeo kính là thầy giáo."
+    },
+    {
+      "order_no": 4,
+      "word": "生まれます",
+      "furigana": "うまれます",
+      "han_viet": "SINH",
+      "meaning_vi": "được sinh ra",
+      "example_ja": "私が生まれた町は小さいです。",
+      "example_vi": "Thị trấn nơi tôi sinh ra nhỏ."
+    },
+    {
+      "order_no": 5,
+      "word": "作ります",
+      "furigana": "つくります",
+      "han_viet": "TÁC",
+      "meaning_vi": "làm, nấu",
+      "example_ja": "母が作った料理はおいしいです。",
+      "example_vi": "Món mẹ nấu ngon."
+    },
+    {
+      "order_no": 6,
+      "word": "撮ります",
+      "furigana": "とります",
+      "han_viet": "TOÁT",
+      "meaning_vi": "chụp",
+      "example_ja": "これは京都で撮った写真です。",
+      "example_vi": "Đây là ảnh tôi chụp ở Kyoto."
+    },
+    {
+      "order_no": 7,
+      "word": "帽子",
+      "furigana": "ぼうし",
+      "han_viet": "MẠO TỬ",
+      "meaning_vi": "mũ",
+      "example_ja": "白い帽子をかぶっています。",
+      "example_vi": "Đang đội mũ trắng."
+    },
+    {
+      "order_no": 8,
+      "word": "眼鏡",
+      "furigana": "めがね",
+      "han_viet": "NHÃN KÍNH",
+      "meaning_vi": "kính đeo mắt",
+      "example_ja": "眼鏡をかけています。",
+      "example_vi": "Đang đeo kính."
+    },
+    {
+      "order_no": 9,
+      "word": "シャツ",
+      "furigana": "シャツ",
+      "meaning_vi": "áo sơ mi",
+      "example_ja": "青いシャツを着ています。",
+      "example_vi": "Đang mặc áo sơ mi xanh."
+    },
+    {
+      "order_no": 10,
+      "word": "用事",
+      "furigana": "ようじ",
+      "han_viet": "DỤNG SỰ",
+      "meaning_vi": "việc bận, việc riêng",
+      "example_ja": "きょうは用事があります。",
+      "example_vi": "Hôm nay tôi có việc."
+    },
+    {
+      "order_no": 11,
+      "word": "約束",
+      "furigana": "やくそく",
+      "han_viet": "ƯỚC THÚC",
+      "meaning_vi": "hẹn, lời hứa",
+      "example_ja": "友達と会う約束があります。",
+      "example_vi": "Tôi có hẹn gặp bạn."
+    },
+    {
+      "order_no": 12,
+      "word": "時間",
+      "furigana": "じかん",
+      "han_viet": "THỜI GIAN",
+      "meaning_vi": "thời gian",
+      "example_ja": "朝ご飯を食べる時間がありません。",
+      "example_vi": "Tôi không có thời gian ăn sáng."
+    },
+    {
+      "order_no": 13,
+      "word": "場所",
+      "furigana": "ばしょ",
+      "han_viet": "TRÀNG SỞ",
+      "meaning_vi": "địa điểm",
+      "example_ja": "会議をする場所はどこですか。",
+      "example_vi": "Địa điểm họp ở đâu?"
+    },
+    {
+      "order_no": 14,
+      "word": "名前",
+      "furigana": "なまえ",
+      "han_viet": "DANH TIỀN",
+      "meaning_vi": "tên",
+      "example_ja": "これは父が書いた本の名前です。",
+      "example_vi": "Đây là tên quyển sách bố tôi viết."
+    },
+    {
+      "order_no": 15,
+      "word": "読みます",
+      "furigana": "よみます",
+      "han_viet": "ĐỘC",
+      "meaning_vi": "đọc",
+      "example_ja": "先週読んだ本はおもしろかったです。",
+      "example_vi": "Quyển sách tôi đọc tuần trước hay."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "名",
+      "on_reading": "メイ、ミョウ",
+      "kun_reading": "な",
+      "han_viet": "DANH",
+      "meaning_vi": "tên, nổi tiếng",
+      "radical": "口",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "名前",
+          "furigana": "なまえ",
+          "meaning_vi": "tên"
+        },
+        {
+          "word": "名刺",
+          "furigana": "めいし",
+          "meaning_vi": "danh thiếp"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "書",
+      "on_reading": "ショ",
+      "kun_reading": "か.く",
+      "han_viet": "THƯ",
+      "meaning_vi": "viết, sách",
+      "radical": "曰",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "書きます",
+          "furigana": "かきます",
+          "meaning_vi": "viết"
+        },
+        {
+          "word": "図書館",
+          "furigana": "としょかん",
+          "meaning_vi": "thư viện"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "読",
+      "on_reading": "ドク、トク、トウ",
+      "kun_reading": "よ",
+      "han_viet": "ĐỘC",
+      "meaning_vi": "đọc",
+      "radical": "言",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "読みます",
+          "furigana": "よみます",
+          "meaning_vi": "đọc"
+        },
+        {
+          "word": "読書",
+          "furigana": "どくしょ",
+          "meaning_vi": "đọc sách"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "(thể thông thường) + N",
+      "meaning_vi": "N mà …",
+      "usage": "Câu ở thể thông thường đứng ngay trước danh từ để bổ nghĩa cho danh từ đó. Thứ tự ngược tiếng Việt.",
+      "notes": "Tính từ な và danh từ trong mệnh đề: な / の thay cho だ (静かな町, 雨の日).",
+      "examples": [
+        {
+          "ja": "これは京都で撮った写真です。",
+          "vi": "Đây là bức ảnh tôi chụp ở Kyoto."
+        },
+        {
+          "ja": "メガネをかけている人は先生です。",
+          "vi": "Người đeo kính là thầy giáo."
+        },
+        {
+          "ja": "あした行く場所はどこですか。",
+          "vi": "Nơi mai sẽ đi là ở đâu?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "Chủ ngữ trong mệnh đề bổ nghĩa dùng が",
+      "meaning_vi": "N1 が V + N2: N2 mà N1 làm V",
+      "usage": "Bên trong mệnh đề bổ nghĩa, chủ ngữ đi với が, không dùng は.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "これは母が作ったケーキです。",
+          "vi": "Đây là bánh mẹ tôi làm."
+        },
+        {
+          "ja": "ミンさんが住んでいる町は静かです。",
+          "vi": "Thị trấn nơi Minh sống yên tĩnh."
+        },
+        {
+          "ja": "私が生まれた所はハノイです。",
+          "vi": "Nơi tôi sinh ra là Hà Nội."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(từ điển) 時間 / 約束 / 用事 が あります",
+      "meaning_vi": "Có thời gian / có hẹn / có việc để làm V",
+      "usage": "Mệnh đề ở thể từ điển nói rõ đó là thời gian, cuộc hẹn hay việc gì.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "朝ご飯を食べる時間がありません。",
+          "vi": "Tôi không có thời gian ăn sáng."
+        },
+        {
+          "ja": "きょうは友達と映画を見る約束があります。",
+          "vi": "Hôm nay tôi có hẹn xem phim với bạn."
+        },
+        {
+          "ja": "銀行へ行く用事があります。",
+          "vi": "Tôi có việc phải đi ngân hàng."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L23_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Đây là bức ảnh tôi chụp ở Kyoto.\"",
+      "correct_key": "A",
+      "explanation": "Mệnh đề thể thông thường đứng trước danh từ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "これは京都で撮った写真です。",
+          "explain": "Đúng: 京都で撮った + 写真."
+        },
+        {
+          "key": "B",
+          "text": "これは写真京都で撮ったです。",
+          "explain": "Sai: mệnh đề phải đứng trước danh từ."
+        },
+        {
+          "key": "C",
+          "text": "これは京都で撮りました写真です。",
+          "explain": "Sai: không dùng ました trước danh từ."
+        },
+        {
+          "key": "D",
+          "text": "これは京都で撮ったの写真です。",
+          "explain": "Sai: không thêm の sau động từ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L23_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "これは母（　）作ったケーキです。",
+      "correct_key": "C",
+      "explanation": "Chủ ngữ trong mệnh đề bổ nghĩa dùng が.",
+      "options": [
+        {
+          "key": "A",
+          "text": "は",
+          "explain": "Sai: trong mệnh đề bổ nghĩa không dùng は."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: 母 là người làm, không phải tân ngữ."
+        },
+        {
+          "key": "C",
+          "text": "が",
+          "explain": "Đúng: 母が作った = mẹ làm."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hoặc phương tiện."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L23_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.45,
+      "question_text": "Chọn cách nói đúng: \"thị trấn yên tĩnh nơi tôi sống\".",
+      "correct_key": "D",
+      "explanation": "Tính từ な trước danh từ dùng な; mệnh đề động từ trước danh từ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "静かだ私が住んでいる町",
+          "explain": "Sai: tính từ な không dùng だ trước danh từ."
+        },
+        {
+          "key": "B",
+          "text": "私は住んでいる静かな町",
+          "explain": "Sai: chủ ngữ trong mệnh đề dùng が."
+        },
+        {
+          "key": "C",
+          "text": "静かの私が住んでいる町",
+          "explain": "Sai: tính từ な dùng な, không dùng の."
+        },
+        {
+          "key": "D",
+          "text": "私が住んでいる静かな町",
+          "explain": "Đúng: 私が住んでいる + 静かな + 町."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L23_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.35,
+      "question_text": "「図書館」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "図書館 = としょかん, thư viện.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ずしょかん",
+          "explain": "Sai: 図 trong từ này đọc と."
+        },
+        {
+          "key": "B",
+          "text": "としょかん",
+          "explain": "Đúng: 図書館 = としょかん."
+        },
+        {
+          "key": "C",
+          "text": "としょうかん",
+          "explain": "Sai: không có trường âm."
+        },
+        {
+          "key": "D",
+          "text": "とかきかん",
+          "explain": "Sai: 書 đọc しょ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L23_005",
+      "skill": "vocabulary",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.35,
+      "question_text": "眼鏡を（　）いる人はだれですか。",
+      "correct_key": "A",
+      "explanation": "Đeo kính dùng かけます.",
+      "options": [
+        {
+          "key": "A",
+          "text": "かけて",
+          "explain": "Đúng: 眼鏡をかけています = đang đeo kính."
+        },
+        {
+          "key": "B",
+          "text": "着て",
+          "explain": "Sai: 着ます dùng cho áo."
+        },
+        {
+          "key": "C",
+          "text": "かぶって",
+          "explain": "Sai: かぶります dùng cho mũ."
+        },
+        {
+          "key": "D",
+          "text": "はいて",
+          "explain": "Sai: はきます dùng cho quần, giày."
+        }
+      ]
+    }
+  ]
+}

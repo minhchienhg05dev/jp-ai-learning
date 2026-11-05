@@ -1,0 +1,480 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N5_L05",
+    "order_no": 5,
+    "title": "Bài 5 - Một ngày của tôi",
+    "level": "N5",
+    "description": "Động từ ます: hiện tại, phủ định, quá khứ; thời điểm với に."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "起きます",
+      "furigana": "おきます",
+      "han_viet": "KHỞI",
+      "meaning_vi": "thức dậy",
+      "example_ja": "毎朝六時に起きます。",
+      "example_vi": "Hằng sáng tôi dậy lúc 6 giờ."
+    },
+    {
+      "order_no": 2,
+      "word": "寝ます",
+      "furigana": "ねます",
+      "han_viet": "TẨM",
+      "meaning_vi": "ngủ, đi ngủ",
+      "example_ja": "十一時に寝ます。",
+      "example_vi": "Tôi đi ngủ lúc 11 giờ."
+    },
+    {
+      "order_no": 3,
+      "word": "働きます",
+      "furigana": "はたらきます",
+      "han_viet": "ĐỘNG",
+      "meaning_vi": "làm việc",
+      "example_ja": "九時から五時まで働きます。",
+      "example_vi": "Tôi làm việc từ 9 giờ đến 5 giờ."
+    },
+    {
+      "order_no": 4,
+      "word": "休みます",
+      "furigana": "やすみます",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ",
+      "example_ja": "日曜日は休みます。",
+      "example_vi": "Chủ nhật tôi nghỉ."
+    },
+    {
+      "order_no": 5,
+      "word": "勉強します",
+      "furigana": "べんきょうします",
+      "han_viet": "MIỄN CƯỜNG",
+      "meaning_vi": "học",
+      "example_ja": "毎晩日本語を勉強します。",
+      "example_vi": "Tối nào tôi cũng học tiếng Nhật."
+    },
+    {
+      "order_no": 6,
+      "word": "終わります",
+      "furigana": "おわります",
+      "han_viet": "CHUNG",
+      "meaning_vi": "kết thúc",
+      "example_ja": "授業は四時に終わります。",
+      "example_vi": "Giờ học kết thúc lúc 4 giờ."
+    },
+    {
+      "order_no": 7,
+      "word": "毎朝",
+      "furigana": "まいあさ",
+      "han_viet": "MỖI TRIÊU",
+      "meaning_vi": "mỗi sáng",
+      "example_ja": "毎朝コーヒーを飲みます。",
+      "example_vi": "Sáng nào tôi cũng uống cà phê."
+    },
+    {
+      "order_no": 8,
+      "word": "毎晩",
+      "furigana": "まいばん",
+      "han_viet": "MỖI VÃN",
+      "meaning_vi": "mỗi tối",
+      "example_ja": "毎晩十時に寝ます。",
+      "example_vi": "Tối nào tôi cũng ngủ lúc 10 giờ."
+    },
+    {
+      "order_no": 9,
+      "word": "毎日",
+      "furigana": "まいにち",
+      "han_viet": "MỖI NHẬT",
+      "meaning_vi": "mỗi ngày",
+      "example_ja": "毎日働きます。",
+      "example_vi": "Ngày nào tôi cũng làm việc."
+    },
+    {
+      "order_no": 10,
+      "word": "きのう",
+      "furigana": "きのう",
+      "meaning_vi": "hôm qua",
+      "example_ja": "きのう勉強しました。",
+      "example_vi": "Hôm qua tôi đã học."
+    },
+    {
+      "order_no": 11,
+      "word": "きょう",
+      "furigana": "きょう",
+      "meaning_vi": "hôm nay",
+      "example_ja": "きょうは休みます。",
+      "example_vi": "Hôm nay tôi nghỉ."
+    },
+    {
+      "order_no": 12,
+      "word": "あした",
+      "furigana": "あした",
+      "meaning_vi": "ngày mai",
+      "example_ja": "あした六時に起きます。",
+      "example_vi": "Mai tôi dậy lúc 6 giờ."
+    },
+    {
+      "order_no": 13,
+      "word": "六",
+      "furigana": "ろく",
+      "han_viet": "LỤC",
+      "meaning_vi": "sáu",
+      "example_ja": "六時に起きます。",
+      "example_vi": "Tôi dậy lúc 6 giờ."
+    },
+    {
+      "order_no": 14,
+      "word": "七",
+      "furigana": "なな / しち",
+      "han_viet": "THẤT",
+      "meaning_vi": "bảy",
+      "example_ja": "七時に朝ごはんを食べます。",
+      "example_vi": "Tôi ăn sáng lúc 7 giờ."
+    },
+    {
+      "order_no": 15,
+      "word": "九",
+      "furigana": "きゅう / く",
+      "han_viet": "CỬU",
+      "meaning_vi": "chín",
+      "example_ja": "九時に寝ました。",
+      "example_vi": "Tôi đã ngủ lúc 9 giờ (đọc くじ)."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "六",
+      "on_reading": "ロク",
+      "kun_reading": "む(つ)、むい",
+      "han_viet": "LỤC",
+      "meaning_vi": "sáu",
+      "radical": "八",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "六つ",
+          "furigana": "むっつ",
+          "meaning_vi": "sáu cái"
+        },
+        {
+          "word": "六時",
+          "furigana": "ろくじ",
+          "meaning_vi": "6 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "七",
+      "on_reading": "シチ",
+      "kun_reading": "なな(つ)、なの",
+      "han_viet": "THẤT",
+      "meaning_vi": "bảy",
+      "radical": "一",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "七つ",
+          "furigana": "ななつ",
+          "meaning_vi": "bảy cái"
+        },
+        {
+          "word": "七時",
+          "furigana": "しちじ",
+          "meaning_vi": "7 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "八",
+      "on_reading": "ハチ",
+      "kun_reading": "や(つ)、よう",
+      "han_viet": "BÁT",
+      "meaning_vi": "tám",
+      "radical": "八",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "八つ",
+          "furigana": "やっつ",
+          "meaning_vi": "tám cái"
+        },
+        {
+          "word": "八時",
+          "furigana": "はちじ",
+          "meaning_vi": "8 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "九",
+      "on_reading": "キュウ、ク",
+      "kun_reading": "ここの(つ)",
+      "han_viet": "CỬU",
+      "meaning_vi": "chín",
+      "radical": "乙",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "九つ",
+          "furigana": "ここのつ",
+          "meaning_vi": "chín cái"
+        },
+        {
+          "word": "九時",
+          "furigana": "くじ",
+          "meaning_vi": "9 giờ"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "十",
+      "on_reading": "ジュウ",
+      "kun_reading": "とお、と",
+      "han_viet": "THẬP",
+      "meaning_vi": "mười",
+      "radical": "十",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "十",
+          "furigana": "とお",
+          "meaning_vi": "mười cái"
+        },
+        {
+          "word": "十時",
+          "furigana": "じゅうじ",
+          "meaning_vi": "10 giờ"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V ます / V ません / V ました / V ませんでした",
+      "meaning_vi": "Động từ lịch sự: làm / không làm / đã làm / đã không làm",
+      "usage": "Đuôi ます dùng cho hiện tại, thói quen, tương lai. ません là phủ định, ました là quá khứ, ませんでした là quá khứ phủ định.",
+      "notes": "Tiếng Nhật không chia theo ngôi; 私は起きます, 田中さんは起きます đều dùng 起きます.",
+      "examples": [
+        {
+          "ja": "毎朝六時に起きます。",
+          "vi": "Hằng sáng tôi dậy lúc 6 giờ."
+        },
+        {
+          "ja": "きのうは勉強しませんでした。",
+          "vi": "Hôm qua tôi đã không học."
+        },
+        {
+          "ja": "あしたは働きません。",
+          "vi": "Mai tôi không làm việc."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thời điểm có số) に V",
+      "meaning_vi": "Làm V vào lúc …",
+      "usage": "に đứng sau thời điểm có con số: giờ, ngày, tháng, năm, thứ.",
+      "notes": "Không dùng に sau きょう, あした, きのう, 毎朝, 毎日, いま.",
+      "examples": [
+        {
+          "ja": "七時に起きます。",
+          "vi": "Tôi dậy lúc 7 giờ."
+        },
+        {
+          "ja": "日曜日に休みます。",
+          "vi": "Tôi nghỉ vào chủ nhật."
+        },
+        {
+          "ja": "あした勉強します。",
+          "vi": "Mai tôi sẽ học (không có に)."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V ますか / はい、V ます / いいえ、V ません",
+      "meaning_vi": "Có làm V không? / Có / Không",
+      "usage": "Thêm か để hỏi. Trả lời có lặp lại động từ.",
+      "notes": "Hỏi giờ làm gì: 何時に V ますか.",
+      "examples": [
+        {
+          "ja": "毎晩勉強しますか。",
+          "vi": "Tối nào bạn cũng học à?"
+        },
+        {
+          "ja": "はい、勉強します。",
+          "vi": "Vâng, tôi học."
+        },
+        {
+          "ja": "何時に寝ますか。",
+          "vi": "Bạn đi ngủ lúc mấy giờ?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L05_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.3,
+      "question_text": "きのうは働き（　）。 (Hôm qua tôi đã không làm việc.)",
+      "correct_key": "D",
+      "explanation": "Quá khứ phủ định: ～ませんでした.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ます",
+          "explain": "Sai: ます là hiện tại khẳng định."
+        },
+        {
+          "key": "B",
+          "text": "ません",
+          "explain": "Sai: ません là hiện tại phủ định."
+        },
+        {
+          "key": "C",
+          "text": "ました",
+          "explain": "Sai: ました là quá khứ khẳng định."
+        },
+        {
+          "key": "D",
+          "text": "ませんでした",
+          "explain": "Đúng: ませんでした = đã không làm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L05_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "毎朝六時（　）起きます。",
+      "correct_key": "B",
+      "explanation": "Thời điểm có số dùng に.",
+      "options": [
+        {
+          "key": "A",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hành động hoặc phương tiện."
+        },
+        {
+          "key": "B",
+          "text": "に",
+          "explain": "Đúng: 6時に = lúc 6 giờ."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を đánh dấu tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "は",
+          "explain": "Sai: câu này cần trợ từ chỉ thời điểm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L05_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "Chỗ nào KHÔNG dùng に?",
+      "correct_key": "C",
+      "explanation": "あした, きょう, きのう, 毎日 không có số nên không dùng に.",
+      "options": [
+        {
+          "key": "A",
+          "text": "七時（　）寝ます",
+          "explain": "Sai: có số giờ nên dùng に."
+        },
+        {
+          "key": "B",
+          "text": "日曜日（　）休みます",
+          "explain": "Sai: thứ trong tuần dùng に."
+        },
+        {
+          "key": "C",
+          "text": "あした（　）勉強します",
+          "explain": "Đúng: あした không đi với に."
+        },
+        {
+          "key": "D",
+          "text": "九時（　）終わります",
+          "explain": "Sai: có số giờ nên dùng に."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L05_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.35,
+      "question_text": "「九時」の読み方はどれですか。",
+      "correct_key": "A",
+      "explanation": "9 giờ đọc là くじ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "くじ",
+          "explain": "Đúng: 9 giờ = くじ."
+        },
+        {
+          "key": "B",
+          "text": "きゅうじ",
+          "explain": "Sai: với giờ, 九 đọc là く."
+        },
+        {
+          "key": "C",
+          "text": "ここのじ",
+          "explain": "Sai: ここの dùng trong ここのつ (chín cái)."
+        },
+        {
+          "key": "D",
+          "text": "くうじ",
+          "explain": "Sai: không có trường âm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L05_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「やすみます」の意味はどれですか。",
+      "correct_key": "C",
+      "explanation": "休みます = nghỉ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ngủ",
+          "explain": "Sai: ngủ là 寝ます."
+        },
+        {
+          "key": "B",
+          "text": "làm việc",
+          "explain": "Sai: làm việc là 働きます."
+        },
+        {
+          "key": "C",
+          "text": "nghỉ",
+          "explain": "Đúng: 休みます = nghỉ."
+        },
+        {
+          "key": "D",
+          "text": "kết thúc",
+          "explain": "Sai: kết thúc là 終わります."
+        }
+      ]
+    }
+  ]
+}

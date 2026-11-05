@@ -1,0 +1,456 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N5_L10",
+    "order_no": 5,
+    "title": "Bài 10 - Sở thích và khả năng",
+    "level": "N5",
+    "description": "が 好き・上手・わかります, lý do から, mức độ よく・だいたい."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "好き",
+      "furigana": "すき",
+      "han_viet": "HẢO",
+      "meaning_vi": "thích (tính từ な)",
+      "example_ja": "私は音楽が好きです。",
+      "example_vi": "Tôi thích âm nhạc."
+    },
+    {
+      "order_no": 2,
+      "word": "嫌い",
+      "furigana": "きらい",
+      "han_viet": "HIỀM",
+      "meaning_vi": "ghét (tính từ な)",
+      "example_ja": "魚が嫌いです。",
+      "example_vi": "Tôi ghét cá."
+    },
+    {
+      "order_no": 3,
+      "word": "上手",
+      "furigana": "じょうず",
+      "han_viet": "THƯỢNG THỦ",
+      "meaning_vi": "giỏi (tính từ な)",
+      "example_ja": "ミンさんは料理が上手です。",
+      "example_vi": "Minh nấu ăn giỏi."
+    },
+    {
+      "order_no": 4,
+      "word": "下手",
+      "furigana": "へた",
+      "han_viet": "HẠ THỦ",
+      "meaning_vi": "kém (tính từ な)",
+      "example_ja": "私は歌が下手です。",
+      "example_vi": "Tôi hát dở."
+    },
+    {
+      "order_no": 5,
+      "word": "わかります",
+      "furigana": "わかります",
+      "meaning_vi": "hiểu, biết",
+      "example_ja": "日本語が少しわかります。",
+      "example_vi": "Tôi hiểu một chút tiếng Nhật."
+    },
+    {
+      "order_no": 6,
+      "word": "話します",
+      "furigana": "はなします",
+      "han_viet": "THOẠI",
+      "meaning_vi": "nói chuyện",
+      "example_ja": "日本語で話しましょう。",
+      "example_vi": "Hãy nói bằng tiếng Nhật."
+    },
+    {
+      "order_no": 7,
+      "word": "日本語",
+      "furigana": "にほんご",
+      "han_viet": "NHẬT BẢN NGỮ",
+      "meaning_vi": "tiếng Nhật",
+      "example_ja": "日本語の勉強はおもしろいです。",
+      "example_vi": "Học tiếng Nhật rất thú vị."
+    },
+    {
+      "order_no": 8,
+      "word": "英語",
+      "furigana": "えいご",
+      "han_viet": "ANH NGỮ",
+      "meaning_vi": "tiếng Anh",
+      "example_ja": "英語がよくわかります。",
+      "example_vi": "Tôi hiểu tiếng Anh rõ."
+    },
+    {
+      "order_no": 9,
+      "word": "音楽",
+      "furigana": "おんがく",
+      "han_viet": "ÂM NHẠC",
+      "meaning_vi": "âm nhạc",
+      "example_ja": "どんな音楽が好きですか。",
+      "example_vi": "Bạn thích loại nhạc nào?"
+    },
+    {
+      "order_no": 10,
+      "word": "スポーツ",
+      "furigana": "スポーツ",
+      "meaning_vi": "thể thao",
+      "example_ja": "スポーツが好きです。",
+      "example_vi": "Tôi thích thể thao."
+    },
+    {
+      "order_no": 11,
+      "word": "料理",
+      "furigana": "りょうり",
+      "han_viet": "LIỆU LÝ",
+      "meaning_vi": "món ăn; nấu ăn",
+      "example_ja": "母は料理が上手です。",
+      "example_vi": "Mẹ tôi nấu ăn giỏi."
+    },
+    {
+      "order_no": 12,
+      "word": "歌",
+      "furigana": "うた",
+      "han_viet": "CA",
+      "meaning_vi": "bài hát",
+      "example_ja": "日本の歌が好きです。",
+      "example_vi": "Tôi thích bài hát Nhật."
+    },
+    {
+      "order_no": 13,
+      "word": "よく",
+      "furigana": "よく",
+      "meaning_vi": "rõ, tốt; thường",
+      "example_ja": "よくわかります。",
+      "example_vi": "Tôi hiểu rõ."
+    },
+    {
+      "order_no": 14,
+      "word": "だいたい",
+      "furigana": "だいたい",
+      "meaning_vi": "đại khái, gần hết",
+      "example_ja": "だいたいわかります。",
+      "example_vi": "Tôi hiểu đại khái."
+    },
+    {
+      "order_no": 15,
+      "word": "どうして",
+      "furigana": "どうして",
+      "meaning_vi": "tại sao",
+      "example_ja": "どうしてきのう休みましたか。",
+      "example_vi": "Tại sao hôm qua bạn nghỉ?"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "上",
+      "on_reading": "ジョウ、ショウ、シャン",
+      "kun_reading": "うえ、うわ、かみ、あ(げる)、のぼ(る)、たてまつ(る)",
+      "han_viet": "THƯỢNG",
+      "meaning_vi": "trên, lên",
+      "radical": "一",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "上",
+          "furigana": "うえ",
+          "meaning_vi": "trên"
+        },
+        {
+          "word": "上手",
+          "furigana": "じょうず",
+          "meaning_vi": "giỏi"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "下",
+      "on_reading": "カ、ゲ",
+      "kun_reading": "した、しも、もと、さ(げる)、くだ(る)、お(ろす)",
+      "han_viet": "HẠ",
+      "meaning_vi": "dưới, xuống",
+      "radical": "一",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "下",
+          "furigana": "した",
+          "meaning_vi": "dưới"
+        },
+        {
+          "word": "下手",
+          "furigana": "へた",
+          "meaning_vi": "kém"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "語",
+      "on_reading": "ゴ",
+      "kun_reading": "かた(る)",
+      "han_viet": "NGỮ",
+      "meaning_vi": "ngôn ngữ, từ",
+      "radical": "言",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "日本語",
+          "furigana": "にほんご",
+          "meaning_vi": "tiếng Nhật"
+        },
+        {
+          "word": "英語",
+          "furigana": "えいご",
+          "meaning_vi": "tiếng Anh"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "話",
+      "on_reading": "わ",
+      "kun_reading": "はな(す)、はなし",
+      "han_viet": "THOẠI",
+      "meaning_vi": "nói chuyện, câu chuyện",
+      "radical": "言",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "話します",
+          "furigana": "はなします",
+          "meaning_vi": "nói"
+        },
+        {
+          "word": "電話",
+          "furigana": "でんわ",
+          "meaning_vi": "điện thoại"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N が 好き / 嫌い / 上手 / 下手 です",
+      "meaning_vi": "Thích / ghét / giỏi / kém N",
+      "usage": "Đối tượng của cảm xúc, khả năng đi với が, không dùng を.",
+      "notes": "Không tự khen mình 上手; nói về mình dùng 得意 hoặc khiêm tốn hơn.",
+      "examples": [
+        {
+          "ja": "私はスポーツが好きです。",
+          "vi": "Tôi thích thể thao."
+        },
+        {
+          "ja": "田中さんは英語が上手です。",
+          "vi": "Anh Tanaka giỏi tiếng Anh."
+        },
+        {
+          "ja": "どんな料理が好きですか。",
+          "vi": "Bạn thích món gì?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N が わかります",
+      "meaning_vi": "Hiểu N",
+      "usage": "わかります cũng đi với が. Mức độ: よく (rõ), だいたい (đại khái), 少し (một chút), あまり～ません (không … lắm), 全然～ません (hoàn toàn không).",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "日本語が少しわかります。",
+          "vi": "Tôi hiểu một chút tiếng Nhật."
+        },
+        {
+          "ja": "漢字があまりわかりません。",
+          "vi": "Tôi không hiểu Kanji lắm."
+        },
+        {
+          "ja": "フランス語が全然わかりません。",
+          "vi": "Tôi hoàn toàn không hiểu tiếng Pháp."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "S1 から、S2",
+      "meaning_vi": "Vì S1 nên S2",
+      "usage": "から đứng sau câu chỉ lý do. Hỏi lý do: どうして ～か. Trả lời: ～からです.",
+      "notes": "Thứ tự ngược tiếng Việt khi trả lời: lý do + からです.",
+      "examples": [
+        {
+          "ja": "時間がありませんから、新聞を読みません。",
+          "vi": "Vì không có thời gian nên tôi không đọc báo."
+        },
+        {
+          "ja": "どうして早く帰りますか。…子どもが病気ですから。",
+          "vi": "Sao bạn về sớm? … Vì con tôi bị ốm."
+        },
+        {
+          "ja": "おいしいですから、毎日食べます。",
+          "vi": "Vì ngon nên ngày nào tôi cũng ăn."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L10_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "私は音楽（　）好きです。",
+      "correct_key": "B",
+      "explanation": "好き đi với が.",
+      "options": [
+        {
+          "key": "A",
+          "text": "を",
+          "explain": "Sai: 好き là tính từ, đối tượng dùng が chứ không phải を."
+        },
+        {
+          "key": "B",
+          "text": "が",
+          "explain": "Đúng: 音楽が好きです."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Sai: に không dùng với 好き ở đây."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hoặc phương tiện."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L10_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "日本語（　）少しわかります。",
+      "correct_key": "D",
+      "explanation": "わかります đi với が.",
+      "options": [
+        {
+          "key": "A",
+          "text": "を",
+          "explain": "Sai: わかります không đi với を."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で nghĩa là ‘bằng’."
+        },
+        {
+          "key": "C",
+          "text": "は",
+          "explain": "Sai trong câu này: đối tượng của わかります dùng が."
+        },
+        {
+          "key": "D",
+          "text": "が",
+          "explain": "Đúng: 日本語がわかります."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L10_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.45,
+      "question_text": "どうしてきのう休みましたか。…（　）",
+      "correct_key": "A",
+      "explanation": "Trả lời lý do: ～からです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "頭が痛かったからです。",
+          "explain": "Đúng: lý do + からです."
+        },
+        {
+          "key": "B",
+          "text": "頭が痛かったまでです。",
+          "explain": "Sai: まで là ‘đến’."
+        },
+        {
+          "key": "C",
+          "text": "頭が痛かったですか。",
+          "explain": "Sai: đây là câu hỏi, không phải câu trả lời lý do."
+        },
+        {
+          "key": "D",
+          "text": "頭が痛いでしたから。",
+          "explain": "Sai: quá khứ của tính từ い là 痛かった."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L10_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.35,
+      "question_text": "「上手」の読み方はどれですか。",
+      "correct_key": "C",
+      "explanation": "上手 = じょうず, giỏi.",
+      "options": [
+        {
+          "key": "A",
+          "text": "うえて",
+          "explain": "Sai: đây là cách đọc từng chữ, không dùng."
+        },
+        {
+          "key": "B",
+          "text": "かみて",
+          "explain": "Sai: かみて là ‘phía sân khấu’, không phải ‘giỏi’."
+        },
+        {
+          "key": "C",
+          "text": "じょうず",
+          "explain": "Đúng: 上手 = じょうず."
+        },
+        {
+          "key": "D",
+          "text": "じょうて",
+          "explain": "Sai: 手 đọc là ず trong từ này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L10_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「へた」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "下手 = kém, dở.",
+      "options": [
+        {
+          "key": "A",
+          "text": "giỏi",
+          "explain": "Sai: giỏi là 上手."
+        },
+        {
+          "key": "B",
+          "text": "kém",
+          "explain": "Đúng: 下手 = kém."
+        },
+        {
+          "key": "C",
+          "text": "ghét",
+          "explain": "Sai: ghét là 嫌い."
+        },
+        {
+          "key": "D",
+          "text": "thích",
+          "explain": "Sai: thích là 好き."
+        }
+      ]
+    }
+  ]
+}

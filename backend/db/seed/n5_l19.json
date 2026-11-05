@@ -1,0 +1,414 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N5_L19",
+    "order_no": 4,
+    "title": "Bài 19 - Thể từ điển và khả năng",
+    "level": "N5",
+    "description": "Thể từ điển, ～ことができます, sở thích ～ことです, ～まえに."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "できます",
+      "furigana": "できます",
+      "meaning_vi": "có thể; làm được",
+      "example_ja": "日本語ができます。",
+      "example_vi": "Tôi biết tiếng Nhật."
+    },
+    {
+      "order_no": 2,
+      "word": "弾きます",
+      "furigana": "ひきます",
+      "han_viet": "ĐÀN",
+      "meaning_vi": "chơi (nhạc cụ có dây, piano)",
+      "example_ja": "ピアノを弾くことができます。",
+      "example_vi": "Tôi biết chơi piano."
+    },
+    {
+      "order_no": 3,
+      "word": "歌います",
+      "furigana": "うたいます",
+      "han_viet": "CA",
+      "meaning_vi": "hát",
+      "example_ja": "日本の歌を歌うことができます。",
+      "example_vi": "Tôi hát được bài hát Nhật."
+    },
+    {
+      "order_no": 4,
+      "word": "運転します",
+      "furigana": "うんてんします",
+      "han_viet": "VẬN CHUYỂN",
+      "meaning_vi": "lái xe",
+      "example_ja": "車を運転することができますか。",
+      "example_vi": "Bạn có lái được ô tô không?"
+    },
+    {
+      "order_no": 5,
+      "word": "予約します",
+      "furigana": "よやくします",
+      "han_viet": "DỰ ƯỚC",
+      "meaning_vi": "đặt trước",
+      "example_ja": "インターネットで予約することができます。",
+      "example_vi": "Có thể đặt trước qua Internet."
+    },
+    {
+      "order_no": 6,
+      "word": "趣味",
+      "furigana": "しゅみ",
+      "han_viet": "THÚ VỊ",
+      "meaning_vi": "sở thích",
+      "example_ja": "趣味は本を読むことです。",
+      "example_vi": "Sở thích của tôi là đọc sách."
+    },
+    {
+      "order_no": 7,
+      "word": "火曜日",
+      "furigana": "かようび",
+      "han_viet": "HỎA DIỆU NHẬT",
+      "meaning_vi": "thứ Ba",
+      "example_ja": "火曜日に美術館へ行きます。",
+      "example_vi": "Thứ Ba tôi đi bảo tàng."
+    },
+    {
+      "order_no": 8,
+      "word": "土曜日",
+      "furigana": "どようび",
+      "han_viet": "THỔ DIỆU NHẬT",
+      "meaning_vi": "thứ Bảy",
+      "example_ja": "土曜日は休みです。",
+      "example_vi": "Thứ Bảy là ngày nghỉ."
+    },
+    {
+      "order_no": 9,
+      "word": "火",
+      "furigana": "ひ",
+      "han_viet": "HỎA",
+      "meaning_vi": "lửa",
+      "example_ja": "火を使うことができません。",
+      "example_vi": "Không được dùng lửa."
+    },
+    {
+      "order_no": 10,
+      "word": "土",
+      "furigana": "つち",
+      "han_viet": "THỔ",
+      "meaning_vi": "đất",
+      "example_ja": "土の中に虫がいます。",
+      "example_vi": "Trong đất có côn trùng."
+    },
+    {
+      "order_no": 11,
+      "word": "寝る前に",
+      "furigana": "ねるまえに",
+      "han_viet": "TẨM TIỀN",
+      "meaning_vi": "trước khi ngủ",
+      "example_ja": "寝る前に歯をみがきます。",
+      "example_vi": "Trước khi ngủ tôi đánh răng."
+    },
+    {
+      "order_no": 12,
+      "word": "食事の前に",
+      "furigana": "しょくじのまえに",
+      "han_viet": "THỰC SỰ TIỀN",
+      "meaning_vi": "trước bữa ăn",
+      "example_ja": "食事の前に手を洗います。",
+      "example_vi": "Trước bữa ăn tôi rửa tay."
+    },
+    {
+      "order_no": 13,
+      "word": "洗います",
+      "furigana": "あらいます",
+      "han_viet": "TẨY",
+      "meaning_vi": "rửa",
+      "example_ja": "手を洗ってください。",
+      "example_vi": "Hãy rửa tay."
+    },
+    {
+      "order_no": 14,
+      "word": "カード",
+      "furigana": "カード",
+      "meaning_vi": "thẻ",
+      "example_ja": "カードで払うことができますか。",
+      "example_vi": "Trả bằng thẻ được không?"
+    },
+    {
+      "order_no": 15,
+      "word": "なかなか",
+      "furigana": "なかなか",
+      "meaning_vi": "mãi mà không … (đi với phủ định)",
+      "example_ja": "なかなか日本へ行くことができません。",
+      "example_vi": "Mãi mà tôi chưa đi Nhật được."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "火",
+      "on_reading": "カ",
+      "kun_reading": "ひ、び、ほ",
+      "han_viet": "HỎA",
+      "meaning_vi": "lửa",
+      "radical": "火",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "火曜日",
+          "furigana": "かようび",
+          "meaning_vi": "thứ Ba"
+        },
+        {
+          "word": "火",
+          "furigana": "ひ",
+          "meaning_vi": "lửa"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "土",
+      "on_reading": "ド、ト",
+      "kun_reading": "つち",
+      "han_viet": "THỔ",
+      "meaning_vi": "đất",
+      "radical": "土",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "土曜日",
+          "furigana": "どようび",
+          "meaning_vi": "thứ Bảy"
+        },
+        {
+          "word": "土",
+          "furigana": "つち",
+          "meaning_vi": "đất"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể từ điển (thể る)",
+      "meaning_vi": "Dạng gốc của động từ, tra từ điển",
+      "usage": "Nhóm I: âm cuối hàng い → hàng う (書き → 書く, 飲み → 飲む). Nhóm II: bỏ ます + る (食べる). Nhóm III: する, 来る (くる).",
+      "notes": "Đây là dạng thân mật của ます.",
+      "examples": [
+        {
+          "ja": "書きます → 書く / 待ちます → 待つ",
+          "vi": "viết / đợi"
+        },
+        {
+          "ja": "泳ぎます → 泳ぐ / 帰ります → 帰る",
+          "vi": "bơi / về"
+        },
+        {
+          "ja": "見ます → 見る / 来ます → 来る",
+          "vi": "xem / đến"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N / V(từ điển) こと が できます",
+      "meaning_vi": "Có thể làm V / biết N",
+      "usage": "Diễn tả năng lực hoặc khả năng (được phép, có điều kiện). Với danh từ: 日本語ができます.",
+      "notes": "Phủ định: ～ことができません.",
+      "examples": [
+        {
+          "ja": "私は漢字を読むことができます。",
+          "vi": "Tôi đọc được Kanji."
+        },
+        {
+          "ja": "このホテルでカードで払うことができますか。",
+          "vi": "Ở khách sạn này trả bằng thẻ được không?"
+        },
+        {
+          "ja": "ミンさんは料理ができます。",
+          "vi": "Minh biết nấu ăn."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "趣味は V(từ điển) こと です / V(từ điển)・Nの まえに",
+      "meaning_vi": "Sở thích là … / Trước khi …",
+      "usage": "Biến động từ thành danh từ bằng こと. まえに: trước khi; động từ trước まえに luôn ở thể từ điển dù câu ở quá khứ.",
+      "notes": "Với khoảng thời gian: 三年前に (3 năm trước).",
+      "examples": [
+        {
+          "ja": "私の趣味は写真を撮ることです。",
+          "vi": "Sở thích của tôi là chụp ảnh."
+        },
+        {
+          "ja": "寝る前に、本を読みます。",
+          "vi": "Trước khi ngủ tôi đọc sách."
+        },
+        {
+          "ja": "食事の前に、手を洗ってください。",
+          "vi": "Trước bữa ăn hãy rửa tay."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L19_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "「飲みます」の辞書形はどれですか。",
+      "correct_key": "B",
+      "explanation": "み → む: 飲む.",
+      "options": [
+        {
+          "key": "A",
+          "text": "飲みる",
+          "explain": "Sai: nhóm I chuyển âm, không thêm る."
+        },
+        {
+          "key": "B",
+          "text": "飲む",
+          "explain": "Đúng: 飲む."
+        },
+        {
+          "key": "C",
+          "text": "飲まる",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "D",
+          "text": "飲める",
+          "explain": "Sai: 飲める là thể khả năng."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L19_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.35,
+      "question_text": "Chọn câu đúng: \"Tôi biết chơi piano.\"",
+      "correct_key": "A",
+      "explanation": "V(từ điển) + ことができます.",
+      "options": [
+        {
+          "key": "A",
+          "text": "ピアノを弾くことができます。",
+          "explain": "Đúng: 弾く + ことができます."
+        },
+        {
+          "key": "B",
+          "text": "ピアノを弾きことができます。",
+          "explain": "Sai: trước こと dùng thể từ điển."
+        },
+        {
+          "key": "C",
+          "text": "ピアノを弾いてことができます。",
+          "explain": "Sai: không dùng thể て."
+        },
+        {
+          "key": "D",
+          "text": "ピアノが弾くができます。",
+          "explain": "Sai: thiếu こと và sai trợ từ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L19_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.45,
+      "question_text": "Chọn câu đúng: \"Hôm qua trước khi ngủ tôi đã đọc sách.\"",
+      "correct_key": "C",
+      "explanation": "Động từ trước まえに luôn ở thể từ điển.",
+      "options": [
+        {
+          "key": "A",
+          "text": "きのう寝たまえに、本を読みました。",
+          "explain": "Sai: không dùng thể た trước まえに."
+        },
+        {
+          "key": "B",
+          "text": "きのう寝ますまえに、本を読みました。",
+          "explain": "Sai: không dùng thể ます."
+        },
+        {
+          "key": "C",
+          "text": "きのう寝る前に、本を読みました。",
+          "explain": "Đúng: 寝る前に, thì quá khứ ở cuối câu."
+        },
+        {
+          "key": "D",
+          "text": "きのう寝てまえに、本を読みました。",
+          "explain": "Sai: không dùng thể て."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L19_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「土曜日」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "土曜日 = どようび, thứ Bảy.",
+      "options": [
+        {
+          "key": "A",
+          "text": "つちようび",
+          "explain": "Sai: 土 ở đây đọc ど."
+        },
+        {
+          "key": "B",
+          "text": "とようび",
+          "explain": "Sai: thiếu dấu ゛."
+        },
+        {
+          "key": "C",
+          "text": "どよび",
+          "explain": "Sai: thiếu trường âm う."
+        },
+        {
+          "key": "D",
+          "text": "どようび",
+          "explain": "Đúng: 土曜日 = どようび."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L19_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「しゅみ」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "趣味 = sở thích.",
+      "options": [
+        {
+          "key": "A",
+          "text": "thẻ",
+          "explain": "Sai: thẻ là カード."
+        },
+        {
+          "key": "B",
+          "text": "sở thích",
+          "explain": "Đúng: 趣味 = sở thích."
+        },
+        {
+          "key": "C",
+          "text": "đặt trước",
+          "explain": "Sai: đặt trước là 予約."
+        },
+        {
+          "key": "D",
+          "text": "lái xe",
+          "explain": "Sai: lái xe là 運転."
+        }
+      ]
+    }
+  ]
+}

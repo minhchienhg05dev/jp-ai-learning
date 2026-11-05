@@ -5,6 +5,11 @@ Phụ trách: Chiến. Chạy ở thư mục `backend`, đã bật `.venv`.
     python -m scripts.import_seed --check            # chỉ kiểm tra file JSON, không cần .env (Sơn dùng được)
     python -m scripts.import_seed                    # kiểm tra rồi nạp tất cả file n*_l*.json
     python -m scripts.import_seed n5_l02.json        # chỉ nạp một file
+    python -m scripts.import_seed --review           # nạp bài ở trạng thái Chờ duyệt (đi qua kiểm duyệt bốn mắt)
+
+Mặc định bài và câu hỏi được nạp ở trạng thái Đã xuất bản. Với --review, bài và câu hỏi vào hàng chờ ở trang
+Quản trị > Kiểm duyệt; người kiểm duyệt bấm Duyệt rồi Xuất bản thì học viên mới thấy. Bài đã xuất bản sẽ được
+bỏ qua (không bị ghi đè hay đưa về chờ duyệt).
 
 Chạy lại nhiều lần không bị trùng: roadmap / chặng / bài / câu hỏi được "upsert" (có rồi thì cập nhật,
 chưa có thì thêm), còn từ vựng / Kanji / ngữ pháp của một bài được xoá rồi ghi lại theo file.
@@ -112,10 +117,13 @@ def _one(result) -> dict:
     return result.data[0]
 
 
-def import_one(db, data: dict, state: dict) -> None:
-    """Nạp một file bài học. `state` giữ roadmap của file trước (file sau có thể không ghi lại roadmap)."""
+def import_one(db, data: dict, state: dict, review: bool = False) -> None:
+    """Nạp một file bài học. `state` giữ roadmap của file trước (file sau có thể không ghi lại roadmap).
+    review=True: bài và câu hỏi ở trạng thái Chờ duyệt; bài đã xuất bản thì bỏ qua."""
     lesson = data["lesson"]
     level = lesson["level"]
+    status = "pending_review" if review else "published"
+
 
     # 1. Lộ trình: file đầu của chặng có khối 'roadmap'; file sau dùng lại lộ trình đã nạp.
     rm = data.get("roadmap")
@@ -174,7 +182,12 @@ def import_one(db, data: dict, state: dict) -> None:
             raise RuntimeError(f"Chưa có chặng số {ms['order_no']}: file đầu của chặng phải ghi 'milestone.title'")
         milestone = found[0]
 
-    # 3. Bài học
+    # 3. Bài học. Lộ trình và chặng ở trên là khung, luôn cập nhật; nội dung bài đã xuất bản thì không đụng tới ở chế độ --review.
+    if review:
+        existing = db.table("lessons").select("status").eq("code", lesson["code"]).limit(1).execute().data
+        if existing and existing[0]["status"] == "published":
+            print(f"  - {lesson['code']}: đã xuất bản, giữ nguyên nội dung")
+            return
     row = _one(
         db.table("lessons")
         .upsert(
@@ -186,7 +199,7 @@ def import_one(db, data: dict, state: dict) -> None:
                 "level": level,
                 "description": lesson.get("description"),
                 "is_sample": lesson.get("is_sample", False),
-                "status": "published",
+                "status": status,
             },
             on_conflict="code",
         )
@@ -258,7 +271,7 @@ def import_one(db, data: dict, state: dict) -> None:
             "options": q["options"],
             "correct_key": q["correct_key"],
             "explanation": q["explanation"],
-            "status": "published",
+            "status": status,
         }
         for q in data.get("questions", [])
     ]
@@ -266,7 +279,7 @@ def import_one(db, data: dict, state: dict) -> None:
         db.table("questions").upsert(question_rows, on_conflict="code").execute()
 
     print(
-        f"  ✓ {lesson['code']}: {len(vocab_rows)} từ vựng, {len(kanji_rows)} Kanji, "
+        f"  ✓ {lesson['code']}{' (chờ duyệt)' if review else ''}: {len(vocab_rows)} từ vựng, {len(kanji_rows)} Kanji, "
         f"{len(grammar_rows)} mẫu ngữ pháp, {len(question_rows)} câu hỏi"
     )
 
@@ -291,6 +304,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Nạp dữ liệu mẫu vào Supabase")
     parser.add_argument("files", nargs="*", help="tên file trong db/seed (bỏ trống = tất cả n*_l*.json)")
     parser.add_argument("--check", action="store_true", help="chỉ kiểm tra file, không nạp")
+    parser.add_argument("--review", action="store_true", help="nạp ở trạng thái Chờ duyệt thay vì Đã xuất bản")
     args = parser.parse_args()
 
     files = load_files(args.files)
@@ -314,8 +328,11 @@ def main() -> None:
     print("Đang nạp vào Supabase...")
     # file đầu của mỗi chặng ghi 'roadmap'/'milestone.title', nên nạp theo thứ tự tên file
     for name, data in files:
-        import_one(db, data, state)
-    print("Xong. Mở Supabase > Table Editor để xem dữ liệu.")
+        import_one(db, data, state, review=args.review)
+    if args.review:
+        print("Xong. Vào trang Quản trị > Kiểm duyệt để duyệt rồi xuất bản các bài mới.")
+    else:
+        print("Xong. Mở Supabase > Table Editor để xem dữ liệu.")
 
 
 if __name__ == "__main__":

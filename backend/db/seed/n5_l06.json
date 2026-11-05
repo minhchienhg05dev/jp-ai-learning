@@ -1,0 +1,483 @@
+{
+  "milestone": {
+    "order_no": 2,
+    "title": "Chặng 2 - Sinh hoạt hằng ngày",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N5_L06",
+    "order_no": 1,
+    "title": "Bài 6 - Đi lại",
+    "level": "N5",
+    "description": "行きます・来ます・帰ります với へ, phương tiện で, đi cùng ai と, ngày tháng."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "行きます",
+      "furigana": "いきます",
+      "han_viet": "HÀNH",
+      "meaning_vi": "đi",
+      "example_ja": "あした銀行へ行きます。",
+      "example_vi": "Mai tôi đi ngân hàng."
+    },
+    {
+      "order_no": 2,
+      "word": "来ます",
+      "furigana": "きます",
+      "han_viet": "LAI",
+      "meaning_vi": "đến",
+      "example_ja": "田中さんは来月日本から来ます。",
+      "example_vi": "Tháng sau anh Tanaka từ Nhật sang."
+    },
+    {
+      "order_no": 3,
+      "word": "帰ります",
+      "furigana": "かえります",
+      "han_viet": "QUY",
+      "meaning_vi": "về (nhà, nước)",
+      "example_ja": "六時にうちへ帰ります。",
+      "example_vi": "Tôi về nhà lúc 6 giờ."
+    },
+    {
+      "order_no": 4,
+      "word": "学校",
+      "furigana": "がっこう",
+      "han_viet": "HỌC HIỆU",
+      "meaning_vi": "trường học",
+      "example_ja": "毎日学校へ行きます。",
+      "example_vi": "Ngày nào tôi cũng đến trường."
+    },
+    {
+      "order_no": 5,
+      "word": "うち",
+      "furigana": "うち",
+      "meaning_vi": "nhà, nhà mình",
+      "example_ja": "きのうはうちへ帰りませんでした。",
+      "example_vi": "Hôm qua tôi đã không về nhà."
+    },
+    {
+      "order_no": 6,
+      "word": "電車",
+      "furigana": "でんしゃ",
+      "han_viet": "ĐIỆN XA",
+      "meaning_vi": "tàu điện",
+      "example_ja": "電車で会社へ行きます。",
+      "example_vi": "Tôi đi làm bằng tàu điện."
+    },
+    {
+      "order_no": 7,
+      "word": "バス",
+      "furigana": "バス",
+      "meaning_vi": "xe buýt",
+      "example_ja": "バスで学校へ来ました。",
+      "example_vi": "Tôi đến trường bằng xe buýt."
+    },
+    {
+      "order_no": 8,
+      "word": "自転車",
+      "furigana": "じてんしゃ",
+      "han_viet": "TỰ CHUYỂN XA",
+      "meaning_vi": "xe đạp",
+      "example_ja": "自転車でスーパーへ行きます。",
+      "example_vi": "Tôi đạp xe đi siêu thị."
+    },
+    {
+      "order_no": 9,
+      "word": "歩いて",
+      "furigana": "あるいて",
+      "han_viet": "BỘ",
+      "meaning_vi": "đi bộ",
+      "example_ja": "駅まで歩いて行きます。",
+      "example_vi": "Tôi đi bộ đến ga."
+    },
+    {
+      "order_no": 10,
+      "word": "友達",
+      "furigana": "ともだち",
+      "han_viet": "HỮU ĐẠT",
+      "meaning_vi": "bạn bè",
+      "example_ja": "友達と映画館へ行きます。",
+      "example_vi": "Tôi đi rạp phim với bạn."
+    },
+    {
+      "order_no": 11,
+      "word": "一人で",
+      "furigana": "ひとりで",
+      "han_viet": "NHẤT NHÂN",
+      "meaning_vi": "một mình",
+      "example_ja": "一人で日本へ来ました。",
+      "example_vi": "Tôi đã sang Nhật một mình."
+    },
+    {
+      "order_no": 12,
+      "word": "駅",
+      "furigana": "えき",
+      "han_viet": "DỊCH",
+      "meaning_vi": "nhà ga",
+      "example_ja": "駅はどこですか。",
+      "example_vi": "Nhà ga ở đâu?"
+    },
+    {
+      "order_no": 13,
+      "word": "先週",
+      "furigana": "せんしゅう",
+      "han_viet": "TIÊN CHU",
+      "meaning_vi": "tuần trước",
+      "example_ja": "先週京都へ行きました。",
+      "example_vi": "Tuần trước tôi đã đi Kyoto."
+    },
+    {
+      "order_no": 14,
+      "word": "来月",
+      "furigana": "らいげつ",
+      "han_viet": "LAI NGUYỆT",
+      "meaning_vi": "tháng sau",
+      "example_ja": "来月国へ帰ります。",
+      "example_vi": "Tháng sau tôi về nước."
+    },
+    {
+      "order_no": 15,
+      "word": "去年",
+      "furigana": "きょねん",
+      "han_viet": "KHỨ NIÊN",
+      "meaning_vi": "năm ngoái",
+      "example_ja": "去年日本へ来ました。",
+      "example_vi": "Năm ngoái tôi đã sang Nhật."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "行",
+      "on_reading": "コウ、ギョウ、アン",
+      "kun_reading": "い、ゆ、おこな",
+      "han_viet": "HÀNH",
+      "meaning_vi": "đi, thực hiện, hàng",
+      "radical": "行",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "行きます",
+          "furigana": "いきます",
+          "meaning_vi": "đi"
+        },
+        {
+          "word": "銀行",
+          "furigana": "ぎんこう",
+          "meaning_vi": "ngân hàng"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "来",
+      "on_reading": "ライ",
+      "kun_reading": "く.る、きた.る、き、こ",
+      "han_viet": "LAI",
+      "meaning_vi": "đến",
+      "radical": "木",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "来ます",
+          "furigana": "きます",
+          "meaning_vi": "đến"
+        },
+        {
+          "word": "来月",
+          "furigana": "らいげつ",
+          "meaning_vi": "tháng sau"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "年",
+      "on_reading": "ネン",
+      "kun_reading": "とし",
+      "han_viet": "NIÊN",
+      "meaning_vi": "năm",
+      "radical": "干",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "去年",
+          "furigana": "きょねん",
+          "meaning_vi": "năm ngoái"
+        },
+        {
+          "word": "来年",
+          "furigana": "らいねん",
+          "meaning_vi": "năm sau"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "月",
+      "on_reading": "ゲツ、ガツ",
+      "kun_reading": "つき",
+      "han_viet": "NGUYỆT",
+      "meaning_vi": "tháng, mặt trăng",
+      "radical": "月",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "今月",
+          "furigana": "こんげつ",
+          "meaning_vi": "tháng này"
+        },
+        {
+          "word": "月曜日",
+          "furigana": "げつようび",
+          "meaning_vi": "thứ Hai"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "今",
+      "on_reading": "コン、キン",
+      "kun_reading": "いま",
+      "han_viet": "KIM",
+      "meaning_vi": "bây giờ, hiện tại",
+      "radical": "人",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "今",
+          "furigana": "いま",
+          "meaning_vi": "bây giờ"
+        },
+        {
+          "word": "今年",
+          "furigana": "ことし",
+          "meaning_vi": "năm nay"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N(nơi chốn) へ 行きます / 来ます / 帰ります",
+      "meaning_vi": "Đi / đến / về N",
+      "usage": "へ (đọc là え) chỉ hướng di chuyển. Có thể thay bằng に.",
+      "notes": "Hỏi: どこへ行きますか. Không đi đâu: どこ(へ)も行きません.",
+      "examples": [
+        {
+          "ja": "あした京都へ行きます。",
+          "vi": "Mai tôi đi Kyoto."
+        },
+        {
+          "ja": "いつ日本へ来ましたか。",
+          "vi": "Bạn sang Nhật khi nào?"
+        },
+        {
+          "ja": "きのうはどこへも行きませんでした。",
+          "vi": "Hôm qua tôi không đi đâu cả."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N(phương tiện) で 行きます",
+      "meaning_vi": "Đi bằng N",
+      "usage": "で chỉ phương tiện đi lại. Đi bộ dùng 歩いて, không dùng で.",
+      "notes": "Hỏi: 何で行きますか.",
+      "examples": [
+        {
+          "ja": "電車で会社へ行きます。",
+          "vi": "Tôi đi làm bằng tàu điện."
+        },
+        {
+          "ja": "バスで帰りました。",
+          "vi": "Tôi đã về bằng xe buýt."
+        },
+        {
+          "ja": "駅まで歩いて行きます。",
+          "vi": "Tôi đi bộ đến ga."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N(người) と V",
+      "meaning_vi": "Làm V cùng với N",
+      "usage": "と chỉ người cùng làm hành động. Làm một mình: 一人で (không có と).",
+      "notes": "Hỏi: だれと行きますか.",
+      "examples": [
+        {
+          "ja": "友達と映画館へ行きます。",
+          "vi": "Tôi đi rạp phim với bạn."
+        },
+        {
+          "ja": "家族と日本へ来ました。",
+          "vi": "Tôi sang Nhật cùng gia đình."
+        },
+        {
+          "ja": "一人で東京へ行きました。",
+          "vi": "Tôi đã đi Tokyo một mình."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L06_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.25,
+      "question_text": "電車（　）会社へ行きます。",
+      "correct_key": "C",
+      "explanation": "Phương tiện dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Sai: に chỉ đích đến hoặc thời điểm."
+        },
+        {
+          "key": "B",
+          "text": "と",
+          "explain": "Sai: と chỉ người đi cùng."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Đúng: 電車で = bằng tàu điện."
+        },
+        {
+          "key": "D",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng đi, đã có ở 会社へ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L06_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.25,
+      "question_text": "友達（　）京都へ行きました。",
+      "correct_key": "A",
+      "explanation": "Đi cùng người dùng と.",
+      "options": [
+        {
+          "key": "A",
+          "text": "と",
+          "explain": "Đúng: 友達と = cùng với bạn."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で dùng cho phương tiện hoặc 一人で."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を là tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "が",
+          "explain": "Sai: câu cần trợ từ chỉ người đi cùng."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L06_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Tôi đi bộ đến ga.\"",
+      "correct_key": "D",
+      "explanation": "Đi bộ là 歩いて, không dùng で.",
+      "options": [
+        {
+          "key": "A",
+          "text": "駅へ足で行きます。",
+          "explain": "Sai: tiếng Nhật không nói 足で."
+        },
+        {
+          "key": "B",
+          "text": "駅で歩いて行きます。",
+          "explain": "Sai: で sau 駅 nghĩa là ‘ở ga’."
+        },
+        {
+          "key": "C",
+          "text": "歩きで駅へ行きます。",
+          "explain": "Sai: không dùng 歩きで."
+        },
+        {
+          "key": "D",
+          "text": "駅まで歩いて行きます。",
+          "explain": "Đúng: 歩いて行きます = đi bộ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L06_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.35,
+      "question_text": "「来月」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "来月 = らいげつ, tháng sau.",
+      "options": [
+        {
+          "key": "A",
+          "text": "きげつ",
+          "explain": "Sai: 来 trong từ ghép đọc là らい."
+        },
+        {
+          "key": "B",
+          "text": "らいげつ",
+          "explain": "Đúng: 来月 = らいげつ."
+        },
+        {
+          "key": "C",
+          "text": "らいつき",
+          "explain": "Sai: 月 ở đây đọc âm On げつ."
+        },
+        {
+          "key": "D",
+          "text": "くるつき",
+          "explain": "Sai: không có cách đọc này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L06_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「かえります」の意味はどれですか。",
+      "correct_key": "A",
+      "explanation": "帰ります = về (nhà, nước).",
+      "options": [
+        {
+          "key": "A",
+          "text": "về",
+          "explain": "Đúng: 帰ります = về."
+        },
+        {
+          "key": "B",
+          "text": "đến",
+          "explain": "Sai: đến là 来ます."
+        },
+        {
+          "key": "C",
+          "text": "đi",
+          "explain": "Sai: đi là 行きます."
+        },
+        {
+          "key": "D",
+          "text": "đi bộ",
+          "explain": "Sai: đi bộ là 歩きます."
+        }
+      ]
+    }
+  ]
+}

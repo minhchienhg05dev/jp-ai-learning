@@ -1,0 +1,435 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N5_L22",
+    "order_no": 2,
+    "title": "Bài 22 - Nghĩ gì và nói gì",
+    "level": "N5",
+    "description": "～と思います, ～と言いました, ～でしょう？; ôn Kanji 話・語・聞."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "思います",
+      "furigana": "おもいます",
+      "han_viet": "TƯ",
+      "meaning_vi": "nghĩ",
+      "example_ja": "あしたは雨が降ると思います。",
+      "example_vi": "Tôi nghĩ mai trời mưa."
+    },
+    {
+      "order_no": 2,
+      "word": "言います",
+      "furigana": "いいます",
+      "han_viet": "NGÔN",
+      "meaning_vi": "nói",
+      "example_ja": "先生は宿題があると言いました。",
+      "example_vi": "Thầy nói là có bài tập."
+    },
+    {
+      "order_no": 3,
+      "word": "降ります",
+      "furigana": "ふります",
+      "han_viet": "GIÁNG",
+      "meaning_vi": "rơi (mưa, tuyết)",
+      "example_ja": "雪が降っています。",
+      "example_vi": "Tuyết đang rơi."
+    },
+    {
+      "order_no": 4,
+      "word": "要ります",
+      "furigana": "いります",
+      "han_viet": "YẾU",
+      "meaning_vi": "cần",
+      "example_ja": "ビザが要ると思います。",
+      "example_vi": "Tôi nghĩ là cần thị thực."
+    },
+    {
+      "order_no": 5,
+      "word": "試合",
+      "furigana": "しあい",
+      "han_viet": "THÍ HỢP",
+      "meaning_vi": "trận đấu",
+      "example_ja": "どちらが勝つと思いますか。",
+      "example_vi": "Bạn nghĩ đội nào thắng?"
+    },
+    {
+      "order_no": 6,
+      "word": "勝ちます",
+      "furigana": "かちます",
+      "han_viet": "THẮNG",
+      "meaning_vi": "thắng",
+      "example_ja": "日本が勝つと思います。",
+      "example_vi": "Tôi nghĩ Nhật Bản sẽ thắng."
+    },
+    {
+      "order_no": 7,
+      "word": "負けます",
+      "furigana": "まけます",
+      "han_viet": "PHỤ",
+      "meaning_vi": "thua",
+      "example_ja": "きのうの試合は負けました。",
+      "example_vi": "Trận hôm qua đã thua."
+    },
+    {
+      "order_no": 8,
+      "word": "意見",
+      "furigana": "いけん",
+      "han_viet": "Ý KIẾN",
+      "meaning_vi": "ý kiến",
+      "example_ja": "あなたの意見はどうですか。",
+      "example_vi": "Ý kiến của bạn thế nào?"
+    },
+    {
+      "order_no": 9,
+      "word": "話",
+      "furigana": "はなし",
+      "han_viet": "THOẠI",
+      "meaning_vi": "câu chuyện",
+      "example_ja": "おもしろい話を聞きました。",
+      "example_vi": "Tôi đã nghe một câu chuyện thú vị."
+    },
+    {
+      "order_no": 10,
+      "word": "ニュース",
+      "furigana": "ニュース",
+      "meaning_vi": "tin tức",
+      "example_ja": "ニュースでそう言っていました。",
+      "example_vi": "Tin tức đã nói như vậy."
+    },
+    {
+      "order_no": 11,
+      "word": "たぶん",
+      "furigana": "たぶん",
+      "meaning_vi": "có lẽ",
+      "example_ja": "たぶん来ないと思います。",
+      "example_vi": "Có lẽ anh ấy không đến."
+    },
+    {
+      "order_no": 12,
+      "word": "きっと",
+      "furigana": "きっと",
+      "meaning_vi": "chắc chắn",
+      "example_ja": "きっと大丈夫だと思います。",
+      "example_vi": "Tôi nghĩ chắc chắn không sao."
+    },
+    {
+      "order_no": 13,
+      "word": "本当に",
+      "furigana": "ほんとうに",
+      "han_viet": "BẢN ĐƯƠNG",
+      "meaning_vi": "thật sự",
+      "example_ja": "本当にそう思いますか。",
+      "example_vi": "Bạn thật sự nghĩ vậy à?"
+    },
+    {
+      "order_no": 14,
+      "word": "大丈夫",
+      "furigana": "だいじょうぶ",
+      "han_viet": "ĐẠI TRƯỢNG PHU",
+      "meaning_vi": "không sao (tính từ な)",
+      "example_ja": "大丈夫でしょう？",
+      "example_vi": "Không sao phải không?"
+    },
+    {
+      "order_no": 15,
+      "word": "～について",
+      "furigana": "～について",
+      "meaning_vi": "về …",
+      "example_ja": "日本の生活について話します。",
+      "example_vi": "Tôi nói về cuộc sống ở Nhật."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "話",
+      "on_reading": "わ",
+      "kun_reading": "はな(す)、はなし",
+      "han_viet": "THOẠI",
+      "meaning_vi": "nói chuyện, câu chuyện",
+      "radical": "言",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "話",
+          "furigana": "はなし",
+          "meaning_vi": "câu chuyện"
+        },
+        {
+          "word": "会話",
+          "furigana": "かいわ",
+          "meaning_vi": "hội thoại"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "語",
+      "on_reading": "ゴ",
+      "kun_reading": "かた(る)",
+      "han_viet": "NGỮ",
+      "meaning_vi": "ngôn ngữ, từ",
+      "radical": "言",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "言語",
+          "furigana": "げんご",
+          "meaning_vi": "ngôn ngữ"
+        },
+        {
+          "word": "物語",
+          "furigana": "ものがたり",
+          "meaning_vi": "truyện kể"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "聞",
+      "on_reading": "ブン、モン",
+      "kun_reading": "き、く",
+      "han_viet": "VĂN",
+      "meaning_vi": "nghe, hỏi",
+      "radical": "耳",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "聞こえます",
+          "furigana": "きこえます",
+          "meaning_vi": "nghe thấy"
+        },
+        {
+          "word": "新聞",
+          "furigana": "しんぶん",
+          "meaning_vi": "báo"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "(thể thông thường) と 思います",
+      "meaning_vi": "Tôi nghĩ là …",
+      "usage": "Nêu suy đoán hoặc ý kiến. Trước と là câu ở thể thông thường; tính từ な và danh từ thêm だ.",
+      "notes": "Hỏi ý kiến: N について どう思いますか.",
+      "examples": [
+        {
+          "ja": "ミンさんはもう帰ったと思います。",
+          "vi": "Tôi nghĩ Minh về rồi."
+        },
+        {
+          "ja": "この本はおもしろいと思います。",
+          "vi": "Tôi nghĩ quyển sách này hay."
+        },
+        {
+          "ja": "日本の生活についてどう思いますか。",
+          "vi": "Bạn nghĩ gì về cuộc sống ở Nhật?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "「câu nói」/ (thể thông thường) と 言いました",
+      "meaning_vi": "(Ai đó) đã nói là …",
+      "usage": "Trích dẫn trực tiếp trong 「」 hoặc gián tiếp ở thể thông thường.",
+      "notes": "Khi ăn cơm nói 「いただきます」と言います.",
+      "examples": [
+        {
+          "ja": "寝る前に「お休みなさい」と言います。",
+          "vi": "Trước khi ngủ người ta nói ‘Chúc ngủ ngon’."
+        },
+        {
+          "ja": "田中さんはあした休むと言いました。",
+          "vi": "Anh Tanaka nói mai anh ấy nghỉ."
+        },
+        {
+          "ja": "先生はテストが難しいと言っていました。",
+          "vi": "Thầy nói là bài kiểm tra khó."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "(thể thông thường) でしょう？",
+      "meaning_vi": "… phải không? (xác nhận với người nghe)",
+      "usage": "Lên giọng ở cuối để mong người nghe đồng ý. Trước でしょう, tính từ な và danh từ bỏ だ.",
+      "notes": "Thân mật: ～でしょ？ hoặc ～だろう？",
+      "examples": [
+        {
+          "ja": "あしたのパーティーに行くでしょう？",
+          "vi": "Mai bạn đi dự tiệc phải không?"
+        },
+        {
+          "ja": "北海道は寒かったでしょう？",
+          "vi": "Hokkaido lạnh lắm phải không?"
+        },
+        {
+          "ja": "ミンさんは学生でしょう？",
+          "vi": "Minh là sinh viên phải không?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L22_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "Chọn câu đúng: \"Tôi nghĩ mai trời mưa.\"",
+      "correct_key": "B",
+      "explanation": "Thể thông thường + と思います.",
+      "options": [
+        {
+          "key": "A",
+          "text": "あしたは雨が降りますと思います。",
+          "explain": "Sai: trước と思います dùng thể thông thường, không dùng ます."
+        },
+        {
+          "key": "B",
+          "text": "あしたは雨が降ると思います。",
+          "explain": "Đúng: 降る + と思います."
+        },
+        {
+          "key": "C",
+          "text": "あしたは雨が降ってと思います。",
+          "explain": "Sai: không dùng thể て."
+        },
+        {
+          "key": "D",
+          "text": "あしたは雨が降るを思います。",
+          "explain": "Sai: phải dùng と."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L22_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.45,
+      "question_text": "この町は静か（　）と思います。",
+      "correct_key": "C",
+      "explanation": "Tính từ な trước と思います cần だ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "な",
+          "explain": "Sai: な chỉ dùng trước danh từ."
+        },
+        {
+          "key": "B",
+          "text": "です",
+          "explain": "Sai: trước と思います dùng thể thông thường."
+        },
+        {
+          "key": "C",
+          "text": "だ",
+          "explain": "Đúng: 静かだと思います."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に không dùng ở đây."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L22_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "先生はあしたテストがある（　）言いました。",
+      "correct_key": "A",
+      "explanation": "Trích dẫn dùng と.",
+      "options": [
+        {
+          "key": "A",
+          "text": "と",
+          "explain": "Đúng: ～と言いました."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: không dùng を để trích dẫn câu."
+        },
+        {
+          "key": "C",
+          "text": "が",
+          "explain": "Sai: が không dùng ở đây."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に không dùng để trích dẫn."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L22_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.35,
+      "question_text": "「会話」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "会話 = かいわ, hội thoại.",
+      "options": [
+        {
+          "key": "A",
+          "text": "あいはなし",
+          "explain": "Sai: đọc âm On trong từ ghép."
+        },
+        {
+          "key": "B",
+          "text": "かいはなし",
+          "explain": "Sai: 話 trong từ ghép đọc わ."
+        },
+        {
+          "key": "C",
+          "text": "えわ",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "D",
+          "text": "かいわ",
+          "explain": "Đúng: 会話 = かいわ."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L22_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「たぶん」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "たぶん = có lẽ.",
+      "options": [
+        {
+          "key": "A",
+          "text": "chắc chắn",
+          "explain": "Sai: chắc chắn là きっと."
+        },
+        {
+          "key": "B",
+          "text": "có lẽ",
+          "explain": "Đúng: たぶん = có lẽ."
+        },
+        {
+          "key": "C",
+          "text": "thật sự",
+          "explain": "Sai: thật sự là 本当に."
+        },
+        {
+          "key": "D",
+          "text": "không sao",
+          "explain": "Sai: không sao là 大丈夫."
+        }
+      ]
+    }
+  ]
+}

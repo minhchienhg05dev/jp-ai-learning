@@ -1,0 +1,460 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N5_L14",
+    "order_no": 4,
+    "title": "Bài 14 - Mong muốn và đi chơi",
+    "level": "N5",
+    "description": "ほしい, ～たい, đi để làm gì ～に行きます."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "ほしい",
+      "furigana": "ほしい",
+      "meaning_vi": "muốn có (tính từ い)",
+      "example_ja": "新しいパソコンがほしいです。",
+      "example_vi": "Tôi muốn có máy tính mới."
+    },
+    {
+      "order_no": 2,
+      "word": "見ます",
+      "furigana": "みます",
+      "han_viet": "KIẾN",
+      "meaning_vi": "xem, nhìn",
+      "example_ja": "映画を見たいです。",
+      "example_vi": "Tôi muốn xem phim."
+    },
+    {
+      "order_no": 3,
+      "word": "出かけます",
+      "furigana": "でかけます",
+      "han_viet": "XUẤT",
+      "meaning_vi": "ra ngoài, đi chơi",
+      "example_ja": "日曜日に出かけます。",
+      "example_vi": "Chủ nhật tôi đi chơi."
+    },
+    {
+      "order_no": 4,
+      "word": "入ります",
+      "furigana": "はいります",
+      "han_viet": "NHẬP",
+      "meaning_vi": "vào",
+      "example_ja": "喫茶店に入りましょう。",
+      "example_vi": "Vào quán cà phê nhé."
+    },
+    {
+      "order_no": 5,
+      "word": "遊びます",
+      "furigana": "あそびます",
+      "han_viet": "DU",
+      "meaning_vi": "chơi",
+      "example_ja": "公園で子どもと遊びます。",
+      "example_vi": "Tôi chơi với con ở công viên."
+    },
+    {
+      "order_no": 6,
+      "word": "泳ぎます",
+      "furigana": "およぎます",
+      "han_viet": "VỊNH",
+      "meaning_vi": "bơi",
+      "example_ja": "海で泳ぎたいです。",
+      "example_vi": "Tôi muốn bơi ở biển."
+    },
+    {
+      "order_no": 7,
+      "word": "迎えます",
+      "furigana": "むかえます",
+      "han_viet": "NGHÊNH",
+      "meaning_vi": "đón",
+      "example_ja": "空港へ友達を迎えに行きます。",
+      "example_vi": "Tôi ra sân bay đón bạn."
+    },
+    {
+      "order_no": 8,
+      "word": "疲れます",
+      "furigana": "つかれます",
+      "han_viet": "BÌ",
+      "meaning_vi": "mệt",
+      "example_ja": "疲れましたから、休みたいです。",
+      "example_vi": "Mệt rồi nên tôi muốn nghỉ."
+    },
+    {
+      "order_no": 9,
+      "word": "休みます",
+      "furigana": "やすみます",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ",
+      "example_ja": "少し休みたいです。",
+      "example_vi": "Tôi muốn nghỉ một chút."
+    },
+    {
+      "order_no": 10,
+      "word": "買い物",
+      "furigana": "かいもの",
+      "han_viet": "MÃI VẬT",
+      "meaning_vi": "mua sắm",
+      "example_ja": "デパートへ買い物に行きます。",
+      "example_vi": "Tôi đi trung tâm thương mại mua sắm."
+    },
+    {
+      "order_no": 11,
+      "word": "食事",
+      "furigana": "しょくじ",
+      "han_viet": "THỰC SỰ",
+      "meaning_vi": "bữa ăn, dùng bữa",
+      "example_ja": "いっしょに食事に行きませんか。",
+      "example_vi": "Cùng đi ăn không?"
+    },
+    {
+      "order_no": 12,
+      "word": "映画",
+      "furigana": "えいが",
+      "han_viet": "ÁNH HỌA",
+      "meaning_vi": "phim",
+      "example_ja": "どんな映画が見たいですか。",
+      "example_vi": "Bạn muốn xem phim gì?"
+    },
+    {
+      "order_no": 13,
+      "word": "海",
+      "furigana": "うみ",
+      "han_viet": "HẢI",
+      "meaning_vi": "biển",
+      "example_ja": "夏休みに海へ行きます。",
+      "example_vi": "Kỳ nghỉ hè tôi đi biển."
+    },
+    {
+      "order_no": 14,
+      "word": "公園",
+      "furigana": "こうえん",
+      "han_viet": "CÔNG VIÊN",
+      "meaning_vi": "công viên",
+      "example_ja": "公園へ散歩に行きます。",
+      "example_vi": "Tôi đi dạo ở công viên."
+    },
+    {
+      "order_no": 15,
+      "word": "何か",
+      "furigana": "なにか",
+      "han_viet": "HÀ",
+      "meaning_vi": "cái gì đó",
+      "example_ja": "何か飲みたいです。",
+      "example_vi": "Tôi muốn uống gì đó."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "休",
+      "on_reading": "キュウ",
+      "kun_reading": "やす、む",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ ngơi",
+      "radical": "亻",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "休みます",
+          "furigana": "やすみます",
+          "meaning_vi": "nghỉ"
+        },
+        {
+          "word": "休日",
+          "furigana": "きゅうじつ",
+          "meaning_vi": "ngày nghỉ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "見",
+      "on_reading": "ケン",
+      "kun_reading": "み、セル",
+      "han_viet": "KIẾN",
+      "meaning_vi": "nhìn, xem",
+      "radical": "見",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "見ます",
+          "furigana": "みます",
+          "meaning_vi": "xem"
+        },
+        {
+          "word": "見物",
+          "furigana": "けんぶつ",
+          "meaning_vi": "tham quan"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "出",
+      "on_reading": "シュツ、スイ",
+      "kun_reading": "で、だ、い(でる)",
+      "han_viet": "XUẤT",
+      "meaning_vi": "ra, đi ra",
+      "radical": "凵",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "出かけます",
+          "furigana": "でかけます",
+          "meaning_vi": "ra ngoài"
+        },
+        {
+          "word": "出口",
+          "furigana": "でぐち",
+          "meaning_vi": "lối ra"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "入",
+      "on_reading": "ニュウ",
+      "kun_reading": "い(る)、はい(る)、にゅ",
+      "han_viet": "NHẬP",
+      "meaning_vi": "vào",
+      "radical": "入",
+      "stroke_count": 2,
+      "compounds": [
+        {
+          "word": "入ります",
+          "furigana": "はいります",
+          "meaning_vi": "vào"
+        },
+        {
+          "word": "入口",
+          "furigana": "いりぐち",
+          "meaning_vi": "lối vào"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N が ほしいです",
+      "meaning_vi": "Muốn có N",
+      "usage": "ほしい là tính từ い, đối tượng đi với が. Chỉ dùng cho mong muốn của mình (hoặc hỏi người nghe).",
+      "notes": "Không dùng để nói mong muốn của người thứ ba.",
+      "examples": [
+        {
+          "ja": "車がほしいです。",
+          "vi": "Tôi muốn có ô tô."
+        },
+        {
+          "ja": "今、何がいちばんほしいですか。",
+          "vi": "Bây giờ bạn muốn có gì nhất?"
+        },
+        {
+          "ja": "何もほしくないです。",
+          "vi": "Tôi không muốn gì cả."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(ます bỏ ます) たいです",
+      "meaning_vi": "Muốn làm V",
+      "usage": "Bỏ ます, thêm たいです. たい chia như tính từ い: たくないです, たかったです.",
+      "notes": "Tân ngữ có thể dùng を hoặc が: 水を飲みたい / 水が飲みたい.",
+      "examples": [
+        {
+          "ja": "日本へ行きたいです。",
+          "vi": "Tôi muốn đi Nhật."
+        },
+        {
+          "ja": "きょうは何も食べたくないです。",
+          "vi": "Hôm nay tôi không muốn ăn gì."
+        },
+        {
+          "ja": "何をしたいですか。",
+          "vi": "Bạn muốn làm gì?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N(nơi) へ V(ます bỏ ます) / N に 行きます",
+      "meaning_vi": "Đi đến N để làm V",
+      "usage": "に chỉ mục đích của việc đi, đến, về. Đứng trước に là thân động từ (bỏ ます) hoặc danh từ chỉ hoạt động (買い物, 食事).",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "デパートへ靴を買いに行きます。",
+          "vi": "Tôi đi trung tâm thương mại để mua giày."
+        },
+        {
+          "ja": "日本へ料理を勉強しに来ました。",
+          "vi": "Tôi sang Nhật để học nấu ăn."
+        },
+        {
+          "ja": "あした京都へ見物に行きます。",
+          "vi": "Mai tôi đi Kyoto tham quan."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L14_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.3,
+      "question_text": "日本へ（　）です。 (Tôi muốn đi Nhật.)",
+      "correct_key": "B",
+      "explanation": "Bỏ ます, thêm たい: 行きます → 行きたい.",
+      "options": [
+        {
+          "key": "A",
+          "text": "行くたい",
+          "explain": "Sai: たい gắn vào thân ます, không gắn vào thể từ điển."
+        },
+        {
+          "key": "B",
+          "text": "行きたい",
+          "explain": "Đúng: 行き + たい."
+        },
+        {
+          "key": "C",
+          "text": "行きますたい",
+          "explain": "Sai: phải bỏ ます."
+        },
+        {
+          "key": "D",
+          "text": "行ったい",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L14_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.35,
+      "question_text": "新しい時計（　）ほしいです。",
+      "correct_key": "A",
+      "explanation": "ほしい đi với が.",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Đúng: N がほしいです."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: ほしい là tính từ, không đi với を."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Sai: に không dùng ở đây."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi hoặc phương tiện."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L14_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "デパートへ靴を買い（　）行きます。",
+      "correct_key": "C",
+      "explanation": "Mục đích của việc đi: thân ます + に.",
+      "options": [
+        {
+          "key": "A",
+          "text": "で",
+          "explain": "Sai: で không chỉ mục đích."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を đã có ở 靴を."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Đúng: 買いに行きます = đi để mua."
+        },
+        {
+          "key": "D",
+          "text": "と",
+          "explain": "Sai: と chỉ người cùng làm."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L14_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「入口」の読み方はどれですか。",
+      "correct_key": "D",
+      "explanation": "入口 = いりぐち, lối vào.",
+      "options": [
+        {
+          "key": "A",
+          "text": "にゅうぐち",
+          "explain": "Sai: 入 trong từ này đọc いり."
+        },
+        {
+          "key": "B",
+          "text": "はいりくち",
+          "explain": "Sai: không đọc はいり."
+        },
+        {
+          "key": "C",
+          "text": "でぐち",
+          "explain": "Sai: でぐち là 出口, lối ra."
+        },
+        {
+          "key": "D",
+          "text": "いりぐち",
+          "explain": "Đúng: 入口 = いりぐち."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L14_005",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.25,
+      "question_text": "「つかれます」の意味はどれですか。",
+      "correct_key": "B",
+      "explanation": "疲れます = mệt.",
+      "options": [
+        {
+          "key": "A",
+          "text": "nghỉ",
+          "explain": "Sai: nghỉ là 休みます."
+        },
+        {
+          "key": "B",
+          "text": "mệt",
+          "explain": "Đúng: 疲れます = mệt."
+        },
+        {
+          "key": "C",
+          "text": "chơi",
+          "explain": "Sai: chơi là 遊びます."
+        },
+        {
+          "key": "D",
+          "text": "đón",
+          "explain": "Sai: đón là 迎えます."
+        }
+      ]
+    }
+  ]
+}

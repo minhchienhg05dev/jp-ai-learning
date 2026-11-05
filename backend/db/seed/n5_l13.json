@@ -1,0 +1,437 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N5_L13",
+    "order_no": 3,
+    "title": "Bài 13 - Thời tiết và so sánh",
+    "level": "N5",
+    "description": "Quá khứ của tính từ, so sánh より, どちら, いちばん."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "天気",
+      "furigana": "てんき",
+      "han_viet": "THIÊN KHÍ",
+      "meaning_vi": "thời tiết",
+      "example_ja": "きのうはいい天気でした。",
+      "example_vi": "Hôm qua trời đẹp."
+    },
+    {
+      "order_no": 2,
+      "word": "雨",
+      "furigana": "あめ",
+      "han_viet": "VŨ",
+      "meaning_vi": "mưa",
+      "example_ja": "きのうは雨でした。",
+      "example_vi": "Hôm qua trời mưa."
+    },
+    {
+      "order_no": 3,
+      "word": "雪",
+      "furigana": "ゆき",
+      "han_viet": "TUYẾT",
+      "meaning_vi": "tuyết",
+      "example_ja": "北海道は雪が多いです。",
+      "example_vi": "Hokkaido có nhiều tuyết."
+    },
+    {
+      "order_no": 4,
+      "word": "暑い",
+      "furigana": "あつい",
+      "han_viet": "THỬ",
+      "meaning_vi": "nóng (thời tiết)",
+      "example_ja": "きのうはとても暑かったです。",
+      "example_vi": "Hôm qua rất nóng."
+    },
+    {
+      "order_no": 5,
+      "word": "寒い",
+      "furigana": "さむい",
+      "han_viet": "HÀN",
+      "meaning_vi": "lạnh (thời tiết)",
+      "example_ja": "けさは寒くなかったです。",
+      "example_vi": "Sáng nay không lạnh."
+    },
+    {
+      "order_no": 6,
+      "word": "暖かい",
+      "furigana": "あたたかい",
+      "han_viet": "NOÃN",
+      "meaning_vi": "ấm áp",
+      "example_ja": "春は暖かいです。",
+      "example_vi": "Mùa xuân ấm áp."
+    },
+    {
+      "order_no": 7,
+      "word": "涼しい",
+      "furigana": "すずしい",
+      "han_viet": "LƯƠNG",
+      "meaning_vi": "mát mẻ",
+      "example_ja": "秋は涼しいです。",
+      "example_vi": "Mùa thu mát mẻ."
+    },
+    {
+      "order_no": 8,
+      "word": "春",
+      "furigana": "はる",
+      "han_viet": "XUÂN",
+      "meaning_vi": "mùa xuân",
+      "example_ja": "春と秋とどちらが好きですか。",
+      "example_vi": "Bạn thích mùa xuân hay mùa thu?"
+    },
+    {
+      "order_no": 9,
+      "word": "夏",
+      "furigana": "なつ",
+      "han_viet": "HẠ",
+      "meaning_vi": "mùa hè",
+      "example_ja": "夏は冬より暑いです。",
+      "example_vi": "Mùa hè nóng hơn mùa đông."
+    },
+    {
+      "order_no": 10,
+      "word": "秋",
+      "furigana": "あき",
+      "han_viet": "THU",
+      "meaning_vi": "mùa thu",
+      "example_ja": "秋がいちばん好きです。",
+      "example_vi": "Tôi thích mùa thu nhất."
+    },
+    {
+      "order_no": 11,
+      "word": "冬",
+      "furigana": "ふゆ",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "mùa đông",
+      "example_ja": "冬は寒いです。",
+      "example_vi": "Mùa đông lạnh."
+    },
+    {
+      "order_no": 12,
+      "word": "季節",
+      "furigana": "きせつ",
+      "han_viet": "QUÝ TIẾT",
+      "meaning_vi": "mùa",
+      "example_ja": "どの季節がいちばん好きですか。",
+      "example_vi": "Bạn thích mùa nào nhất?"
+    },
+    {
+      "order_no": 13,
+      "word": "元気",
+      "furigana": "げんき",
+      "han_viet": "NGUYÊN KHÍ",
+      "meaning_vi": "khỏe mạnh (tính từ な)",
+      "example_ja": "お元気ですか。",
+      "example_vi": "Bạn có khỏe không?"
+    },
+    {
+      "order_no": 14,
+      "word": "ずっと",
+      "furigana": "ずっと",
+      "meaning_vi": "hơn nhiều; suốt",
+      "example_ja": "東京は大阪よりずっと大きいです。",
+      "example_vi": "Tokyo lớn hơn Osaka nhiều."
+    },
+    {
+      "order_no": 15,
+      "word": "いちばん",
+      "furigana": "いちばん",
+      "meaning_vi": "nhất",
+      "example_ja": "日本でいちばん高い山は富士山です。",
+      "example_vi": "Ngọn núi cao nhất Nhật Bản là Phú Sĩ."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "天",
+      "on_reading": "テン",
+      "kun_reading": "あまつ",
+      "han_viet": "THIÊN",
+      "meaning_vi": "trời, bầu trời",
+      "radical": "大",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "天気",
+          "furigana": "てんき",
+          "meaning_vi": "thời tiết"
+        },
+        {
+          "word": "天ぷら",
+          "furigana": "てんぷら",
+          "meaning_vi": "món tempura"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "気",
+      "on_reading": "キ、ケ",
+      "kun_reading": "いき",
+      "han_viet": "KHÍ",
+      "meaning_vi": "khí, tinh thần, tâm trạng",
+      "radical": "气",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "元気",
+          "furigana": "げんき",
+          "meaning_vi": "khỏe"
+        },
+        {
+          "word": "天気",
+          "furigana": "てんき",
+          "meaning_vi": "thời tiết"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "雨",
+      "on_reading": "ウ",
+      "kun_reading": "あめ、あま",
+      "han_viet": "VŨ",
+      "meaning_vi": "mưa",
+      "radical": "雨",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "雨",
+          "furigana": "あめ",
+          "meaning_vi": "mưa"
+        },
+        {
+          "word": "大雨",
+          "furigana": "おおあめ",
+          "meaning_vi": "mưa to"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Aい → Aかったです / Aくなかったです; Aな・N → でした / じゃありませんでした",
+      "meaning_vi": "Quá khứ của tính từ và danh từ",
+      "usage": "Tính từ い: bỏ い, thêm かったです (phủ định くなかったです). Tính từ な và danh từ: でした / じゃありませんでした.",
+      "notes": "いい → よかったです. Sai thường gặp: 暑いでした.",
+      "examples": [
+        {
+          "ja": "きのうは暑かったです。",
+          "vi": "Hôm qua trời nóng."
+        },
+        {
+          "ja": "旅行は楽しくなかったです。",
+          "vi": "Chuyến đi không vui."
+        },
+        {
+          "ja": "先週は雨でした。",
+          "vi": "Tuần trước trời mưa."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N1 は N2 より A です",
+      "meaning_vi": "N1 A hơn N2",
+      "usage": "より đứng sau vật làm mốc so sánh.",
+      "notes": "Hỏi: N1 と N2 と どちらが A ですか. Trả lời: N1 のほうが A です.",
+      "examples": [
+        {
+          "ja": "夏は冬より暑いです。",
+          "vi": "Mùa hè nóng hơn mùa đông."
+        },
+        {
+          "ja": "電車とバスとどちらが速いですか。",
+          "vi": "Tàu điện và xe buýt, cái nào nhanh hơn?"
+        },
+        {
+          "ja": "電車のほうが速いです。",
+          "vi": "Tàu điện nhanh hơn."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N1 (の中) で N2 が いちばん A です",
+      "meaning_vi": "Trong N1, N2 là A nhất",
+      "usage": "で giới hạn phạm vi so sánh. Hỏi: 何 / どこ / だれ / いつ が いちばん A ですか.",
+      "notes": "",
+      "examples": [
+        {
+          "ja": "季節の中で秋がいちばん好きです。",
+          "vi": "Trong các mùa, tôi thích mùa thu nhất."
+        },
+        {
+          "ja": "日本でどこがいちばんきれいですか。",
+          "vi": "Ở Nhật, chỗ nào đẹp nhất?"
+        },
+        {
+          "ja": "家族でだれがいちばん背が高いですか。",
+          "vi": "Trong nhà ai cao nhất?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N5_L13_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "きのうはとても（　）。 (Hôm qua rất nóng.)",
+      "correct_key": "C",
+      "explanation": "Quá khứ tính từ い: 暑い → 暑かったです.",
+      "options": [
+        {
+          "key": "A",
+          "text": "暑いでした",
+          "explain": "Sai: tính từ い không đi với でした."
+        },
+        {
+          "key": "B",
+          "text": "暑いだった",
+          "explain": "Sai: không có dạng này."
+        },
+        {
+          "key": "C",
+          "text": "暑かったです",
+          "explain": "Đúng: bỏ い, thêm かったです."
+        },
+        {
+          "key": "D",
+          "text": "暑くでした",
+          "explain": "Sai: không có dạng này."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L13_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.35,
+      "question_text": "先週は雨（　）。",
+      "correct_key": "A",
+      "explanation": "Danh từ quá khứ: でした.",
+      "options": [
+        {
+          "key": "A",
+          "text": "でした",
+          "explain": "Đúng: 雨でした = (trời) đã mưa."
+        },
+        {
+          "key": "B",
+          "text": "かったです",
+          "explain": "Sai: かった chỉ dùng cho tính từ い."
+        },
+        {
+          "key": "C",
+          "text": "ました",
+          "explain": "Sai: ました dùng cho động từ."
+        },
+        {
+          "key": "D",
+          "text": "です",
+          "explain": "Sai: cần thì quá khứ vì có 先週."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L13_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "夏は冬（　）暑いです。",
+      "correct_key": "D",
+      "explanation": "So sánh hơn: より.",
+      "options": [
+        {
+          "key": "A",
+          "text": "から",
+          "explain": "Sai: から nghĩa là ‘từ’ hoặc ‘vì’."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で giới hạn phạm vi khi so sánh nhất."
+        },
+        {
+          "key": "C",
+          "text": "まで",
+          "explain": "Sai: まで nghĩa là ‘đến’."
+        },
+        {
+          "key": "D",
+          "text": "より",
+          "explain": "Đúng: 冬より = hơn mùa đông."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L13_004",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.25,
+      "question_text": "「天気」の読み方はどれですか。",
+      "correct_key": "B",
+      "explanation": "天気 = てんき.",
+      "options": [
+        {
+          "key": "A",
+          "text": "てんけ",
+          "explain": "Sai: 気 đọc là き."
+        },
+        {
+          "key": "B",
+          "text": "てんき",
+          "explain": "Đúng: 天気 = てんき, thời tiết."
+        },
+        {
+          "key": "C",
+          "text": "あまき",
+          "explain": "Sai: không có cách đọc này."
+        },
+        {
+          "key": "D",
+          "text": "でんき",
+          "explain": "Sai: でんき là 電気 (điện)."
+        }
+      ]
+    },
+    {
+      "code": "Q_N5_L13_005",
+      "skill": "vocabulary",
+      "jlpt_type": "antonym",
+      "difficulty": 0.3,
+      "question_text": "「暑い」の反対はどれですか。",
+      "correct_key": "A",
+      "explanation": "Trái nghĩa với nóng (thời tiết) là lạnh: 寒い.",
+      "options": [
+        {
+          "key": "A",
+          "text": "寒い",
+          "explain": "Đúng: 寒い = lạnh."
+        },
+        {
+          "key": "B",
+          "text": "冷たい",
+          "explain": "Sai: 冷たい là lạnh khi chạm vào, trái nghĩa với 熱い."
+        },
+        {
+          "key": "C",
+          "text": "涼しい",
+          "explain": "Sai: 涼しい là mát, trái nghĩa với 暖かい."
+        },
+        {
+          "key": "D",
+          "text": "暖かい",
+          "explain": "Sai: 暖かい là ấm."
+        }
+      ]
+    }
+  ]
+}
