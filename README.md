@@ -52,7 +52,7 @@ Mở http://localhost:5173.
 ### 3. Database (làm một lần)
 
 1. Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run.
-2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...`, `002_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
+2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...`, `002_...`, `003_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
 3. Nạp 25 bài N5: `cd backend && python -m scripts.import_seed --review` (nạp dạng chờ duyệt; bỏ `--review` để xuất bản ngay). Dữ liệu nằm ở [`backend/db/seed/`](backend/db/seed/).
 4. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
 
@@ -66,9 +66,13 @@ Mở http://localhost:5173.
 - **Ôn tập hôm nay (`/on-tap`):** lặp lại ngắt quãng theo độ nhớ, xen câu trong sổ tay lỗi sai; câu sai được gỡ khi đúng 2 lần ở 2 phiên khác nhau.
 - **Test năng lực và thi thử:** test thích ứng cho khách (`/test-thu`) và test đầu vào để bỏ qua bài đã vững; thi thử JLPT có đồng hồ theo máy chủ, tự lưu, F5 không mất bài; luyện Nghe - Đọc.
 - **AI Kaiwa (`/ai/kaiwa`):** 5 tình huống N5, nói bằng micro hoặc gõ romaji, nhận xét từng lượt, bảng điểm 5 tiêu chí. Không có khoá AI thì chạy theo kịch bản mẫu.
+- **Kanji viết tay và gợi nhớ (`/ai/kanji`):** hoạt ảnh thứ tự nét, tập viết có chấm từng nét (số nét, thứ tự, chiều viết), tra Kanji bằng nét vẽ hoặc ảnh chụp, câu chuyện gợi nhớ ghép từ bộ thủ (AI viết hoặc gợi ý tự động) và lưu câu chuyện của riêng mình. Nhận dạng nét chạy ngay trên trình duyệt.
+- **Ngữ pháp AI (`/ai/ngu-phap`):** phân tích câu phức (cụm, vai trò, cách đọc, mẫu ngữ pháp, bản dịch) và so sánh các mẫu dễ nhầm (9 cặp N5 - N4 soạn sẵn kèm câu hỏi thử, cặp khác hỏi AI).
+- **Kế hoạch học cá nhân (trong `/hoc`):** chia phút mỗi ngày cho ôn tập và bài mới, số bài mỗi tuần, có kịp ngày thi không, lịch 4 tuần, kỹ năng cần tập trung; tự điều chỉnh lại mỗi tuần.
+- **Luyện thêm từ điểm yếu (`/on-tap/luyen-them`):** bộ bài tập sinh từ thẻ hay quên và câu sai; câu làm sai tự vào lịch ôn hôm nay.
 - **Luyện phát âm (`/ai/phat-am`):** chấm từng mora, nhắc trường âm, っ, ん, âm đục; đồ thị cao độ giọng Tokyo và giọng người học. Âm thanh xử lý trên trình duyệt (cần Chrome hoặc Edge), máy chủ chỉ nhận chữ.
 - **Tài khoản:** quên / đặt lại mật khẩu, hồ sơ và mục tiêu học, xuất dữ liệu cá nhân, yêu cầu xoá tài khoản (chờ 30 ngày), báo lỗi nội dung.
-- **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản, xử lý phiếu báo lỗi, thiết kế lộ trình (kéo thả bài vào chặng, tối đa 5 bài mỗi chặng).
+- **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản, xử lý phiếu báo lỗi, thiết kế lộ trình (kéo thả bài vào chặng, tối đa 5 bài mỗi chặng), trợ lý soạn bài (sinh câu hỏi từ bài đọc, gợi ý câu ví dụ, rà soát tiếng Nhật; bản AI soạn luôn vào dạng nháp chờ duyệt).
 - **Quản trị hệ thống:** quản lý người dùng (tìm, khoá kèm lý do, đổi vai trò, lịch sử thao tác), báo cáo thống kê (xuất CSV), giám sát AI (lượt gọi, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo) và bật / tắt, đổi hạn mức từng tính năng AI.
 - **Bộ nhận diện Ekigo (`/thuong-hieu`):** logo, màu tuyến, chữ, giọng văn.
 

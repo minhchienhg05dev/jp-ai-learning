@@ -1,7 +1,7 @@
 // Ôn tập hôm nay (UC22): thẻ đến hạn xếp theo xác suất còn nhớ, xen câu trong sổ tay lỗi sai.
 // Thẻ lật 3D, tự đánh giá 4 mức (phím 1 - 4), câu trắc nghiệm có giải thích. Tạm dừng được, tiếp tục trong ngày.
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, X } from "lucide-react";
+import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -118,6 +118,9 @@ function Start({ data, onStart, saved, onResume, lessonId }) {
               <Plus size={16} /> Ôn thêm 10 mục
             </button>
           )}
+          <Link to="/on-tap/luyen-them" className={empty ? "btn btn-primary px-6 py-3" : "btn btn-ghost"}>
+            <Target size={16} /> Luyện thêm từ điểm yếu
+          </Link>
           <Link to="/so-tay-loi-sai" className="btn btn-ghost">
             <NotebookPen size={16} /> Sổ tay lỗi sai
           </Link>

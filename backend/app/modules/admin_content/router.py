@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from app.core.security import CurrentUser, require_admin, require_roles
-from app.modules.admin_content import roadmap, service
+from app.modules.admin_content import assistant, roadmap, service
 from app.modules.admin_content.schemas import (
     GrammarListIn,
     KanjiListIn,
@@ -215,3 +215,36 @@ def save_layout(roadmap_id: str, body: LayoutIn, user: CurrentUser = Depends(edi
 @router.post("/roadmaps/{roadmap_id}/publish", summary="Xuất bản lộ trình")
 def publish_roadmap(roadmap_id: str, user: CurrentUser = Depends(moderator)):
     return roadmap.publish_roadmap(user, roadmap_id)
+
+
+
+# ---------------------------------------------------------------- trợ lý soạn bài (UC24)
+class AssistQuestionsIn(BaseModel):
+    passage: str = Field(min_length=20, max_length=4000)
+    level: Literal["N5", "N4", "N3", "N2", "N1"] = "N5"
+    count: int = Field(3, ge=1, le=5)
+
+
+class AssistExamplesIn(BaseModel):
+    term: str = Field(min_length=1, max_length=40)
+    level: Literal["N5", "N4", "N3", "N2", "N1"] = "N5"
+    count: int = Field(3, ge=1, le=6)
+
+
+class ProofreadIn(BaseModel):
+    text: str = Field(min_length=1, max_length=5000)
+
+
+@router.post("/assist/questions", summary="Sinh câu hỏi trắc nghiệm từ bài đọc (UC24.1)")
+def assist_questions(body: AssistQuestionsIn, user: CurrentUser = Depends(editor)):
+    return assistant.gen_questions(user, body.passage, body.level, body.count)
+
+
+@router.post("/assist/examples", summary="Gợi ý câu ví dụ theo cấp độ (UC24.2)")
+def assist_examples(body: AssistExamplesIn, user: CurrentUser = Depends(editor)):
+    return assistant.gen_examples(user, body.term, body.level, body.count)
+
+
+@router.post("/assist/proofread", summary="Rà soát chính tả, ngữ pháp tiếng Nhật (UC24.3)")
+def assist_proofread(body: ProofreadIn, user: CurrentUser = Depends(editor)):
+    return assistant.proofread(user, body.text)

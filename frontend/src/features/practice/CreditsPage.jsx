@@ -25,6 +25,17 @@ export default function CreditsPage() {
           </a>
         </li>
         <li className="p-5">
+          <h2 className="font-semibold">KanjiVG</h2>
+          <p className="mt-1 text-muted">
+            Nét viết và thứ tự nét của Kanji (dùng cho hoạt ảnh thứ tự nét, chấm bài tập viết và tra chữ bằng nét vẽ). Tác giả Ulrich
+            Apel cùng các cộng tác viên, dùng theo giấy phép Creative Commons Attribution-ShareAlike 3.0. Dữ liệu đã được rút gọn thành
+            file kanji-strokes.json và phát hành lại theo cùng giấy phép.
+          </p>
+          <a className="mt-2 inline-block text-brand underline" href="https://kanjivg.tagaini.net" target="_blank" rel="noreferrer">
+            kanjivg.tagaini.net
+          </a>
+        </li>
+        <li className="p-5">
           <h2 className="font-semibold">Danh sách từ vựng JLPT của Jonathan Waller</h2>
           <p className="mt-1 text-muted">Phân cấp N5 đến N1 của từ vựng, dùng theo giấy phép Creative Commons Attribution.</p>
           <a className="mt-2 inline-block text-brand underline" href="https://www.tanos.co.uk/jlpt/" target="_blank" rel="noreferrer">

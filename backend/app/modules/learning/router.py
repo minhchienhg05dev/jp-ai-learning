@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 
 from app.core.security import CurrentUser, get_current_user
-from app.modules.learning import service
+from app.modules.learning import plan, service
 from app.modules.learning.schemas import LessonDetail, ProgressIn, ProgressOut, RoadmapOut
 
 router = APIRouter(prefix="/learning", tags=["learning"])
@@ -27,3 +27,13 @@ def lesson_detail(lesson_id: UUID, user: CurrentUser = Depends(get_current_user)
 @router.post("/lessons/{lesson_id}/progress", response_model=ProgressOut, summary="Đánh dấu học xong một phần")
 def mark_progress(lesson_id: UUID, body: ProgressIn, user: CurrentUser = Depends(get_current_user)):
     return service.mark_progress(user.id, str(lesson_id), body.part)
+
+
+@router.get("/plan", summary="Kế hoạch học cá nhân, tự tối ưu lại mỗi tuần (UC16.2, UC16.3)")
+def my_plan(user: CurrentUser = Depends(get_current_user)):
+    return plan.get_plan(user.id)
+
+
+@router.post("/plan/refresh", summary="Tính lại kế hoạch ngay theo tiến độ mới nhất")
+def refresh_plan(user: CurrentUser = Depends(get_current_user)):
+    return plan.get_plan(user.id, refresh=True)

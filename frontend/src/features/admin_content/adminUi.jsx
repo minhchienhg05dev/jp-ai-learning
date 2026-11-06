@@ -39,6 +39,7 @@ const LINKS = [
   { to: "/admin", label: "Tổng quan", end: true },
   { to: "/admin/bai-hoc", label: "Bài học" },
   { to: "/admin/cau-hoi", label: "Ngân hàng câu hỏi" },
+  { to: "/admin/tro-ly", label: "Trợ lý soạn bài" },
   { to: "/admin/kiem-duyet", label: "Kiểm duyệt" },
   { to: "/admin/bao-loi", label: "Phiếu báo lỗi" },
   { to: "/admin/lo-trinh", label: "Lộ trình" },
@@ -97,5 +98,5 @@ export function NeedRole({ text = "Trang này dành cho Quản trị hệ thốn
 }
 
 export const inputCls = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-brand";
-export const btnCls = "rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:opacity-90 disabled:opacity-50";
-export const btnGhostCls = "rounded-lg border border-line bg-surface px-4 py-2 text-sm hover:border-brand disabled:opacity-50";
+export const btnCls = "rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] disabled:opacity-50";
+export const btnGhostCls = "rounded-lg border border-line bg-surface px-4 py-2 text-sm transition-[transform,border-color] duration-150 hover:border-brand active:scale-[0.97] disabled:opacity-50";

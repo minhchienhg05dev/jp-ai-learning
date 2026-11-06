@@ -11,6 +11,11 @@ FEATURES = {
     "explain": {"name": "Giải thích lỗi sai", "unit": "lượt mỗi ngày", "default_limit": 30},
     "kaiwa": {"name": "AI Kaiwa", "unit": "phiên mỗi ngày", "default_limit": 3},
     "pronunciation": {"name": "Chấm phát âm", "unit": "lượt mỗi ngày", "default_limit": 50},
+    "kanji": {"name": "Kanji: gợi nhớ, tra bằng ảnh", "unit": "lượt mỗi ngày", "default_limit": 30},
+    "grammar": {"name": "Ngữ pháp: phân tích câu, so sánh mẫu", "unit": "lượt mỗi ngày", "default_limit": 30},
+    "plan": {"name": "Kế hoạch học cá nhân", "unit": "lượt mỗi ngày", "default_limit": 5},
+    "practice": {"name": "Sinh bài tập ôn", "unit": "bộ mỗi ngày", "default_limit": 10},
+    "content_assist": {"name": "Trợ lý soạn bài (biên tập viên)", "unit": "lượt mỗi ngày", "default_limit": 100},
 }
 CACHE_SECONDS = 60
 _cache: dict = {"at": 0.0, "rows": None}

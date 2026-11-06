@@ -24,6 +24,15 @@ LOG_FEATURES = {
     "kaiwa_summary": "Kaiwa - nhận xét cuối",
     "pronunciation": "Chấm phát âm",
     "placement": "Test đầu vào",
+    "kanji_mnemonic": "Kanji - câu chuyện gợi nhớ",
+    "kanji_photo": "Kanji - tra bằng ảnh",
+    "grammar_analyze": "Ngữ pháp - phân tích câu",
+    "grammar_compare": "Ngữ pháp - so sánh mẫu",
+    "plan": "Kế hoạch học cá nhân",
+    "practice": "Sinh bài tập ôn",
+    "content_questions": "Trợ lý soạn bài - câu hỏi",
+    "content_examples": "Trợ lý soạn bài - câu ví dụ",
+    "content_proofread": "Trợ lý soạn bài - rà soát",
 }
 ERROR_ALERT = 0.10    # cảnh báo khi tỉ lệ lỗi vượt 10%
 LATENCY_ALERT = 8000  # hoặc p95 vượt 8 giây

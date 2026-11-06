@@ -22,7 +22,8 @@ class AIUnavailable(Exception):
     """AI chưa cấu hình, hết thời gian chờ hoặc nhà cung cấp báo lỗi."""
 
 
-def ask(system: str, prompt: str, max_tokens: int = 500) -> str:
+def ask(system: str, prompt: str, max_tokens: int = 500, image: tuple[str, str] | None = None) -> str:
+    """Hỏi AI. image = (media_type, base64) để AI đọc kèm một ảnh (ví dụ ảnh chụp chữ Kanji)."""
     provider = settings.ai_provider.strip().lower()
     if not settings.ai_configured:
         raise AIUnavailable("Chưa cấu hình AI")
@@ -36,7 +37,7 @@ def ask(system: str, prompt: str, max_tokens: int = 500) -> str:
                     "model": model,
                     "max_tokens": max_tokens,
                     "system": system,
-                    "messages": [{"role": "user", "content": prompt}],
+                    "messages": [{"role": "user", "content": _anthropic_content(prompt, image)}],
                 },
                 timeout=TIMEOUT_SECONDS,
             )
@@ -49,7 +50,7 @@ def ask(system: str, prompt: str, max_tokens: int = 500) -> str:
                 json={
                     "model": model,
                     "max_tokens": max_tokens,
-                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": _openai_content(prompt, image)}],
                 },
                 timeout=TIMEOUT_SECONDS,
             )
@@ -61,7 +62,7 @@ def ask(system: str, prompt: str, max_tokens: int = 500) -> str:
                 headers={"x-goog-api-key": settings.ai_api_key},
                 json={
                     "systemInstruction": {"parts": [{"text": system}]},
-                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "contents": [{"role": "user", "parts": _gemini_parts(prompt, image)}],
                     "generationConfig": {"maxOutputTokens": max_tokens},
                 },
                 timeout=TIMEOUT_SECONDS,
@@ -71,3 +72,22 @@ def ask(system: str, prompt: str, max_tokens: int = 500) -> str:
     except (httpx.HTTPError, KeyError, IndexError) as exc:
         raise AIUnavailable(f"Gọi AI thất bại: {exc.__class__.__name__}") from exc
     raise AIUnavailable(f"Không hỗ trợ AI_PROVIDER={provider}")
+
+
+def _anthropic_content(prompt: str, image):
+    if not image:
+        return prompt
+    return [{"type": "image", "source": {"type": "base64", "media_type": image[0], "data": image[1]}}, {"type": "text", "text": prompt}]
+
+
+def _openai_content(prompt: str, image):
+    if not image:
+        return prompt
+    return [{"type": "image_url", "image_url": {"url": f"data:{image[0]};base64,{image[1]}"}}, {"type": "text", "text": prompt}]
+
+
+def _gemini_parts(prompt: str, image):
+    parts = [{"text": prompt}]
+    if image:
+        parts.insert(0, {"inline_data": {"mime_type": image[0], "data": image[1]}})
+    return parts

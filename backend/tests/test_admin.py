@@ -141,7 +141,7 @@ def test_ai_overview_and_config_applies(ctx):
     k = next(f for f in o["features"] if f["feature"] == "kaiwa")
     assert k["calls"] == 12 and k["error_rate"] == round(4 / 12, 3) and k["p50_ms"] == 1300
     assert any(a["level"] == "err" for a in o["alerts"])
-    assert {x["feature"] for x in o["configs"]} == {"explain", "kaiwa", "pronunciation"}
+    assert {x["feature"] for x in o["configs"]} >= {"explain", "kaiwa", "pronunciation", "kanji", "grammar", "plan", "practice", "content_assist"}
 
     r = c.put("/api/admin/ai/configs/kaiwa", json={"enabled": True, "daily_limit": 1, "note": "Giảm tải dịp thi"}).json()
     assert r["version"] == 1 and r["daily_limit"] == 1

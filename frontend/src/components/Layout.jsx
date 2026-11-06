@@ -1,7 +1,7 @@
 // Khung trang: dải 5 màu tuyến (bộ nhận diện), thanh đầu trang bằng kính mờ để nội dung trôi bên dưới,
 // đường viền dưới chỉ hiện khi có nội dung cuộn vào dưới thanh; chuyển trang chỉ mờ dần rất nhanh; chân trang.
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, Timer } from "lucide-react";
+import { BookOpenText, ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, PenLine, Timer } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
@@ -61,6 +61,8 @@ const MORE_LINKS = [
   { to: "/thi-thu", label: "Thi thử JLPT", icon: Timer, guest: true },
   { to: "/ai/kaiwa", label: "AI Kaiwa", icon: MessagesSquare },
   { to: "/ai/phat-am", label: "Luyện phát âm", icon: Mic },
+  { to: "/ai/kanji", label: "Kanji viết tay, gợi nhớ", icon: PenLine },
+  { to: "/ai/ngu-phap", label: "Ngữ pháp AI", icon: BookOpenText },
 ];
 
 function MoreMenu({ isLoggedIn }) {
@@ -168,6 +170,8 @@ const FOOTER_LINKS = [
       ["/test-thu", "Test năng lực miễn phí"],
       ["/ai/kaiwa", "AI Kaiwa"],
       ["/ai/phat-am", "Luyện phát âm"],
+      ["/ai/kanji", "Kanji viết tay"],
+      ["/ai/ngu-phap", "Ngữ pháp AI"],
     ],
   },
   {

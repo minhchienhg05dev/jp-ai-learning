@@ -22,7 +22,7 @@ from app.modules.ai.service import VN_TZ
 SESSIONS_PER_DAY = 3  # mặc định; Admin đổi ở UC29 (ai_configs)
 TURNS_PER_SESSION = 20
 POLITE_ENDINGS = ("です", "ます", "ください", "ませんか", "ましょう", "でした", "ました", "ません", "します", "ですね", "ですか", "ますか")
-BLOCKLIST = ("http://", "https://", "ばか", "死ね", "殺", "くそ")
+BLOCKLIST = re.compile(r"https?://|ばか(?!り)|バカ|馬鹿|死ね|殺|くそ|クソ")
 
 
 def _now_ms() -> float:
@@ -114,7 +114,7 @@ def _matched_steps(steps: list[dict], turns: list[str]) -> int:
 
 
 def _safe(text: str) -> bool:
-    return not any(b in text for b in BLOCKLIST)
+    return not BLOCKLIST.search(text)
 
 
 def _parse_json(raw: str) -> dict | None:

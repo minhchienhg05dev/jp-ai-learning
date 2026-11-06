@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from app.core.security import CurrentUser, get_current_user
-from app.modules.srs import service
+from app.modules.srs import practice, service
 
 router = APIRouter(prefix="/srs", tags=["srs"])
 
@@ -46,3 +46,28 @@ def finish(body: FinishIn, user: CurrentUser = Depends(get_current_user)) -> dic
 @router.get("/stats", summary="Số thẻ theo loại và mức thuộc")
 def stats(user: CurrentUser = Depends(get_current_user)) -> dict:
     return service.stats(user.id)
+
+
+# ---------------------------------------------------------------- bài tập ôn sinh từ điểm yếu (UC22.2)
+class PracticeIn(BaseModel):
+    size: int = Field(10, ge=4, le=20)
+
+
+class PracticeResult(BaseModel):
+    item_type: Literal["vocabulary", "kanji", "grammar"]
+    item_id: str = Field(max_length=64)
+    correct: bool
+
+
+class PracticeResultsIn(BaseModel):
+    results: list[PracticeResult] = Field(max_length=40)
+
+
+@router.post("/practice-set", summary="Sinh bộ bài tập ôn từ điểm yếu: thẻ hay quên, câu sai (UC22.2)")
+def practice_set(body: PracticeIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return practice.build(user, body.size)
+
+
+@router.post("/practice-set/result", summary="Ghi kết quả: câu sai vào lại lịch ôn hôm nay")
+def practice_result(body: PracticeResultsIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return practice.record(user, [r.model_dump() for r in body.results])

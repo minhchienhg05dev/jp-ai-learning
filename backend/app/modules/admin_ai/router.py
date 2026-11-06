@@ -2,7 +2,6 @@
 
 Xem: mọi tài khoản quản trị hệ thống. Đổi cấu hình (bật / tắt, hạn mức): sysadmin, superadmin.
 """
-from typing import Literal
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
@@ -26,5 +25,5 @@ def overview(days: int = Query(7, ge=1, le=90)):
 
 
 @router.put("/configs/{feature}", summary="Lưu cấu hình mới cho một tính năng (tạo phiên bản mới)")
-def save_config(feature: Literal["explain", "kaiwa", "pronunciation"], body: ConfigIn, user: CurrentUser = Depends(admin)):
+def save_config(feature: str, body: ConfigIn, user: CurrentUser = Depends(admin)):
     return service.save_config(user, feature, body.enabled, body.daily_limit, body.note)

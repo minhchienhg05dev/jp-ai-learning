@@ -29,6 +29,7 @@ import {
 } from "../../components/transit";
 import { prefetch, useApi } from "../../lib/cache";
 import { PageState } from "./LessonShell";
+import PlanPanel from "./PlanPanel";
 
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 const stationNumber = (code, fallback) =>
@@ -597,6 +598,10 @@ export default function MyRoadmapPage() {
             </div>
           )
         )}
+      </div>
+
+      <div className="mt-6">
+        <PlanPanel />
       </div>
 
       {/* Sơ đồ tuyến */}

@@ -96,6 +96,7 @@ class QuestionIn(BaseModel):
     options: list[OptionIn]
     correct_key: Literal["A", "B", "C", "D"]
     explanation: str = Field(min_length=1)
+    ai_generated: bool = False  # soạn bằng trợ lý AI (UC24), vẫn phải qua kiểm duyệt
 
 
 # ---------- Kiểm duyệt (UC25) ----------
