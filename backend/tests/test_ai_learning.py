@@ -191,3 +191,23 @@ def test_quota_counts_only_real_ai_calls(ctx, monkeypatch):
     db.tables["ai_logs"] += [{"user_id": "u1", "feature": "grammar_analyze", "status": "fallback", "created_at": now}] * 5
     _ai(monkeypatch, "{}")
     assert c.post("/api/ai/grammar/analyze", json={"sentence": "私は学生です。"}).status_code == 429
+
+
+# ---------------------------------------------------------------- sổ từ, truyện đọc
+def test_notebook_and_reader_progress(ctx, monkeypatch):
+    from app.modules.learning import notebook
+    c, db, *_ = ctx
+    monkeypatch.setattr(notebook.activity, "get_admin_client", lambda: db)
+    assert c.put("/api/learning/notebook/学校", json={"r": "がっこう", "vi": "trường học", "level": "N5", "source": "tu-dien"}).status_code == 200
+    c.put("/api/learning/notebook/電車", json={"r": "でんしゃ", "vi": "tàu điện"})
+    items = c.get("/api/learning/notebook").json()["items"]
+    assert {i["w"] for i in items} == {"学校", "電車"} and items[0]["vi"]
+    assert c.put("/api/learning/notebook/abc", json={"r": "", "vi": ""}).status_code == 422
+    c.delete("/api/learning/notebook/学校")
+    assert [i["w"] for i in c.get("/api/learning/notebook").json()["items"]] == ["電車"]
+    r = c.put("/api/learning/readers/watashi-no-ichinichi/progress", json={"score": 1, "total": 2, "minutes": 5}).json()
+    r = c.put("/api/learning/readers/watashi-no-ichinichi/progress", json={"score": 0, "total": 2, "minutes": 3}).json()
+    assert r["best"] == 1 and r["times"] == 2
+    assert c.get("/api/learning/readers/progress").json()["watashi-no-ichinichi"]["best"] == 1
+    assert db.tables["study_days"][0]["minutes"] == 8
+    assert c.put("/api/learning/readers/BAD ID/progress", json={"score": 0, "total": 1}).status_code == 422

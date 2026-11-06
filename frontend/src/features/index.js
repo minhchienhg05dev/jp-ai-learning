@@ -15,6 +15,7 @@ import admin_contentRoutes from "./admin_content/routes";
 import admin_aiRoutes from "./admin_ai/routes";
 import admin_usersRoutes from "./admin_users/routes";
 import brandRoutes from "./brand/routes";
+import readingRoutes from "./reading/routes";
 
 export const featureRoutes = [
   ...authRoutes,
@@ -33,4 +34,5 @@ export const featureRoutes = [
   ...admin_aiRoutes,
   ...admin_usersRoutes,
   ...brandRoutes,
+  ...readingRoutes,
 ];

@@ -1,6 +1,6 @@
 // Trang chính khu luyện tập: ba phòng luyện, số liệu hôm nay, chạy lại lượt gần nhất.
 import { motion } from "motion/react";
-import { ChevronRight, Flame, RotateCcw, Trophy } from "lucide-react";
+import { BookOpen, ChevronRight, Ear, Flame, PenLine, RotateCcw, Search, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { LineMark, lineColor } from "../../components/transit";
@@ -9,6 +9,18 @@ import { DOJO_NAMES, MODES } from "./engine";
 import { ALL_KANA } from "./kana";
 import { countLearned, dayKey, dayStreak, useProgress } from "./progress";
 import BackBar, { Crumb } from "../../components/BackButton";
+
+const STUDY = [
+  { to: "/doc", icon: BookOpen, title: "Truyện đọc theo cấp", text: "Truyện ngắn N5 - N4, chạm từ để tra, nghe từng câu, câu hỏi đọc hiểu." },
+  { to: "/tu-dien", icon: Search, title: "Từ điển và sổ từ", text: "Tra Nhật - Việt theo romaji, nghĩa, Hán Việt; lưu từ và ôn bằng thẻ lật." },
+  { to: "/nghe-chep", icon: Ear, title: "Nghe chép chính tả", text: "Nghe câu, gõ lại bằng kana, chấm theo từng âm tiết." },
+  { to: "/ai/kanji?mode=bo-thu", icon: PenLine, title: "Kanji theo bộ thủ", text: "Duyệt chữ Kanji theo bộ, xem chữ nào cùng bộ." },
+];
+
+const StudyIcon = ({ icon }) => {
+  const Icon = icon;
+  return <Icon size={19} />;
+};
 
 const TOTALS = { kanji: { N5: 80, N4: 167, N3: 370 }, vocab: { N5: 683, N4: 640, N3: 1730 } };
 
@@ -140,6 +152,21 @@ export default function PracticeHubPage() {
             <LevelProgress key={lv} level={lv} learned={countLearned(p, `vocab:${lv}-`)} total={total} />
           ))}
         </DojoRow>
+      </div>
+
+      <h2 className="mt-10 text-xl font-bold">Học tập</h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {STUDY.map(({ to, icon, title, text }) => (
+          <Link key={to} to={to} className="panel lift flex items-start gap-3 p-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+              <StudyIcon icon={icon} />
+            </span>
+            <span>
+              <span className="block font-semibold">{title}</span>
+              <span className="block text-sm text-muted">{text}</span>
+            </span>
+          </Link>
+        ))}
       </div>
 
       <p className="mt-6 text-sm text-muted">

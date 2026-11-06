@@ -66,7 +66,10 @@ Mở http://localhost:5173.
 - **Ôn tập hôm nay (`/on-tap`):** lặp lại ngắt quãng theo độ nhớ, xen câu trong sổ tay lỗi sai; câu sai được gỡ khi đúng 2 lần ở 2 phiên khác nhau.
 - **Test năng lực và thi thử:** test thích ứng cho khách (`/test-thu`) và test đầu vào để bỏ qua bài đã vững; thi thử JLPT có đồng hồ theo máy chủ, tự lưu, F5 không mất bài; luyện Nghe - Đọc.
 - **AI Kaiwa (`/ai/kaiwa`):** 5 tình huống N5, nói bằng micro hoặc gõ romaji, nhận xét từng lượt, bảng điểm 5 tiêu chí. Không có khoá AI thì chạy theo kịch bản mẫu.
-- **Kanji viết tay và gợi nhớ (`/ai/kanji`):** hoạt ảnh thứ tự nét, tập viết có chấm từng nét (số nét, thứ tự, chiều viết), tra Kanji bằng nét vẽ hoặc ảnh chụp, câu chuyện gợi nhớ ghép từ bộ thủ (AI viết hoặc gợi ý tự động) và lưu câu chuyện của riêng mình. Nhận dạng nét chạy ngay trên trình duyệt.
+- **Truyện đọc theo cấp (`/doc`):** 8 truyện ngắn N5 - N4, chạm vào từ để tra nghĩa (cả dạng đã chia như 食べました), bật tắt furigana và bản dịch, nghe từng câu hoặc cả bài, câu hỏi đọc hiểu cuối bài; điểm cao nhất lưu theo tài khoản.
+- **Từ điển Nhật - Việt và sổ từ (`/tu-dien`):** tra theo chữ, kana, romaji, nghĩa tiếng Việt (có hoặc không dấu), âm Hán Việt; câu ví dụ lấy từ truyện đọc; lưu từ vào sổ và ôn bằng thẻ lật.
+- **Nghe chép chính tả (`/nghe-chep`):** nghe câu trong truyện đọc, gõ lại bằng romaji hoặc kana, chấm theo từng âm tiết (đúng, sai, thiếu, thừa).
+- **Kanji viết tay và gợi nhớ (`/ai/kanji`):** duyệt Kanji theo bộ thủ (xem những chữ cùng bộ), hoạt ảnh thứ tự nét, tập viết có chấm từng nét (số nét, thứ tự, chiều viết), tra Kanji bằng nét vẽ hoặc ảnh chụp, câu chuyện gợi nhớ ghép từ bộ thủ (AI viết hoặc gợi ý tự động) và lưu câu chuyện của riêng mình. Nhận dạng nét chạy ngay trên trình duyệt.
 - **Ngữ pháp AI (`/ai/ngu-phap`):** phân tích câu phức (cụm, vai trò, cách đọc, mẫu ngữ pháp, bản dịch) và so sánh các mẫu dễ nhầm (9 cặp N5 - N4 soạn sẵn kèm câu hỏi thử, cặp khác hỏi AI).
 - **Kế hoạch học cá nhân (trong `/hoc`):** chia phút mỗi ngày cho ôn tập và bài mới, số bài mỗi tuần, có kịp ngày thi không, lịch 4 tuần, kỹ năng cần tập trung; tự điều chỉnh lại mỗi tuần.
 - **Luyện thêm từ điểm yếu (`/on-tap/luyen-them`):** bộ bài tập sinh từ thẻ hay quên và câu sai; câu làm sai tự vào lịch ôn hôm nay.

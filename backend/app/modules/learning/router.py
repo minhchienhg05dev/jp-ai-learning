@@ -6,9 +6,10 @@ Router chỉ khai báo đường dẫn và gọi service; nghiệp vụ nằm �
 from uuid import UUID
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
 
 from app.core.security import CurrentUser, get_current_user
-from app.modules.learning import plan, service
+from app.modules.learning import notebook, plan, service
 from app.modules.learning.schemas import LessonDetail, ProgressIn, ProgressOut, RoadmapOut
 
 router = APIRouter(prefix="/learning", tags=["learning"])
@@ -37,3 +38,43 @@ def my_plan(user: CurrentUser = Depends(get_current_user)):
 @router.post("/plan/refresh", summary="Tính lại kế hoạch ngay theo tiến độ mới nhất")
 def refresh_plan(user: CurrentUser = Depends(get_current_user)):
     return plan.get_plan(user.id, refresh=True)
+
+
+
+# ---------------------------------------------------------------- sổ từ, truyện đọc
+class WordIn(BaseModel):
+    r: str = Field("", max_length=60)
+    vi: str = Field("", max_length=200)
+    level: str | None = Field(None, max_length=4)
+    source: str | None = Field(None, max_length=60)
+
+
+class ReaderResultIn(BaseModel):
+    score: int = Field(ge=0, le=20)
+    total: int = Field(ge=0, le=20)
+    minutes: int = Field(0, ge=0, le=120)
+
+
+@router.get("/notebook", summary="Sổ từ của tôi")
+def notebook_list(user: CurrentUser = Depends(get_current_user)):
+    return {"items": notebook.words(user.id)}
+
+
+@router.put("/notebook/{word}", summary="Lưu một từ vào sổ từ")
+def notebook_save(word: str, body: WordIn, user: CurrentUser = Depends(get_current_user)):
+    return notebook.save_word(user.id, word, body.r, body.vi, body.level, body.source)
+
+
+@router.delete("/notebook/{word}", summary="Xoá một từ khỏi sổ từ")
+def notebook_delete(word: str, user: CurrentUser = Depends(get_current_user)):
+    return notebook.remove_word(user.id, word)
+
+
+@router.get("/readers/progress", summary="Kết quả đọc hiểu của các truyện đã đọc")
+def readers_progress(user: CurrentUser = Depends(get_current_user)):
+    return notebook.reader_progress(user.id)
+
+
+@router.put("/readers/{story_id}/progress", summary="Lưu kết quả đọc hiểu một truyện")
+def readers_save(story_id: str, body: ReaderResultIn, user: CurrentUser = Depends(get_current_user)):
+    return notebook.save_reader(user.id, story_id, body.score, body.total, body.minutes)

@@ -1,8 +1,9 @@
 // Kanji: viết tay và gợi nhớ (UC20, UC21).
 // - Học một chữ: thứ tự nét (hoạt ảnh), tập viết có chấm từng nét (số nét, thứ tự, chiều), câu chuyện gợi nhớ.
 // - Tra chữ: vẽ chữ để tìm chữ gần nhất (chạy trên trình duyệt), hoặc chụp ảnh để AI đọc.
+// - Bộ thủ: duyệt chữ theo bộ phận cấu tạo (lấy từ KanjiVG), xem những chữ cùng bộ.
 import { AnimatePresence, motion } from "motion/react";
-import { Camera, Check, Eye, EyeOff, Lightbulb, PenLine, Play, Save, Search, Sparkles, Trash2, Undo2, X } from "lucide-react";
+import { Camera, Check, Eye, Shapes, EyeOff, Lightbulb, PenLine, Play, Save, Search, Sparkles, Trash2, Undo2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -12,7 +13,7 @@ import { sound } from "../../lib/sound";
 import { toast } from "../../lib/toast";
 import { PageState } from "../learning/LessonShell";
 import { grade, loadStrokes, recognize, strokesOf } from "./handwriting";
-import { partName } from "./radicals";
+import { RADICALS, partName } from "./radicals";
 
 const LEVELS = ["N5", "N4", "N3"];
 const STATUS = {
@@ -495,11 +496,95 @@ function Tabs({ value, onChange, items, id }) {
   );
 }
 
+// ------------------------------------------------------------ duyệt theo bộ thủ
+function Radicals({ list, byChar, part, onPart, onPick }) {
+  const groups = useMemo(() => {
+    const m = new Map();
+    for (const k of list)
+      for (const c of new Set(strokesOf(k.c)?.p || [])) {
+        if (c === k.c) continue;
+        if (!m.has(c)) m.set(c, []);
+        m.get(c).push(k);
+      }
+    return [...m.entries()]
+      .map(([c, items]) => ({ c, items, name: partName(c, byChar), known: !!RADICALS[c] }))
+      .filter((g) => g.items.length >= 2)
+      .sort((a, b) => b.items.length - a.items.length || a.c.localeCompare(b.c));
+  }, [list, byChar]);
+  const [showAll, setShowAll] = useState(false);
+  const cur = groups.find((g) => g.c === part);
+  const visible = showAll ? groups : groups.filter((g) => g.known || g.c === part);
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[1fr_22rem]">
+      <div className="panel p-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-muted">
+            <span className="tabular-nums">{visible.length}</span> bộ, xếp theo số chữ chứa bộ đó
+          </p>
+          <label className="flex items-center gap-2 text-sm text-muted">
+            <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="accent-[var(--color-brand)]" />
+            Gồm cả bộ phận chưa có tên
+          </label>
+        </div>
+        <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5">
+          {visible.map((g) => (
+            <li key={g.c}>
+              <button
+                onClick={() => onPart(g.c)}
+                className={`flex w-full flex-col items-center rounded-xl px-1 py-2 transition-[background-color,color,transform] duration-100 active:scale-95 ${g.c === part ? "bg-brand text-on-brand" : "hover:bg-surface-2"}`}
+              >
+                <span lang="ja" className="font-jp text-2xl leading-tight">{g.c}</span>
+                <span className={`w-full truncate text-center text-xs ${g.c === part ? "" : "text-muted"}`}>{g.name || "\u00a0"}</span>
+                <span className={`text-[0.7rem] tabular-nums ${g.c === part ? "" : "text-muted"}`}>{g.items.length} chữ</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside className="panel h-fit p-5 lg:sticky lg:top-24">
+        {!cur ? (
+          <p className="text-muted">Chọn một bộ để xem các chữ Kanji có chứa bộ đó.</p>
+        ) : (
+          <>
+            <div className="flex items-center gap-4">
+              <span lang="ja" className="font-jp text-6xl leading-none font-bold">{cur.c}</span>
+              <div>
+                <p className="text-lg font-bold">{cur.name || "Bộ phận"}</p>
+                <p className="text-sm text-muted tabular-nums">Có trong {cur.items.length} chữ N5 - N3</p>
+              </div>
+            </div>
+            <ul className="mt-4 space-y-1">
+              {cur.items.map((k) => (
+                <li key={k.c}>
+                  <button onClick={() => onPick(k.c)} className="flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-surface-2">
+                    <span lang="ja" className="font-jp text-2xl">{k.c}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{k.hv}</span>
+                      <span className="block truncate text-xs text-muted">{k.vi}</span>
+                    </span>
+                    <span className="text-xs text-muted">{k.level}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </aside>
+    </div>
+  );
+}
+
 // ------------------------------------------------------------ trang
 export default function KanjiStudioPage() {
   const { list, error } = useKanjiData();
   const [params, setParams] = useSearchParams();
-  const [mode, setMode] = useState(params.get("tra") ? "lookup" : "learn");
+  const [mode, setMode] = useState(params.get("tra") ? "lookup" : params.get("mode") === "bo-thu" ? "radical" : "learn");
+  const part = params.get("b") || "";
+  const openPart = (b) => {
+    setParams({ mode: "bo-thu", b }, { replace: true });
+    setMode("radical");
+  };
   const [level, setLevel] = useState("N5");
   const [q, setQ] = useState("");
   const [tab, setTab] = useState("order");
@@ -529,8 +614,8 @@ export default function KanjiStudioPage() {
           <h1 className="text-3xl font-bold">Kanji: viết tay và gợi nhớ</h1>
           <p className="mt-1 max-w-2xl text-muted">Xem thứ tự nét, tập viết có chấm từng nét, đặt câu chuyện gợi nhớ, hoặc tra chữ bằng nét vẽ và ảnh chụp.</p>
         </div>
-        <div className="w-full sm:w-72">
-          <Tabs value={mode} onChange={setMode} items={[["learn", "Học một chữ"], ["lookup", "Tra chữ", Search]]} id="mode" />
+        <div className="w-full sm:w-96">
+          <Tabs value={mode} onChange={setMode} items={[["learn", "Học một chữ"], ["radical", "Bộ thủ", Shapes], ["lookup", "Tra chữ", Search]]} id="mode" />
         </div>
       </div>
 
@@ -538,6 +623,8 @@ export default function KanjiStudioPage() {
         <PageState loading={!error} error={error} />
       ) : mode === "lookup" ? (
         <Lookup list={list} byChar={byChar} onPick={pick} />
+      ) : mode === "radical" ? (
+        <Radicals list={list} byChar={byChar} part={part} onPart={openPart} onPick={pick} />
       ) : (
         <div className="grid gap-5 lg:grid-cols-[18rem_1fr]">
           <aside className="panel h-fit p-3">
@@ -594,6 +681,24 @@ export default function KanjiStudioPage() {
                     {k.on?.length > 0 && <span className="mr-3">音 {k.on.join("、")}</span>}
                     {k.kun?.length > 0 && <span>訓 {k.kun.join("、")}</span>}
                   </p>
+                  {(strokesOf(k.c)?.p || []).filter((c) => c !== k.c).length > 0 && (
+                    <p className="mt-2 flex flex-wrap items-center gap-1.5 text-sm">
+                      <span className="text-muted">Bộ:</span>
+                      {[...new Set(strokesOf(k.c).p)]
+                        .filter((c) => c !== k.c)
+                        .map((c) => (
+                          <button
+                            key={c}
+                            onClick={() => openPart(c)}
+                            title="Xem các chữ cùng bộ"
+                            className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 shadow-[0_0_0_1px_var(--hairline)] transition-[background-color,transform] hover:bg-brand-soft active:scale-95"
+                          >
+                            <span lang="ja" className="font-jp">{c}</span>
+                            {partName(c, byChar) && <span className="text-xs text-muted">{partName(c, byChar)}</span>}
+                          </button>
+                        ))}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="mt-5">

@@ -1,7 +1,7 @@
 // Khung trang: dải 5 màu tuyến (bộ nhận diện), thanh đầu trang bằng kính mờ để nội dung trôi bên dưới,
 // đường viền dưới chỉ hiện khi có nội dung cuộn vào dưới thanh; chuyển trang chỉ mờ dần rất nhanh; chân trang.
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { BookOpenText, ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, PenLine, Timer } from "lucide-react";
+import { BookOpen, BookOpenText, ChevronDown, Ear, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, PenLine, Search, Timer } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
@@ -59,6 +59,9 @@ const MORE_LINKS = [
   { to: "/so-tay-loi-sai", label: "Sổ tay lỗi sai", icon: NotebookPen, login: true },
   { to: "/test-thu", label: "Test năng lực", icon: Gauge, login: true },
   { to: "/thi-thu", label: "Thi thử JLPT", icon: Timer, guest: true },
+  { to: "/doc", label: "Truyện đọc", icon: BookOpen },
+  { to: "/tu-dien", label: "Từ điển, sổ từ", icon: Search },
+  { to: "/nghe-chep", label: "Nghe chép chính tả", icon: Ear },
   { to: "/ai/kaiwa", label: "AI Kaiwa", icon: MessagesSquare },
   { to: "/ai/phat-am", label: "Luyện phát âm", icon: Mic },
   { to: "/ai/kanji", label: "Kanji viết tay, gợi nhớ", icon: PenLine },
@@ -168,6 +171,9 @@ const FOOTER_LINKS = [
     links: [
       ["/luyen-tap", "Kana, Kanji, từ vựng"],
       ["/test-thu", "Test năng lực miễn phí"],
+      ["/doc", "Truyện đọc"],
+      ["/tu-dien", "Từ điển"],
+      ["/nghe-chep", "Nghe chép"],
       ["/ai/kaiwa", "AI Kaiwa"],
       ["/ai/phat-am", "Luyện phát âm"],
       ["/ai/kanji", "Kanji viết tay"],
