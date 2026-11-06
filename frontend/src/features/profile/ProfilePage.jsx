@@ -389,7 +389,7 @@ export default function ProfilePage() {
                 onClick={() => setTab(t.id)}
                 className={`relative flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${on ? "font-semibold text-brand" : "text-ink/75 hover:text-ink"}`}
               >
-                {on && <motion.span layoutId="profile-tab" className="absolute inset-0 rounded-lg bg-brand-soft" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                {on && <motion.span layoutId="profile-tab" className="absolute inset-0 rounded-lg bg-brand-soft" transition={{ type: "spring", bounce: 0, duration: 0.35 }} />}
                 <Icon size={17} className="relative" />
                 <span className="relative">{t.label}</span>
               </button>

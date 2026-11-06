@@ -57,8 +57,8 @@ function TrainResult({ mastered, total }) {
             key={i}
             className="mt-[1.6rem] h-3.5 w-3.5 rounded-full border-[3px]"
             style={{ borderColor: lineColor("N5"), background: i < mastered ? lineColor("N5") : "var(--surface)" }}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3 + (i / total) * 1.6 }}
           />
         ))}
@@ -259,7 +259,7 @@ export default function AdaptiveTest({ kind }) {
 
   if (!data)
     return (
-      <Reveal className="panel bg-dots relative overflow-hidden p-6 sm:p-10">
+      <Reveal className="panel relative overflow-hidden p-6 sm:p-10">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
           <Gauge size={28} />
         </span>
@@ -332,7 +332,6 @@ export default function AdaptiveTest({ kind }) {
               {q.options.map((o, i) => (
                 <motion.button
                   key={o.key}
-                  whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   disabled={busy}
                   onClick={() => answer(o.key)}

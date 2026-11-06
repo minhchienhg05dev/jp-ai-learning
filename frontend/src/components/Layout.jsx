@@ -1,7 +1,7 @@
-// Khung trang: thanh đầu trang kiểu biển chỉ dẫn nhà ga, dải 5 màu tuyến có "đoàn tàu" chạy qua mỗi lần
-// chuyển trang, nội dung trang hiện dần, chân trang.
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from "motion/react";
-import { ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, Timer, TrainFront } from "lucide-react";
+// Khung trang: dải 5 màu tuyến (bộ nhận diện), thanh đầu trang bằng kính mờ để nội dung trôi bên dưới,
+// đường viền dưới chỉ hiện khi có nội dung cuộn vào dưới thanh; chuyển trang chỉ mờ dần rất nhanh; chân trang.
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { ChevronDown, Gauge, LogIn, Map, MessagesSquare, Mic, NotebookPen, Palette, Timer } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
@@ -12,14 +12,14 @@ import { prefetch, useApi } from "../lib/cache";
 import { useStudyTimer } from "../lib/useStudyTimer";
 import { BRAND } from "../brand";
 import { LogoMark, Wordmark } from "./brand/Logo";
-import Splash from "./brand/Splash";
 import SettingsPanel from "./SettingsPanel";
 import Toaster from "./Toaster";
+import { EASE_OUT, SPRING_TAB } from "./fx";
 import { LineStripe } from "./transit";
 
 const navClass = ({ isActive }) =>
-  `relative whitespace-nowrap px-1 py-4 text-[0.95rem] transition-colors ${
-    isActive ? "font-semibold text-brand" : "text-ink/75 hover:text-ink"
+  `relative whitespace-nowrap px-1 py-3.5 text-[0.94rem] transition-colors duration-150 ${
+    isActive ? "font-semibold text-ink" : "text-muted [@media(hover:hover)]:hover:text-ink"
   }`;
 
 function NavItem({ to, children }) {
@@ -29,11 +29,7 @@ function NavItem({ to, children }) {
         <>
           {children}
           {isActive && (
-            <motion.span
-              layoutId="nav-underline"
-              className="absolute inset-x-0 -bottom-px h-[3px] rounded-full bg-brand"
-              transition={{ type: "spring", stiffness: 500, damping: 40 }}
-            />
+            <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-brand" transition={SPRING_TAB} />
           )}
         </>
       )}
@@ -48,8 +44,9 @@ function DueBadge() {
   if (!n) return null;
   return (
     <motion.span
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.2, ease: EASE_OUT }}
       className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-stamp px-1.5 text-[0.7rem] font-bold leading-5 text-white"
     >
       {n > 99 ? "99+" : n}
@@ -89,31 +86,32 @@ function MoreMenu({ isLoggedIn }) {
       <button
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
-          setPos({ top: r.bottom + 4, left: Math.max(12, Math.min(r.left, window.innerWidth - 268)) });
+          const left = Math.max(12, Math.min(r.left, window.innerWidth - 268));
+          // menu mọc ra từ đúng chỗ nút bấm
+          setPos({ top: r.bottom + 6, left, origin: `${r.left + r.width / 2 - left}px 0px` });
           setOpen((o) => !o);
         }}
-        className={`flex items-center gap-1 whitespace-nowrap px-1 py-4 text-[0.95rem] ${open ? "text-brand" : "text-ink/75 hover:text-ink"}`}
+        className={`flex items-center gap-1 whitespace-nowrap px-1 py-3.5 text-[0.94rem] transition-colors duration-150 ${open ? "text-ink" : "text-muted [@media(hover:hover)]:hover:text-ink"}`}
         aria-expanded={open}
         aria-haspopup="menu"
       >
-        Thêm <ChevronDown size={15} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+        Thêm <ChevronDown size={15} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence>
         {open && (
           <motion.div
             role="menu"
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            style={{ top: pos.top, left: pos.left }}
-            className="panel fixed z-40 grid w-64 gap-1 p-2 shadow-xl"
+            initial={{ opacity: 0, scale: 0.96, y: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.18, ease: EASE_OUT } }}
+            exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12, ease: EASE_OUT } }}
+            style={{ top: pos.top, left: pos.left, transformOrigin: pos.origin }}
+            className="material-thick fixed z-40 grid w-64 gap-0.5 rounded-2xl p-1.5"
           >
             {links.map((l) => {
               const Icon = l.icon;
               return (
-                <Link key={l.to} to={l.to} role="menuitem" className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand transition-transform group-hover:scale-110">
+                <Link key={l.to} to={l.to} role="menuitem" className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors duration-100 hover:bg-[var(--hairline)] active:bg-[var(--hairline-strong)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
                     <Icon size={16} />
                   </span>
                   {l.label}
@@ -134,42 +132,23 @@ function Logo() {
       className="group flex shrink-0 items-center gap-2.5 py-2 md:mr-2"
       aria-label={`${BRAND.name}, về trang chủ`}
     >
-      <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
-        <LogoMark size={38} />
-      </span>
+      <LogoMark size={34} />
       <Wordmark className="hidden text-base sm:block" />
       <span className="text-lg font-extrabold tracking-tight sm:hidden">{BRAND.name}</span>
     </Link>
   );
 }
 
-// Dải màu tuyến; mỗi lần đổi trang có một vệt sáng chạy ngang như tàu qua ga
-function RunningStripe({ runKey }) {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
-  const left = useTransform(progress, (v) => `calc(${v * 100}% - ${v * 1.25}rem)`);
-  const opacity = useTransform(progress, [0, 0.02], [0, 1]);
-  return (
-    <div className="relative h-1">
-      {/* đoàn tàu nhỏ chạy dọc dải màu theo phần trang đã cuộn */}
-      <motion.span
-        className="pointer-events-none absolute -top-[7px] z-10 flex h-[18px] w-5 items-center justify-center rounded-md bg-ink text-surface shadow"
-        style={{ left, opacity }}
-        aria-hidden="true"
-      >
-        <TrainFront size={12} />
-      </motion.span>
-      <div className="relative h-1 overflow-hidden">
-      <LineStripe className="h-1" />
-      <span
-        key={runKey}
-        className="stripe-train absolute top-0 h-1 w-[12%] rounded-full bg-white/90 mix-blend-overlay"
-        style={{ left: "100%" }}
-        aria-hidden="true"
-      />
-      </div>
-    </div>
-  );
+// Đường viền dưới thanh đầu trang chỉ hiện khi đã có nội dung cuộn vào bên dưới (thay vì kẻ cứng)
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 4);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return scrolled;
 }
 
 const FOOTER_LINKS = [
@@ -202,12 +181,11 @@ const FOOTER_LINKS = [
 
 function SiteFooter() {
   return (
-    <footer className="relative mt-10 border-t border-line bg-surface">
-      <LineStripe className="h-1" />
+    <footer className="relative mt-16 border-t border-[var(--hairline)] bg-surface">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center gap-2.5" aria-label={`${BRAND.name}, về trang chủ`}>
-            <LogoMark size={40} />
+            <LogoMark size={34} />
             <Wordmark className="text-lg" />
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted">{BRAND.tagline}. Lộ trình JLPT N5 - N1, nội dung được kiểm duyệt, AI hỗ trợ khi cần.</p>
@@ -227,7 +205,7 @@ function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-line">
+      <div className="border-t border-[var(--hairline)]">
         <p className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-4 text-xs text-muted">
           <span>
             © {new Date().getFullYear()} {BRAND.name} {BRAND.jp}. Nội dung do nhóm biên soạn và kiểm duyệt.
@@ -245,6 +223,7 @@ export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const scrolled = useScrolled();
   useStudyTimer(isLoggedIn);
 
   // Khi trình duyệt rảnh: tải sẵn code các trang luyện tập và danh sách tuyến JLPT
@@ -265,13 +244,15 @@ export default function Layout() {
 
   return (
     <MotionConfig reducedMotion={prefs.motion === "reduce" ? "always" : "user"}>
-      <Splash />
       <div className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-30 border-b border-line/60 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+        <header
+          className={`material sticky top-0 z-30 transition-[box-shadow] duration-200 ${scrolled ? "shadow-[0_1px_0_var(--hairline)]" : ""}`}
+        >
+          <LineStripe className="h-[3px]" />
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 px-4">
             <Logo />
             <nav
-              className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-5 overflow-x-auto border-t border-line px-4 md:order-none md:mx-0 md:w-auto md:min-w-0 md:flex-1 md:border-0 md:px-0"
+              className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-5 overflow-x-auto border-t border-[var(--hairline)] px-4 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_88%,transparent)] md:order-none md:[mask-image:none] md:mx-0 md:w-auto md:min-w-0 md:flex-1 md:border-0 md:px-0"
               aria-label="Điều hướng chính"
             >
               {isLoggedIn ? (
@@ -299,7 +280,7 @@ export default function Layout() {
             <div className="ml-auto flex shrink-0 items-center gap-2 text-sm">
               <button
                 onClick={() => setSettingsOpen(true)}
-                className="rounded-lg p-2 text-ink/80 transition-colors hover:bg-surface-2 hover:text-brand"
+                className="rounded-full p-2 text-muted transition-[color,background-color,transform] duration-150 hover:bg-[var(--hairline)] hover:text-ink active:scale-95"
                 aria-label="Tuỳ chỉnh giao diện"
                 title="Giao diện"
               >
@@ -307,10 +288,10 @@ export default function Layout() {
               </button>
               {isLoggedIn ? (
                 <>
-                  <NavLink to="/ho-so" className="max-w-36 truncate px-1 font-medium hover:text-brand">
+                  <NavLink to="/ho-so" className="max-w-36 truncate px-1 font-medium transition-colors hover:text-brand">
                     {user?.display_name || user?.email}
                   </NavLink>
-                  <button onClick={logout} className="px-1 text-muted hover:text-ink">
+                  <button onClick={logout} className="px-1 text-muted transition-colors hover:text-ink">
                     Đăng xuất
                   </button>
                 </>
@@ -319,22 +300,21 @@ export default function Layout() {
                   <NavLink to="/dang-nhap" className="hidden items-center gap-1 px-1 font-medium hover:text-brand sm:inline-flex">
                     <LogIn size={16} /> Đăng nhập
                   </NavLink>
-                  <Link to="/dang-ky" className="btn btn-primary px-3.5 py-2 text-sm">
+                  <Link to="/dang-ky" className="btn btn-primary rounded-full px-4 py-1.5 text-sm">
                     Đăng ký
                   </Link>
                 </>
               )}
             </div>
           </div>
-          <RunningStripe runKey={location.pathname} />
         </header>
 
         <main className="flex-1">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.16, ease: EASE_OUT }}
           >
             <Suspense fallback={<p className="px-4 py-16 text-center text-muted">Đang tải...</p>}>{outlet}</Suspense>
           </motion.div>

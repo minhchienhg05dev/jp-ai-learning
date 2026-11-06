@@ -61,7 +61,7 @@ export default function BrandPage() {
       </BackBar>
 
       {/* Hero */}
-      <div className="panel bg-dots relative overflow-hidden p-8 sm:p-12">
+      <div className="panel relative overflow-hidden p-8 sm:p-12">
         <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
           <button onClick={() => setReplay((n) => n + 1)} className="group relative shrink-0" title="Xem lại hiệu ứng logo">
             <LogoMark key={replay} size={168} animate />

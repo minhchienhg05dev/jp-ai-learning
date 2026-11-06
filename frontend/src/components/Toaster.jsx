@@ -1,4 +1,4 @@
-// Khung hiện thông báo nổi ở góc dưới, trượt vào như biển báo ga.
+// Thông báo nổi ở giữa đáy màn hình: trồi lên từ dưới và rút xuống đúng đường cũ (vào đâu ra đó), lớp kính mờ.
 import { AnimatePresence, motion } from "motion/react";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import { dismiss, useToasts } from "../lib/toast";
@@ -17,15 +17,15 @@ export default function Toaster() {
             <motion.div
               key={t.id}
               layout
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
-              className="pointer-events-auto flex items-center gap-3 overflow-hidden rounded-xl border border-line bg-surface py-3 pl-3 pr-2 shadow-lg"
-              style={{ borderLeft: `4px solid ${COLOR[t.kind]}` }}
+              exit={{ opacity: 0, y: 12, scale: 0.98, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
+              transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+              className="material-thick pointer-events-auto flex items-center gap-3 overflow-hidden rounded-2xl py-3 pl-3.5 pr-2"
             >
               <Icon size={20} style={{ color: COLOR[t.kind] }} className="shrink-0" />
               <p className="flex-1 text-sm">{t.message}</p>
-              <button onClick={() => dismiss(t.id)} className="rounded p-1 text-muted hover:text-ink" aria-label="Đóng">
+              <button onClick={() => dismiss(t.id)} className="rounded-full p-1.5 text-muted transition-colors hover:bg-[var(--hairline)] hover:text-ink" aria-label="Đóng">
                 <X size={14} />
               </button>
             </motion.div>

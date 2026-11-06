@@ -18,7 +18,7 @@ const pct = (v) => (v == null ? "-" : `${Math.round(v * 100)}%`);
 function Tile({ icon, label, value, hint, tone = "var(--brand)", format }) {
   const Icon = icon;
   return (
-    <motion.div variants={staggerItem} whileHover={{ y: -3 }} className="panel relative overflow-hidden p-4">
+    <motion.div variants={staggerItem} className="panel relative overflow-hidden p-4">
       <span className="absolute -right-3 -top-3 grid size-14 place-items-center rounded-full opacity-15" style={{ background: tone }} />
       <Icon size={18} style={{ color: tone }} />
       <p className="mt-2 text-2xl font-black tabular-nums text-ink">
@@ -40,7 +40,7 @@ function Bars({ items, total }) {
             <b className="tabular-nums">{n.toLocaleString("vi-VN")}</b>
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-2">
-            <motion.div className="h-full rounded-full bg-brand" initial={{ width: 0 }} animate={{ width: `${(n / Math.max(1, total)) * 100}%` }} transition={{ delay: i * 0.06, type: "spring", stiffness: 90 }} />
+            <motion.div className="h-full rounded-full bg-brand" initial={{ width: 0 }} animate={{ width: `${(n / Math.max(1, total)) * 100}%` }} transition={{ delay: i * 0.06, duration: 0.5, ease: [0.23, 1, 0.32, 1] }} />
           </div>
         </li>
       ))}

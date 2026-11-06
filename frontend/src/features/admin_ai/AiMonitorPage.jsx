@@ -45,12 +45,10 @@ function Body({ data }) {
   const p = data.provider;
   return (
     <div className="space-y-5">
-      <div className="panel bg-dots relative flex flex-wrap items-center gap-4 overflow-hidden p-5">
+      <div className="panel relative flex flex-wrap items-center gap-4 overflow-hidden p-5">
         <motion.span
           className="grid size-14 place-items-center rounded-2xl text-white shadow-lg"
           style={{ background: p.configured ? "var(--ok)" : "var(--muted)" }}
-          animate={p.configured ? { boxShadow: ["0 0 0 0 rgba(34,197,94,.45)", "0 0 0 14px rgba(34,197,94,0)"] } : {}}
-          transition={{ duration: 1.8, repeat: Infinity }}
         >
           {p.configured ? <Bot size={28} /> : <PlugZap size={28} />}
         </motion.span>
@@ -218,7 +216,7 @@ function ConfigCard({ c, days }) {
           onClick={() => setEnabled((v) => !v)}
           className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${enabled ? "bg-ok" : "bg-line"}`}
         >
-          <motion.span layout className="absolute top-0.5 size-5 rounded-full bg-white shadow" style={{ left: enabled ? "1.375rem" : "0.125rem" }} transition={{ type: "spring", stiffness: 500, damping: 30 }} />
+          <motion.span layout className="absolute top-0.5 size-5 rounded-full bg-white shadow" style={{ left: enabled ? "1.375rem" : "0.125rem" }} transition={{ type: "spring", bounce: 0, duration: 0.35 }} />
         </button>
       </div>
       <p className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold ${enabled ? "text-ok" : "text-muted"}`}>

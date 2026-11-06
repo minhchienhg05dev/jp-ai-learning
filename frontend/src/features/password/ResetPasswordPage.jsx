@@ -56,9 +56,9 @@ export default function ResetPasswordPage() {
         <div className="flex flex-col items-center text-center">
           <motion.span
             className="flex h-20 w-20 items-center justify-center rounded-full bg-ok/15 text-ok"
-            initial={{ scale: 0 }}
-            animate={{ scale: [0, 1.15, 1] }}
-            transition={{ duration: 0.5 }}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", bounce: 0.25, duration: 0.45 }}
           >
             <ShieldCheck size={38} />
           </motion.span>

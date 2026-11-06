@@ -38,20 +38,20 @@ export default function SettingsPanel({ open, onClose }) {
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Tuỳ chỉnh giao diện">
           <motion.button
             aria-label="Đóng"
-            className="absolute inset-0 bg-black/45"
+            className="absolute inset-0 bg-black/30"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
           <motion.aside
-            className="absolute top-0 right-0 flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-line bg-surface"
+            className="material-thick absolute top-0 right-0 flex h-full w-full max-w-md flex-col overflow-y-auto"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 380, damping: 38 }}
+            transition={{ type: "spring", bounce: 0, duration: 0.4 }}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface px-5 py-4">
+            <div className="material sticky top-0 z-10 flex items-center justify-between border-b border-[var(--hairline)] px-5 py-4">
               <h2 className="text-lg font-bold">Giao diện</h2>
               <button onClick={onClose} className="rounded-lg p-2 hover:bg-surface-2" aria-label="Đóng">
                 <X size={20} />
@@ -69,12 +69,12 @@ export default function SettingsPanel({ open, onClose }) {
                       <button
                         key={t.id}
                         onClick={() => setPrefs({ theme: t.id })}
-                        className={`group relative overflow-hidden rounded-xl border-2 text-left transition-transform active:scale-[0.97] ${
-                          active ? "border-brand" : "border-line hover:border-muted"
+                        className={`group relative overflow-hidden rounded-xl border-2 bg-surface text-left transition-transform duration-150 active:scale-[0.97] ${
+                          active ? "border-brand" : "border-[var(--hairline)] [@media(hover:hover)]:hover:border-[var(--hairline-strong)]"
                         }`}
                         aria-pressed={active}
                       >
-                        <span className="block h-16 p-2" style={{ background: t.swatch[0] }}>
+                        <span className="block h-16 p-2" style={{ background: t.dark === null ? `linear-gradient(135deg, ${t.swatch[0]} 50%, ${t.swatch[2]} 50%)` : t.swatch[0] }}>
                           <span className="block h-2 w-10 rounded-full" style={{ background: t.swatch[1] }} />
                           <span className="mt-2 flex gap-1.5">
                             <span className="h-4 w-4 rounded-full" style={{ background: t.swatch[2] }} />
@@ -82,8 +82,11 @@ export default function SettingsPanel({ open, onClose }) {
                           </span>
                         </span>
                         <span className="flex items-center justify-between gap-2 px-2.5 py-2 text-sm font-medium">
-                          {t.name}
-                          {active && <Check size={16} className="text-brand" />}
+                          <span className="min-w-0">
+                            <span className="block truncate">{t.name}</span>
+                            {t.note && <span className="block truncate text-xs font-normal text-muted">{t.note}</span>}
+                          </span>
+                          {active && <Check size={16} className="shrink-0 text-brand" />}
                         </span>
                       </button>
                     );

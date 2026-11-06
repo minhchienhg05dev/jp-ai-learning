@@ -35,9 +35,9 @@ export default function ForgotPasswordPage() {
         <div className="flex flex-col items-center text-center">
           <motion.span
             className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-soft text-brand"
-            initial={{ scale: 0, rotate: -20 }}
+            initial={{ scale: 0.6, opacity: 0, rotate: -20 }}
             animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 16 }}
+            transition={{ type: "spring", bounce: 0.25, duration: 0.45 }}
           >
             <MailCheck size={38} />
           </motion.span>

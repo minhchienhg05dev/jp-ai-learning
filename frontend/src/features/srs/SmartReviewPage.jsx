@@ -63,7 +63,7 @@ function Forecast({ days }) {
             style={{ background: i === 0 ? "var(--brand)" : "color-mix(in srgb, var(--brand) 35%, transparent)" }}
             initial={{ height: 0 }}
             animate={{ height: `${(d.count / max) * 70 + 4}px` }}
-            transition={{ delay: i * 0.05, type: "spring", stiffness: 200, damping: 20 }}
+            transition={{ delay: i * 0.05, type: "spring", bounce: 0, duration: 0.35 }}
           />
           <span className="text-[0.7rem] text-muted">{i === 0 ? "Hôm nay" : new Date(d.day).toLocaleDateString("vi-VN", { weekday: "short" })}</span>
         </div>
@@ -77,7 +77,7 @@ function Start({ data, onStart, saved, onResume, lessonId }) {
   const empty = s.in_session === 0;
   return (
     <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-      <Reveal className="panel bg-dots relative overflow-hidden p-6 sm:p-8">
+      <Reveal className="panel relative overflow-hidden p-6 sm:p-8">
         <p className="font-jp text-sm font-bold text-brand">{lessonId ? "復習 · ôn theo bài" : "今日の復習"}</p>
         <h2 className="mt-1 text-2xl font-extrabold">{empty ? "Hôm nay đã ôn xong" : `${s.in_session} mục cần ôn`}</h2>
         {empty ? (
@@ -237,9 +237,9 @@ function Summary({ stats, streak, onExtra, onRestart }) {
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="panel mx-auto max-w-xl p-8 text-center">
       <motion.div
         className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-n3/15 text-n3"
-        initial={{ scale: 0, rotate: -30 }}
+        initial={{ scale: 0.6, opacity: 0, rotate: -20 }}
         animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 220, damping: 12, delay: 0.2 }}
+        transition={{ type: "spring", bounce: 0.25, duration: 0.45, delay: 0.2 }}
       >
         <Flame size={52} className="animate-pulse" />
       </motion.div>
@@ -453,7 +453,6 @@ export default function SmartReviewPage() {
                 {RATINGS.map((r, i) => (
                   <motion.button
                     key={r.key}
-                    whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.95 }}
                     disabled={busy}
                     onClick={() => rate(r.key)}

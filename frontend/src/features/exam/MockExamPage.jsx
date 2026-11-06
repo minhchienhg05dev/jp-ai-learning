@@ -63,8 +63,8 @@ function Results({ view }) {
         </p>
         <motion.p
           className={`mt-2 inline-block rounded-full px-4 py-1 text-lg font-bold ${s.passed ? "bg-ok/15 text-ok" : "bg-err/15 text-err"}`}
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 1.3, type: "spring" }}
         >
           {s.passed ? "合格 · Đỗ" : "不合格 · Chưa đỗ"}

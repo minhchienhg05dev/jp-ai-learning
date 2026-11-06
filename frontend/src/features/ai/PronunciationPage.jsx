@@ -152,7 +152,7 @@ function PitchGraph({ morae, pitch, contour }) {
       )}
       {morae.map((m, i) => (
         <g key={i}>
-          {pitch && <motion.circle cx={x(i)} cy={yOf(pitch[i])} r="5" fill="var(--brand)" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.1 + i * 0.07 }} />}
+          {pitch && <motion.circle cx={x(i)} cy={yOf(pitch[i])} r="5" fill="var(--brand)" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 + i * 0.07 }} />}
           <text x={x(i)} y={H - 6} textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor" lang="ja">
             {m}
           </text>
@@ -326,7 +326,7 @@ export default function PronunciationPage() {
             onClick={() => choose(g.key, null)}
             className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-bold transition ${g.key === group.key ? "text-on-brand" : "bg-surface-2 text-muted hover:text-ink"}`}
           >
-            {g.key === group.key && <motion.span layoutId="pron-tab" className="absolute inset-0 rounded-full bg-brand" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+            {g.key === group.key && <motion.span layoutId="pron-tab" className="absolute inset-0 rounded-full bg-brand" transition={{ type: "spring", bounce: 0, duration: 0.35 }} />}
             <span className="relative">{g.title}</span>
           </button>
         ))}
@@ -364,8 +364,8 @@ export default function PronunciationPage() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -30 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
-              className="panel bg-dots relative overflow-hidden p-6"
+              transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+              className="panel relative overflow-hidden p-6"
             >
               <div className="text-center">
                 <p lang="ja" className="text-5xl font-black tracking-wide sm:text-6xl">{item.ja}</p>

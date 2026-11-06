@@ -10,7 +10,7 @@ export function LogoMark({ size = 40, animate = false, className = "", title }) 
     ? { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration: 0.7, ease: "easeInOut" } }
     : {};
   const pop = (delay) =>
-    animate ? { initial: { scale: 0 }, animate: { scale: 1 }, transition: { delay, type: "spring", stiffness: 420, damping: 18 } } : {};
+    animate ? { initial: { scale: 0.6, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { delay, type: "spring", bounce: 0.2, duration: 0.4 } } : {};
   const slide = animate
     ? { initial: { scaleX: 0 }, animate: { scaleX: 1 }, transition: { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] } }
     : {};

@@ -44,15 +44,7 @@ function Picker({ data, onPick, busy }) {
   const left = data.sessions_left;
   return (
     <>
-      <Reveal className="panel bg-dots relative mb-6 overflow-hidden p-6 sm:p-8">
-        <motion.div
-          aria-hidden
-          className="absolute -right-6 -top-10 select-none text-[9rem] font-black leading-none text-brand/10"
-          animate={{ rotate: [0, 4, 0, -4, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        >
-          会話
-        </motion.div>
+      <Reveal className="panel relative mb-6 overflow-hidden p-6 sm:p-8">
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
@@ -84,7 +76,6 @@ function Picker({ data, onPick, busy }) {
                 <motion.span
                   className="grid size-12 place-items-center rounded-2xl text-white shadow-lg"
                   style={{ background: tone }}
-                  whileHover={{ rotate: -8, scale: 1.08 }}
                 >
                   <Icon size={24} />
                 </motion.span>
@@ -125,7 +116,7 @@ function AiBubble({ m, showKana, showVi, roleName }) {
       layout
       initial={{ opacity: 0, x: -24, scale: 0.96 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      transition={{ type: "spring", bounce: 0, duration: 0.35 }}
       className="flex max-w-[85%] items-end gap-2"
     >
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-black text-on-brand shadow">
@@ -167,7 +158,7 @@ function UserBubble({ m }) {
       layout
       initial={{ opacity: 0, x: 24, scale: 0.96 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      transition={{ type: "spring", bounce: 0, duration: 0.35 }}
       className="ml-auto flex max-w-[85%] flex-col items-end gap-1.5"
     >
       <div className="rounded-2xl rounded-br-sm bg-brand px-4 py-3 text-on-brand shadow">
@@ -325,7 +316,7 @@ function Chat({ session, setSession, onFinish }) {
       </div>
       <motion.div className="h-1 bg-brand" initial={{ width: 0 }} animate={{ width: `${Math.min(100, (stepsDone / session.steps) * 100)}%` }} />
 
-      <div className="flex-1 space-y-4 overflow-y-auto bg-dots px-4 py-5">
+      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
         {msgs.map((m, i) =>
           m.role === "ai" ? <AiBubble key={i} m={m} showKana={showKana} showVi={showVi} roleName={scenario.role} /> : <UserBubble key={i} m={m} />,
         )}
@@ -348,7 +339,6 @@ function Chat({ session, setSession, onFinish }) {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                whileHover={{ y: -2 }}
                 className="rounded-full border border-line bg-surface-2 px-3 py-1 text-sm hover:border-brand"
                 title={s.vi}
                 disabled={busy}
@@ -450,9 +440,9 @@ function Radar({ criteria }) {
         stroke="var(--brand)"
         strokeWidth="2.5"
         strokeLinejoin="round"
-        initial={{ scale: 0, opacity: 0 }}
+        initial={{ scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.2 }}
+        transition={{ type: "spring", bounce: 0, duration: 0.35, delay: 0.2 }}
         style={{ transformOrigin: `${c}px ${c}px` }}
       />
       {criteria.map((x, i) => {
@@ -460,7 +450,7 @@ function Radar({ criteria }) {
         const [lx, ly] = pt(i, 1.22);
         return (
           <g key={x.key}>
-            <motion.circle cx={px} cy={py} r="4.5" fill="var(--brand)" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.5 + i * 0.08 }} />
+            <motion.circle cx={px} cy={py} r="4.5" fill="var(--brand)" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.5 + i * 0.08 }} />
             <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize="11" fontWeight="700" fill="var(--muted)">
               {x.name}
             </text>
@@ -477,7 +467,7 @@ function Summary({ result, scenario, onAgain, onPick }) {
   }, [result.average]);
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
-      <Reveal className="panel bg-dots p-6 text-center">
+      <Reveal className="panel p-6 text-center">
         <p className="text-sm font-bold text-muted">{scenario.title}</p>
         <div className="mt-1 text-6xl font-black text-brand">
           <CountUp value={result.average} format={(n) => n.toFixed(1)} />
@@ -495,7 +485,7 @@ function Summary({ result, scenario, onAgain, onPick }) {
                 <span className="tabular-nums">{c.score}/5</span>
               </div>
               <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-2">
-                <motion.div className="h-full rounded-full" style={{ background: TONES[i] }} initial={{ width: 0 }} animate={{ width: `${c.score * 20}%` }} transition={{ delay: 0.2 + i * 0.08, type: "spring", stiffness: 90 }} />
+                <motion.div className="h-full rounded-full" style={{ background: TONES[i] }} initial={{ width: 0 }} animate={{ width: `${c.score * 20}%` }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5, ease: [0.23, 1, 0.32, 1] }} />
               </div>
             </li>
           ))}

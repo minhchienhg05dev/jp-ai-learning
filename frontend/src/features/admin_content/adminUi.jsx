@@ -70,7 +70,7 @@ export default function AdminShell({ title, actions, children, backTo }) {
             to={l.to}
             end={l.end}
             className={({ isActive }) =>
-              `-mb-px border-b-2 px-3 py-2 text-sm ${isActive ? "border-brand font-medium text-brand" : "border-transparent text-muted hover:text-ink"}`
+              `-mb-px border-b-2 px-3 py-2.5 text-sm transition-colors duration-150 ${isActive ? "border-brand font-semibold text-ink" : "border-transparent text-muted hover:text-ink"}`
             }
           >
             {l.label}

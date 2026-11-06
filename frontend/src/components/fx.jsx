@@ -1,17 +1,32 @@
-// Hiệu ứng dùng chung. Tất cả tự tắt khi người dùng bật "giảm hiệu ứng" (MotionConfig trong Layout).
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+// Hiệu ứng dùng chung, theo nguyên tắc Apple Design (WWDC "Designing Fluid Interfaces") và Emil Kowalski:
+// - Mặc định dùng spring tắt hẳn (bounce 0): mượt, không nảy, ngắt giữa chừng được.
+// - Chỉ nảy nhẹ (bounce ~0.2) khi chính thao tác có quán tính (kéo, vuốt, ném).
+// - Vào / ra: ease-out mạnh, dưới 300ms; không phóng to từ 0; hiện lần lượt cách nhau 30-80ms.
+// Tất cả tự tắt khi người dùng bật "giảm hiệu ứng" (MotionConfig trong Layout).
+import { animate, useInView, useReducedMotion, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-// Hiện dần khi cuộn tới
-export function Reveal({ children, delay = 0, y = 16, className = "", as = "div" }) {
+export const EASE_OUT = [0.23, 1, 0.32, 1];
+export const EASE_IN_OUT = [0.77, 0, 0.175, 1];
+export const EASE_DRAWER = [0.32, 0.72, 0, 1];
+
+/** Spring mặc định cho giao diện: tắt hẳn, không vượt đích. */
+export const SPRING = { type: "spring", bounce: 0, duration: 0.35 };
+/** Spring có quán tính: chỉ dùng sau thao tác kéo / vuốt. */
+export const SPRING_MOMENTUM = { type: "spring", bounce: 0.2, duration: 0.4 };
+/** Thanh chỉ báo trượt giữa các tab (layoutId). */
+export const SPRING_TAB = { type: "spring", bounce: 0, duration: 0.3 };
+
+// Hiện dần khi cuộn tới: quãng ngắn, nhanh, chỉ một lần
+export function Reveal({ children, delay = 0, y = 8, className = "", as = "div" }) {
   const M = motion[as];
   return (
     <M
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay, ease: [0.2, 0.7, 0.2, 1] }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.3, delay, ease: EASE_OUT }}
     >
       {children}
     </M>
@@ -19,14 +34,14 @@ export function Reveal({ children, delay = 0, y = 16, className = "", as = "div"
 }
 
 // Danh sách hiện lần lượt từng mục
-export function Stagger({ children, className = "", gap = 0.06, as = "div" }) {
+export function Stagger({ children, className = "", gap = 0.04, as = "div" }) {
   const M = motion[as];
   return (
     <M
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
     >
       {children}
@@ -35,12 +50,12 @@ export function Stagger({ children, className = "", gap = 0.06, as = "div" }) {
 }
 
 export const staggerItem = {
-  hidden: { opacity: 0, y: 14, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.2, 0.7, 0.2, 1] } },
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE_OUT } },
 };
 
-// Số tự đếm lên khi xuất hiện
-export function CountUp({ value, duration = 1.1, format = (n) => Math.round(n).toLocaleString("vi-VN"), className = "" }) {
+// Số tự đếm lên khi xuất hiện (số dùng chữ số đều nhau để không nhảy)
+export function CountUp({ value, duration = 0.8, format = (n) => Math.round(n).toLocaleString("vi-VN"), className = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
@@ -48,7 +63,7 @@ export function CountUp({ value, duration = 1.1, format = (n) => Math.round(n).t
   useEffect(() => {
     if (!inView) return;
     if (reduce) return setShown(value);
-    const ctl = animate(0, value, { duration, ease: "easeOut", onUpdate: setShown });
+    const ctl = animate(0, value, { duration, ease: EASE_OUT, onUpdate: setShown });
     return () => ctl.stop();
   }, [inView, value, duration, reduce]);
   return (
@@ -58,35 +73,13 @@ export function CountUp({ value, duration = 1.1, format = (n) => Math.round(n).t
   );
 }
 
-// Thẻ nghiêng nhẹ theo con trỏ, có vệt sáng
-export function TiltCard({ children, className = "", max = 6, ...rest }) {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0.5);
-  const y = useMotionValue(0.5);
-  const rx = useSpring(useTransform(y, [0, 1], [max, -max]), { stiffness: 250, damping: 20 });
-  const ry = useSpring(useTransform(x, [0, 1], [-max, max]), { stiffness: 250, damping: 20 });
-  const glowOpacity = useSpring(0, { stiffness: 200, damping: 25 });
-  const glow = useTransform([x, y], ([a, b]) => `radial-gradient(420px circle at ${a * 100}% ${b * 100}%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 60%)`);
-  if (reduce) return <div className={className} {...rest}>{children}</div>;
+// Trước đây thẻ nghiêng theo con trỏ. Nay chỉ nổi nhẹ khi rê chuột và lún khi nhấn: hiệu ứng trang trí
+// lặp lại hàng chục lần mỗi ngày làm giao diện rối và chậm (giữ tên để các trang cũ không phải sửa).
+// eslint-disable-next-line no-unused-vars
+export function TiltCard({ children, className = "", max, ...rest }) {
   return (
-    <motion.div
-      className={`relative [transform-style:preserve-3d] ${className}`}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - r.left) / r.width);
-        y.set((e.clientY - r.top) / r.height);
-      }}
-      onPointerEnter={() => glowOpacity.set(1)}
-      onPointerLeave={() => {
-        x.set(0.5);
-        y.set(0.5);
-        glowOpacity.set(0);
-      }}
-      {...rest}
-    >
-      <motion.span className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{ background: glow, opacity: glowOpacity }} aria-hidden="true" />
+    <div className={`lift ${className}`} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }

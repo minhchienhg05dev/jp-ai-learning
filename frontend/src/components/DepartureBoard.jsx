@@ -59,7 +59,7 @@ export default function DepartureBoard({ roadmaps, words = [] }) {
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-[#232a36] bg-board text-[#e8e2d4] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.65)]"
+      className="overflow-hidden rounded-2xl border border-[#232a36] bg-board text-[#e8e2d4] shadow-[var(--shadow-lg)]"
       role="region"
       aria-label="Bảng giờ tàu các tuyến JLPT"
     >

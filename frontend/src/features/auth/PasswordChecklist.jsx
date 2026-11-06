@@ -21,7 +21,7 @@ export default function PasswordChecklist({ password, email = "" }) {
         {checks.map((c) => (
           <li key={c.label} className={`flex items-center gap-1.5 transition-colors ${c.ok ? "text-ok" : "text-muted"}`}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span key={String(c.ok)} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
+              <motion.span key={String(c.ok)} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0 }}>
                 {c.ok ? <Check size={12} strokeWidth={3} /> : <Circle size={10} />}
               </motion.span>
             </AnimatePresence>

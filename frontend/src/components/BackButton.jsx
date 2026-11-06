@@ -17,9 +17,9 @@ export function BackButton({ to, label = "Quay lại", onClick, title }) {
       type="button"
       onClick={goBack}
       title={title}
-      className="group inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-surface py-1.5 pl-1.5 pr-3 text-sm font-medium text-ink/85 transition-colors hover:border-brand hover:text-brand"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-surface py-1.5 pl-1.5 pr-3 text-sm font-medium text-ink shadow-[0_0_0_1px_var(--hairline-strong)] transition-[transform,background-color] duration-150 hover:bg-surface-2 active:scale-[0.97]"
     >
-      <ChevronLeft size={18} className="transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+      <ChevronLeft size={18} aria-hidden="true" />
       {label}
     </button>
   );
@@ -42,8 +42,8 @@ export default function BackBar({ to, label, children, className = "" }) {
 export function Crumb({ children, last }) {
   return (
     <>
-      <span className={`truncate ${last ? "font-medium text-ink/85" : ""}`}>{children}</span>
-      {!last && <span className="mx-2">/</span>}
+      <span className={`truncate ${last ? "font-medium text-ink" : ""}`}>{children}</span>
+      {!last && <span className="mx-2 text-[var(--hairline-strong)]">/</span>}
     </>
   );
 }

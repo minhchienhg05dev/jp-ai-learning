@@ -48,7 +48,7 @@ export function Stamp({ caption, animate = false, size = "md" }) {
     <motion.span
       initial={animate ? { scale: 2.4, opacity: 0, rotate: 8 } : false}
       animate={{ scale: 1, opacity: 1, rotate: -12 }}
-      transition={{ type: "spring", stiffness: 420, damping: 18, delay: animate ? 0.15 : 0 }}
+      transition={{ type: "spring", bounce: 0, duration: 0.35, delay: animate ? 0.15 : 0 }}
       className={`inline-flex ${dim} shrink-0 flex-col items-center justify-center rounded-full border-2 border-stamp text-stamp`}
       style={{ boxShadow: "inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--stamp)", rotate: -12 }}
       title="Đã qua ga này"

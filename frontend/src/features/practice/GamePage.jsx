@@ -43,7 +43,7 @@ function Track({ total, done, results }) {
       <motion.span
         className="absolute left-0 h-1 rounded-full bg-brand"
         animate={{ width: `${(done / total) * 100}%` }}
-        transition={{ type: "spring", stiffness: 140, damping: 22 }}
+        transition={{ type: "spring", bounce: 0, duration: 0.35 }}
       />
       <span className="relative flex w-full justify-between">
         {Array.from({ length: stations }).map((_, i) => {
@@ -56,7 +56,7 @@ function Track({ total, done, results }) {
         className="absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-brand"
         style={{ boxShadow: "0 0 0 4px color-mix(in oklab, var(--brand) 30%, transparent), 0 0 16px var(--brand)" }}
         animate={{ left: `calc(${(Math.min(done, total) / total) * 100}% - 7px)` }}
-        transition={{ type: "spring", stiffness: 160, damping: 20 }}
+        transition={{ type: "spring", bounce: 0, duration: 0.35 }}
       />
     </div>
   );
@@ -76,7 +76,7 @@ function OptionButton({ opt, index, state, onPick, disabled }) {
       layout
       onClick={() => onPick(opt)}
       disabled={disabled}
-      className={`relative flex min-h-16 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-all ${tone}`}
+      className={`relative flex min-h-16 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-[transform,background-color,border-color,box-shadow,color] duration-150 ${tone}`}
       whileTap={{ scale: 0.97 }}
       animate={state === "correct" ? { scale: [1, 1.04, 1] } : {}}
       transition={{ duration: 0.3 }}
@@ -143,7 +143,7 @@ function Results({ summary, wrongItems, unlocked, onRetry, setupUrl }) {
                 key={a.id}
                 initial={{ opacity: 0, scale: 0.8, rotate: -4 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ delay: 0.4 + i * 0.15, type: "spring", stiffness: 300, damping: 18 }}
+                transition={{ delay: 0.4 + i * 0.15, type: "spring", bounce: 0.25, duration: 0.45 }}
                 className="flex items-center gap-3 rounded-2xl border-2 border-brand bg-brand-soft p-4"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand">

@@ -2,11 +2,12 @@
 import { useSyncExternalStore } from "react";
 
 const KEY = "jp_prefs";
-const DEFAULTS = { theme: "ga-dem", jpFont: "kaku", sound: true, motion: "auto" };
+const DEFAULTS = { theme: "tu-dong", jpFont: "kaku", sound: true, motion: "auto" };
 
 export const THEMES = [
-  { id: "ga-dem", name: "Ga đêm", dark: true, swatch: ["#0d1424", "#ffb547", "#1fbf72", "#36a4ea"] },
-  { id: "ban-ngay", name: "Sân ga ban ngày", dark: false, swatch: ["#eef1f4", "#1e3a64", "#00894b", "#d06400"] },
+  { id: "tu-dong", name: "Tự động", note: "Theo chế độ sáng / tối của máy", dark: null, swatch: ["#f4f5f7", "#2b4ea2", "#0b0d12", "#ffb547"] },
+  { id: "ban-ngay", name: "Sân ga ban ngày", dark: false, swatch: ["#f4f5f7", "#2b4ea2", "#00894b", "#c65f00"] },
+  { id: "ga-dem", name: "Ga đêm", dark: true, swatch: ["#0b0d12", "#ffb547", "#1fbf72", "#36a4ea"] },
   { id: "shinkansen", name: "Shinkansen", dark: false, swatch: ["#f3f5f8", "#0b57c8", "#ffffff", "#cf1430"] },
   { id: "sakura", name: "Sakura", dark: false, swatch: ["#fbf1f4", "#b8325e", "#fae2ea", "#0f8a52"] },
   { id: "matcha", name: "Matcha", dark: false, swatch: ["#edf2e8", "#3d7337", "#e1ecd9", "#b8650f"] },
@@ -59,7 +60,10 @@ export function applyPrefs(p = state, animate = false) {
   else delete el.dataset.motion;
   const meta = document.querySelector('meta[name="theme-color"]');
   const t = THEMES.find((x) => x.id === p.theme);
-  if (meta && t) meta.setAttribute("content", t.swatch[0]);
+  if (meta && t) {
+    const dark = t.dark ?? window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+    meta.setAttribute("content", t.dark === null ? (dark ? "#0b0d12" : "#f4f5f7") : t.swatch[0]);
+  }
 }
 
 export function getPrefs() {

@@ -103,7 +103,7 @@ export function KanaRowButton({ row, selected, onToggle, stats, color }) {
       type="button"
       onClick={onToggle}
       aria-pressed={selected}
-      className={`group flex w-full items-center gap-1.5 rounded-xl border-2 p-1.5 text-left transition-all active:scale-[0.98] ${
+      className={`group flex w-full items-center gap-1.5 rounded-xl border-2 p-1.5 text-left transition-[transform,background-color,border-color,box-shadow,color] duration-150 active:scale-[0.98] ${
         selected ? "border-brand bg-brand-soft" : "border-transparent hover:border-line"
       }`}
     >

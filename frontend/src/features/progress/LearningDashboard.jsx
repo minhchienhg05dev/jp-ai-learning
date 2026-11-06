@@ -74,7 +74,7 @@ function SkillRadar({ skills }) {
         fill="color-mix(in srgb, var(--brand) 25%, transparent)"
         stroke="var(--brand)"
         strokeWidth="2"
-        initial={{ scale: 0, opacity: 0 }}
+        initial={{ scale: 0.8, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true }}
         style={{ transformOrigin: "110px 110px" }}

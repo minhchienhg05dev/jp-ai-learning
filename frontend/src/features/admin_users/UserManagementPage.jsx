@@ -65,7 +65,7 @@ export default function UserManagementPage() {
             <div className="flex gap-1 rounded-full bg-surface-2 p-1">
               {TABS.map(([key, label, count]) => (
                 <button key={key} onClick={() => setStatus(key)} className={`relative rounded-full px-3 py-1 text-sm font-semibold ${status === key ? "text-on-brand" : "text-muted hover:text-ink"}`}>
-                  {status === key && <motion.span layoutId="user-tab" className="absolute inset-0 rounded-full bg-brand" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+                  {status === key && <motion.span layoutId="user-tab" className="absolute inset-0 rounded-full bg-brand" transition={{ type: "spring", bounce: 0, duration: 0.35 }} />}
                   <span className="relative">
                     {label} <span className="tabular-nums opacity-75">{data?.counts[count] ?? ""}</span>
                   </span>
@@ -208,7 +208,7 @@ function Drawer({ id, onClose, roles }) {
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
-        transition={{ type: "spring", stiffness: 320, damping: 34 }}
+        transition={{ type: "spring", bounce: 0, duration: 0.35 }}
         role="dialog"
         aria-label="Chi tiết người dùng"
       >
@@ -349,8 +349,8 @@ function Activity30({ days }) {
           <motion.span
             key={c.key}
             title={`${new Date(`${c.key}T00:00:00`).toLocaleDateString("vi-VN")}: ${c.m} phút`}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: i * 0.012 }}
             className="aspect-square rounded-[3px]"
             style={{ background: c.m ? `color-mix(in srgb, var(--n5) ${Math.min(100, 30 + c.m * 2)}%, transparent)` : "var(--surface-2)" }}
