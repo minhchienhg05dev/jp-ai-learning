@@ -133,7 +133,7 @@ export default function PracticeHubPage() {
         </Link>
       )}
 
-      <div className="mt-8 grid gap-4">
+      <div className="mt-8 grid gap-4" data-tour="lt-phong">
         <DojoRow to="/luyen-tap/kana" glyph="あ" title="Kana" text="Hiragana và Katakana: 46 chữ cơ bản, biến âm và âm ghép.">
           <div className="grid grid-cols-[1fr_8.5rem] items-center gap-3 text-sm">
             <Bar value={learnedKana} total={ALL_KANA.length} color="var(--color-brand)" />
@@ -155,7 +155,7 @@ export default function PracticeHubPage() {
       </div>
 
       <h2 className="mt-10 text-xl font-bold">Học tập</h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2" data-tour="lt-hoc-tap">
         {STUDY.map(({ to, icon, title, text }) => (
           <Link key={to} to={to} className="panel lift flex items-start gap-3 p-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">

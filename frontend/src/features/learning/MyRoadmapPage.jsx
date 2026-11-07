@@ -534,11 +534,11 @@ export default function MyRoadmapPage() {
         <p className="mt-1 max-w-prose text-muted">{roadmap.description}</p>
       )}
 
-      <div className="mt-6">
+      <div className="mt-6" data-tour="hoc-hanh-trinh">
         <Journey level={level} ratio={ratio} catalog={catalog} />
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-3" data-tour="hoc-so-lieu">
         <Stat
           label="Ga đã qua"
           value={`${done}/${all.length}`}
@@ -580,7 +580,7 @@ export default function MyRoadmapPage() {
         </Link>
       )}
 
-      <div className="mt-6">
+      <div className="mt-6" data-tour="hoc-ga-tiep">
         {next ? (
           <NextStop
             level={level}
@@ -600,12 +600,12 @@ export default function MyRoadmapPage() {
         )}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6" data-tour="hoc-ke-hoach">
         <PlanPanel />
       </div>
 
       {/* Sơ đồ tuyến */}
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
+      <div className="mt-10 flex flex-wrap items-end justify-between gap-3" data-tour="hoc-so-do">
         <div>
           <h2 className="text-xl font-bold">Sơ đồ tuyến {level}</h2>
           <p className="text-sm text-muted">

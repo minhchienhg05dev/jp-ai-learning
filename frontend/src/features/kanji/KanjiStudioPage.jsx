@@ -614,7 +614,7 @@ export default function KanjiStudioPage() {
           <h1 className="text-3xl font-bold">Kanji: viết tay và gợi nhớ</h1>
           <p className="mt-1 max-w-2xl text-muted">Xem thứ tự nét, tập viết có chấm từng nét, đặt câu chuyện gợi nhớ, hoặc tra chữ bằng nét vẽ và ảnh chụp.</p>
         </div>
-        <div className="w-full sm:w-96">
+        <div className="w-full sm:w-96" data-tour="kj-che-do">
           <Tabs value={mode} onChange={setMode} items={[["learn", "Học một chữ"], ["radical", "Bộ thủ", Shapes], ["lookup", "Tra chữ", Search]]} id="mode" />
         </div>
       </div>
@@ -627,7 +627,7 @@ export default function KanjiStudioPage() {
         <Radicals list={list} byChar={byChar} part={part} onPart={openPart} onPick={pick} />
       ) : (
         <div className="grid gap-5 lg:grid-cols-[18rem_1fr]">
-          <aside className="panel h-fit p-3">
+          <aside className="panel h-fit p-3" data-tour="kj-danh-sach">
             <div className="relative">
               <Search size={15} className="absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
               <input className="field pl-9" placeholder="Tìm chữ, Hán Việt, nghĩa" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -701,7 +701,7 @@ export default function KanjiStudioPage() {
                   )}
                 </div>
               </div>
-              <div className="mt-5">
+              <div className="mt-5" data-tour="kj-the">
                 <Tabs value={tab} onChange={setTab} items={[["order", "Thứ tự nét", Play], ["write", "Tập viết", PenLine], ["story", "Gợi nhớ", Lightbulb]]} id="kanji" />
               </div>
               <div className="mt-5">

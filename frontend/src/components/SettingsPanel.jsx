@@ -1,9 +1,12 @@
 // Ngăn tuỳ chọn giao diện: theme, font chữ Nhật, âm thanh, hiệu ứng. Mở từ nút trên thanh đầu trang.
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Volume2, VolumeX, X } from "lucide-react";
+import { Check, CircleHelp, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect } from "react";
 import { JP_FONTS, THEMES, loadJpFont, setPrefs, usePrefs } from "../lib/prefs";
 import { sound } from "../lib/sound";
+import { toast } from "../lib/toast";
+import { resetTours, startTour } from "../lib/tour";
+import { SITE_TOUR } from "./tour/tours";
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -141,6 +144,38 @@ export default function SettingsPanel({ open, onClose }) {
                   label="Giảm hiệu ứng chuyển động"
                   hint="Tắt pháo giấy, lật thẻ và chữ chạy"
                 />
+              </section>
+
+              <section>
+                <h3 className="font-semibold">Hướng dẫn sử dụng</h3>
+                <div className="mt-3 grid gap-2">
+                  <button
+                    className="flex items-center gap-3 rounded-xl px-4 py-3 text-left shadow-[0_0_0_1px_var(--hairline-strong)] transition-colors hover:bg-surface-2"
+                    onClick={() => {
+                      onClose();
+                      setTimeout(() => startTour(SITE_TOUR), 420);
+                    }}
+                  >
+                    <CircleHelp size={18} className="text-brand" />
+                    <span>
+                      <span className="block font-medium">Xem lại phần giới thiệu</span>
+                      <span className="block text-sm text-muted">Đi một vòng qua menu và các khu chính</span>
+                    </span>
+                  </button>
+                  <button
+                    className="flex items-center gap-3 rounded-xl px-4 py-3 text-left shadow-[0_0_0_1px_var(--hairline-strong)] transition-colors hover:bg-surface-2"
+                    onClick={() => {
+                      resetTours();
+                      toast("Hướng dẫn sẽ tự hiện lại khi bạn mở từng trang");
+                    }}
+                  >
+                    <RotateCcw size={18} className="text-brand" />
+                    <span>
+                      <span className="block font-medium">Hiện lại hướng dẫn ở mọi trang</span>
+                      <span className="block text-sm text-muted">Mỗi trang lớn sẽ hướng dẫn lại ở lần mở tới</span>
+                    </span>
+                  </button>
+                </div>
               </section>
             </div>
           </motion.aside>

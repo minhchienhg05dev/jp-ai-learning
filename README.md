@@ -77,6 +77,7 @@ Mở http://localhost:5173.
 - **Tài khoản:** quên / đặt lại mật khẩu, hồ sơ và mục tiêu học, xuất dữ liệu cá nhân, yêu cầu xoá tài khoản (chờ 30 ngày), báo lỗi nội dung.
 - **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản, xử lý phiếu báo lỗi, thiết kế lộ trình (kéo thả bài vào chặng, tối đa 5 bài mỗi chặng), trợ lý soạn bài (sinh câu hỏi từ bài đọc, gợi ý câu ví dụ, rà soát tiếng Nhật; bản AI soạn luôn vào dạng nháp chờ duyệt).
 - **Quản trị hệ thống:** quản lý người dùng (tìm, khoá kèm lý do, đổi vai trò, lịch sử thao tác), báo cáo thống kê (xuất CSV), giám sát AI (lượt gọi, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo) và bật / tắt, đổi hạn mức từng tính năng AI.
+- **Hướng dẫn sử dụng:** lần đầu vào web có phần giới thiệu dạng spotlight (làm tối trang, khoét sáng từng phần: menu, ôn tập, luyện tập, giao diện, tài khoản); lần đầu mở Lộ trình, Luyện tập, Truyện đọc, Từ điển, Nghe chép, Kanji có hướng dẫn riêng. Nút "?" trên thanh đầu trang mở lại hướng dẫn của trang đang xem; trong Giao diện có thể xem lại hoặc bật lại toàn bộ. Thêm bước mới: gắn `data-tour="..."` vào phần tử và khai báo trong `frontend/src/components/tour/tours.js`.
 - **Bộ nhận diện Ekigo (`/thuong-hieu`):** logo, màu tuyến, chữ, giọng văn.
 
 ## Cấu trúc thư mục

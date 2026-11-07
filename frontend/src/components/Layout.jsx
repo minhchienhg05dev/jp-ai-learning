@@ -14,6 +14,7 @@ import { BRAND } from "../brand";
 import { LogoMark, Wordmark } from "./brand/Logo";
 import SettingsPanel from "./SettingsPanel";
 import Toaster from "./Toaster";
+import TourHost, { TourButton } from "./tour/TourHost";
 import { EASE_OUT, SPRING_TAB } from "./fx";
 import { LineStripe } from "./transit";
 
@@ -22,9 +23,9 @@ const navClass = ({ isActive }) =>
     isActive ? "font-semibold text-ink" : "text-muted [@media(hover:hover)]:hover:text-ink"
   }`;
 
-function NavItem({ to, children }) {
+function NavItem({ to, tour, children }) {
   return (
-    <NavLink to={to} className={navClass}>
+    <NavLink to={to} className={navClass} data-tour={tour}>
       {({ isActive }) => (
         <>
           {children}
@@ -89,6 +90,7 @@ function MoreMenu({ isLoggedIn }) {
   return (
     <div ref={ref}>
       <button
+        data-tour="nav-them"
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const left = Math.max(12, Math.min(r.left, window.innerWidth - 268));
@@ -267,28 +269,30 @@ export default function Layout() {
             >
               {isLoggedIn ? (
                 <>
-                  <NavItem to="/hoc">Lộ trình</NavItem>
-                  <NavItem to="/on-tap">
+                  <NavItem to="/hoc" tour="nav-lo-trinh">Lộ trình</NavItem>
+                  <NavItem to="/on-tap" tour="nav-on-tap">
                     Ôn tập
                     <DueBadge />
                   </NavItem>
-                  <NavItem to="/luyen-tap">Luyện tập</NavItem>
-                  <NavItem to="/thi-thu">Thi thử</NavItem>
-                  <NavItem to="/tien-do">Tiến độ</NavItem>
+                  <NavItem to="/luyen-tap" tour="nav-luyen-tap">Luyện tập</NavItem>
+                  <NavItem to="/thi-thu" tour="nav-thi-thu">Thi thử</NavItem>
+                  <NavItem to="/tien-do" tour="nav-tien-do">Tiến độ</NavItem>
                 </>
               ) : (
                 <>
-                  <NavItem to="/lo-trinh">Các tuyến JLPT</NavItem>
-                  <NavItem to="/luyen-tap">Luyện tập</NavItem>
-                  <NavItem to="/test-thu">Test năng lực</NavItem>
-                  <NavItem to="/tien-do">Tiến độ</NavItem>
+                  <NavItem to="/lo-trinh" tour="nav-lo-trinh">Các tuyến JLPT</NavItem>
+                  <NavItem to="/luyen-tap" tour="nav-luyen-tap">Luyện tập</NavItem>
+                  <NavItem to="/test-thu" tour="nav-test-thu">Test năng lực</NavItem>
+                  <NavItem to="/tien-do" tour="nav-tien-do">Tiến độ</NavItem>
                 </>
               )}
               {isAdmin && <NavItem to="/admin">Quản trị</NavItem>}
               <MoreMenu isLoggedIn={isLoggedIn} />
             </nav>
             <div className="ml-auto flex shrink-0 items-center gap-2 text-sm">
+              <TourButton />
               <button
+                data-tour="giao-dien"
                 onClick={() => setSettingsOpen(true)}
                 className="rounded-full p-2 text-muted transition-[color,background-color,transform] duration-150 hover:bg-[var(--hairline)] hover:text-ink active:scale-95"
                 aria-label="Tuỳ chỉnh giao diện"
@@ -298,7 +302,7 @@ export default function Layout() {
               </button>
               {isLoggedIn ? (
                 <>
-                  <NavLink to="/ho-so" className="max-w-36 truncate px-1 font-medium transition-colors hover:text-brand">
+                  <NavLink to="/ho-so" data-tour="tai-khoan" className="max-w-36 truncate px-1 font-medium transition-colors hover:text-brand">
                     {user?.display_name || user?.email}
                   </NavLink>
                   <button onClick={logout} className="px-1 text-muted transition-colors hover:text-ink">
@@ -310,7 +314,7 @@ export default function Layout() {
                   <NavLink to="/dang-nhap" className="hidden items-center gap-1 px-1 font-medium hover:text-brand sm:inline-flex">
                     <LogIn size={16} /> Đăng nhập
                   </NavLink>
-                  <Link to="/dang-ky" className="btn btn-primary rounded-full px-4 py-1.5 text-sm">
+                  <Link to="/dang-ky" data-tour="tai-khoan" className="btn btn-primary rounded-full px-4 py-1.5 text-sm">
                     Đăng ký
                   </Link>
                 </>
@@ -334,6 +338,7 @@ export default function Layout() {
       </div>
       <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <Toaster />
+      <TourHost />
     </MotionConfig>
   );
 }

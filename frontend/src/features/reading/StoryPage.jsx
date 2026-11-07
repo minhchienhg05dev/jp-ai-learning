@@ -61,7 +61,7 @@ function Quiz({ story, onDone }) {
     }
   }, [done, score, story.questions.length, onDone]);
   return (
-    <section className="panel mt-8 p-5 sm:p-6">
+    <section className="panel mt-8 p-5 sm:p-6" data-tour="doc-quiz">
       <h2 className="text-lg font-bold">Câu hỏi đọc hiểu</h2>
       <ol className="mt-4 space-y-6">
         {story.questions.map((q, i) => {
@@ -200,12 +200,12 @@ export default function StoryPage() {
 
       {/* thanh công cụ nổi */}
       <div className="material z-20 -mx-2 mt-5 flex items-center gap-1 sm:gap-1.5 md:sticky rounded-2xl px-2 py-2 shadow-[0_0_0_1px_var(--hairline)] md:top-[3.75rem]">
-        <button className="btn rounded-full px-3.5 py-1.5 text-sm shadow-[0_0_0_1px_var(--hairline-strong)]" onClick={() => (playing >= 0 ? stop() : playAll(0))}>
+        <button data-tour="doc-nghe" className="btn rounded-full px-3.5 py-1.5 text-sm shadow-[0_0_0_1px_var(--hairline-strong)]" onClick={() => (playing >= 0 ? stop() : playAll(0))}>
           {playing >= 0 ? <Pause size={15} /> : <Play size={15} />} {playing >= 0 ? "Dừng" : <>Nghe<span className="hidden sm:inline"> cả bài</span></>}
         </button>
         <Toggle on={pref.slow} onClick={() => setPref({ slow: !pref.slow })} icon={Snail} label="Chậm" />
-        <Toggle on={pref.furigana} onClick={() => setPref({ furigana: !pref.furigana })} icon={Type} label="Furigana" />
-        <Toggle on={pref.translate} onClick={() => setPref({ translate: !pref.translate })} icon={Languages} label="Dịch" />
+        <Toggle on={pref.furigana} onClick={() => setPref({ furigana: !pref.furigana })} icon={Type} label="Furigana" tour="doc-furigana" />
+        <Toggle on={pref.translate} onClick={() => setPref({ translate: !pref.translate })} icon={Languages} label="Dịch" tour="doc-dich" />
         <span className="ml-auto hidden text-xs text-muted sm:inline">Chạm vào từ để tra nghĩa</span>
       </div>
 
@@ -213,7 +213,7 @@ export default function StoryPage() {
         {story.sentences.map((x, k) => {
           const open = pref.translate || showVi[k];
           return (
-            <li key={k} className={`group -mx-3 rounded-2xl px-3 py-3 transition-colors duration-200 ${playing === k ? "bg-brand-soft" : ""}`}>
+            <li key={k} data-tour={k === 0 ? "doc-cau" : undefined} className={`group -mx-3 rounded-2xl px-3 py-3 transition-colors duration-200 ${playing === k ? "bg-brand-soft" : ""}`}>
               <div className="flex items-start gap-2">
                 <button
                   onClick={() => {
@@ -274,11 +274,12 @@ export default function StoryPage() {
   );
 }
 
-function Toggle({ on, onClick, icon, label }) {
+function Toggle({ on, onClick, icon, label, tour }) {
   const Icon = icon;
   return (
     <button
       onClick={onClick}
+      data-tour={tour}
       aria-pressed={on}
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 sm:px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-95 ${on ? "bg-brand-soft text-brand" : "text-muted hover:bg-[var(--hairline)] hover:text-ink"}`}
     >

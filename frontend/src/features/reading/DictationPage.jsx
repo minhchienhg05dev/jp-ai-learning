@@ -63,7 +63,7 @@ export default function DictationPage() {
           <h1 className="text-3xl font-bold">Nghe chép chính tả</h1>
           <p className="mt-1 text-muted">Nghe câu, gõ lại bằng kana hoặc romaji. Hệ thống chấm từng âm tiết.</p>
         </div>
-        <div className="flex gap-1 rounded-full bg-surface-2 p-1">
+        <div className="flex gap-1 rounded-full bg-surface-2 p-1" data-tour="nc-cap">
           {["N5", "N4", ""].map((l) => (
             <button key={l || "all"} onClick={() => setLevel(l)} className={`rounded-full px-3 py-1 text-sm font-medium transition-colors duration-150 ${level === l ? "bg-surface text-ink shadow-[var(--shadow-sm)]" : "text-muted hover:text-ink"}`}>
               {l || "Tất cả"}
@@ -138,15 +138,18 @@ function Item({ item, dict, onNext }) {
   return (
     <div className="panel mt-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
+        <span className="flex items-center gap-2" data-tour="nc-nghe">
         <button onClick={() => play(false)} className="btn btn-primary rounded-full px-5">
           <Play size={16} /> Nghe
         </button>
         <button onClick={() => play(true)} className="btn btn-ghost rounded-full px-4">
           <Snail size={16} /> Chậm
         </button>
+        </span>
         <span className="text-sm text-muted tabular-nums">Đã nghe {plays} lần</span>
         <button
           onClick={() => setIme((v) => !v)}
+          data-tour="nc-ime"
           aria-pressed={ime}
           className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${ime ? "bg-brand-soft text-brand" : "text-muted hover:text-ink"}`}
           title="Tự đổi romaji sang hiragana khi gõ"
@@ -175,6 +178,7 @@ function Item({ item, dict, onNext }) {
           autoCapitalize="off"
           spellCheck={false}
           aria-label="Câu bạn nghe được"
+          data-tour="nc-o"
         />
         {!result ? (
           <div className="mt-4 flex justify-between gap-2">

@@ -47,6 +47,7 @@ export default function DictionaryPage() {
           <button
             key={t.id}
             role="tab"
+            data-tour={t.id === "so-tu" ? "td-so-tu" : undefined}
             aria-selected={tab === t.id}
             onClick={() => setParams(t.id === "tra" ? {} : { tab: t.id }, { replace: true })}
             className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150 ${tab === t.id ? "text-ink" : "text-muted hover:text-ink"}`}
@@ -101,7 +102,7 @@ function Lookup({ dict, nb, onPick }) {
 
   return (
     <div className="mt-5">
-      <label className="field flex items-center gap-2 rounded-2xl px-4 py-3">
+      <label className="field flex items-center gap-2 rounded-2xl px-4 py-3" data-tour="td-tim">
         <Search size={18} className="text-muted" />
         <input
           ref={inputRef}
@@ -117,7 +118,7 @@ function Lookup({ dict, nb, onPick }) {
           </button>
         )}
       </label>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-1.5" data-tour="td-cap">
         {["", "N5", "N4", "N3"].map((l) => (
           <button
             key={l || "all"}
