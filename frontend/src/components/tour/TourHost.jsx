@@ -8,7 +8,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { usePrefs } from "../../lib/prefs";
-import { isSeen, markSeen, startTour, stopTour, useActiveTour } from "../../lib/tour";
+import { api } from "../../lib/api";
+import { isSeen, markSeen, mergeSeen, seenIds, setSeenSync, startTour, stopTour, useActiveTour } from "../../lib/tour";
 import { EASE_OUT } from "../fx";
 import { SITE_TOUR, SITE_TOUR_PAGES, TOURS, pageTourId } from "./tours";
 
@@ -49,9 +50,37 @@ export default function TourHost() {
   const { isLoggedIn } = useAuth();
   const { pathname } = useLocation();
 
+  // đăng nhập: lấy danh sách đã xem từ tài khoản, gửi lên những gì máy này đã xem; từ giờ xem xong là lưu lên
+  const [synced, setSynced] = useState(!isLoggedIn);
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setSeenSync(null);
+      setSynced(true);
+      return;
+    }
+    let alive = true;
+    setSynced(false);
+    api
+      .get("/profile/tours")
+      .then((r) => {
+        mergeSeen(r?.seen);
+        const local = seenIds().filter((id) => !(r?.seen || []).includes(id));
+        if (local.length) api.put("/profile/tours", { seen: local }).catch(() => {});
+      })
+      .catch(() => {})
+      .finally(() => alive && setSynced(true));
+    setSeenSync({
+      seen: (id) => api.put("/profile/tours", { seen: [id] }).catch(() => {}),
+      reset: () => api.put("/profile/tours", { seen: [], reset: true }).catch(() => {}),
+    });
+    return () => {
+      alive = false;
+    };
+  }, [isLoggedIn]);
+
   // tự mở tour ở lần đầu: giới thiệu chung trước, rồi tới tour riêng của từng trang
   useEffect(() => {
-    if (active) return;
+    if (active || !synced) return;
     const t = setTimeout(() => {
       let id = null;
       if (!isSeen(SITE_TOUR) && SITE_TOUR_PAGES.includes(pathname)) id = SITE_TOUR;
@@ -62,7 +91,7 @@ export default function TourHost() {
       if (id) startTour(id, { auto: true });
     }, 900);
     return () => clearTimeout(t);
-  }, [pathname, active]);
+  }, [pathname, active, synced]);
 
   const end = useCallback(
     (completed) => {

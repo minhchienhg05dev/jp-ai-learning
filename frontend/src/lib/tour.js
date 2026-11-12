@@ -25,6 +25,33 @@ export function markSeen(id) {
   } catch {
     /* trình duyệt chặn lưu: lần sau tour có thể hiện lại, không sao */
   }
+  onSeen?.(id);
+}
+
+/** Gộp danh sách đã xem lấy từ tài khoản (đăng nhập trên máy khác đã xem rồi thì không hiện lại). */
+export function mergeSeen(ids) {
+  if (!ids?.length) return;
+  const cur = readSeen();
+  const next = { ...cur };
+  for (const id of ids) next[id] = next[id] || 1;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* bỏ qua */
+  }
+}
+
+/** Danh sách id đã xem trên trình duyệt này. */
+export function seenIds() {
+  return Object.keys(readSeen()).filter((k) => k !== "*");
+}
+
+// TourHost gắn các hàm này khi đã đăng nhập để lưu "đã xem" / "xem lại từ đầu" lên tài khoản
+let onSeen = null;
+let onReset = null;
+export function setSeenSync(sync) {
+  onSeen = sync?.seen || null;
+  onReset = sync?.reset || null;
 }
 
 /** Bật lại tự động hiện hướng dẫn ở mọi trang. */
@@ -34,6 +61,7 @@ export function resetTours() {
   } catch {
     /* bỏ qua */
   }
+  onReset?.();
 }
 
 export function startTour(id, opts = {}) {

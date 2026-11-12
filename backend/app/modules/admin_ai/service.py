@@ -14,6 +14,7 @@ from app.core.config import settings
 from app.core.security import CurrentUser
 from app.core.supabase import get_admin_client, parallel
 from app.modules.ai import config as ai_config
+from app.modules.ai import provider
 from app.modules.progress.activity import VN_TZ, today_vn
 
 # tên hiển thị của các loại lượt gọi trong ai_logs
@@ -117,7 +118,7 @@ def overview(days: int) -> dict:
     st_all = Counter(lg["status"] for lg in logs)
     return {
         "days": days,
-        "provider": {"name": settings.ai_provider or None, "model": settings.ai_model or None, "configured": settings.ai_configured},
+        "provider": {"name": settings.ai_provider or None, "model": provider.current_model() or None, "configured": settings.ai_configured},
         "totals": {
             "calls": total,
             "ok_rate": round(st_all["ok"] / total, 3) if total else None,
@@ -183,3 +184,32 @@ def save_config(user: CurrentUser, feature: str, enabled: bool, daily_limit: int
     except Exception:
         pass
     return next(c for c in _config_view(db.table("ai_configs").select("*").execute().data) if c["feature"] == feature)
+
+
+# ---------------------------------------------------------------- kiểm tra kết nối
+TEST_HINTS = {
+    400: "Nhà cung cấp từ chối yêu cầu. Thường do khoá sai định dạng hoặc tên mô hình không hợp lệ.",
+    401: "Khoá AI không hợp lệ. Kiểm tra lại AI_API_KEY trong file .env.",
+    403: "Khoá AI không có quyền dùng mô hình này, hoặc đã bị thu hồi.",
+    404: "Không tìm thấy mô hình. Kiểm tra AI_MODEL (ví dụ gemini-3.8-flash).",
+    429: "Đã hết hạn mức của nhà cung cấp (gói miễn phí giới hạn số lượt mỗi phút / mỗi ngày). Thử lại sau hoặc bật thanh toán.",
+}
+
+
+def test_connection() -> dict:
+    """Gọi thử AI một câu ngắn để biết khoá và tên mô hình có dùng được không. Không ghi vào ai_logs."""
+    import time
+
+    info = {"provider": settings.ai_provider or None, "model": provider.current_model() or None}
+    if not settings.ai_configured:
+        return {**info, "ok": False, "message": "Chưa điền AI_PROVIDER và AI_API_KEY trong file .env của máy chủ."}
+    start = time.perf_counter()
+    try:
+        reply = provider.ask("Bạn là trợ lý kiểm tra kết nối. Trả lời đúng một từ.", "Dịch sang tiếng Việt, chỉ trả lời một từ: 猫", max_tokens=20)
+    except provider.AIUnavailable as exc:
+        ms = int((time.perf_counter() - start) * 1000)
+        code = exc.http_status
+        hint = TEST_HINTS.get(code) or (f"Nhà cung cấp báo lỗi HTTP {code}." if code else "Không gọi được nhà cung cấp (mất mạng hoặc quá thời gian chờ).")
+        return {**info, "ok": False, "ms": ms, "http_status": code, "message": hint}
+    ms = int((time.perf_counter() - start) * 1000)
+    return {**info, "ok": True, "ms": ms, "reply": reply[:80], "message": f"AI trả lời sau {ms / 1000:.1f} giây."}

@@ -1,7 +1,7 @@
 // Giám sát và cấu hình AI (UC29, BR16, BR17): số lượt, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo;
 // bật / tắt từng tính năng và đổi hạn mức mỗi ngày (mỗi lần lưu là một phiên bản mới, xem lại được).
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, Bot, CheckCircle2, Info, PlugZap, Power, Save, ThumbsDown, ThumbsUp, TriangleAlert } from "lucide-react";
+import { AlertTriangle, Bot, CheckCircle2, Info, Loader2, PlugZap, Power, Save, ThumbsDown, ThumbsUp, TriangleAlert, XCircle, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import TimeChart from "../../components/TimeChart";
 import { CountUp, Stagger, staggerItem } from "../../components/fx";
@@ -40,6 +40,43 @@ export default function AiMonitorPage() {
   );
 }
 
+// Gọi thử AI một câu ngắn: biết ngay khoá đúng / sai, tên mô hình có tồn tại, có hết hạn mức không.
+function TestButton() {
+  const [state, setState] = useState(null);
+  const run = async () => {
+    setState({ busy: true });
+    try {
+      setState(await api.post("/admin/ai/test", {}));
+    } catch (e) {
+      setState({ ok: false, message: e.message });
+    }
+  };
+  return (
+    <div className="w-full sm:w-auto sm:max-w-sm">
+      <button className={`${btnCls} inline-flex items-center gap-1.5`} onClick={run} disabled={state?.busy}>
+        {state?.busy ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} />} Kiểm tra kết nối AI
+      </button>
+      <AnimatePresence>
+        {state && !state.busy && (
+          <motion.p
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            role="status"
+            className={`mt-2 flex items-start gap-1.5 text-sm ${state.ok ? "text-ok" : "text-err"}`}
+          >
+            {state.ok ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <XCircle size={16} className="mt-0.5 shrink-0" />}
+            <span>
+              {state.ok ? `Kết nối tốt. ${state.message}` : state.message}
+              {state.ok && state.reply && <span className="text-muted"> AI đáp: “{state.reply}”.</span>}
+            </span>
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function Body({ data }) {
   const t = data.totals;
   const p = data.provider;
@@ -59,6 +96,7 @@ function Body({ data }) {
             Khi AI tắt hoặc lỗi, mọi tính năng tự chuyển sang chế độ dự phòng.
           </p>
         </div>
+        <TestButton />
       </div>
 
       <Stagger className="grid grid-cols-2 gap-3 md:grid-cols-5">

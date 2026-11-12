@@ -7,6 +7,8 @@ import { Link } from "react-router-dom";
 import { bind, unbind } from "wanakana";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { EASE_OUT, SPRING } from "../../components/fx";
+import { useAuth } from "../../auth/AuthContext";
+import { api } from "../../lib/api";
 import { celebrate } from "../../lib/celebrate";
 import { sound, speakJa } from "../../lib/sound";
 import { PageState } from "../learning/LessonShell";
@@ -36,6 +38,7 @@ export default function DictationPage() {
   const [round, setRound] = useState(null);
   const [i, setI] = useState(0);
   const [results, setResults] = useState([]);
+  const { isLoggedIn } = useAuth();
   useEffect(() => {
     loadDict().then(setDict);
     return () => window.speechSynthesis?.cancel();
@@ -77,7 +80,7 @@ export default function DictationPage() {
           <PageState loading={!error} error={error} />
         </div>
       ) : i >= round.length ? (
-        <Summary results={results} onRestart={restart} />
+        <Summary results={results} onRestart={restart} isLoggedIn={isLoggedIn} />
       ) : (
         <>
           <div className="mt-6 flex items-center gap-3 text-sm text-muted">
@@ -94,6 +97,12 @@ export default function DictationPage() {
             dict={dict}
             onNext={(r) => {
               setResults((x) => [...x, r]);
+              // đã đăng nhập: lưu kết quả; câu chưa đúng hết tự vào lịch ôn tập
+              if (isLoggedIn && !r.skipped)
+                api
+                  .post("/learning/dictation", { ja: r.ja, kana: r.kana, vi: r.vi, story: r.story?.id, score: r.score, plays: r.plays })
+                  .then((res) => res?.in_review && setResults((x) => x.map((y) => (y === r ? { ...y, inReview: true } : y))))
+                  .catch(() => {});
               setI((n) => n + 1);
             }}
           />
@@ -233,7 +242,8 @@ function Item({ item, dict, onNext }) {
   );
 }
 
-function Summary({ results, onRestart }) {
+function Summary({ results, onRestart, isLoggedIn }) {
+  const queued = results.filter((r) => r.inReview).length;
   const avg = useMemo(() => Math.round(results.reduce((s, r) => s + r.score, 0) / Math.max(results.length, 1)), [results]);
   useEffect(() => {
     if (avg >= 90) celebrate(0.8);
@@ -253,6 +263,24 @@ function Summary({ results, onRestart }) {
           </li>
         ))}
       </ul>
+      {isLoggedIn ? (
+        queued > 0 && (
+          <p className="mt-4 rounded-xl bg-brand-soft px-4 py-3 text-sm">
+            <span className="font-semibold tabular-nums">{queued} câu</span> chưa đúng hết đã vào{" "}
+            <Link to="/on-tap" className="font-semibold text-brand hover:underline">
+              Ôn tập hôm nay
+            </Link>
+            , bắt đầu từ ngày mai.
+          </p>
+        )
+      ) : (
+        <p className="mt-4 text-sm text-muted">
+          <Link to="/dang-nhap" className="font-medium text-brand hover:underline">
+            Đăng nhập
+          </Link>{" "}
+          để lưu kết quả và tự đưa câu sai vào ôn tập.
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap gap-2">
         <button className="btn btn-primary rounded-full px-5" onClick={onRestart}>
           <RotateCcw size={16} /> Lượt mới

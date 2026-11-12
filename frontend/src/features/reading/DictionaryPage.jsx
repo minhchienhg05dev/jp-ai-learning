@@ -223,7 +223,13 @@ function Notebook({ dict, nb, onPick }) {
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-muted tabular-nums">{nb.items.length} từ đã lưu</p>
+        <p className="text-muted">
+          <span className="tabular-nums">{nb.items.length}</span> từ đã lưu. Từ trong sổ tự vào{" "}
+          <Link to="/on-tap" className="font-medium text-brand hover:underline">
+            Ôn tập hôm nay
+          </Link>{" "}
+          theo độ nhớ của bạn.
+        </p>
         <button className="btn btn-primary rounded-full px-5" onClick={() => setReview(true)}>
           <RotateCcw size={16} /> Ôn bằng thẻ lật
         </button>

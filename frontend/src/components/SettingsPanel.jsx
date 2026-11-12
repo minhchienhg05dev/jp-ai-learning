@@ -1,10 +1,11 @@
 // Ngăn tuỳ chọn giao diện: theme, font chữ Nhật, âm thanh, hiệu ứng. Mở từ nút trên thanh đầu trang.
 import { AnimatePresence, motion } from "motion/react";
-import { Check, CircleHelp, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Check, CircleHelp, Download, RotateCcw, Share, Smartphone, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect } from "react";
 import { JP_FONTS, THEMES, loadJpFont, setPrefs, usePrefs } from "../lib/prefs";
 import { sound } from "../lib/sound";
 import { toast } from "../lib/toast";
+import { useInstall } from "../lib/pwa";
 import { resetTours, startTour } from "../lib/tour";
 import { SITE_TOUR } from "./tour/tours";
 
@@ -146,6 +147,8 @@ export default function SettingsPanel({ open, onClose }) {
                 />
               </section>
 
+              <InstallSection />
+
               <section>
                 <h3 className="font-semibold">Hướng dẫn sử dụng</h3>
                 <div className="mt-3 grid gap-2">
@@ -182,5 +185,36 @@ export default function SettingsPanel({ open, onClose }) {
         </div>
       )}
     </AnimatePresence>
+  );
+}
+
+// Cài Ekigo như ứng dụng: mở từ màn hình chính, toàn màn hình, nhận thông báo nhắc học (iPhone bắt buộc phải cài)
+function InstallSection() {
+  const app = useInstall();
+  return (
+    <section>
+      <h3 className="font-semibold">Ứng dụng trên máy</h3>
+      <div className="mt-3 flex items-start gap-3 rounded-xl px-4 py-3 shadow-[0_0_0_1px_var(--hairline-strong)]">
+        <Smartphone size={18} className="mt-0.5 shrink-0 text-brand" />
+        <div className="min-w-0 flex-1 text-sm">
+          {app.installed ? (
+            <p>Bạn đang dùng Ekigo dạng ứng dụng.</p>
+          ) : app.ios ? (
+            <p>
+              Trên iPhone, iPad: bấm nút Chia sẻ <Share size={14} className="inline align-[-2px]" /> của Safari rồi chọn <b>Thêm vào Màn hình chính</b>. Cài xong mới nhận được thông báo nhắc học.
+            </p>
+          ) : app.canPrompt ? (
+            <>
+              <p>Cài Ekigo ra màn hình chính để mở nhanh như một ứng dụng, dùng được cả khi mạng yếu.</p>
+              <button className="btn btn-primary mt-2 rounded-full px-4 py-1.5 text-sm" onClick={() => app.install()}>
+                <Download size={15} /> Cài ứng dụng
+              </button>
+            </>
+          ) : (
+            <p className="text-muted">Mở Ekigo bằng Chrome, Edge (máy tính, Android) hoặc Safari (iPhone) để cài ra màn hình chính.</p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }

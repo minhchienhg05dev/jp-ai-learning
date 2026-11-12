@@ -24,7 +24,7 @@ export function useNotebook() {
     try {
       const row = await api.put(`/learning/notebook/${encodeURIComponent(word.w)}`, { r: word.r || "", vi: word.vi || "", level: word.level || null, source: word.source || null });
       setCached("/learning/notebook", (cur) => ({ items: [row, ...(cur?.items || []).filter((x) => x.w !== row.w)] }));
-      toast(`Đã lưu ${word.w} vào sổ từ`);
+      toast(row.in_review ? `Đã lưu ${word.w} vào sổ từ, sẽ có trong ôn tập từ ngày mai` : `Đã lưu ${word.w} vào sổ từ`);
     } catch (e) {
       toast.error(e.message);
     }

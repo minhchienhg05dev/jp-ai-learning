@@ -117,7 +117,7 @@ def test_overview_and_ping(ctx):
     o = client.get("/api/progress/overview").json()
     assert o["time"]["today"] == 1
     assert o["roadmap"]["lessons_total"] == 2 and o["roadmap"]["percent"] == 0
-    assert set(o["srs"]) == {"vocabulary", "kanji", "grammar"}
+    assert {"vocabulary", "kanji", "grammar"} <= set(o["srs"])
 
 
 # ---------------------------------------------------------------- báo lỗi

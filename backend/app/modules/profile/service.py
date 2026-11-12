@@ -1,5 +1,6 @@
 """Hồ sơ, mục tiêu học, nhắc học, đổi mật khẩu, xuất và xóa dữ liệu cá nhân (UC06, FR-09, FR-10, BR21)."""
 import csv
+import re
 import io
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -142,3 +143,31 @@ def request_delete(user: CurrentUser) -> dict:
 def cancel_delete(user: CurrentUser) -> dict:
     get_admin_client().table("profiles").update({"delete_requested_at": None}).eq("id", user.id).execute()
     return get(user)
+
+
+# ---------------------------------------------------------------- hướng dẫn sử dụng đã xem
+TOUR_ID = re.compile(r"[a-z0-9-]{2,30}")
+
+
+def tours_seen(user_id: str) -> dict:
+    from app.modules.ai import common
+
+    rows = common.get_items(user_id, "ui", "tours")
+    return {"seen": sorted((rows[0]["content"].get("seen") or {}).keys()) if rows else []}
+
+
+def mark_tours(user_id: str, ids: list[str], reset: bool = False) -> dict:
+    """Gộp thêm các hướng dẫn vừa xem; reset thì xoá hết để hướng dẫn hiện lại. id không hợp lệ thì bỏ qua."""
+    from app.modules.ai import common
+
+    rows = [] if reset else common.get_items(user_id, "ui", "tours")
+    seen = dict(rows[0]["content"].get("seen") or {}) if rows else {}
+    now = datetime.now(timezone.utc).isoformat()
+    for i in ids:
+        if TOUR_ID.fullmatch(i) and i not in seen:
+            seen[i] = now
+    try:
+        common.save_item(user_id, "ui", "tours", {"seen": seen})
+    except Exception:  # chưa chạy migration 003: vẫn còn bản lưu trên trình duyệt
+        pass
+    return {"seen": sorted(seen)}

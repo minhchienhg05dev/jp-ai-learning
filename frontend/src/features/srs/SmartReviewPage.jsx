@@ -1,7 +1,7 @@
 // Ôn tập hôm nay (UC22): thẻ đến hạn xếp theo xác suất còn nhớ, xen câu trong sổ tay lỗi sai.
 // Thẻ lật 3D, tự đánh giá 4 mức (phím 1 - 4), câu trắc nghiệm có giải thích. Tạm dừng được, tiếp tục trong ngày.
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, X } from "lucide-react";
+import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -20,7 +20,7 @@ const RATINGS = [
   { key: "good", label: "Tốt", hint: "nhớ ra", color: "var(--ok)" },
   { key: "easy", label: "Dễ", hint: "nhớ ngay", color: "var(--n4)" },
 ];
-const TYPE_NAME = { vocabulary: "Từ vựng", kanji: "Kanji", grammar: "Ngữ pháp", question: "Sổ tay lỗi sai" };
+const TYPE_NAME = { vocabulary: "Từ vựng", kanji: "Kanji", grammar: "Ngữ pháp", question: "Sổ tay lỗi sai", note: "Sổ từ", sentence: "Nghe câu" };
 const SAVE_KEY = "ekigo_review_session";
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (Math.random() * 16) >> (c / 4)).toString(16)));
@@ -139,6 +139,7 @@ function Start({ data, onStart, saved, onResume, lessonId }) {
 
 // ------------------------------------------------------------ thẻ
 function FlashCard({ card, flipped, onFlip }) {
+  if (card.mode === "listen") return <ListenCard card={card} flipped={flipped} onFlip={onFlip} />;
   const reverse = card.mode === "recall";
   const front = reverse ? (
     <span className="text-3xl font-bold">{card.back.meaning}</span>
@@ -183,6 +184,38 @@ function FlashCard({ card, flipped, onFlip }) {
         </span>
       </span>
     </button>
+  );
+}
+
+// Thẻ "nghe câu" (câu nghe chép từng sai): nghe, hiểu nghĩa trong đầu, lật xem chữ và nghĩa
+function ListenCard({ card, flipped, onFlip }) {
+  useEffect(() => {
+    const t = setTimeout(() => speakJa(card.front.audio, 0.85), 250);
+    return () => clearTimeout(t);
+  }, [card.item_id, card.front.audio]);
+  return (
+    <div className="flip-scene block w-full">
+      <span className={`flip-card block h-80 w-full ${flipped ? "flipped" : ""}`}>
+        <span className="flip-face flex flex-col items-center justify-center gap-4 rounded-3xl border-2 border-line bg-surface p-6 text-center">
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted">{TYPE_NAME.sentence} · nghe và hiểu nghĩa</span>
+          <span className="flex gap-2">
+            <button type="button" onClick={() => speakJa(card.front.audio, 0.85)} className="btn btn-primary rounded-full px-5">
+              <Volume2 size={18} /> Nghe lại
+            </button>
+            <button type="button" onClick={() => speakJa(card.front.audio, 0.55)} className="btn btn-ghost rounded-full px-4">
+              Chậm
+            </button>
+          </span>
+          <button type="button" onClick={onFlip} className="mt-4 text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+            Hiểu rồi thì bấm để xem câu
+          </button>
+        </span>
+        <button type="button" onClick={onFlip} className="flip-face flip-back flex flex-col items-center justify-center gap-2 overflow-y-auto rounded-3xl border-2 border-brand bg-brand-soft p-6 text-center">
+          <span lang="ja" className="font-jp text-2xl font-bold sm:text-3xl">{card.front.jp}</span>
+          <span className="text-lg text-brand">{card.back.meaning}</span>
+        </button>
+      </span>
+    </div>
   );
 }
 
@@ -439,7 +472,7 @@ export default function SmartReviewPage() {
               {card.item_type === "question" ? (
                 <QuestionCard card={card} result={result} onChoose={choose} />
               ) : (
-                <FlashCard card={card} flipped={flipped} onFlip={() => { setFlipped((f) => !f); if (!flipped && card.item_type !== "grammar") speakJa(card.front.furigana || card.front.jp); }} />
+                <FlashCard card={card} flipped={flipped} onFlip={() => { setFlipped((f) => !f); if (!flipped && card.item_type !== "grammar" && card.mode !== "listen") speakJa(card.front.furigana || card.front.jp); }} />
               )}
             </motion.div>
           </AnimatePresence>

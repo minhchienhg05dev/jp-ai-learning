@@ -52,9 +52,10 @@ Mở http://localhost:5173.
 ### 3. Database (làm một lần)
 
 1. Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run.
-2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...`, `002_...`, `003_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
+2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...` đến `004_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
 3. Nạp 25 bài N5: `cd backend && python -m scripts.import_seed --review` (nạp dạng chờ duyệt; bỏ `--review` để xuất bản ngay). Dữ liệu nằm ở [`backend/db/seed/`](backend/db/seed/).
-4. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
+4. Nhắc học qua thông báo (tuỳ chọn): `cd backend && python scripts/tao_khoa_vapid.py` tự tạo cặp khoá VAPID và ghi vào `backend/.env`, rồi khởi động lại backend. Backend tự gửi nhắc mỗi 5 phút theo giờ học viên chọn (chạy nhiều tiến trình thì đặt `REMINDER_LOOP=false` và dùng cron với `scripts/gui_nhac_hoc.py`).
+5. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
 
 ## Chức năng chính
 
@@ -63,7 +64,8 @@ Mở http://localhost:5173.
 - **Luyện tập (`/luyen-tap`):** Kana (208 chữ), Kanji N5 - N3 (617 chữ, có âm Hán Việt), từ vựng N5 - N3 (3.053 từ, nghĩa tiếng Việt). Năm chế độ: chọn đáp án, chọn ngược, gõ đáp án, gõ ngược, nghe và chọn. Có thử thách 60 giây, chuỗi đúng liên tiếp, chuỗi ngày học, 24 thành tích. Tiến độ luyện tập lưu ở trình duyệt theo tài khoản (khách dùng chung một ngăn).
 - **Tiến độ (`/tien-do`):** lịch hoạt động, bảng Kana tô theo mức thuộc, Kanji và từ vựng theo cấp, thành tích.
 - **Giao diện:** 8 theme (Ga đêm, Sân ga ban ngày, Shinkansen, Sakura, Matcha, Núi Phú Sĩ, Ginza, Đêm Shibuya), 4 font chữ Nhật, bật tắt âm thanh và hiệu ứng.
-- **Ôn tập hôm nay (`/on-tap`):** lặp lại ngắt quãng theo độ nhớ, xen câu trong sổ tay lỗi sai; câu sai được gỡ khi đúng 2 lần ở 2 phiên khác nhau.
+- **Ôn tập hôm nay (`/on-tap`):** lặp lại ngắt quãng theo độ nhớ, xen câu trong sổ tay lỗi sai; câu sai được gỡ khi đúng 2 lần ở 2 phiên khác nhau. Từ lưu trong sổ từ và câu nghe chép chưa đúng hết tự vào lịch ôn (thẻ "nghe câu": nghe, hiểu nghĩa rồi lật xem).
+- **Ứng dụng trên máy (PWA):** cài Ekigo ra màn hình chính (Chrome, Edge, Android; iPhone dùng Safari > Thêm vào Màn hình chính), mở được truyện đọc, từ điển khi mạng yếu. Nhắc học mỗi ngày qua thông báo vào giờ học viên chọn trong Hồ sơ, kèm số mục cần ôn; hôm nay học xong thì không làm phiền.
 - **Test năng lực và thi thử:** test thích ứng cho khách (`/test-thu`) và test đầu vào để bỏ qua bài đã vững; thi thử JLPT có đồng hồ theo máy chủ, tự lưu, F5 không mất bài; luyện Nghe - Đọc.
 - **AI Kaiwa (`/ai/kaiwa`):** 5 tình huống N5, nói bằng micro hoặc gõ romaji, nhận xét từng lượt, bảng điểm 5 tiêu chí. Không có khoá AI thì chạy theo kịch bản mẫu.
 - **Truyện đọc theo cấp (`/doc`):** 8 truyện ngắn N5 - N4, chạm vào từ để tra nghĩa (cả dạng đã chia như 食べました), bật tắt furigana và bản dịch, nghe từng câu hoặc cả bài, câu hỏi đọc hiểu cuối bài; điểm cao nhất lưu theo tài khoản.
@@ -77,7 +79,8 @@ Mở http://localhost:5173.
 - **Tài khoản:** quên / đặt lại mật khẩu, hồ sơ và mục tiêu học, xuất dữ liệu cá nhân, yêu cầu xoá tài khoản (chờ 30 ngày), báo lỗi nội dung.
 - **Quản trị nội dung:** soạn bài, ngân hàng câu hỏi, kiểm duyệt bốn mắt, xuất bản, xử lý phiếu báo lỗi, thiết kế lộ trình (kéo thả bài vào chặng, tối đa 5 bài mỗi chặng), trợ lý soạn bài (sinh câu hỏi từ bài đọc, gợi ý câu ví dụ, rà soát tiếng Nhật; bản AI soạn luôn vào dạng nháp chờ duyệt).
 - **Quản trị hệ thống:** quản lý người dùng (tìm, khoá kèm lý do, đổi vai trò, lịch sử thao tác), báo cáo thống kê (xuất CSV), giám sát AI (lượt gọi, tỉ lệ lỗi, độ trễ, chi phí, cảnh báo) và bật / tắt, đổi hạn mức từng tính năng AI.
-- **Hướng dẫn sử dụng:** lần đầu vào web có phần giới thiệu dạng spotlight (làm tối trang, khoét sáng từng phần: menu, ôn tập, luyện tập, giao diện, tài khoản); lần đầu mở Lộ trình, Luyện tập, Truyện đọc, Từ điển, Nghe chép, Kanji có hướng dẫn riêng. Nút "?" trên thanh đầu trang mở lại hướng dẫn của trang đang xem; trong Giao diện có thể xem lại hoặc bật lại toàn bộ. Thêm bước mới: gắn `data-tour="..."` vào phần tử và khai báo trong `frontend/src/components/tour/tours.js`.
+- **Kiểm tra kết nối AI:** trang Quản trị > AI có nút gọi thử AI, báo ngay khoá sai, sai tên mô hình hay hết hạn mức.
+- **Hướng dẫn sử dụng:** lần đầu vào web có phần giới thiệu dạng spotlight (làm tối trang, khoét sáng từng phần: menu, ôn tập, luyện tập, giao diện, tài khoản); lần đầu mở Lộ trình, Luyện tập, Truyện đọc, Từ điển, Nghe chép, Kanji có hướng dẫn riêng. Nút "?" trên thanh đầu trang mở lại hướng dẫn của trang đang xem; trong Giao diện có thể xem lại hoặc bật lại toàn bộ. Đã đăng nhập thì "đã xem" lưu theo tài khoản, đổi máy không hiện lại. Thêm bước mới: gắn `data-tour="..."` vào phần tử và khai báo trong `frontend/src/components/tour/tours.js`.
 - **Bộ nhận diện Ekigo (`/thuong-hieu`):** logo, màu tuyến, chữ, giọng văn.
 
 ## Cấu trúc thư mục

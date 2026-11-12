@@ -11,9 +11,11 @@ import "@fontsource/zen-kaku-gothic-new/400.css";
 import "@fontsource/zen-kaku-gothic-new/700.css";
 import "./index.css";
 import { applyPrefs } from "./lib/prefs";
+import { registerSW } from "./lib/pwa";
 import App from "./App.jsx";
 
 applyPrefs();
+registerSW();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

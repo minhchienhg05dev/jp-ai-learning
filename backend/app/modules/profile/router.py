@@ -21,6 +21,11 @@ class ProfileIn(BaseModel):
     voice_consent: bool | None = None
 
 
+class ToursIn(BaseModel):
+    seen: list[str] = Field(default_factory=list, max_length=50)
+    reset: bool = False  # "Hiện lại hướng dẫn ở mọi trang"
+
+
 class PasswordIn(BaseModel):
     current_password: str = Field(min_length=1, max_length=128)
     new_password: str = Field(min_length=1, max_length=128)
@@ -34,6 +39,16 @@ def me(user: CurrentUser = Depends(get_current_user)) -> dict:
 @router.put("/me", summary="Cập nhật hồ sơ, mục tiêu, nhắc học (FR-09)")
 def update(body: ProfileIn, user: CurrentUser = Depends(get_current_user)) -> dict:
     return service.update(user, body.model_dump(exclude_unset=True))
+
+
+@router.get("/tours", summary="Các hướng dẫn sử dụng đã xem (để không hiện lại trên máy khác)")
+def tours(user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.tours_seen(user.id)
+
+
+@router.put("/tours", summary="Đánh dấu đã xem hướng dẫn sử dụng")
+def save_tours(body: ToursIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    return service.mark_tours(user.id, body.seen, body.reset)
 
 
 @router.post("/password", summary="Đổi mật khẩu (cần mật khẩu hiện tại)")

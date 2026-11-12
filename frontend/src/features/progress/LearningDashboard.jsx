@@ -170,6 +170,8 @@ export default function LearningDashboard() {
             <MasteryBar label="Từ vựng" s={o.srs.vocabulary} color="var(--n5)" />
             <MasteryBar label="Kanji" s={o.srs.kanji} color="var(--n4)" />
             <MasteryBar label="Ngữ pháp" s={o.srs.grammar} color="var(--n2)" />
+            {o.srs.note?.total > 0 && <MasteryBar label="Sổ từ" s={o.srs.note} color="var(--n3)" />}
+            {o.srs.sentence?.total > 0 && <MasteryBar label="Câu nghe chép" s={o.srs.sentence} color="var(--n1)" />}
           </div>
           {o.roadmap?.milestones?.length > 0 && (
             <>

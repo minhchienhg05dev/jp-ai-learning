@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     ai_api_key: str = ""
     ai_model: str = ""
 
+    # Thông báo nhắc học (Web Push). Tạo cặp khoá bằng: python scripts/tao_khoa_vapid.py
+    # Để trống thì nhắc học qua thông báo tắt, mọi thứ khác vẫn chạy.
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    vapid_subject: str = "mailto:admin@ekigo.vn"
+    reminder_loop: bool = True  # máy chủ tự kiểm tra và gửi nhắc học mỗi 5 phút
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
@@ -32,6 +39,10 @@ class Settings(BaseSettings):
     @property
     def supabase_configured(self) -> bool:
         return bool(self.supabase_url and self.supabase_service_role_key)
+
+    @property
+    def push_configured(self) -> bool:
+        return bool(self.vapid_public_key and self.vapid_private_key)
 
     @property
     def ai_configured(self) -> bool:

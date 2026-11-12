@@ -20,6 +20,8 @@ RATINGS = ("again", "hard", "good", "easy")
 MATURE_DAYS = 21  # S từ 21 ngày trở lên coi là "đã thuộc" (dashboard)
 RELEARN_MINUTES = 10
 ITEM_TABLE = {"vocabulary": "vocabulary", "kanji": "kanji", "grammar": "grammar_points"}
+# loại thẻ người học tự thêm: nội dung nằm trong ai_items (sổ từ, câu nghe chép sai)
+OWN_TYPES = {"note": "word", "sentence": "sentence"}
 PART_TO_TYPE = {"vocab": "vocabulary", "kanji": "kanji", "grammar": "grammar"}
 
 
@@ -103,12 +105,39 @@ def enroll_lesson_part(user_id: str, lesson_id: str, part: str) -> int:
     return len(rows)
 
 
+def enroll_own(user_id: str, item_type: str, item_id: str, hours: int = 20) -> bool:
+    """Đưa một từ trong sổ từ / câu nghe chép sai vào lịch ôn. Đã có thì thôi. Trả về True nếu vừa thêm."""
+    db = get_admin_client()
+    try:
+        have = db.table("srs_items").select("id").eq("user_id", user_id).eq("item_type", item_type).eq("item_id", item_id).limit(1).execute().data
+        if have:
+            return False
+        due = (_now() + timedelta(hours=hours)).isoformat()
+        db.table("srs_items").insert({"user_id": user_id, "item_type": item_type, "item_id": item_id, "due_at": due, "reps": 0, "lapses": 0}).execute()
+        return True
+    except Exception:  # chưa chạy migration 004: vẫn lưu được sổ từ, chỉ chưa vào lịch ôn
+        return False
+
+
+def unenroll_own(user_id: str, item_type: str, item_id: str) -> None:
+    try:
+        get_admin_client().table("srs_items").delete().eq("user_id", user_id).eq("item_type", item_type).eq("item_id", item_id).execute()
+    except Exception:
+        pass
+
+
 # ---------------------------------------------------------------- nội dung thẻ
+def _fetch(db, t: str, ids: list[str]) -> list[dict]:
+    if t in OWN_TYPES:
+        return db.table("ai_items").select("*").in_("id", ids).execute().data
+    return db.table(ITEM_TABLE[t]).select("*").in_("id", ids).execute().data
+
+
 def _cards(db, items: list[dict]) -> list[dict]:
     by_type: dict[str, list[str]] = {}
     for it in items:
         by_type.setdefault(it["item_type"], []).append(it["item_id"])
-    jobs = {t: (lambda t=t, ids=ids: db.table(ITEM_TABLE[t]).select("*").in_("id", ids).execute().data) for t, ids in by_type.items()}
+    jobs = {t: (lambda t=t, ids=ids: _fetch(db, t, ids)) for t, ids in by_type.items()}
     results = dict(zip(jobs, parallel(*jobs.values()))) if jobs else {}
     content = {(t, r["id"]): r for t, rows in results.items() for r in rows}
 
@@ -130,6 +159,21 @@ def _cards(db, items: list[dict]) -> list[dict]:
                 mode="recall" if card["reps"] % 2 else "recognize",
                 front={"jp": c["word"], "furigana": c.get("furigana")},
                 back={"meaning": c["meaning_vi"], "han_viet": c.get("han_viet"), "example_ja": c.get("example_ja"), "example_vi": c.get("example_vi")},
+            )
+        elif it["item_type"] == "note":
+            w = c.get("content") or {}
+            card.update(
+                mode="recall" if card["reps"] % 2 else "recognize",
+                front={"jp": c["key"], "furigana": w.get("r") or None},
+                back={"meaning": w.get("vi") or "", "level": w.get("level")},
+            )
+        elif it["item_type"] == "sentence":
+            # nghe câu, tự nói lại nghĩa trong đầu rồi lật xem chữ và nghĩa
+            x = c.get("content") or {}
+            card.update(
+                mode="listen",
+                front={"jp": x.get("ja") or c["key"], "audio": x.get("kana") or x.get("ja") or c["key"]},
+                back={"meaning": x.get("vi") or "", "story": x.get("story")},
             )
         elif it["item_type"] == "kanji":
             card.update(
@@ -304,7 +348,7 @@ def stats(user_id: str) -> dict:
     """Số thẻ theo loại và mức thuộc, dùng cho dashboard tiến độ."""
     items = get_admin_client().table("srs_items").select("*").eq("user_id", user_id).execute().data
     out: dict[str, dict] = {}
-    for t in ("vocabulary", "kanji", "grammar"):
+    for t in ("vocabulary", "kanji", "grammar", "note", "sentence"):
         mine = [i for i in items if i["item_type"] == t]
         out[t] = {
             "total": len(mine),

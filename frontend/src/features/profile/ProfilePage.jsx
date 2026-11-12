@@ -1,7 +1,7 @@
 // Hồ sơ và mục tiêu học (UC06): hồ sơ, mục tiêu JLPT và ngày thi, thời lượng mỗi ngày, nhắc học,
 // đổi mật khẩu, xuất dữ liệu cá nhân, rút đồng ý giọng nói, yêu cầu xóa tài khoản (chờ 30 ngày).
 import { AnimatePresence, motion } from "motion/react";
-import { AlarmClock, CalendarDays, Download, Flag, KeyRound, Mic, ShieldAlert, Target, Trash2, UserRound } from "lucide-react";
+import { AlarmClock, BellOff, BellRing, CalendarDays, Download, Flag, KeyRound, Mic, Send, ShieldAlert, Smartphone, Target, Trash2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../auth/AuthContext";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -9,6 +9,7 @@ import { CountUp } from "../../components/fx";
 import { LINES, lineColor } from "../../components/transit";
 import { api } from "../../lib/api";
 import { useApi } from "../../lib/cache";
+import { disablePush, enablePush, pushState, useInstall } from "../../lib/pwa";
 import { toast } from "../../lib/toast";
 import PasswordChecklist, { passwordOk } from "../auth/PasswordChecklist";
 import { PageState } from "../learning/LessonShell";
@@ -22,6 +23,62 @@ const TABS = [
 ];
 const MINUTES = [10, 15, 30, 45, 60, 90];
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+
+// Bật / tắt nhận thông báo nhắc học trên máy đang dùng, gửi thử; gợi ý cài ứng dụng (iPhone bắt buộc phải cài mới nhận được)
+function PushControl() {
+  const [state, setState] = useState("loading");
+  const [busy, setBusy] = useState(false);
+  const app = useInstall();
+  useEffect(() => {
+    pushState().then(setState);
+  }, []);
+  const run = async (fn, ok) => {
+    setBusy(true);
+    try {
+      const r = await fn();
+      if (typeof r === "string") setState(r);
+      if (ok) toast(ok);
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const text = {
+    loading: "Đang kiểm tra...",
+    unsupported: app.ios ? "Trên iPhone, hãy cài Ekigo ra màn hình chính rồi mở từ đó để nhận thông báo." : "Trình duyệt này không hỗ trợ thông báo.",
+    "server-off": "Máy chủ chưa bật thông báo nhắc học (quản trị cần tạo khoá VAPID).",
+    denied: "Bạn đã chặn thông báo của trang này. Mở cài đặt trang web trong trình duyệt để cho phép lại.",
+    off: "Máy này chưa nhận thông báo.",
+    on: "Máy này đang nhận thông báo nhắc học.",
+  }[state];
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-4 py-3 text-sm">
+      {state === "on" ? <BellRing size={16} className="text-ok" /> : <BellOff size={16} className="text-muted" />}
+      <span className="min-w-0 flex-1">{text}</span>
+      {state === "off" && (
+        <button type="button" disabled={busy} className="btn btn-primary rounded-full px-4 py-1.5 text-sm" onClick={() => run(enablePush, "Đã bật thông báo trên máy này")}>
+          Bật trên máy này
+        </button>
+      )}
+      {state === "on" && (
+        <>
+          <button type="button" disabled={busy} className="btn btn-ghost rounded-full px-3 py-1.5 text-sm" onClick={() => run(() => api.post("/notify/test"), "Đã gửi thông báo thử")}>
+            <Send size={14} /> Gửi thử
+          </button>
+          <button type="button" disabled={busy} className="rounded-full px-3 py-1.5 text-sm text-muted hover:text-err" onClick={() => run(disablePush)}>
+            Tắt trên máy này
+          </button>
+        </>
+      )}
+      {app.canPrompt && (
+        <button type="button" className="btn btn-ghost rounded-full px-3 py-1.5 text-sm" onClick={() => app.install()}>
+          <Smartphone size={14} /> Cài ứng dụng
+        </button>
+      )}
+    </div>
+  );
+}
 
 function Label({ children, hint }) {
   return (
@@ -64,8 +121,9 @@ function GoalTab({ p, setData }) {
   const today = new Date().toISOString().slice(0, 10);
 
   async function onSave() {
-    if (form.reminder_channel === "browser" && "Notification" in window && Notification.permission === "default") {
-      await Notification.requestPermission().catch(() => {});
+    // chọn nhắc qua thông báo: bật nhận thông báo trên máy này luôn (nếu máy chủ đã bật)
+    if (form.reminder_time && (form.reminder_channel || "browser") === "browser" && (await pushState()) === "off") {
+      await enablePush().catch((e) => toast.error(e.message));
     }
     save({
       jlpt_goal: form.jlpt_goal || null,
@@ -134,14 +192,16 @@ function GoalTab({ p, setData }) {
       </div>
 
       <div>
-        <Label hint="Nhắc qua thông báo trình duyệt hoặc email vào giờ bạn chọn.">
+        <Label hint="Mỗi ngày gửi một thông báo vào giờ bạn chọn, kèm số mục cần ôn. Hôm nay học xong rồi thì không làm phiền.">
           <AlarmClock size={16} className="mr-1 inline" /> Nhắc học
         </Label>
         <div className="flex flex-wrap items-center gap-3">
           <input type="time" value={form.reminder_time} onChange={(e) => set("reminder_time", e.target.value)} className="field w-36" />
-          <select value={form.reminder_channel} onChange={(e) => set("reminder_channel", e.target.value)} className="field w-48" disabled={!form.reminder_time}>
-            <option value="browser">Thông báo trình duyệt</option>
-            <option value="email">Email</option>
+          <select value={form.reminder_channel || "browser"} onChange={(e) => set("reminder_channel", e.target.value)} className="field w-56" disabled={!form.reminder_time}>
+            <option value="browser">Thông báo trên máy</option>
+            <option value="email" disabled>
+              Email (sắp có)
+            </option>
           </select>
           {form.reminder_time && (
             <button type="button" className="text-sm text-muted hover:text-err" onClick={() => set("reminder_time", "")}>
@@ -149,6 +209,7 @@ function GoalTab({ p, setData }) {
             </button>
           )}
         </div>
+        {form.reminder_time && (form.reminder_channel || "browser") === "browser" && <PushControl />}
       </div>
 
       <button className="btn btn-primary" disabled={busy} onClick={onSave}>

@@ -4,3 +4,4 @@ pydantic-settings==2.9.1
 supabase==2.18.1
 httpx==0.28.1
 pytest==8.4.0
+pywebpush==2.5.0

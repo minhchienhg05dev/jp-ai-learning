@@ -12,7 +12,7 @@ router = APIRouter(prefix="/srs", tags=["srs"])
 
 
 class ReviewIn(BaseModel):
-    item_type: Literal["vocabulary", "kanji", "grammar", "question"]
+    item_type: Literal["vocabulary", "kanji", "grammar", "question", "note", "sentence"]
     item_id: UUID
     session_id: UUID                                   # mỗi phiên ôn một mã, để áp dụng BR19 "2 phiên khác nhau"
     rating: Literal["again", "hard", "good", "easy"] | None = None

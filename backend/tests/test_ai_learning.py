@@ -211,3 +211,91 @@ def test_notebook_and_reader_progress(ctx, monkeypatch):
     assert c.get("/api/learning/readers/progress").json()["watashi-no-ichinichi"]["best"] == 1
     assert db.tables["study_days"][0]["minutes"] == 8
     assert c.put("/api/learning/readers/BAD ID/progress", json={"score": 0, "total": 1}).status_code == 422
+
+
+# ---------------------------------------------------------------- sổ từ, nghe chép vào lịch ôn
+def _due_now(db):
+    for it in db.tables.get("srs_items", []):
+        it["due_at"] = "2020-01-01T00:00:00+00:00"
+
+
+def test_notebook_words_go_into_review(ctx, monkeypatch):
+    from app.modules.learning import notebook
+    c, db, *_ = ctx
+    monkeypatch.setattr(notebook.activity, "get_admin_client", lambda: db)
+    db.tables.setdefault("srs_items", [])
+    r = c.put("/api/learning/notebook/学校", json={"r": "がっこう", "vi": "trường học", "level": "N5"}).json()
+    assert r["in_review"] is True
+    # lưu lại lần nữa: không thêm thẻ trùng
+    c.put("/api/learning/notebook/学校", json={"r": "がっこう", "vi": "trường học (sửa)"})
+    notes = [i for i in db.tables["srs_items"] if i["item_type"] == "note"]
+    assert len(notes) == 1
+    _due_now(db)
+    cards = [x for x in c.get("/api/srs/today").json()["cards"] if x["item_type"] == "note"]
+    assert cards and cards[0]["front"]["jp"] == "学校" and cards[0]["back"]["meaning"] == "trường học (sửa)"
+    sid = "00000000-0000-0000-0000-000000000001"
+    r = c.post("/api/srs/review", json={"item_type": "note", "item_id": cards[0]["item_id"], "session_id": sid, "rating": "good"})
+    assert r.status_code == 200 and r.json()["interval_days"] >= 1
+    assert c.get("/api/srs/stats").json()["note"]["total"] == 1
+    c.delete("/api/learning/notebook/学校")
+    assert not [i for i in db.tables["srs_items"] if i["item_type"] == "note"]
+
+
+def test_dictation_mistakes_go_into_review(ctx, monkeypatch):
+    from app.modules.learning import notebook
+    c, db, *_ = ctx
+    monkeypatch.setattr(notebook.activity, "get_admin_client", lambda: db)
+    db.tables.setdefault("srs_items", [])
+    body = {"ja": "毎日学校へ行きます。", "kana": "まいにちがっこうへいきます。", "vi": "Mỗi ngày tôi đi học.", "story": "watashi-no-ichinichi", "plays": 2}
+    r = c.post("/api/learning/dictation", json={**body, "score": 100}).json()
+    assert r["in_review"] is False and r["stats"] == {"done": 1, "perfect": 1, "avg": 100}
+    r = c.post("/api/learning/dictation", json={**body, "ja": "雨が降っています。", "kana": "あめがふっています。", "score": 60}).json()
+    assert r["in_review"] is True and r["stats"]["avg"] == 80
+    _due_now(db)
+    card = next(x for x in c.get("/api/srs/today").json()["cards"] if x["item_type"] == "sentence")
+    assert card["mode"] == "listen" and card["front"]["audio"] == "あめがふっています。" and card["back"]["meaning"]
+    assert c.get("/api/learning/dictation/stats").json()["done"] == 2
+    assert c.post("/api/learning/dictation", json={**body, "ja": "abc", "score": 50}).status_code == 422
+
+
+# ---------------------------------------------------------------- hướng dẫn đã xem, kiểm tra kết nối AI
+def test_tours_seen_sync(ctx):
+    c, *_ = ctx
+    assert c.get("/api/profile/tours").json() == {"seen": []}
+    c.put("/api/profile/tours", json={"seen": ["chao-mung", "BAD ID!"]})
+    assert c.put("/api/profile/tours", json={"seen": ["tu-dien"]}).json()["seen"] == ["chao-mung", "tu-dien"]
+    assert c.put("/api/profile/tours", json={"seen": [], "reset": True}).json()["seen"] == []
+
+
+def test_admin_ai_connection_test(ctx, monkeypatch):
+    c, _, _, who = ctx
+    assert c.post("/api/admin/ai/test").status_code == 403
+    who["u"] = CurrentUser(id="a1", email="qt@test.vn", role="superadmin")
+    r = c.post("/api/admin/ai/test").json()
+    assert r["ok"] is False and "Chưa điền" in r["message"]
+
+    _ai(monkeypatch, "con mèo")
+    r = c.post("/api/admin/ai/test").json()
+    assert r["ok"] is True and r["reply"] == "con mèo"
+
+    def boom(*a, **kw):
+        raise provider.AIUnavailable("x", http_status=404)
+    monkeypatch.setattr(provider, "ask", boom)
+    r = c.post("/api/admin/ai/test").json()
+    assert r["ok"] is False and r["http_status"] == 404 and "AI_MODEL" in r["message"]
+
+
+def test_provider_reports_http_status(monkeypatch):
+    import httpx
+    monkeypatch.setattr(provider.settings, "ai_provider", "gemini")
+    monkeypatch.setattr(provider.settings, "ai_api_key", "k")
+    monkeypatch.setattr(provider.settings, "ai_model", "")
+    seen = {}
+
+    def fake_post(url, **kw):
+        seen["url"] = url
+        return httpx.Response(429, request=httpx.Request("POST", url))
+    monkeypatch.setattr(provider.httpx, "post", fake_post)
+    with pytest.raises(provider.AIUnavailable) as e:
+        provider.ask("s", "p")
+    assert e.value.http_status == 429 and "gemini-3.8-flash" in seen["url"]

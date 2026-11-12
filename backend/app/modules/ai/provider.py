@@ -13,13 +13,21 @@ from app.core.config import settings
 DEFAULT_MODELS = {
     "anthropic": "claude-haiku-4-5",
     "openai": "gpt-4o-mini",
-    "gemini": "gemini-2.0-flash",
+    "gemini": "gemini-3.8-flash",  # gemini-2.0-flash đã ngừng từ 6/2026
 }
 TIMEOUT_SECONDS = 20
 
 
 class AIUnavailable(Exception):
-    """AI chưa cấu hình, hết thời gian chờ hoặc nhà cung cấp báo lỗi."""
+    """AI chưa cấu hình, hết thời gian chờ hoặc nhà cung cấp báo lỗi. http_status: mã lỗi nhà cung cấp trả về (nếu có)."""
+
+    def __init__(self, message: str, http_status: int | None = None):
+        super().__init__(message)
+        self.http_status = http_status
+
+
+def current_model() -> str:
+    return settings.ai_model or DEFAULT_MODELS.get(settings.ai_provider.strip().lower(), "")
 
 
 def ask(system: str, prompt: str, max_tokens: int = 500, image: tuple[str, str] | None = None) -> str:
@@ -69,6 +77,9 @@ def ask(system: str, prompt: str, max_tokens: int = 500, image: tuple[str, str] 
             )
             r.raise_for_status()
             return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]).strip()
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        raise AIUnavailable(f"Gọi AI thất bại: HTTP {code}", http_status=code) from exc
     except (httpx.HTTPError, KeyError, IndexError) as exc:
         raise AIUnavailable(f"Gọi AI thất bại: {exc.__class__.__name__}") from exc
     raise AIUnavailable(f"Không hỗ trợ AI_PROVIDER={provider}")

@@ -17,6 +17,7 @@ from app.modules.feedback.router import router as feedback_router
 from app.modules.admin_content.router import router as admin_content_router
 from app.modules.admin_ai.router import router as admin_ai_router
 from app.modules.admin_users.router import router as admin_users_router
+from app.modules.notify.router import router as notify_router
 
 ROUTERS = [
     auth_router,
@@ -34,4 +35,5 @@ ROUTERS = [
     admin_content_router,
     admin_ai_router,
     admin_users_router,
+    notify_router,
 ]

@@ -49,6 +49,15 @@ class WordIn(BaseModel):
     source: str | None = Field(None, max_length=60)
 
 
+class DictationIn(BaseModel):
+    ja: str = Field(min_length=1, max_length=120)
+    kana: str = Field(min_length=1, max_length=200)
+    vi: str = Field("", max_length=300)
+    story: str | None = Field(None, max_length=60)
+    score: int = Field(ge=0, le=100)
+    plays: int = Field(0, ge=0, le=100)
+
+
 class ReaderResultIn(BaseModel):
     score: int = Field(ge=0, le=20)
     total: int = Field(ge=0, le=20)
@@ -78,3 +87,13 @@ def readers_progress(user: CurrentUser = Depends(get_current_user)):
 @router.put("/readers/{story_id}/progress", summary="Lưu kết quả đọc hiểu một truyện")
 def readers_save(story_id: str, body: ReaderResultIn, user: CurrentUser = Depends(get_current_user)):
     return notebook.save_reader(user.id, story_id, body.score, body.total, body.minutes)
+
+
+@router.post("/dictation", summary="Lưu kết quả nghe chép một câu; câu chưa đúng hết vào lịch ôn")
+def dictation_save(body: DictationIn, user: CurrentUser = Depends(get_current_user)):
+    return notebook.save_dictation(user.id, body.ja, body.kana, body.vi, body.story, body.score, body.plays)
+
+
+@router.get("/dictation/stats", summary="Thống kê nghe chép: số câu đã làm, số câu đúng hết, điểm trung bình")
+def dictation_stats(user: CurrentUser = Depends(get_current_user)):
+    return notebook.dictation_stats(user.id)
