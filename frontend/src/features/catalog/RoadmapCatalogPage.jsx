@@ -17,7 +17,7 @@ export default function RoadmapCatalogPage() {
         Mỗi cấp độ là một tuyến, mỗi chấm là một bài. Chọn tuyến để xem các ga và học thử bài mẫu, không cần tài khoản.
       </p>
       {error && <p className="mt-4 text-err">{error}</p>}
-      <div className="mt-6">{roadmaps ? <RouteMap roadmaps={roadmaps} /> : !error && <p className="text-muted">Đang tải...</p>}</div>
+      <div className="mt-6">{roadmaps ? <RouteMap roadmaps={roadmaps} withPhotos /> : !error && <p className="text-muted">Đang tải...</p>}</div>
     </section>
   );
 }

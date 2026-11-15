@@ -23,8 +23,10 @@ import { BRAND } from "../brand";
 import DepartureBoard from "./DepartureBoard";
 import { CountUp, EASE_OUT } from "./fx";
 import { LINES, LineMark, lineColor } from "./transit";
+import Photo from "./Photo";
+import { LIFE_PHOTOS, LINE_PHOTOS, SCENE_PHOTOS } from "../lib/photos";
 
-export function RouteMap({ roadmaps }) {
+export function RouteMap({ roadmaps, withPhotos = false }) {
   return (
     <ul className="panel divide-y divide-[var(--hairline)] overflow-hidden">
       {Object.entries(LINES).map(([level, line]) => {
@@ -32,8 +34,11 @@ export function RouteMap({ roadmaps }) {
         const count = r?.lesson_count || 0;
         const stops = Math.max(count, 6);
         const body = (
-          <div className="grid items-center gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-[13rem_1fr_8rem]">
+          <div className={`grid items-center gap-x-6 gap-y-3 px-5 py-4 ${withPhotos ? "sm:grid-cols-[19rem_1fr_8rem]" : "sm:grid-cols-[13rem_1fr_8rem]"}`}>
             <div className="flex items-center gap-3">
+              {withPhotos && LINE_PHOTOS[level] && (
+                <Photo id={LINE_PHOTOS[level].id} alt="" position={LINE_PHOTOS[level].pos} sizes="96px" className="h-14 w-20 shrink-0 rounded-lg shadow-[0_0_0_1px_var(--hairline)]" />
+              )}
               <LineMark level={level} />
               <div>
                 <p className="font-semibold">
@@ -245,6 +250,34 @@ export default function HomePage() {
         </dl>
       </section>
 
+      {/* Ảnh đời sống: mỗi ảnh là một từ trong bộ từ vựng */}
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <SectionHead title="Tiếng Nhật ngoài trang sách" text="Mỗi ảnh là một từ có trong bộ từ vựng của Ekigo. Đi hết tuyến N5 và N4 là bạn đọc được cả bốn." />
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          {LIFE_PHOTOS.map((p) => (
+            <li key={p.w}>
+              <figure className="panel overflow-hidden">
+                <Photo id={p.id} alt={p.alt} sizes="(min-width: 1152px) 270px, (min-width: 768px) 23vw, 48vw" className="aspect-[4/5]" />
+                <figcaption className="flex items-end justify-between gap-2 px-4 pt-3 pb-4">
+                  <div className="min-w-0">
+                    <p lang="ja" className="font-jp text-2xl leading-tight font-bold">
+                      {p.w}
+                    </p>
+                    <p className="mt-0.5 text-sm text-muted">
+                      <span lang="ja" className="font-jp">
+                        {p.r}
+                      </span>{" "}
+                      · {p.vi}
+                    </p>
+                  </div>
+                  <LineMark level={p.level} className="shrink-0" />
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Ba phòng luyện tập */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <SectionHead title="Ba phòng luyện tập" text="Chọn chữ cần luyện, chọn cách chơi rồi bắt đầu. Tiến độ được lưu cho từng chữ.">
@@ -325,17 +358,21 @@ export default function HomePage() {
 
       {/* Kêu gọi cuối trang: tấm biển ga đen, đứng yên */}
       <section className="mx-auto max-w-6xl px-4 pt-16">
-        <div className="overflow-hidden rounded-[1.5rem] bg-board px-6 py-14 text-center shadow-[var(--shadow-lg)] sm:px-12">
-          <p className="font-led text-led">{"次は　あなたの駅"}</p>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Tàu sắp chạy. Lên tàu thôi.</h2>
-          <p className="mx-auto mt-3 max-w-md text-white/65">Bắt đầu từ ga N5 số 01, mỗi ngày 15 phút.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to={isLoggedIn ? "/hoc" : "/dang-ky"} className="btn rounded-full bg-led px-6 py-3 text-base text-board hover:bg-[#ffc56e]">
-              {isLoggedIn ? "Học tiếp lộ trình" : "Tạo tài khoản miễn phí"}
-            </Link>
-            <Link to="/test-thu" className="btn rounded-full px-6 py-3 text-base text-white shadow-[0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/10">
-              Làm test năng lực
-            </Link>
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-board px-6 py-14 text-center shadow-[var(--shadow-lg)] sm:px-12">
+          <Photo id={SCENE_PHOTOS.departure.id} sizes="(min-width: 1152px) 1120px, 100vw" placeholder={false} className="absolute inset-0" />
+          <div className="absolute inset-0 bg-board/80" aria-hidden="true" />
+          <div className="relative">
+            <p className="font-led text-led">{"次は　あなたの駅"}</p>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Tàu sắp chạy. Lên tàu thôi.</h2>
+            <p className="mx-auto mt-3 max-w-md text-white/65">Bắt đầu từ ga N5 số 01, mỗi ngày 15 phút.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link to={isLoggedIn ? "/hoc" : "/dang-ky"} className="btn rounded-full bg-led px-6 py-3 text-base text-board hover:bg-[#ffc56e]">
+                {isLoggedIn ? "Học tiếp lộ trình" : "Tạo tài khoản miễn phí"}
+              </Link>
+              <Link to="/test-thu" className="btn rounded-full px-6 py-3 text-base text-white shadow-[0_0_0_1px_rgb(255_255_255/0.25)] hover:bg-white/10">
+                Làm test năng lực
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -71,6 +71,7 @@ export default function RegisterPage() {
 
   return (
     <AuthCard
+      photo="register"
       title="Tạo tài khoản"
       subtitle="Học tiếng Nhật theo lộ trình JLPT, miễn phí"
       footer={

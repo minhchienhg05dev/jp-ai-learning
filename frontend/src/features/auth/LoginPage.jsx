@@ -36,6 +36,7 @@ export default function LoginPage() {
 
   return (
     <AuthCard
+      photo="login"
       title="Đăng nhập"
       subtitle="Tiếp tục lộ trình học tiếng Nhật của bạn"
       footer={

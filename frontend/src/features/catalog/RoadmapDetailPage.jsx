@@ -3,7 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { LineMark, StationCode, StationRow, lineColor } from "../../components/transit";
+import Photo from "../../components/Photo";
 import { useApi } from "../../lib/cache";
+import { LINE_PHOTOS } from "../../lib/photos";
 
 const stationNo = (code, fallback) => Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
 
@@ -16,6 +18,7 @@ export default function RoadmapDetailPage() {
   if (!roadmap) return <p className="mx-auto max-w-3xl px-4 py-10 text-muted">Đang tải...</p>;
 
   const level = roadmap.level;
+  const photo = LINE_PHOTOS[level];
   const total = roadmap.milestones.reduce((n, m) => n + m.lessons.length, 0);
   let index = 0;
 
@@ -29,7 +32,19 @@ export default function RoadmapDetailPage() {
         </Crumb>
         <Crumb last>Tuyến {level}</Crumb>
       </BackBar>
-      <div className="mt-4 flex items-center gap-3">
+      {photo && (
+        <figure className="relative mt-4 overflow-hidden rounded-2xl shadow-[var(--shadow-md)]">
+          <Photo id={photo.id} alt={photo.alt} position={photo.pos} sizes="(min-width: 768px) 736px, 100vw" priority className="aspect-[16/9] sm:aspect-[3/1]" />
+          <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: lineColor(level) }} aria-hidden="true" />
+          <figcaption className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-baseline gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-white backdrop-blur-sm">
+            <span lang="ja" className="font-jp font-bold">
+              {photo.w}
+            </span>
+            <span className="truncate text-sm text-white/85">{photo.vi}</span>
+          </figcaption>
+        </figure>
+      )}
+      <div className="mt-5 flex items-center gap-3">
         <LineMark level={level} />
         <h1 className="text-3xl font-bold">{roadmap.title}</h1>
       </div>
