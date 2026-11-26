@@ -52,9 +52,8 @@ Mở http://localhost:5173.
 ### 3. Database (làm một lần)
 
 1. Supabase > SQL Editor > dán toàn bộ [`backend/db/schema.sql`](backend/db/schema.sql) > Run.
-2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự, từ `001_...` đến `004_...`. Mỗi file chạy lại nhiều lần cũng không lỗi.
+2. Chạy lần lượt các file trong [`backend/db/migrations/`](backend/db/migrations/) theo số thứ tự (`001_...` đến `004_...`). Mỗi file chạy lại nhiều lần cũng không lỗi.
 3. Nạp 25 bài N5: `cd backend && python -m scripts.import_seed --review` (nạp dạng chờ duyệt; bỏ `--review` để xuất bản ngay). Dữ liệu nằm ở [`backend/db/seed/`](backend/db/seed/).
-   Sau đó chạy `005_chu_cai_kana.sql`: thêm chặng chữ cái (10 bài Hiragana, Katakana) lên đầu lộ trình N5. Database đã có sẵn bài N5 thì chỉ cần chạy file này.
 4. Nhắc học qua thông báo (tuỳ chọn): `cd backend && python scripts/tao_khoa_vapid.py` tự tạo cặp khoá VAPID và ghi vào `backend/.env`, rồi khởi động lại backend. Backend tự gửi nhắc mỗi 5 phút theo giờ học viên chọn (chạy nhiều tiến trình thì đặt `REMINDER_LOOP=false` và dùng cron với `scripts/gui_nhac_hoc.py`).
 5. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
 

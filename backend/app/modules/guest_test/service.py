@@ -15,7 +15,7 @@ from fastapi import HTTPException, status
 
 from app.core.security import CurrentUser
 from app.core.supabase import get_admin_client
-from app.modules.exam.bank import bank, lesson_order, now_utc, parse_ts, public, questions_by_id, reviewed
+from app.modules.exam.bank import bank, now_utc, parse_ts, public, questions_by_id, reviewed
 
 GUEST = {"kind": "guest", "min": 20, "max": 20, "minutes": 15}
 PLACEMENT = {"kind": "placement", "min": 20, "max": 30, "minutes": 30}
@@ -241,10 +241,6 @@ def apply(attempt_id: str, user: CurrentUser) -> dict:
         return score
     _, order = bank(db, "N5")
     to_open = [l for l in order if l["idx"] <= score["mastered_lessons"]]
-    if to_open:
-        # Đã vững ít nhất một bài ngữ pháp thì chắc chắn đọc được chữ: mở cả chặng chữ cái (migration 005),
-        # nếu không các bài vừa mở vẫn bị khoá sau bài chữ cái chưa học.
-        to_open = [l for l in lesson_order(db, "N5", include_kana=True) if l.get("kind") == "kana"] + to_open
     done = {
         r["lesson_id"]
         for r in db.table("lesson_progress").select("lesson_id, completed_at").eq("user_id", user.id).execute().data

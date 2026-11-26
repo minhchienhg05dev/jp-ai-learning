@@ -88,7 +88,6 @@ def build_roadmap(user_id: str) -> dict:
                     "order_no": lesson["order_no"],
                     "title": lesson["title"],
                     "description": lesson.get("description"),
-                    "kind": lesson.get("kind") or "standard",
                     "is_unlocked": previous_completed,
                     "is_completed": completed,
                     "vocab_done": p.get("vocab_done", False),
@@ -122,16 +121,16 @@ def get_my_roadmap(user_id: str) -> dict:
 
 
 # ---------------------------------------------------------------- kiểm tra quyền vào bài
-def lesson_context(user_id: str, lesson_id: str) -> dict:
-    """Bài trong lộ trình đang học, kèm tiến độ, chặng và bài kế tiếp. Bài còn khoá thì báo 403, không có thì 404.
-    Dùng chung cho bài thường và bài chữ cái (module kana)."""
+def _require_unlocked(user_id: str, lesson_id: str) -> dict:
+    """Chặn ở backend: người dùng gõ thẳng URL của bài còn khoá vẫn bị từ chối.
+    Trả về dòng lesson_progress của bài đó (rỗng nếu chưa học) để khỏi phải truy vấn lại."""
     _, milestones, lessons, progress = _load_roadmap(get_admin_client(), user_id)
     progress_by_lesson = {p["lesson_id"]: p for p in progress}
     ms_order = {m["id"]: i for i, m in enumerate(milestones)}
     ordered = sorted(lessons, key=lambda x: (ms_order.get(x["milestone_id"], 0), x["order_no"]))
 
     previous_completed = True
-    for i, lesson in enumerate(ordered):
+    for lesson in ordered:
         p = progress_by_lesson.get(lesson["id"], {})
         if lesson["id"] == lesson_id:
             if not previous_completed:
@@ -139,20 +138,9 @@ def lesson_context(user_id: str, lesson_id: str) -> dict:
                     status_code=status.HTTP_403_FORBIDDEN,
                     detail="Bạn cần hoàn thành bài trước để mở khoá bài này",
                 )
-            return {
-                "lesson": lesson,
-                "progress": p,
-                "milestone": next((m for m in milestones if m["id"] == lesson["milestone_id"]), {}),
-                "next": ordered[i + 1] if i + 1 < len(ordered) else None,
-            }
+            return p
         previous_completed = p.get("completed_at") is not None
     raise _not_found("Bài học không có trong lộ trình của bạn")
-
-
-def _require_unlocked(user_id: str, lesson_id: str) -> dict:
-    """Chặn ở backend: người dùng gõ thẳng URL của bài còn khoá vẫn bị từ chối.
-    Trả về dòng lesson_progress của bài đó (rỗng nếu chưa học) để khỏi phải truy vấn lại."""
-    return lesson_context(user_id, lesson_id)["progress"]
 
 
 def _progress_out(lesson_id: str, p: dict) -> dict:
@@ -198,7 +186,6 @@ def get_lesson_detail(user_id: str, lesson_id: str) -> dict:
         "title": lesson["title"],
         "description": lesson.get("description"),
         "level": lesson["level"],
-        "kind": lesson.get("kind") or "standard",
         "vocabulary": vocabulary,
         "kanji": kanji,
         "grammar": grammar,
