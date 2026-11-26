@@ -9,6 +9,7 @@ class LessonItem(BaseModel):
     order_no: int
     title: str
     description: str | None = None
+    kind: str = "standard"  # "kana": bài chữ cái, học ở trang riêng (migration 005)
     is_unlocked: bool
     is_completed: bool
     vocab_done: bool = False
@@ -79,6 +80,7 @@ class LessonDetail(BaseModel):
     title: str
     description: str | None
     level: str
+    kind: str = "standard"
     vocabulary: list[VocabularyOut]
     kanji: list[KanjiOut]
     grammar: list[GrammarOut]
