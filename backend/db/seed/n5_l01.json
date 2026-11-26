@@ -6,7 +6,7 @@
     "description": "25 bài trong 5 chặng: từ chào hỏi, giới thiệu bản thân đến nói chuyện tự nhiên với thể thông thường.",
     "estimated_weeks": 20
   },
-  "milestone": { "order_no": 1, "title": "Chặng 1 - Làm quen", "pass_ratio": 0.8 },
+  "milestone": { "order_no": 3, "title": "Chặng 1 - Làm quen", "pass_ratio": 0.8 },
   "lesson": {
     "code": "N5_L01",
     "order_no": 1,
