@@ -1,7 +1,7 @@
 """Test UC05 (quên, đặt lại mật khẩu) và UC06 (hồ sơ, mục tiêu, đổi mật khẩu, xuất/xóa dữ liệu)."""
 import io
 import zipfile
-from datetime import date, timedelta
+from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -12,6 +12,7 @@ from app.main import app
 from app.modules.auth import service as auth_service
 from app.modules.password import service as password_service
 from app.modules.profile import service as profile_service
+from app.modules.progress.activity import today_vn
 from tests.fake_supabase import FakeSupabase
 from tests.test_auth import FakeAuth
 
@@ -63,11 +64,11 @@ def test_reset_changes_password_and_signs_out(ctx):
 
 def test_profile_update_goal_and_validation(ctx):
     client, _, _, h = ctx
-    exam = (date.today() + timedelta(days=40)).isoformat()
+    exam = (today_vn() + timedelta(days=40)).isoformat()
     r = client.put("/api/profile/me", headers=h, json={"jlpt_goal": "N4", "exam_date": exam, "daily_minutes": 45, "reminder_time": "20:30", "reminder_channel": "browser"})
     body = r.json()
     assert r.status_code == 200 and body["jlpt_goal"] == "N4" and body["days_to_exam"] == 40 and body["reminder_time"] == "20:30"
-    past = (date.today() - timedelta(days=1)).isoformat()
+    past = (today_vn() - timedelta(days=1)).isoformat()
     assert client.put("/api/profile/me", headers=h, json={"exam_date": past}).status_code == 422
     assert client.put("/api/profile/me", headers=h, json={"daily_minutes": 5}).status_code == 422
     assert client.put("/api/profile/me", headers=h, json={"display_name": "   "}).status_code == 422
@@ -90,5 +91,5 @@ def test_export_and_delete_request(ctx):
     assert "lesson_progress.csv" in z.namelist() and "profile.csv" in z.namelist()
 
     req = client.post("/api/profile/delete-request", headers=h).json()
-    assert req["delete_on"] == (date.today() + timedelta(days=30)).isoformat()
+    assert req["delete_on"] == (today_vn() + timedelta(days=30)).isoformat()  # theo giờ Việt Nam
     assert client.delete("/api/profile/delete-request", headers=h).json()["delete_on"] is None

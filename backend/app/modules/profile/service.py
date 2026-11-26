@@ -11,6 +11,7 @@ from supabase_auth.errors import AuthError
 from app.core.security import CurrentUser, forget_user
 from app.core.supabase import get_admin_client, get_auth_client, parallel
 from app.modules.auth.service import password_problems
+from app.modules.progress.activity import VN_TZ, today_vn
 
 DELETE_WAIT_DAYS = 30  # BR21: xóa sau 30 ngày, trong thời gian đó có thể hủy
 EDITABLE = ("display_name", "jlpt_goal", "exam_date", "daily_minutes", "reminder_time", "reminder_channel", "voice_consent")
@@ -31,9 +32,13 @@ def _out(p: dict, email: str | None) -> dict:
     requested = p.get("delete_requested_at")
     delete_on = None
     if requested:
-        delete_on = (datetime.fromisoformat(str(requested).replace("Z", "+00:00")) + timedelta(days=DELETE_WAIT_DAYS)).date().isoformat()
+        # Ngày theo giờ Việt Nam: yêu cầu lúc 0h - 7h sáng vẫn tính đúng ngày trên lịch của người dùng
+        asked = datetime.fromisoformat(str(requested).replace("Z", "+00:00"))
+        if asked.tzinfo is None:
+            asked = asked.replace(tzinfo=timezone.utc)
+        delete_on = (asked.astimezone(VN_TZ) + timedelta(days=DELETE_WAIT_DAYS)).date().isoformat()
     exam = p.get("exam_date")
-    days_to_exam = (date.fromisoformat(str(exam)[:10]) - date.today()).days if exam else None
+    days_to_exam = (date.fromisoformat(str(exam)[:10]) - today_vn()).days if exam else None
     return {
         "id": p["id"],
         "email": email,
@@ -66,7 +71,7 @@ def update(user: CurrentUser, data: dict) -> dict:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Tên hiển thị không được để trống")
         changes["display_name"] = name
     if changes.get("exam_date"):
-        if date.fromisoformat(str(changes["exam_date"])) < date.today():
+        if date.fromisoformat(str(changes["exam_date"])) < today_vn():
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Ngày thi phải từ hôm nay trở đi")
         changes["exam_date"] = str(changes["exam_date"])
     if changes.get("reminder_time"):
