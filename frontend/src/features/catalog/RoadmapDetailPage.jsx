@@ -7,7 +7,16 @@ import Photo from "../../components/Photo";
 import { useApi } from "../../lib/cache";
 import { LINE_PHOTOS } from "../../lib/photos";
 
-const stationNo = (code, fallback) => Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
+// Mã ga: bài chữ cái K01 - K10 (chặng Nhập môn), bài thường theo số bài
+const stationNo = (code, fallback) => {
+  const kana = /_K(\d+)/.exec(code || "")?.[1];
+  if (kana) return `K${kana}`;
+  return Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
+};
+// Đã đăng nhập thì vào thẳng bài thật: bài chữ cái có màn học riêng, bài thường vào trang bài học
+const lessonHref = (l) => (/_K\d+/.test(l.code || "") ? `/hoc/chu-cai/${l.id}` : `/hoc/bai/${l.id}`);
+// Tên chặng lưu kèm số cũ ("Chặng 1 - Làm quen", "Nhập môn 1: Hiragana"): bỏ số, dùng số thứ tự hiện tại
+const milestoneTitle = (t) => t.replace(/^(Chặng|Nhập môn)\s*\d+\s*[-:·]\s*/i, "");
 
 export default function RoadmapDetailPage() {
   const { code } = useParams();
@@ -74,7 +83,12 @@ export default function RoadmapDetailPage() {
 
       {roadmap.milestones.map((m) => (
         <div key={m.id} className="mt-10">
-          <h2 className="mb-3 border-b border-line pb-2 text-lg font-bold">{m.title}</h2>
+          <h2 className="mb-3 flex items-center gap-3 border-b border-line pb-2 text-lg font-bold">
+            <span className="rounded-md px-2 py-0.5 text-xs font-bold text-on-line" style={{ background: lineColor(level) }}>
+              Chặng {m.order_no}
+            </span>
+            {milestoneTitle(m.title)}
+          </h2>
           {m.lessons.length === 0 ? (
             <p className="text-sm text-muted">Chặng này đang được biên soạn.</p>
           ) : (
@@ -89,7 +103,11 @@ export default function RoadmapDetailPage() {
                         <p className="font-semibold">{l.title}</p>
                         {l.description && <p className="text-sm text-muted">{l.description}</p>}
                       </div>
-                      {l.is_sample ? (
+                      {isLoggedIn ? (
+                        <Link to={lessonHref(l)} className="shrink-0 text-sm font-semibold text-brand hover:underline">
+                          Vào học
+                        </Link>
+                      ) : l.is_sample ? (
                         <Link
                           to={`/lo-trinh/${roadmap.code}/hoc-thu/${l.id}`}
                           className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-brand/90"

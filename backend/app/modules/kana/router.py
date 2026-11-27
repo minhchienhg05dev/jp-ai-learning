@@ -30,7 +30,7 @@ def complete(lesson_id: UUID, body: KanaCompleteIn, user: CurrentUser = Depends(
 
 @router.post("/answers", summary="Ghi kết quả từng chữ (danh sách Chữ cần ôn, không vào sổ tay lỗi sai)")
 def answers(body: KanaAnswersIn, user: CurrentUser = Depends(get_current_user)):
-    return service.record_answers(user.id, [i.model_dump() for i in body.items])
+    return service.record_answers(user.id, [i.model_dump() for i in body.items], review=body.review)
 
 
 @router.get("/review", summary="Chữ cần ôn và số chữ đã thuộc")

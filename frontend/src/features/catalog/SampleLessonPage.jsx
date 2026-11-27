@@ -1,7 +1,9 @@
 // Học thử bài mẫu (UC01) - Phụ trách: Long - Đợt 1
 // Khách xem từ vựng (thẻ lật, phát âm), Kanji, ngữ pháp của bài mẫu; không có bài kiểm tra.
+// Người đã đăng nhập được chuyển sang bài học thật.
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { useApi } from "../../lib/cache";
 import { speakJa } from "../learning/useLesson";
@@ -96,8 +98,11 @@ function Grammar({ items }) {
 
 export default function SampleLessonPage() {
   const { code, lessonId } = useParams();
-  const { data: lesson, error } = useApi(`/catalog/sample-lessons/${lessonId}`);
+  const { isLoggedIn } = useAuth();
+  const { data: lesson, error } = useApi(isLoggedIn ? null : `/catalog/sample-lessons/${lessonId}`);
   const [tab, setTab] = useState("vocabulary");
+
+  if (isLoggedIn) return <Navigate to={`/hoc/bai/${lessonId}`} replace />;
 
   if (error)
     return (

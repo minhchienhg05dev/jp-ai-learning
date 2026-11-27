@@ -64,7 +64,7 @@ export function RouteMap({ roadmaps, withPhotos = false }) {
               ))}
             </div>
             <p className="text-sm sm:text-right">
-              {count > 0 ? <span className="font-medium tabular-nums">{count} ga đang chạy</span> : <span className="text-muted">Đang xây dựng</span>}
+              {count > 0 ? <span className="font-medium tabular-nums">{count} bài học</span> : <span className="text-muted">Đang xây dựng</span>}
             </p>
           </div>
         );
@@ -91,7 +91,7 @@ const DOJOS = [
 ];
 
 const STATS = [
-  { value: 25, suffix: " ga", label: "bài học tuyến N5" },
+  { value: 35, suffix: " ga", label: "bài học tuyến N5 (gồm 10 bài chữ cái)" },
   { value: 617, suffix: "", label: "Kanji có âm Hán Việt" },
   { value: 3053, suffix: "", label: "từ vựng nghĩa tiếng Việt" },
   { value: 208, suffix: "", label: "chữ Hiragana, Katakana" },

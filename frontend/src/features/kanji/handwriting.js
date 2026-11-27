@@ -1,5 +1,6 @@
 // Nhận dạng nét viết Kanji ngay trên trình duyệt (UC20), không gửi nét vẽ lên máy chủ, không tốn lượt AI.
-// Dữ liệu nét mẫu: KanjiVG (CC BY-SA 3.0, Ulrich Apel), rút gọn trong public/data/kanji-strokes.json.
+// Dữ liệu nét mẫu: KanjiVG (CC BY-SA 3.0, Ulrich Apel), rút gọn trong public/data/kanji-strokes.json
+// và public/data/kana-strokes.json (Hiragana, Katakana cho chặng chữ cái).
 // Cách chấm: mỗi nét (của người học và của mẫu) được lấy mẫu thành N điểm cách đều, chuẩn hoá theo khung bao
 // của cả chữ; so khoảng cách trung bình giữa các điểm tương ứng. So cả chiều ngược để phát hiện viết ngược nét.
 
@@ -14,6 +15,24 @@ export async function loadStrokes() {
   strokeData = await loading;
   return strokeData;
 }
+
+// Nét Hiragana, Katakana (chặng chữ cái). Tải riêng để trang Kanji không phải tải thêm.
+let kanaData = null;
+let kanaLoading = null;
+
+export async function loadKanaStrokes() {
+  if (kanaData) return kanaData;
+  kanaLoading ||= fetch("/data/kana-strokes.json")
+    .then((r) => r.json())
+    .catch((e) => {
+      kanaLoading = null; // lần sau thử tải lại
+      throw e;
+    });
+  kanaData = await kanaLoading;
+  return kanaData;
+}
+
+const entryOf = (ch) => strokeData?.[ch] || kanaData?.[ch] || null;
 
 let svgPath = null;
 function pathPoints(d, n = N) {
@@ -64,7 +83,7 @@ function normalize(strokes) {
 
 export function templateFor(ch) {
   if (sampled.has(ch)) return sampled.get(ch);
-  const entry = strokeData?.[ch];
+  const entry = entryOf(ch);
   if (!entry) return null;
   const t = normalize(entry.s.map((d) => pathPoints(d)));
   sampled.set(ch, t);
@@ -118,11 +137,11 @@ export function grade(ch, userStrokes) {
 /** Tra chữ bằng nét vẽ (UC20.2): chữ gần nhất trong danh sách, ưu tiên đúng số nét. */
 export function recognize(userStrokes, candidates, top = 8) {
   const user = prepare(userStrokes);
-  if (!user.length || !strokeData) return [];
+  if (!user.length || (!strokeData && !kanaData)) return [];
   const n = user.length;
   const scored = [];
   for (const ch of candidates) {
-    const entry = strokeData[ch];
+    const entry = entryOf(ch);
     if (!entry || Math.abs(entry.s.length - n) > 2) continue;
     const tpl = templateFor(ch);
     const m = Math.min(n, tpl.length);
@@ -135,5 +154,5 @@ export function recognize(userStrokes, candidates, top = 8) {
 }
 
 export function strokesOf(ch) {
-  return strokeData?.[ch] || null;
+  return entryOf(ch);
 }

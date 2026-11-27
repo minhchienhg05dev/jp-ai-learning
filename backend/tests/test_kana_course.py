@@ -2,6 +2,8 @@
 
 Database giả nạp 25 bài N5 từ file seed thật (chặng 3 - 7) rồi thêm 2 chặng chữ cái như migration 005 làm.
 """
+from datetime import datetime, timedelta, timezone
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -123,11 +125,45 @@ def test_answers_go_to_kana_review_not_mistake_notebook(ctx):
     assert {x["kana"] for x in rv["due"]} == {"ぬ", "きゃ"}  # あ đúng nên 1 ngày sau mới ôn
     assert rv["stats"] == {"seen": 3, "mastered": 0, "weak": 2}
 
-    # ôn lại đúng 3 lần liên tiếp thì tính là đã thuộc
-    for _ in range(3):
-        client.post("/api/kana/answers", json={"items": [{"kana": "ぬ", "correct": True}]})
+    # luyện đúng ở trang Chữ cần ôn thì chữ được gỡ khỏi danh sách
+    client.post("/api/kana/answers", json={"items": [{"kana": "ぬ", "correct": True}], "review": True})
     rv = client.get("/api/kana/review").json()
-    assert {x["kana"] for x in rv["due"]} == {"きゃ"} and rv["stats"]["mastered"] == 1
+    assert {x["kana"] for x in rv["due"]} == {"きゃ"} and rv["stats"]["mastered"] == 0
+
+
+def _at(monkeypatch, when):
+    monkeypatch.setattr(kana_service, "_now", lambda: when)
+
+
+def test_correct_many_times_in_one_session_is_not_mastered(ctx, monkeypatch):
+    client, db, _ = ctx
+    t0 = datetime(2026, 11, 27, 3, 0, tzinfo=timezone.utc)  # 10 giờ sáng giờ Việt Nam
+    _at(monkeypatch, t0)
+    for _ in range(5):
+        client.post("/api/kana/answers", json={"items": [{"kana": "か", "correct": True}]})
+    row = next(r for r in db.tables["kana_progress"] if r["kana"] == "か")
+    assert row["correct"] == 5 and row["streak"] == 1  # chỉ lần đầu được tính vào chuỗi
+
+    # mỗi lần ôn đúng khi tới hạn (1, 3, 7 ngày) thì chuỗi +1; đủ 3 là đã thuộc
+    for days in (1, 4):
+        _at(monkeypatch, t0 + timedelta(days=days, minutes=1))
+        client.post("/api/kana/answers", json={"items": [{"kana": "か", "correct": True}]})
+    assert client.get("/api/kana/review").json()["stats"]["mastered"] == 1
+
+
+def test_wrong_then_right_in_lesson_stays_in_review_today(ctx, monkeypatch):
+    client, _, _ = ctx
+    t0 = datetime(2026, 11, 27, 3, 0, tzinfo=timezone.utc)
+    _at(monkeypatch, t0)
+    client.post("/api/kana/answers", json={"items": [{"kana": "シ", "correct": False}]})
+    _at(monkeypatch, t0 + timedelta(minutes=5))
+    client.post("/api/kana/answers", json={"items": [{"kana": "シ", "correct": True}]})  # bước sau của bài học
+    assert [x["kana"] for x in client.get("/api/kana/review").json()["due"]] == ["シ"]
+
+    # sang ngày hôm sau (giờ Việt Nam) trả lời đúng trong bài thì được tính bình thường
+    _at(monkeypatch, t0 + timedelta(days=1))
+    client.post("/api/kana/answers", json={"items": [{"kana": "シ", "correct": True}]})
+    assert client.get("/api/kana/review").json()["due"] == []
 
 
 def test_answers_reject_non_kana(ctx):

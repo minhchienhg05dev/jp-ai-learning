@@ -34,6 +34,7 @@ class KanaAnswer(BaseModel):
 
 class KanaAnswersIn(BaseModel):
     items: list[KanaAnswer] = Field(min_length=1, max_length=100)
+    review: bool = False  # True: đang luyện ở trang Chữ cần ôn (trả lời đúng thì gỡ chữ khỏi danh sách)
 
 
 class KanaCompleteIn(BaseModel):

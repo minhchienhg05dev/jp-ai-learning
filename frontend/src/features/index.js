@@ -4,6 +4,7 @@ import passwordRoutes from "./password/routes";
 import catalogRoutes from "./catalog/routes";
 import guest_testRoutes from "./guest_test/routes";
 import learningRoutes from "./learning/routes";
+import kana_courseRoutes from "./kana_course/routes";
 import quizRoutes from "./quiz/routes";
 import aiRoutes from "./ai/routes";
 import srsRoutes from "./srs/routes";
@@ -23,6 +24,7 @@ export const featureRoutes = [
   ...catalogRoutes,
   ...guest_testRoutes,
   ...learningRoutes,
+  ...kana_courseRoutes,
   ...quizRoutes,
   ...aiRoutes,
   ...srsRoutes,

@@ -27,9 +27,10 @@ export default function CreditsPage() {
         <li className="p-5">
           <h2 className="font-semibold">KanjiVG</h2>
           <p className="mt-1 text-muted">
-            Nét viết và thứ tự nét của Kanji (dùng cho hoạt ảnh thứ tự nét, chấm bài tập viết và tra chữ bằng nét vẽ). Tác giả Ulrich
-            Apel cùng các cộng tác viên, dùng theo giấy phép Creative Commons Attribution-ShareAlike 3.0. Dữ liệu đã được rút gọn thành
-            file kanji-strokes.json và phát hành lại theo cùng giấy phép.
+            Nét viết và thứ tự nét của Kanji, Hiragana và Katakana (dùng cho hoạt ảnh thứ tự nét, chấm bài tập viết và tra chữ bằng nét
+            vẽ, kể cả ở chặng chữ cái của lộ trình). Tác giả Ulrich Apel cùng các cộng tác viên, dùng theo giấy phép Creative Commons
+            Attribution-ShareAlike 3.0. Dữ liệu đã được rút gọn thành file kanji-strokes.json, kana-strokes.json và phát hành lại theo
+            cùng giấy phép.
           </p>
           <a className="mt-2 inline-block text-brand underline" href="https://kanjivg.tagaini.net" target="_blank" rel="noreferrer">
             kanjivg.tagaini.net
