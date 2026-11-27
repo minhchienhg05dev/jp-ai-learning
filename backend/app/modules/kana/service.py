@@ -19,6 +19,7 @@ from fastapi import HTTPException, status
 from app.core.supabase import get_admin_client
 from app.modules.learning import service as learning
 from app.modules.progress import activity
+from app.modules.progress.activity import VN_TZ
 
 # Hiragana ぁ-ゖ, Katakana ァ-ヺ (có ヴ), dấu kéo dài ー
 KANA_RE = re.compile(r"[ぁ-ゖァ-ヺー]{1,3}")
@@ -106,8 +107,20 @@ def save_state(user_id: str, lesson_id: str, state: dict) -> dict:
 
 
 # ---------------------------------------------------------------- mức thuộc từng chữ
-def record_answers(user_id: str, items: list[dict]) -> dict:
-    """Ghi kết quả từng chữ: đúng thì giãn lần ôn tới (1, 3, 7, 14, 30 ngày), sai thì về 0 và cần ôn ngay."""
+def _same_vn_day(a: datetime | None, b: datetime) -> bool:
+    return a is not None and a.astimezone(VN_TZ).date() == b.astimezone(VN_TZ).date()
+
+
+def record_answers(user_id: str, items: list[dict], review: bool = False) -> dict:
+    """Ghi kết quả từng chữ vào danh sách "Chữ cần ôn".
+
+    - Sai: chuỗi đúng về 0, cần ôn ngay.
+    - Đúng khi chữ đã tới hạn ôn (hoặc mới gặp lần đầu): chuỗi đúng +1, hẹn ôn lại sau 1, 3, 7, 14, 30 ngày.
+    - Đúng khi chưa tới hạn: chỉ cộng số lần đúng. Nhờ vậy trả lời đúng nhiều lần trong một buổi học không biến
+      chữ thành "đã thuộc"; muốn thuộc phải đúng qua 3 lần ôn cách ngày.
+    - Chữ vừa sai trong hôm nay (giờ Việt Nam) mà trả lời đúng trong bài học thì vẫn ở lại danh sách tới hết ngày.
+      Chỉ luyện đúng ở trang Chữ cần ôn (review = True) mới gỡ chữ đó ra.
+    """
     for it in items:
         if not KANA_RE.fullmatch(it["kana"]):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Không phải chữ Kana: {it['kana']}")
@@ -116,18 +129,26 @@ def record_answers(user_id: str, items: list[dict]) -> dict:
     now = _now()
     changed: dict[str, dict] = {}
     for it in items:
-        cur = changed.get(it["kana"]) or rows.get(it["kana"]) or {"correct": 0, "wrong": 0, "streak": 0}
-        if it["correct"]:
-            streak = int(cur.get("streak") or 0) + 1
-            row = {"correct": int(cur.get("correct") or 0) + 1, "wrong": int(cur.get("wrong") or 0), "streak": streak}
-            due = now + INTERVALS.get(streak, LONGEST)
+        cur = changed.get(it["kana"]) or rows.get(it["kana"])
+        correct = int((cur or {}).get("correct") or 0)
+        wrong = int((cur or {}).get("wrong") or 0)
+        streak = int((cur or {}).get("streak") or 0)
+        due = _parse((cur or {}).get("due_at")) or now
+        if not it["correct"]:
+            wrong, streak, due = wrong + 1, 0, now
         else:
-            row = {"correct": int(cur.get("correct") or 0), "wrong": int(cur.get("wrong") or 0) + 1, "streak": 0}
-            due = now
+            correct += 1
+            # streak = 0 và đã từng sai: lần trả lời gần nhất là sai (đúng thì chuỗi đã >= 1)
+            wrong_today = cur is not None and streak == 0 and wrong > 0 and _same_vn_day(_parse(cur.get("last_seen_at")), now)
+            if cur is None or (due <= now and (review or not wrong_today)):
+                streak += 1
+                due = now + INTERVALS.get(streak, LONGEST)
         changed[it["kana"]] = {
             "user_id": user_id,
             "kana": it["kana"],
-            **row,
+            "correct": correct,
+            "wrong": wrong,
+            "streak": streak,
             "due_at": due.isoformat(),
             "last_seen_at": now.isoformat(),
         }

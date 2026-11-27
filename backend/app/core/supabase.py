@@ -8,8 +8,10 @@ Phụ trách: Long (nhóm trưởng).
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
+import httpx
 from fastapi import HTTPException, status
 from supabase import Client, create_client
+from supabase.lib.client_options import SyncClientOptions
 
 from app.core.config import settings
 
@@ -25,7 +27,21 @@ def _require_config() -> None:
 @lru_cache
 def get_admin_client() -> Client:
     _require_config()
-    return create_client(settings.supabase_url, settings.supabase_service_role_key)
+    # Client này dùng chung cho mọi luồng (threadpool của FastAPI và parallel() bên dưới). Mặc định thư viện
+    # chạy HTTP/2 trên một kết nối duy nhất; nhiều luồng gửi cùng lúc trên Windows làm hỏng kết nối đó
+    # (WinError 10035, ConnectionTerminated) và API trả 500. Dùng HTTP/1.1 với nhóm kết nối: mỗi truy vấn
+    # đang chạy giữ một kết nối riêng. keepalive_expiry ngắn để không dùng lại kết nối Supabase đã đóng vì để lâu.
+    http = httpx.Client(
+        http2=False,
+        timeout=httpx.Timeout(30, connect=10),
+        follow_redirects=True,
+        limits=httpx.Limits(max_connections=64, max_keepalive_connections=32, keepalive_expiry=30),
+    )
+    return create_client(
+        settings.supabase_url,
+        settings.supabase_service_role_key,
+        options=SyncClientOptions(httpx_client=http),
+    )
 
 
 def get_auth_client() -> Client:

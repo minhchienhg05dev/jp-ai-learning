@@ -1,6 +1,6 @@
 // Bài học (UC07) - Phụ trách: Chiến - Đợt 1
 // Đầu trang là biển tên ga (駅名標) của bài: tên bài ở giữa, ga trước và ga sau ở hai bên dải màu tuyến.
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { StationCode, lineColor } from "../../components/transit";
 import { useApi } from "../../lib/cache";
@@ -51,6 +51,8 @@ export default function LessonPage() {
   const { lesson, error, loading } = useLesson(lessonId);
   const { prev, next } = useNeighbors(lessonId);
   if (loading || error) return <PageState loading={loading} error={error} />;
+  // Bài chữ cái (mở từ kế hoạch học, đường dẫn cũ...) có màn học riêng
+  if (lesson.kind === "kana") return <Navigate to={`/hoc/chu-cai/${lesson.id}`} replace />;
 
   const p = lesson.progress;
   const base = `/hoc/bai/${lesson.id}`;

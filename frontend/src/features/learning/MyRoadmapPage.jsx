@@ -4,6 +4,8 @@
 //   2. Số liệu nhanh: ga đã qua, phần đã học, điểm kiểm tra, thời gian dự kiến.
 //   3. Ga tiếp theo: 4 bước của bài (Từ vựng -> Kanji -> Ngữ pháp -> Kiểm tra), bấm thẳng vào bước cần học.
 //   4. Sơ đồ tuyến: từng chặng, từng ga; ga đã qua có dấu 済, ga đang học nhấp nháy, ga khoá màu xám.
+// Bài chữ cái (kind = "kana", chặng Nhập môn đầu tuyến N5) không có 4 bước: bấm vào là mở màn học chữ cái;
+// thẻ ga tiếp theo của chặng này có thêm lối vào "Chữ cần ôn" và test bỏ qua chặng.
 import { motion } from "motion/react";
 import {
   BookOpen,
@@ -32,8 +34,13 @@ import { PageState } from "./LessonShell";
 import PlanPanel from "./PlanPanel";
 
 const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
-const stationNumber = (code, fallback) =>
-  Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
+const stationNumber = (code, fallback) => {
+  const kana = /_K(\d+)/.exec(code || "")?.[1];
+  if (kana) return `K${kana}`; // ga chữ cái K01 - K10, không trùng số với bài thường
+  return Number(/_L(\d+)/.exec(code || "")?.[1]) || fallback;
+};
+const isKana = (l) => l.kind === "kana";
+const lessonHref = (l) => (isKana(l) ? `/hoc/chu-cai/${l.id}` : `/hoc/bai/${l.id}`);
 const pct = (x) => Math.round(x * 100);
 
 // 4 bước của một bài, theo thứ tự nên học
@@ -67,7 +74,9 @@ const STEPS = [
     done: (l) => l.is_completed,
   },
 ];
-const stepsDone = (l) => STEPS.filter((s) => s.done(l)).length;
+// Bài chữ cái: qua bài kiểm tra thì tính đủ 4 phần
+const stepsDone = (l) =>
+  isKana(l) ? (l.is_completed ? 4 : 0) : STEPS.filter((s) => s.done(l)).length;
 const nextStep = (l) => STEPS.find((s) => !s.done(l)) || STEPS[3];
 
 // ---------------------------------------------------------------- 1. Hành trình JLPT
@@ -210,7 +219,50 @@ function Stat({ label, value, sub, ring, color }) {
 }
 
 // ---------------------------------------------------------------- 3. Ga tiếp theo
+function KanaNextStop({ level, lesson, number }) {
+  const color = lineColor(level);
+  const { data: review } = useApi("/kana/review");
+  const due = review?.due?.length || 0;
+  return (
+    <div
+      className="panel relative overflow-hidden p-5 sm:p-6"
+      style={{ borderColor: color, borderWidth: 2 }}
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <StationCode level={level} number={number} size="lg" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold" style={{ color }}>
+              Ga tiếp theo · Bảng chữ cái
+            </p>
+            <p className="text-xl font-bold sm:text-2xl">{lesson.title}</p>
+            <p className="mt-0.5 text-sm text-muted">
+              Xem chữ, nghe, tập viết, đọc từ rồi làm bài kiểm tra ngắn.
+            </p>
+          </div>
+        </div>
+        <Link
+          to={lessonHref(lesson)}
+          className="btn btn-primary w-full justify-center sm:w-auto"
+        >
+          Học chữ cái <ChevronRight size={18} />
+        </Link>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-3 text-sm">
+        <Link to="/hoc/chu-cai/on-tap" className="font-medium text-brand hover:underline">
+          Chữ cần ôn{due ? ` (${due})` : ""}
+        </Link>
+        <Link to="/hoc/chu-cai/kiem-tra" className="font-medium text-muted hover:text-brand hover:underline">
+          Đã biết chữ? Làm test bỏ qua
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function NextStop({ level, lesson, number }) {
+  if (isKana(lesson))
+    return <KanaNextStop level={level} lesson={lesson} number={number} />;
   const color = lineColor(level);
   const step = nextStep(lesson);
   const base = `/hoc/bai/${lesson.id}`;
@@ -412,6 +464,13 @@ function Station({ lesson, level, number, state, prevTitle, isLast }) {
           <p className="text-sm text-muted">
             Mở khi qua ga {prevTitle ? `“${prevTitle}”` : "trước"}
           </p>
+        ) : isKana(lesson) ? (
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+            <span>Bảng chữ cái · xem, nghe, viết, đọc</span>
+            {lesson.best_ratio != null && (
+              <span>· Kiểm tra cao nhất {pct(lesson.best_ratio)}%</span>
+            )}
+          </div>
         ) : (
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
             <Segments lesson={lesson} color={color} />
@@ -461,7 +520,7 @@ function Station({ lesson, level, number, state, prevTitle, isLast }) {
         {state === "locked" ? (
           card
         ) : (
-          <Link to={`/hoc/bai/${lesson.id}`}>{card}</Link>
+          <Link to={lessonHref(lesson)}>{card}</Link>
         )}
       </div>
     </motion.li>
@@ -494,7 +553,11 @@ export default function MyRoadmapPage() {
     roadmap?.milestones
       .flatMap((m) => m.lessons)
       .filter((l) => l.is_unlocked)
-      .forEach((l) => prefetch(`/learning/lessons/${l.id}`));
+      .forEach((l) =>
+        prefetch(
+          isKana(l) ? `/kana/lessons/${l.id}` : `/learning/lessons/${l.id}`,
+        ),
+      );
   }, [roadmap]);
 
   if (loading || error) return <PageState loading={loading} error={error} />;
@@ -629,7 +692,7 @@ export default function MyRoadmapPage() {
                   Chặng {m.order_no ?? mi + 1}
                 </span>
                 <h3 className="flex-1 font-bold">
-                  {m.title.replace(/^Chặng\s*\d+\s*[-:·]\s*/i, "")}
+                  {m.title.replace(/^(Chặng|Nhập môn)\s*\d+\s*[-:·]\s*/i, "")}
                 </h3>
                 <span className="text-sm text-muted tabular-nums">
                   {mDone}/{m.lessons.length} ga · qua ga khi đúng từ{" "}
