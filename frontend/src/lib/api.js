@@ -1,7 +1,7 @@
 // Gọi API backend. Frontend KHÔNG gọi thẳng Supabase. Phụ trách: Long.
 // Dùng: const data = await api.get("/learning/roadmap"); await api.post("/quiz/submit", body);
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 const TOKEN_KEY = "jp_access_token";
 const REFRESH_KEY = "jp_refresh_token";
 
