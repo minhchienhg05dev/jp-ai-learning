@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     supabase_service_role_key: str = ""
 
     # Danh sách origin frontend được gọi API, cách nhau bằng dấu phẩy
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     # AI Engine (Chiến chọn nhà cung cấp; để trống thì các tính năng AI chạy chế độ dự phòng)
     ai_provider: str = ""
