@@ -1,0 +1,481 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N4_L22",
+    "order_no": 2,
+    "title": "Bài 22 - Nghe nói, hình như",
+    "level": "N4",
+    "description": "～そうです (nghe nói) và ～によると, ～ようです (hình như), 音／声／においがします."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "新幹線",
+      "furigana": "しんかんせん",
+      "meaning_vi": "tàu cao tốc Shinkansen",
+      "example_ja": "新幹線で大阪へ行きました。",
+      "example_vi": "Tôi đã đi Osaka bằng Shinkansen.",
+      "han_viet": "TÂN CÁN TUYẾN"
+    },
+    {
+      "order_no": 2,
+      "word": "犬",
+      "furigana": "いぬ",
+      "meaning_vi": "con chó",
+      "example_ja": "隣の犬がよくほえます。",
+      "example_vi": "Con chó nhà bên hay sủa.",
+      "han_viet": "KHUYỂN"
+    },
+    {
+      "order_no": 3,
+      "word": "鳥",
+      "furigana": "とり",
+      "meaning_vi": "con chim",
+      "example_ja": "朝、鳥の声が聞こえます。",
+      "example_vi": "Buổi sáng nghe thấy tiếng chim.",
+      "han_viet": "ĐIỂU"
+    },
+    {
+      "order_no": 4,
+      "word": "光",
+      "furigana": "ひかり",
+      "meaning_vi": "ánh sáng",
+      "example_ja": "窓から光が入ります。",
+      "example_vi": "Ánh sáng chiếu vào từ cửa sổ.",
+      "han_viet": "QUANG"
+    },
+    {
+      "order_no": 5,
+      "word": "暗い",
+      "furigana": "くらい",
+      "meaning_vi": "tối",
+      "example_ja": "外はもう暗いです。",
+      "example_vi": "Bên ngoài đã tối rồi.",
+      "han_viet": "ÁM"
+    },
+    {
+      "order_no": 6,
+      "word": "天気予報",
+      "furigana": "てんきよほう",
+      "meaning_vi": "dự báo thời tiết",
+      "example_ja": "天気予報によると、あしたは雪が降るそうです。",
+      "example_vi": "Theo dự báo thời tiết, nghe nói mai có tuyết.",
+      "han_viet": "THIÊN KHÍ DỰ BÁO"
+    },
+    {
+      "order_no": 7,
+      "word": "におい",
+      "furigana": "におい",
+      "meaning_vi": "mùi",
+      "example_ja": "台所からいいにおいがします。",
+      "example_vi": "Từ bếp có mùi thơm."
+    },
+    {
+      "order_no": 8,
+      "word": "鳴きます",
+      "furigana": "なきます",
+      "meaning_vi": "(chim, côn trùng) kêu, hót",
+      "example_ja": "鳥が鳴いています。",
+      "example_vi": "Chim đang hót.",
+      "han_viet": "MINH"
+    },
+    {
+      "order_no": 9,
+      "word": "うわさ",
+      "furigana": "うわさ",
+      "meaning_vi": "tin đồn",
+      "example_ja": "あの二人は結婚するといううわさです。",
+      "example_vi": "Có tin đồn là hai người đó sẽ cưới."
+    },
+    {
+      "order_no": 10,
+      "word": "事件",
+      "furigana": "じけん",
+      "meaning_vi": "vụ việc, vụ án",
+      "example_ja": "きのう駅の近くで事件があったそうです。",
+      "example_vi": "Nghe nói hôm qua có vụ án gần ga.",
+      "han_viet": "SỰ KIỆN"
+    },
+    {
+      "order_no": 11,
+      "word": "様子",
+      "furigana": "ようす",
+      "meaning_vi": "tình hình, vẻ ngoài",
+      "example_ja": "田中さんは元気がない様子です。",
+      "example_vi": "Anh Tanaka trông không khỏe.",
+      "han_viet": "DẠNG TỬ"
+    },
+    {
+      "order_no": 12,
+      "word": "光ります",
+      "furigana": "ひかります",
+      "meaning_vi": "phát sáng, lóe sáng",
+      "example_ja": "空が光りました。雷のようです。",
+      "example_vi": "Trời lóe sáng. Hình như có sấm sét.",
+      "han_viet": "QUANG"
+    },
+    {
+      "order_no": 13,
+      "word": "雷",
+      "furigana": "かみなり",
+      "meaning_vi": "sấm sét",
+      "example_ja": "雷の音がしますね。",
+      "example_vi": "Có tiếng sấm nhỉ.",
+      "han_viet": "LÔI"
+    },
+    {
+      "order_no": 14,
+      "word": "込みます",
+      "furigana": "こみます",
+      "meaning_vi": "đông, đông đúc",
+      "example_ja": "道が込んでいるようです。",
+      "example_vi": "Hình như đường đang tắc."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "新",
+      "on_reading": "シン",
+      "kun_reading": "あたら(しい)",
+      "han_viet": "TÂN",
+      "meaning_vi": "mới",
+      "radical": "斤",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "新しい",
+          "furigana": "あたらしい",
+          "meaning_vi": "mới"
+        },
+        {
+          "word": "新聞",
+          "furigana": "しんぶん",
+          "meaning_vi": "báo"
+        },
+        {
+          "word": "新幹線",
+          "furigana": "しんかんせん",
+          "meaning_vi": "tàu Shinkansen"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "犬",
+      "on_reading": "ケン",
+      "kun_reading": "いぬ",
+      "han_viet": "KHUYỂN",
+      "meaning_vi": "con chó",
+      "radical": "犬",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "犬",
+          "furigana": "いぬ",
+          "meaning_vi": "con chó"
+        },
+        {
+          "word": "子犬",
+          "furigana": "こいぬ",
+          "meaning_vi": "chó con"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "鳥",
+      "on_reading": "チョウ",
+      "kun_reading": "とり",
+      "han_viet": "ĐIỂU",
+      "meaning_vi": "con chim",
+      "radical": "鳥",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "鳥",
+          "furigana": "とり",
+          "meaning_vi": "con chim"
+        },
+        {
+          "word": "小鳥",
+          "furigana": "ことり",
+          "meaning_vi": "chim nhỏ"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "光",
+      "on_reading": "コウ",
+      "kun_reading": "ひか(る)、ひかり",
+      "han_viet": "QUANG",
+      "meaning_vi": "ánh sáng",
+      "radical": "儿",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "光",
+          "furigana": "ひかり",
+          "meaning_vi": "ánh sáng"
+        },
+        {
+          "word": "光る",
+          "furigana": "ひかる",
+          "meaning_vi": "phát sáng"
+        },
+        {
+          "word": "観光",
+          "furigana": "かんこう",
+          "meaning_vi": "tham quan du lịch"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "暗",
+      "on_reading": "アン",
+      "kun_reading": "くら(い)",
+      "han_viet": "ÁM",
+      "meaning_vi": "tối",
+      "radical": "日",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "暗い",
+          "furigana": "くらい",
+          "meaning_vi": "tối"
+        },
+        {
+          "word": "暗記",
+          "furigana": "あんき",
+          "meaning_vi": "học thuộc lòng"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "(thể thông thường) そうです (truyền đạt) ／ N に よると、～そうです",
+      "meaning_vi": "nghe nói…, theo N thì…",
+      "usage": "Truyền đạt thông tin nghe hoặc đọc được mà không thêm ý kiến: あしたは雨が降るそうです. Nêu nguồn tin bằng によると: 天気予報によると…そうです. Danh từ và tính từ đuôi な: ～だそうです.",
+      "notes": "Phân biệt với そうです 'trông có vẻ' (bài 18) qua cách nối: 降るそうです (nghe nói sẽ mưa) và 降りそうです (trông sắp mưa).",
+      "examples": [
+        {
+          "ja": "天気予報によると、あしたは雨が降るそうです。",
+          "vi": "Theo dự báo thời tiết, nghe nói mai trời mưa."
+        },
+        {
+          "ja": "田中さんは来月結婚するそうです。",
+          "vi": "Nghe nói anh Tanaka tháng sau cưới."
+        },
+        {
+          "ja": "あの店のケーキはとてもおいしいそうです。",
+          "vi": "Nghe nói bánh ở quán kia rất ngon."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) ようです",
+      "meaning_vi": "hình như…, có vẻ như… (suy đoán từ tình huống, cảm nhận)",
+      "usage": "Suy đoán dựa vào những gì mình thấy, nghe, cảm nhận: 人が大勢集まっていますね。事故のようです. Danh từ: ～のようです; tính từ đuôi な: ～なようです.",
+      "notes": "Văn nói thân mật hay dùng ～みたいです.",
+      "examples": [
+        {
+          "ja": "人が大勢集まっていますね。事故のようです。",
+          "vi": "Nhiều người tụ tập quá. Hình như có tai nạn."
+        },
+        {
+          "ja": "隣の部屋にはだれもいないようです。",
+          "vi": "Hình như phòng bên cạnh không có ai."
+        },
+        {
+          "ja": "電気が消えていますね。留守のようです。",
+          "vi": "Đèn tắt rồi. Hình như vắng nhà."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "音／声／におい／味 が します",
+      "meaning_vi": "nghe thấy tiếng…, ngửi thấy mùi…, có vị…",
+      "usage": "Diễn tả cảm nhận bằng giác quan: いいにおいがします; 変な音がします; 子どもの声がします.",
+      "notes": "Dùng が, không dùng を.",
+      "examples": [
+        {
+          "ja": "台所からいいにおいがします。",
+          "vi": "Từ bếp có mùi thơm."
+        },
+        {
+          "ja": "外で変な音がしますね。",
+          "vi": "Bên ngoài có tiếng gì lạ nhỉ."
+        },
+        {
+          "ja": "このジュースはレモンの味がします。",
+          "vi": "Nước ép này có vị chanh."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L22_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "天気予報によると、あしたは雨が（　）そうです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "降る",
+          "explain": "Đúng: truyền đạt tin nghe được: thể thông thường + そうです."
+        },
+        {
+          "key": "B",
+          "text": "降り",
+          "explain": "Sai: 降りそうです là 'trông sắp mưa' (nhìn thấy), không phải tin nghe được."
+        },
+        {
+          "key": "C",
+          "text": "降って",
+          "explain": "Sai: thể て không đi với そうです."
+        },
+        {
+          "key": "D",
+          "text": "降るの",
+          "explain": "Sai: không thêm の trước そうです."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nghe nói: (thể thông thường) そうです. 降るそうです."
+    },
+    {
+      "code": "Q_N4_L22_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "人が大勢集まっていますね。事故（　）ようです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "の",
+          "explain": "Đúng: danh từ + のようです."
+        },
+        {
+          "key": "B",
+          "text": "な",
+          "explain": "Sai: な dùng cho tính từ đuôi な, không dùng cho danh từ."
+        },
+        {
+          "key": "C",
+          "text": "だ",
+          "explain": "Sai: không dùng だ trước ようです."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: không dùng で trước ようです."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Hình như là N: N のようです. 事故のようです."
+    },
+    {
+      "code": "Q_N4_L22_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "台所からいいにおい（　）します。",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Đúng: cảm nhận bằng giác quan: におい／音／味 がします."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: します ở mẫu này không có tân ngữ với を."
+        },
+        {
+          "key": "C",
+          "text": "に",
+          "explain": "Sai: không dùng に."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: không dùng で."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Ngửi thấy mùi: においがします."
+    },
+    {
+      "code": "Q_N4_L22_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「雷」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "sấm sét",
+          "explain": "Đúng: 雷 là sấm sét."
+        },
+        {
+          "key": "B",
+          "text": "mùi",
+          "explain": "Sai: mùi là におい."
+        },
+        {
+          "key": "C",
+          "text": "tin đồn",
+          "explain": "Sai: tin đồn là うわさ."
+        },
+        {
+          "key": "D",
+          "text": "ánh sáng",
+          "explain": "Sai: ánh sáng là 光."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "雷 (LÔI) đọc là かみなり: sấm sét."
+    },
+    {
+      "code": "Q_N4_L22_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「暗い」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "くらい",
+          "explain": "Đúng: 暗い đọc là くらい."
+        },
+        {
+          "key": "B",
+          "text": "あかるい",
+          "explain": "Sai: あかるい là 明るい (sáng)."
+        },
+        {
+          "key": "C",
+          "text": "あんい",
+          "explain": "Sai: tính từ này đọc theo âm Kun くら."
+        },
+        {
+          "key": "D",
+          "text": "ひくい",
+          "explain": "Sai: ひくい là 低い (thấp)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "暗い (ÁM) đọc là くらい: tối."
+    }
+  ]
+}

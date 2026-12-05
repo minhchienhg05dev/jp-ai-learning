@@ -1,0 +1,488 @@
+{
+  "milestone": {
+    "order_no": 5,
+    "title": "Chặng 5 - Tin đồn, sai khiến, kính ngữ",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N4_L21",
+    "order_no": 1,
+    "title": "Bài 21 - Vừa mới và chắc chắn",
+    "level": "N4",
+    "description": "～たばかりです (vừa mới), ～はずです (chắc chắn là), ～ところです (sắp, đang, vừa xong)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "到着",
+      "furigana": "とうちゃく",
+      "meaning_vi": "sự đến nơi",
+      "example_ja": "飛行機の到着が遅れています。",
+      "example_vi": "Máy bay đến muộn.",
+      "han_viet": "ĐÁO TRƯỚC"
+    },
+    {
+      "order_no": 2,
+      "word": "帰国します",
+      "furigana": "きこくします",
+      "meaning_vi": "về nước",
+      "example_ja": "ミラーさんは来週帰国するはずです。",
+      "example_vi": "Anh Miller chắc chắn tuần sau về nước.",
+      "han_viet": "QUY QUỐC"
+    },
+    {
+      "order_no": 3,
+      "word": "駅員",
+      "furigana": "えきいん",
+      "meaning_vi": "nhân viên nhà ga",
+      "example_ja": "駅員に聞いてみましょう。",
+      "example_vi": "Thử hỏi nhân viên nhà ga xem.",
+      "han_viet": "DỊCH VIÊN"
+    },
+    {
+      "order_no": 4,
+      "word": "空港",
+      "furigana": "くうこう",
+      "meaning_vi": "sân bay",
+      "example_ja": "空港まで1時間かかります。",
+      "example_vi": "Đến sân bay mất 1 tiếng.",
+      "han_viet": "KHÔNG CẢNG"
+    },
+    {
+      "order_no": 5,
+      "word": "空きます",
+      "furigana": "あきます",
+      "meaning_vi": "(chỗ) trống",
+      "example_ja": "この席は空いていますか。",
+      "example_vi": "Ghế này còn trống không?",
+      "han_viet": "KHÔNG"
+    },
+    {
+      "order_no": 6,
+      "word": "通ります",
+      "furigana": "とおります",
+      "meaning_vi": "đi qua",
+      "example_ja": "この道は車がたくさん通ります。",
+      "example_vi": "Đường này nhiều xe đi qua.",
+      "han_viet": "THÔNG"
+    },
+    {
+      "order_no": 7,
+      "word": "出発します",
+      "furigana": "しゅっぱつします",
+      "meaning_vi": "xuất phát",
+      "example_ja": "バスはもう出発したはずです。",
+      "example_vi": "Xe buýt chắc chắn đã xuất phát rồi.",
+      "han_viet": "XUẤT PHÁT"
+    },
+    {
+      "order_no": 8,
+      "word": "ちょうど",
+      "furigana": "ちょうど",
+      "meaning_vi": "vừa đúng, vừa lúc",
+      "example_ja": "ちょうど駅に着いたところです。",
+      "example_vi": "Tôi vừa mới đến ga."
+    },
+    {
+      "order_no": 9,
+      "word": "さっき",
+      "furigana": "さっき",
+      "meaning_vi": "lúc nãy",
+      "example_ja": "さっき昼ご飯を食べたばかりです。",
+      "example_vi": "Tôi vừa ăn trưa lúc nãy."
+    },
+    {
+      "order_no": 10,
+      "word": "もうすぐ",
+      "furigana": "もうすぐ",
+      "meaning_vi": "sắp, chẳng mấy chốc",
+      "example_ja": "もうすぐ電車が来ます。",
+      "example_vi": "Tàu sắp đến rồi."
+    },
+    {
+      "order_no": 11,
+      "word": "支度",
+      "furigana": "したく",
+      "meaning_vi": "sự chuẩn bị (để đi đâu)",
+      "example_ja": "今、出かける支度をしているところです。",
+      "example_vi": "Tôi đang chuẩn bị đi ra ngoài.",
+      "han_viet": "CHI ĐỘ"
+    },
+    {
+      "order_no": 12,
+      "word": "入社します",
+      "furigana": "にゅうしゃします",
+      "meaning_vi": "vào làm ở công ty",
+      "example_ja": "先月入社したばかりです。",
+      "example_vi": "Tôi vừa vào công ty tháng trước.",
+      "han_viet": "NHẬP XÃ"
+    },
+    {
+      "order_no": 13,
+      "word": "留守",
+      "furigana": "るす",
+      "meaning_vi": "vắng nhà",
+      "example_ja": "田中さんは留守のはずです。旅行に行っていますから。",
+      "example_vi": "Anh Tanaka chắc chắn vắng nhà, vì đang đi du lịch.",
+      "han_viet": "LƯU THỦ"
+    },
+    {
+      "order_no": 14,
+      "word": "確か",
+      "furigana": "たしか",
+      "meaning_vi": "hình như, nếu tôi nhớ không nhầm",
+      "example_ja": "確か会議は3時からです。",
+      "example_vi": "Nếu tôi nhớ không nhầm thì cuộc họp bắt đầu từ 3 giờ.",
+      "han_viet": "XÁC"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "着",
+      "on_reading": "チャク",
+      "kun_reading": "き(る)、つ(く)",
+      "han_viet": "TRƯỚC",
+      "meaning_vi": "mặc; đến nơi",
+      "radical": "目",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "着る",
+          "furigana": "きる",
+          "meaning_vi": "mặc"
+        },
+        {
+          "word": "着く",
+          "furigana": "つく",
+          "meaning_vi": "đến nơi"
+        },
+        {
+          "word": "到着",
+          "furigana": "とうちゃく",
+          "meaning_vi": "sự đến nơi"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "帰",
+      "on_reading": "キ",
+      "kun_reading": "かえ(る)",
+      "han_viet": "QUY",
+      "meaning_vi": "trở về",
+      "radical": "巾",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "帰る",
+          "furigana": "かえる",
+          "meaning_vi": "về"
+        },
+        {
+          "word": "帰国",
+          "furigana": "きこく",
+          "meaning_vi": "về nước"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "駅",
+      "on_reading": "エキ",
+      "kun_reading": null,
+      "han_viet": "DỊCH",
+      "meaning_vi": "nhà ga",
+      "radical": "馬",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "駅",
+          "furigana": "えき",
+          "meaning_vi": "nhà ga"
+        },
+        {
+          "word": "駅員",
+          "furigana": "えきいん",
+          "meaning_vi": "nhân viên nhà ga"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "空",
+      "on_reading": "クウ",
+      "kun_reading": "そら、あ(く)",
+      "han_viet": "KHÔNG",
+      "meaning_vi": "bầu trời; trống",
+      "radical": "穴",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "空",
+          "furigana": "そら",
+          "meaning_vi": "bầu trời"
+        },
+        {
+          "word": "空港",
+          "furigana": "くうこう",
+          "meaning_vi": "sân bay"
+        },
+        {
+          "word": "空く",
+          "furigana": "あく",
+          "meaning_vi": "trống"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "通",
+      "on_reading": "ツウ",
+      "kun_reading": "とお(る)、かよ(う)",
+      "han_viet": "THÔNG",
+      "meaning_vi": "đi qua, thông",
+      "radical": "辵 (辶)",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "通る",
+          "furigana": "とおる",
+          "meaning_vi": "đi qua"
+        },
+        {
+          "word": "通う",
+          "furigana": "かよう",
+          "meaning_vi": "đi lại đều đặn"
+        },
+        {
+          "word": "交通",
+          "furigana": "こうつう",
+          "meaning_vi": "giao thông"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V た ばかりです",
+      "meaning_vi": "vừa mới V (người nói cảm thấy chưa lâu)",
+      "usage": "Thời gian thực tế có thể dài, quan trọng là người nói thấy còn mới: 先月日本へ来たばかりです. Bổ nghĩa danh từ: 買ったばかりのカメラ.",
+      "notes": "So với ～たところです (vừa xong ngay lúc này), ～たばかりです mang tính cảm nhận của người nói hơn.",
+      "examples": [
+        {
+          "ja": "先月日本へ来たばかりです。",
+          "vi": "Tôi vừa mới sang Nhật tháng trước."
+        },
+        {
+          "ja": "買ったばかりのカメラが壊れてしまいました。",
+          "vi": "Cái máy ảnh vừa mới mua đã bị hỏng mất."
+        },
+        {
+          "ja": "さっき昼ご飯を食べたばかりですから、まだおなかがいっぱいです。",
+          "vi": "Tôi vừa ăn trưa lúc nãy nên vẫn còn no."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) はずです",
+      "meaning_vi": "chắc chắn là…, lẽ ra… (suy luận có căn cứ)",
+      "usage": "Người nói tin chắc dựa trên căn cứ: 田中さんは来るはずです. Danh từ: ～のはずです; tính từ đuôi な: ～なはずです. Phủ định: ～ないはずです.",
+      "notes": "Chắc chắn hơn でしょう vì dựa trên lý lẽ hoặc thông tin cụ thể.",
+      "examples": [
+        {
+          "ja": "飛行機は3時に空港に着くはずです。",
+          "vi": "Máy bay chắc chắn sẽ đến sân bay lúc 3 giờ."
+        },
+        {
+          "ja": "ミラーさんは来週帰国するはずです。",
+          "vi": "Anh Miller chắc chắn tuần sau về nước."
+        },
+        {
+          "ja": "鍵はかばんの中にあるはずです。さっき入れましたから。",
+          "vi": "Chìa khóa chắc chắn ở trong túi, vì lúc nãy tôi đã bỏ vào."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(từ điển) ところです ／ V て いる ところです ／ V た ところです",
+      "meaning_vi": "sắp V / đang V / vừa V xong (đúng lúc này)",
+      "usage": "Chỉ chính xác thời điểm của hành động: これから出かけるところです (sắp đi); 今支度しているところです (đang chuẩn bị); ちょうど駅に着いたところです (vừa đến).",
+      "notes": "Hay đi với これから, 今, ちょうど, たった今.",
+      "examples": [
+        {
+          "ja": "これから出かけるところです。",
+          "vi": "Tôi sắp đi ra ngoài."
+        },
+        {
+          "ja": "今、支度をしているところですから、少し待ってください。",
+          "vi": "Tôi đang chuẩn bị, chờ một chút nhé."
+        },
+        {
+          "ja": "ちょうど駅に着いたところです。",
+          "vi": "Tôi vừa mới đến ga."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L21_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "先月日本へ（　）ばかりです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "来た",
+          "explain": "Đúng: ばかり đi sau thể た để chỉ 'vừa mới'."
+        },
+        {
+          "key": "B",
+          "text": "来る",
+          "explain": "Sai: thể từ điển không đi với ばかり ở nghĩa này."
+        },
+        {
+          "key": "C",
+          "text": "来て",
+          "explain": "Sai: thể て không đi với ばかり."
+        },
+        {
+          "key": "D",
+          "text": "来ている",
+          "explain": "Sai: không dùng ～ている trước ばかりです ở nghĩa vừa mới."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Vừa mới: V た ばかりです. 来たばかりです."
+    },
+    {
+      "code": "Q_N4_L21_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "飛行機は3時に空港に着く（　）です。",
+      "options": [
+        {
+          "key": "A",
+          "text": "はず",
+          "explain": "Đúng: suy luận chắc chắn dựa trên lịch bay: はずです."
+        },
+        {
+          "key": "B",
+          "text": "ばかり",
+          "explain": "Sai: ばかり đi sau thể た (vừa mới)."
+        },
+        {
+          "key": "C",
+          "text": "ため",
+          "explain": "Sai: ため chỉ mục đích hoặc nguyên nhân."
+        },
+        {
+          "key": "D",
+          "text": "つもり",
+          "explain": "Sai: つもり là ý định của con người; máy bay không có ý định."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Chắc chắn là: (thể thông thường) はずです."
+    },
+    {
+      "code": "Q_N4_L21_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「Tôi đang chuẩn bị (ngay lúc này).」今、支度を（　）ところです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "している",
+          "explain": "Đúng: đang làm: V ている ところです."
+        },
+        {
+          "key": "B",
+          "text": "した",
+          "explain": "Sai: した ところ nghĩa là vừa chuẩn bị xong."
+        },
+        {
+          "key": "C",
+          "text": "する",
+          "explain": "Sai: する ところ nghĩa là sắp chuẩn bị."
+        },
+        {
+          "key": "D",
+          "text": "して",
+          "explain": "Sai: thể て không đứng trực tiếp trước ところ."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Đang làm (ngay lúc này): V ている ところです."
+    },
+    {
+      "code": "Q_N4_L21_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「留守」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "vắng nhà",
+          "explain": "Đúng: 留守 là vắng nhà."
+        },
+        {
+          "key": "B",
+          "text": "về nước",
+          "explain": "Sai: về nước là 帰国."
+        },
+        {
+          "key": "C",
+          "text": "vào làm công ty",
+          "explain": "Sai: vào làm công ty là 入社."
+        },
+        {
+          "key": "D",
+          "text": "xuất phát",
+          "explain": "Sai: xuất phát là 出発."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "留守 (LƯU THỦ) đọc là るす: vắng nhà."
+    },
+    {
+      "code": "Q_N4_L21_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「空港」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "くうこう",
+          "explain": "Đúng: 空港 đọc là くうこう."
+        },
+        {
+          "key": "B",
+          "text": "そらこう",
+          "explain": "Sai: trong từ ghép 空 đọc theo âm On là くう."
+        },
+        {
+          "key": "C",
+          "text": "くうごう",
+          "explain": "Sai: 港 đọc là こう, không có âm đục."
+        },
+        {
+          "key": "D",
+          "text": "くこう",
+          "explain": "Sai: thiếu trường âm, phải là くう."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "空港 (KHÔNG CẢNG) đọc là くうこう: sân bay."
+    }
+  ]
+}
