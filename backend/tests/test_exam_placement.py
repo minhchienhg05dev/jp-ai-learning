@@ -131,6 +131,41 @@ def test_mock_exam_flow(ctx):
     assert client.put(f"/api/exam/attempts/{aid}/answer", json={"question_id": qs[0]["id"], "chosen_key": "A"}).status_code == 409
 
 
+def test_mock_exam_second_attempt_updates_mistake_notebook(ctx):
+    """Nộp bài ghi sổ tay lỗi sai song song: câu cũ được cập nhật, câu mới được thêm, không câu nào bị ghi trùng."""
+    client, db = ctx
+    # Lượt 1: nộp ngay, không trả lời câu nào nên cả 35 câu vào sổ tay
+    aid1 = client.post(f"/api/exam/mock/{MOCK['id']}/start").json()["attempt_id"]
+    client.post(f"/api/exam/attempts/{aid1}/submit")
+    first = {m["question_id"] for m in db.tables["mistake_items"]}
+    assert len(first) == 35
+
+    # Lượt 2: câu chẵn trả lời đúng, câu lẻ trả lời sai
+    view = client.post(f"/api/exam/mock/{MOCK['id']}/start").json()
+    aid2 = view["attempt_id"]
+    assert aid2 != aid1
+    qs = [q["id"] for s in view["sections"] for q in s["questions"]]
+    right = set(qs[::2])
+    for q in qs:
+        client.put(f"/api/exam/attempts/{aid2}/answer", json={"question_id": q, "chosen_key": _key(db, q, q in right)})
+    assert client.post(f"/api/exam/attempts/{aid2}/submit").status_code == 200
+
+    rows = {}
+    for m in db.tables["mistake_items"]:
+        assert m["question_id"] not in rows, "một câu bị ghi hai dòng"
+        rows[m["question_id"]] = m
+    for q in qs:
+        if q in right:
+            if q in first:  # đúng ở lượt khác: tăng chuỗi đúng, giữ số lần sai
+                assert rows[q]["correct_streak"] == 1 and rows[q]["wrong_count"] == 1
+            else:  # đúng ngay lần đầu gặp: không vào sổ tay
+                assert q not in rows
+        elif q in first:  # sai lại: tăng số lần sai, chuỗi đúng về 0
+            assert rows[q]["wrong_count"] == 2 and rows[q]["correct_streak"] == 0
+        else:  # sai lần đầu: thêm mới
+            assert rows[q]["last_session_id"] == aid2
+
+
 def test_mock_exam_auto_submit_when_time_up(ctx):
     client, db = ctx
     aid = client.post(f"/api/exam/mock/{MOCK['id']}/start").json()["attempt_id"]

@@ -235,16 +235,24 @@ def _submit(db, a: dict, exam: dict) -> dict:
         "passed": passed,
         "score": score,
     }
-    db.table("quiz_attempts").update(update).eq("id", a["id"]).execute()
+    # Lưu kết quả và đọc sổ tay lỗi sai cùng lúc (hai việc không phụ thuộc nhau)
+    _, mistake_rows = parallel(
+        db.table("quiz_attempts").update(update).eq("id", a["id"]).execute,
+        db.table("mistake_items").select("*").eq("user_id", a["user_id"]).in_("question_id", ids).execute,
+    )
 
-    # FR-17: câu sai vào sổ tay lỗi sai
-    mistakes = {m["question_id"]: m for m in db.table("mistake_items").select("*").eq("user_id", a["user_id"]).in_("question_id", ids).execute().data}
-    for i in ids:
+    # FR-17: câu sai vào sổ tay lỗi sai. Mỗi câu một lượt ghi, gửi song song thay vì lần lượt
+    # (khoảng 35 câu x ~270 ms nối tiếp làm nộp bài mất hơn 10 giây). dict.fromkeys bỏ câu trùng để không chèn hai lần.
+    mistakes = {m["question_id"]: m for m in mistake_rows.data}
+    writes = []
+    for i in dict.fromkeys(ids):
         if i in qs:
             ok = st["answers"].get(i) == qs[i]["correct_key"]
             w = _mistake_write(db, a["user_id"], a["id"], i, ok, mistakes.get(i))
             if w:
-                w()
+                writes.append(w)
+    if writes:
+        parallel(*writes)
     return {**a, **update}
 
 
