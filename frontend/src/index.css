@@ -42,7 +42,8 @@
   --color-led-dim: #5b4a2a;
 
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", "Zen Kaku Gothic New", sans-serif;
-  --font-jp: var(--jp-font);
+  /* Be Vietnam Pro đứng trước: chữ Latin, tiếng Việt có dấu trong câu trộn Việt - Nhật không bị tách dấu (font Nhật thiếu ố, ầ, ễ...); kana, kanji vẫn dùng font Nhật */
+  --font-jp: "Be Vietnam Pro", var(--jp-font);
   --font-led: "DotGothic16", "Zen Kaku Gothic New", monospace;
 
   --radius-lg: 0.625rem;

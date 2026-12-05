@@ -11,11 +11,13 @@ Phân quyền:
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from urllib.parse import quote
+
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
 
 from app.core.security import CurrentUser, require_admin, require_roles
-from app.modules.admin_content import assistant, roadmap, service
+from app.modules.admin_content import assistant, excel_import, roadmap, service
 from app.modules.admin_content.schemas import (
     GrammarListIn,
     KanjiListIn,
@@ -139,6 +141,47 @@ def publish_question(question_id: UUID, user: CurrentUser = Depends(moderator)):
 @router.post("/lessons/{lesson_id}/hide", summary="Ẩn bài đang xuất bản")
 def hide_lesson(lesson_id: UUID, user: CurrentUser = Depends(moderator)):
     return service.hide_lesson(str(lesson_id))
+
+
+# ---------------------------------------------------------------- nhập, xuất bài học bằng Excel (UC23 mở rộng)
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def _xlsx(content: bytes, filename: str) -> Response:
+    return Response(content, media_type=XLSX, headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename)}"})
+
+
+def _read_upload(file: UploadFile) -> bytes:
+    if not (file.filename or "").lower().endswith(".xlsx"):
+        raise HTTPException(422, "Chỉ nhận file Excel .xlsx (file .xls cũ hãy mở bằng Excel rồi Lưu thành .xlsx)")
+    content = file.file.read(excel_import.MAX_FILE_BYTES + 1)
+    if len(content) > excel_import.MAX_FILE_BYTES:
+        raise HTTPException(413, "File quá lớn (tối đa 5 MB)")
+    return content
+
+
+@router.get("/excel/template", summary="Tải file Excel mẫu để nhập bài")
+def excel_template():
+    return _xlsx(excel_import.template_workbook(), "mau_nhap_bai_hoc.xlsx")
+
+
+@router.get("/excel/export", summary="Xuất các bài của một lộ trình ra Excel (cùng khuôn với file nhập)")
+def excel_export(roadmap: str = "ROADMAP_N5"):
+    content = excel_import.export_workbook(excel_import.get_admin_client(), roadmap.upper())
+    if content is None:
+        raise HTTPException(404, f"Không tìm thấy lộ trình {roadmap}")
+    return _xlsx(content, f"bai_hoc_{roadmap.upper()}.xlsx")
+
+
+@router.post("/excel/preview", summary="Kiểm tra file Excel, chưa ghi gì vào database")
+def excel_preview(file: UploadFile = File(...), user: CurrentUser = Depends(editor)):
+    return excel_import.preview(excel_import.get_admin_client(), _read_upload(file))
+
+
+@router.post("/excel/import", summary="Nhập bài từ Excel vào hàng chờ duyệt (có lỗi thì không nhập gì)")
+def excel_run_import(file: UploadFile = File(...), user: CurrentUser = Depends(editor)):
+    # Hàm thường (không async) để FastAPI chạy trong luồng riêng: nạp nhiều bài mất vài giây, không chặn request khác
+    return excel_import.run_import(excel_import.get_admin_client(), _read_upload(file), user.id)
 
 
 # ---------------------------------------------------------------- thiết kế lộ trình (UC27)

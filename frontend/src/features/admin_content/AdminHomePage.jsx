@@ -43,6 +43,11 @@ export default function AdminHomePage() {
           </Link>
         )}
         {canEdit && (
+          <Link to="/admin/nhap-excel" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm">
+            Nhập từ Excel
+          </Link>
+        )}
+        {canEdit && (
           <Link to="/admin/cau-hoi" className="rounded-lg border border-line bg-surface px-4 py-2 text-sm">
             Ngân hàng câu hỏi
           </Link>
