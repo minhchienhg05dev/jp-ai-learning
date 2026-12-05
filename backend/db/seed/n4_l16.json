@@ -1,0 +1,485 @@
+{
+  "milestone": {
+    "order_no": 4,
+    "title": "Chặng 4 - Cho nhận và cảm nhận",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N4_L16",
+    "order_no": 1,
+    "title": "Bài 16 - Cho và nhận lịch sự",
+    "level": "N4",
+    "description": "～てあげます／～てやります (làm cho người khác), ～てもらいます／～ていただきます (được ai làm cho), ～てくれます／～てくださいます (ai làm cho mình)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "送ります",
+      "furigana": "おくります",
+      "meaning_vi": "gửi; đưa, tiễn",
+      "example_ja": "母が手袋を送ってくれました。",
+      "example_vi": "Mẹ đã gửi găng tay cho tôi.",
+      "han_viet": "TỐNG"
+    },
+    {
+      "order_no": 2,
+      "word": "持ちます",
+      "furigana": "もちます",
+      "meaning_vi": "cầm, mang, xách",
+      "example_ja": "おばあさんの荷物を持ってあげました。",
+      "example_vi": "Tôi đã xách đồ giúp một bà cụ.",
+      "han_viet": "TRÌ"
+    },
+    {
+      "order_no": 3,
+      "word": "手伝います",
+      "furigana": "てつだいます",
+      "meaning_vi": "giúp đỡ",
+      "example_ja": "友達に引っ越しを手伝ってもらいました。",
+      "example_vi": "Tôi được bạn giúp chuyển nhà.",
+      "han_viet": "THỦ TRUYỀN"
+    },
+    {
+      "order_no": 4,
+      "word": "案内します",
+      "furigana": "あんないします",
+      "meaning_vi": "hướng dẫn, dẫn đường",
+      "example_ja": "田中さんが町を案内してくれました。",
+      "example_vi": "Anh Tanaka đã dẫn tôi đi tham quan thị trấn.",
+      "han_viet": "ÁN NỘI"
+    },
+    {
+      "order_no": 5,
+      "word": "連れて行きます",
+      "furigana": "つれていきます",
+      "meaning_vi": "dẫn (ai) đi",
+      "example_ja": "父が動物園へ連れて行ってくれました。",
+      "example_vi": "Bố đã dẫn tôi đi vườn thú.",
+      "han_viet": "LIÊN"
+    },
+    {
+      "order_no": 6,
+      "word": "紹介します",
+      "furigana": "しょうかいします",
+      "meaning_vi": "giới thiệu",
+      "example_ja": "友達に彼女を紹介してもらいました。",
+      "example_vi": "Tôi được bạn giới thiệu bạn gái.",
+      "han_viet": "THIỆU GIỚI"
+    },
+    {
+      "order_no": 7,
+      "word": "ごちそうします",
+      "furigana": "ごちそうします",
+      "meaning_vi": "đãi, khao (ăn uống)",
+      "example_ja": "先輩が昼ご飯をごちそうしてくれました。",
+      "example_vi": "Đàn anh đã đãi tôi bữa trưa."
+    },
+    {
+      "order_no": 8,
+      "word": "翻訳します",
+      "furigana": "ほんやくします",
+      "meaning_vi": "dịch (văn bản)",
+      "example_ja": "この手紙を翻訳していただけませんか。",
+      "example_vi": "Anh dịch giúp tôi bức thư này được không ạ?",
+      "han_viet": "PHIÊN DỊCH"
+    },
+    {
+      "order_no": 9,
+      "word": "見送ります",
+      "furigana": "みおくります",
+      "meaning_vi": "tiễn",
+      "example_ja": "空港で友達を見送りました。",
+      "example_vi": "Tôi đã tiễn bạn ở sân bay.",
+      "han_viet": "KIẾN TỐNG"
+    },
+    {
+      "order_no": 10,
+      "word": "手袋",
+      "furigana": "てぶくろ",
+      "meaning_vi": "găng tay",
+      "example_ja": "友達に借りた手袋をなくしてしまいました。",
+      "example_vi": "Tôi lỡ làm mất đôi găng tay mượn của bạn.",
+      "han_viet": "THỦ ĐẠI"
+    },
+    {
+      "order_no": 11,
+      "word": "修理します",
+      "furigana": "しゅうりします",
+      "meaning_vi": "sửa chữa",
+      "example_ja": "店の人に自転車を修理してもらいました。",
+      "example_vi": "Tôi được người ở cửa hàng sửa xe đạp cho.",
+      "han_viet": "TU LÝ"
+    },
+    {
+      "order_no": 12,
+      "word": "祖母",
+      "furigana": "そぼ",
+      "meaning_vi": "bà (của mình)",
+      "example_ja": "祖母に昔の話をしてもらいました。",
+      "example_vi": "Tôi được bà kể chuyện ngày xưa.",
+      "han_viet": "TỔ MẪU"
+    },
+    {
+      "order_no": 13,
+      "word": "孫",
+      "furigana": "まご",
+      "meaning_vi": "cháu (của ông bà)",
+      "example_ja": "孫に絵本を読んでやりました。",
+      "example_vi": "Tôi đã đọc truyện tranh cho cháu.",
+      "han_viet": "TÔN"
+    },
+    {
+      "order_no": 14,
+      "word": "拾います",
+      "furigana": "ひろいます",
+      "meaning_vi": "nhặt",
+      "example_ja": "知らない人に財布を拾ってもらいました。",
+      "example_vi": "Tôi được một người lạ nhặt giúp ví.",
+      "han_viet": "THẬP"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "貸",
+      "on_reading": "タイ",
+      "kun_reading": "か(す)",
+      "han_viet": "THẢI",
+      "meaning_vi": "cho mượn",
+      "radical": "貝",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "貸す",
+          "furigana": "かす",
+          "meaning_vi": "cho mượn"
+        },
+        {
+          "word": "貸し出し",
+          "furigana": "かしだし",
+          "meaning_vi": "cho mượn (sách)"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "借",
+      "on_reading": "シャク",
+      "kun_reading": "か(りる)",
+      "han_viet": "TÁ",
+      "meaning_vi": "mượn",
+      "radical": "人 (亻)",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "借りる",
+          "furigana": "かりる",
+          "meaning_vi": "mượn"
+        },
+        {
+          "word": "借金",
+          "furigana": "しゃっきん",
+          "meaning_vi": "khoản nợ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "送",
+      "on_reading": "ソウ",
+      "kun_reading": "おく(る)",
+      "han_viet": "TỐNG",
+      "meaning_vi": "gửi, tiễn",
+      "radical": "辵 (辶)",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "送る",
+          "furigana": "おくる",
+          "meaning_vi": "gửi, tiễn"
+        },
+        {
+          "word": "見送る",
+          "furigana": "みおくる",
+          "meaning_vi": "tiễn"
+        },
+        {
+          "word": "放送",
+          "furigana": "ほうそう",
+          "meaning_vi": "phát sóng"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "持",
+      "on_reading": "ジ",
+      "kun_reading": "も(つ)",
+      "han_viet": "TRÌ",
+      "meaning_vi": "cầm, giữ",
+      "radical": "手 (扌)",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "持つ",
+          "furigana": "もつ",
+          "meaning_vi": "cầm, mang"
+        },
+        {
+          "word": "気持ち",
+          "furigana": "きもち",
+          "meaning_vi": "cảm xúc"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "手",
+      "on_reading": "シュ",
+      "kun_reading": "て",
+      "han_viet": "THỦ",
+      "meaning_vi": "tay",
+      "radical": "手",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "手",
+          "furigana": "て",
+          "meaning_vi": "tay"
+        },
+        {
+          "word": "手伝う",
+          "furigana": "てつだう",
+          "meaning_vi": "giúp đỡ"
+        },
+        {
+          "word": "上手",
+          "furigana": "じょうず",
+          "meaning_vi": "giỏi"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V て あげます ／ V て やります",
+      "meaning_vi": "làm V cho người khác",
+      "usage": "Mình (hoặc ai đó) làm việc gì giúp người khác. Người nhận đi với に (友達に本を貸してあげました) hoặc với の khi là đồ của họ (荷物を持ってあげました). Với em nhỏ, động vật, cây cối dùng ～てやります.",
+      "notes": "Nói ～てあげます trực tiếp với người trên nghe như ban ơn; nên hỏi ～ましょうか: 荷物を持ちましょうか.",
+      "examples": [
+        {
+          "ja": "友達に本を貸してあげました。",
+          "vi": "Tôi đã cho bạn mượn sách."
+        },
+        {
+          "ja": "おばあさんの荷物を持ってあげました。",
+          "vi": "Tôi đã xách đồ giúp một bà cụ."
+        },
+        {
+          "ja": "弟に宿題を見てやりました。",
+          "vi": "Tôi đã xem bài tập giúp em trai."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て もらいます ／ V て いただきます",
+      "meaning_vi": "được (ai) làm V cho",
+      "usage": "Chủ ngữ là người nhận lợi ích (thường là tôi), người làm hành động đi với に: 友達に駅まで送ってもらいました. Với người trên dùng ～ていただきます.",
+      "notes": "Thể hiện lòng biết ơn. ～ていただけませんか (bài 1) là cách nhờ dựa trên mẫu này.",
+      "examples": [
+        {
+          "ja": "友達に駅まで車で送ってもらいました。",
+          "vi": "Tôi được bạn chở bằng ô tô đến ga."
+        },
+        {
+          "ja": "先生に辞書を貸していただきました。",
+          "vi": "Tôi được thầy cho mượn từ điển."
+        },
+        {
+          "ja": "知らない人に財布を拾ってもらいました。",
+          "vi": "Tôi được một người lạ nhặt giúp ví."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て くれます ／ V て くださいます",
+      "meaning_vi": "(ai đó) làm V cho tôi",
+      "usage": "Chủ ngữ là người làm, người nhận là mình hoặc người nhà mình: 母が手袋を送ってくれました. Người làm là người trên thì dùng ～てくださいます.",
+      "notes": "Người nhận là mình nên thường lược bỏ, không nói 私に.",
+      "examples": [
+        {
+          "ja": "母が手袋を送ってくれました。",
+          "vi": "Mẹ đã gửi găng tay cho tôi."
+        },
+        {
+          "ja": "田中さんが町を案内してくれました。",
+          "vi": "Anh Tanaka đã dẫn tôi đi tham quan thị trấn."
+        },
+        {
+          "ja": "部長が新しい同僚を紹介してくださいました。",
+          "vi": "Trưởng phòng đã giới thiệu đồng nghiệp mới cho tôi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L16_001",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.5,
+      "question_text": "母が手袋を送って（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "くれました",
+          "explain": "Đúng: người khác (mẹ) làm cho mình dùng ～てくれました."
+        },
+        {
+          "key": "B",
+          "text": "あげました",
+          "explain": "Sai: người nhận là mình nên không dùng あげる."
+        },
+        {
+          "key": "C",
+          "text": "もらいました",
+          "explain": "Sai: ～てもらう cần chủ ngữ là người nhận, người làm đi với に."
+        },
+        {
+          "key": "D",
+          "text": "やりました",
+          "explain": "Sai: ～てやる dùng khi mình làm cho người dưới, con vật, cây cối."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Ai đó làm cho tôi: N が V てくれました. 母が送ってくれました."
+    },
+    {
+      "code": "Q_N4_L16_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "友達（　）駅まで送ってもらいました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: người làm hành động trong mẫu ～てもらう đi với に."
+        },
+        {
+          "key": "B",
+          "text": "が",
+          "explain": "Sai: chủ ngữ của ～てもらう là người nhận (tôi), không phải bạn."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を không đánh dấu người làm hành động."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi chốn hoặc phương tiện."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Được ai làm cho: N に V てもらいます."
+    },
+    {
+      "code": "Q_N4_L16_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.6,
+      "question_text": "「Tôi được thầy cho mượn từ điển.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "先生に辞書を貸していただきました。",
+          "explain": "Đúng: được người trên làm cho: N に V ていただきました."
+        },
+        {
+          "key": "B",
+          "text": "先生に辞書を借りていただきました。",
+          "explain": "Sai: câu này nghĩa là thầy đi mượn từ điển giúp tôi."
+        },
+        {
+          "key": "C",
+          "text": "先生が辞書を貸していただきました。",
+          "explain": "Sai: chủ ngữ của ～ていただく phải là người nhận; thầy đi với に."
+        },
+        {
+          "key": "D",
+          "text": "先生に辞書を貸してあげました。",
+          "explain": "Sai: câu này nghĩa là tôi cho thầy mượn."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Được người trên làm cho: N に V ていただきます. 貸していただきました = được cho mượn."
+    },
+    {
+      "code": "Q_N4_L16_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「手伝います」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "giúp đỡ",
+          "explain": "Đúng: 手伝います là giúp đỡ (một việc cụ thể)."
+        },
+        {
+          "key": "B",
+          "text": "hướng dẫn, dẫn đường",
+          "explain": "Sai: hướng dẫn, dẫn đường là 案内します."
+        },
+        {
+          "key": "C",
+          "text": "giới thiệu",
+          "explain": "Sai: giới thiệu là 紹介します."
+        },
+        {
+          "key": "D",
+          "text": "sửa chữa",
+          "explain": "Sai: sửa chữa là 修理します."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "手伝います (てつだいます): giúp (ai làm việc gì)."
+    },
+    {
+      "code": "Q_N4_L16_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「見送ります」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "みおくります",
+          "explain": "Đúng: 見送ります đọc là みおくります."
+        },
+        {
+          "key": "B",
+          "text": "みそうります",
+          "explain": "Sai: 送 trong động từ này đọc theo âm Kun おく."
+        },
+        {
+          "key": "C",
+          "text": "けんおくります",
+          "explain": "Sai: 見 ở đây đọc là み."
+        },
+        {
+          "key": "D",
+          "text": "みおくます",
+          "explain": "Sai: thiếu り, phải là おくります."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "見送ります (KIẾN TỐNG) đọc là みおくります: tiễn."
+    }
+  ]
+}

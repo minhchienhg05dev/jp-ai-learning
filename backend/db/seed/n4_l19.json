@@ -1,0 +1,479 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N4_L19",
+    "order_no": 4,
+    "title": "Bài 19 - Quá, dễ và khó",
+    "level": "N4",
+    "description": "～すぎます (quá…), ～やすいです／～にくいです (dễ, khó làm), ～くします／～にします (làm cho)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "飲み物",
+      "furigana": "のみもの",
+      "meaning_vi": "đồ uống",
+      "example_ja": "飲み物は何がいいですか。",
+      "example_vi": "Bạn muốn uống gì?",
+      "han_viet": "ẨM VẬT"
+    },
+    {
+      "order_no": 2,
+      "word": "足",
+      "furigana": "あし",
+      "meaning_vi": "chân",
+      "example_ja": "たくさん歩いて、足が痛いです。",
+      "example_vi": "Đi bộ nhiều nên chân tôi đau.",
+      "han_viet": "TÚC"
+    },
+    {
+      "order_no": 3,
+      "word": "足ります",
+      "furigana": "たります",
+      "meaning_vi": "đủ",
+      "example_ja": "お金が足りません。",
+      "example_vi": "Không đủ tiền.",
+      "han_viet": "TÚC"
+    },
+    {
+      "order_no": 4,
+      "word": "短い",
+      "furigana": "みじかい",
+      "meaning_vi": "ngắn",
+      "example_ja": "髪を短くしました。",
+      "example_vi": "Tôi đã cắt tóc ngắn.",
+      "han_viet": "ĐOẢN"
+    },
+    {
+      "order_no": 5,
+      "word": "低い",
+      "furigana": "ひくい",
+      "meaning_vi": "thấp",
+      "example_ja": "この机は低すぎます。",
+      "example_vi": "Cái bàn này thấp quá.",
+      "han_viet": "ĐÊ"
+    },
+    {
+      "order_no": 6,
+      "word": "広い",
+      "furigana": "ひろい",
+      "meaning_vi": "rộng",
+      "example_ja": "新しい部屋は広くて、明るいです。",
+      "example_vi": "Phòng mới rộng và sáng.",
+      "han_viet": "QUẢNG"
+    },
+    {
+      "order_no": 7,
+      "word": "狭い",
+      "furigana": "せまい",
+      "meaning_vi": "hẹp, chật",
+      "example_ja": "この部屋は狭すぎます。",
+      "example_vi": "Căn phòng này chật quá.",
+      "han_viet": "HIỆP"
+    },
+    {
+      "order_no": 8,
+      "word": "柔らかい",
+      "furigana": "やわらかい",
+      "meaning_vi": "mềm",
+      "example_ja": "このパンは柔らかくて、食べやすいです。",
+      "example_vi": "Bánh mì này mềm, dễ ăn.",
+      "han_viet": "NHU"
+    },
+    {
+      "order_no": 9,
+      "word": "硬い",
+      "furigana": "かたい",
+      "meaning_vi": "cứng",
+      "example_ja": "この肉は硬くて、食べにくいです。",
+      "example_vi": "Thịt này cứng, khó ăn.",
+      "han_viet": "NGẠNH"
+    },
+    {
+      "order_no": 10,
+      "word": "履きます",
+      "furigana": "はきます",
+      "meaning_vi": "đi, mang (giày, quần)",
+      "example_ja": "この靴は履きやすいです。",
+      "example_vi": "Đôi giày này dễ đi.",
+      "han_viet": "LÝ"
+    },
+    {
+      "order_no": 11,
+      "word": "量",
+      "furigana": "りょう",
+      "meaning_vi": "lượng",
+      "example_ja": "この店は料理の量が多いです。",
+      "example_vi": "Quán này đồ ăn nhiều.",
+      "han_viet": "LƯỢNG"
+    },
+    {
+      "order_no": 12,
+      "word": "温度",
+      "furigana": "おんど",
+      "meaning_vi": "nhiệt độ",
+      "example_ja": "エアコンの温度を低くしてください。",
+      "example_vi": "Hãy giảm nhiệt độ điều hòa xuống.",
+      "han_viet": "ÔN ĐỘ"
+    },
+    {
+      "order_no": 13,
+      "word": "髪",
+      "furigana": "かみ",
+      "meaning_vi": "tóc",
+      "example_ja": "髪が長くなりました。",
+      "example_vi": "Tóc tôi đã dài ra.",
+      "han_viet": "PHÁT"
+    },
+    {
+      "order_no": 14,
+      "word": "太い",
+      "furigana": "ふとい",
+      "meaning_vi": "to, dày (đường kẻ, vật dài)",
+      "example_ja": "太いペンで書いてください。",
+      "example_vi": "Hãy viết bằng bút nét to.",
+      "han_viet": "THÁI"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "飲",
+      "on_reading": "イン",
+      "kun_reading": "の(む)",
+      "han_viet": "ẨM",
+      "meaning_vi": "uống",
+      "radical": "食 (飠)",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "飲む",
+          "furigana": "のむ",
+          "meaning_vi": "uống"
+        },
+        {
+          "word": "飲み物",
+          "furigana": "のみもの",
+          "meaning_vi": "đồ uống"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "足",
+      "on_reading": "ソク",
+      "kun_reading": "あし、た(りる)",
+      "han_viet": "TÚC",
+      "meaning_vi": "chân; đủ",
+      "radical": "足",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "足",
+          "furigana": "あし",
+          "meaning_vi": "chân"
+        },
+        {
+          "word": "足りる",
+          "furigana": "たりる",
+          "meaning_vi": "đủ"
+        },
+        {
+          "word": "遠足",
+          "furigana": "えんそく",
+          "meaning_vi": "dã ngoại"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "短",
+      "on_reading": "タン",
+      "kun_reading": "みじか(い)",
+      "han_viet": "ĐOẢN",
+      "meaning_vi": "ngắn",
+      "radical": "矢",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "短い",
+          "furigana": "みじかい",
+          "meaning_vi": "ngắn"
+        },
+        {
+          "word": "短所",
+          "furigana": "たんしょ",
+          "meaning_vi": "khuyết điểm"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "低",
+      "on_reading": "テイ",
+      "kun_reading": "ひく(い)",
+      "han_viet": "ĐÊ",
+      "meaning_vi": "thấp",
+      "radical": "人 (亻)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "低い",
+          "furigana": "ひくい",
+          "meaning_vi": "thấp"
+        },
+        {
+          "word": "最低",
+          "furigana": "さいてい",
+          "meaning_vi": "thấp nhất"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "広",
+      "on_reading": "コウ",
+      "kun_reading": "ひろ(い)",
+      "han_viet": "QUẢNG",
+      "meaning_vi": "rộng",
+      "radical": "广",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "広い",
+          "furigana": "ひろい",
+          "meaning_vi": "rộng"
+        },
+        {
+          "word": "広告",
+          "furigana": "こうこく",
+          "meaning_vi": "quảng cáo"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(ます bỏ ます)／Aい(bỏ い)／Aな すぎます",
+      "meaning_vi": "quá…",
+      "usage": "Mức độ vượt quá, thường mang ý tiêu cực: 食べすぎました, この部屋は狭すぎます, 静かすぎます.",
+      "notes": "すぎる chia như động từ nhóm II: すぎて, すぎない. Danh từ: 飲みすぎ, 食べすぎ.",
+      "examples": [
+        {
+          "ja": "ゆうべお酒を飲みすぎました。",
+          "vi": "Tối qua tôi uống rượu quá nhiều."
+        },
+        {
+          "ja": "この部屋は狭すぎて、ベッドが入りません。",
+          "vi": "Phòng này chật quá, không kê được giường."
+        },
+        {
+          "ja": "この問題は難しすぎます。",
+          "vi": "Câu này khó quá."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(ます bỏ ます) やすいです ／ にくいです",
+      "meaning_vi": "dễ V / khó V",
+      "usage": "Đánh giá việc làm V có dễ không: この靴は履きやすいです; この字は小さくて読みにくいです. Cũng chỉ khuynh hướng: このコップは割れやすいです.",
+      "notes": "Chia như tính từ đuôi い: 使いやすくて, 読みにくかった.",
+      "examples": [
+        {
+          "ja": "この靴は軽くて、履きやすいです。",
+          "vi": "Đôi giày này nhẹ, dễ đi."
+        },
+        {
+          "ja": "この字は小さくて、読みにくいです。",
+          "vi": "Chữ này nhỏ, khó đọc."
+        },
+        {
+          "ja": "このペンはとても書きやすいです。",
+          "vi": "Cây bút này viết rất dễ."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "Aい → く します ／ Aな・N → に します",
+      "meaning_vi": "làm cho (trở nên)…",
+      "usage": "Chủ động thay đổi trạng thái: 音を小さくします; 部屋をきれいにします; 髪を短くしました.",
+      "notes": "So sánh: ～くなります (tự trở nên) và ～くします (có người làm cho như vậy).",
+      "examples": [
+        {
+          "ja": "髪を短くしました。",
+          "vi": "Tôi đã cắt tóc ngắn."
+        },
+        {
+          "ja": "すみません、エアコンの温度を低くしてください。",
+          "vi": "Xin lỗi, hãy giảm nhiệt độ điều hòa xuống."
+        },
+        {
+          "ja": "子どもが寝ていますから、テレビの音を小さくしてください。",
+          "vi": "Trẻ con đang ngủ, hãy vặn nhỏ tiếng tivi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L19_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.3,
+      "question_text": "ゆうべお酒を（　）すぎました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "飲み",
+          "explain": "Đúng: すぎる đi sau động từ thể ます bỏ ます."
+        },
+        {
+          "key": "B",
+          "text": "飲む",
+          "explain": "Sai: không dùng thể từ điển trước すぎる."
+        },
+        {
+          "key": "C",
+          "text": "飲んで",
+          "explain": "Sai: không dùng thể て trước すぎる."
+        },
+        {
+          "key": "D",
+          "text": "飲んだ",
+          "explain": "Sai: không dùng thể た trước すぎる."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Quá…: V(ます bỏ ます) すぎます. 飲みすぎました."
+    },
+    {
+      "code": "Q_N4_L19_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "この字は小さくて、読み（　）です。",
+      "options": [
+        {
+          "key": "A",
+          "text": "にくい",
+          "explain": "Đúng: chữ nhỏ nên khó đọc: 読みにくい."
+        },
+        {
+          "key": "B",
+          "text": "やすい",
+          "explain": "Sai: 'dễ đọc' mâu thuẫn với 'chữ nhỏ'."
+        },
+        {
+          "key": "C",
+          "text": "すぎ",
+          "explain": "Sai: 読みすぎです là đọc quá nhiều, không hợp."
+        },
+        {
+          "key": "D",
+          "text": "そう",
+          "explain": "Sai: 読みそうです là có vẻ sắp đọc, không hợp."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Khó làm: V(ます bỏ ます) にくいです."
+    },
+    {
+      "code": "Q_N4_L19_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Hãy vặn nhỏ tiếng tivi.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "テレビの音を小さくしてください。",
+          "explain": "Đúng: chủ động làm cho nhỏ: ～くします."
+        },
+        {
+          "key": "B",
+          "text": "テレビの音を小さくなってください。",
+          "explain": "Sai: なる là tự thay đổi, không dùng khi nhờ người làm."
+        },
+        {
+          "key": "C",
+          "text": "テレビの音を小さいにしてください。",
+          "explain": "Sai: tính từ đuôi い đổi い thành く (小さく), không thêm に."
+        },
+        {
+          "key": "D",
+          "text": "テレビの音が小さくしてください。",
+          "explain": "Sai: đối tượng được làm thay đổi đi với を."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Làm cho trở nên…: Aい → くします. 小さくしてください."
+    },
+    {
+      "code": "Q_N4_L19_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「お金が足りません。」の「足りません」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "không đủ",
+          "explain": "Đúng: 足りる là đủ; 足りません là không đủ."
+        },
+        {
+          "key": "B",
+          "text": "không đi (giày)",
+          "explain": "Sai: đi giày là 履く."
+        },
+        {
+          "key": "C",
+          "text": "không giảm",
+          "explain": "Sai: giảm là 減る."
+        },
+        {
+          "key": "D",
+          "text": "không tăng",
+          "explain": "Sai: tăng là 増える."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "足ります (たります): đủ. 足りません: không đủ."
+    },
+    {
+      "code": "Q_N4_L19_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「短い」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "みじかい",
+          "explain": "Đúng: 短い đọc là みじかい."
+        },
+        {
+          "key": "B",
+          "text": "ひくい",
+          "explain": "Sai: ひくい là 低い (thấp)."
+        },
+        {
+          "key": "C",
+          "text": "ちかい",
+          "explain": "Sai: ちかい là 近い (gần)."
+        },
+        {
+          "key": "D",
+          "text": "ひろい",
+          "explain": "Sai: ひろい là 広い (rộng)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "短い (ĐOẢN) đọc là みじかい: ngắn."
+    }
+  ]
+}
