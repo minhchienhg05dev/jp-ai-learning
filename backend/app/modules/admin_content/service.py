@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from fastapi import HTTPException, status
 
 from app.core.security import CurrentUser
-from app.core.supabase import get_admin_client
+from app.core.supabase import get_admin_client, parallel, run_async
 from app.modules.admin_content.validation import (
     check_grammar_examples,
     check_part_count,
@@ -139,17 +139,19 @@ def create_lesson(user: CurrentUser, data: dict) -> dict:
     return db.table("lessons").insert(row).execute().data[0]
 
 
-def _review_comments(db, entity_type: str, entity_id: str) -> list[dict]:
-    rows = (
+def _review_rows(db, entity_type: str, entity_id: str):
+    """Hàm đọc các lượt duyệt (chưa chạy), để gửi song song với truy vấn khác."""
+    return (
         db.table("content_reviews")
         .select("*")
         .eq("entity_type", entity_type)
         .eq("entity_id", entity_id)
         .order("created_at", desc=True)
-        .execute()
-        .data
+        .execute
     )
-    names = _names(db, {r["reviewer_id"] for r in rows})
+
+
+def _format_reviews(rows: list[dict], names: dict[str, str]) -> list[dict]:
     return [
         {
             "decision": r["decision"],
@@ -161,22 +163,36 @@ def _review_comments(db, entity_type: str, entity_id: str) -> list[dict]:
     ]
 
 
+def _review_comments(db, entity_type: str, entity_id: str) -> list[dict]:
+    rows = _review_rows(db, entity_type, entity_id)().data
+    return _format_reviews(rows, _names(db, {r["reviewer_id"] for r in rows}))
+
+
 def get_lesson(lesson_id: str) -> dict:
+    # Đợt 1: bài, 3 phần nội dung, câu hỏi, lượt duyệt gửi cùng lúc. Đợt 2: tên người soạn và người duyệt trong một truy vấn.
+    # (Trước đây khoảng 8 truy vấn nối tiếp, mỗi truy vấn ~270 ms.)
     db = get_admin_client()
-    lesson = _get(db, "lessons", lesson_id, "bài học")
 
-    def children(table: str) -> list[dict]:
-        return db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute().data
+    def children(table: str):
+        return db.table(table).select("*").eq("lesson_id", lesson_id).order("order_no").execute
 
-    questions = [q for q in db.table("questions").select("*").eq("lesson_id", lesson_id).order("code").execute().data if q["status"] != "archived"]
+    lesson, vocab, kanji, grammar, questions, reviews = parallel(
+        lambda: _get(db, "lessons", lesson_id, "bài học"),
+        children("vocabulary"),
+        children("kanji"),
+        children("grammar_points"),
+        db.table("questions").select("*").eq("lesson_id", lesson_id).order("code").execute,
+        _review_rows(db, "lesson", lesson_id),
+    )
+    names = _names(db, {lesson.get("created_by")} | {r["reviewer_id"] for r in reviews.data})
     return {
         **lesson,
-        "created_by_name": _names(db, {lesson.get("created_by")}).get(lesson.get("created_by")),
-        "vocabulary": children("vocabulary"),
-        "kanji": children("kanji"),
-        "grammar": children("grammar_points"),
-        "questions": questions,
-        "reviews": _review_comments(db, "lesson", lesson_id),
+        "created_by_name": names.get(lesson.get("created_by")),
+        "vocabulary": vocab.data,
+        "kanji": kanji.data,
+        "grammar": grammar.data,
+        "questions": [q for q in questions.data if q["status"] != "archived"],
+        "reviews": _format_reviews(reviews.data, names),
     }
 
 
@@ -205,11 +221,13 @@ def replace_part(lesson_id: str, part: str, items: list[dict]) -> dict:
     if part == "grammar":
         check_grammar_examples(items)
     table = PART_TABLE[part]
+    # Cập nhật updated_at chạy nền, cùng lúc với xoá rồi chèn (xoá phải xong trước khi chèn)
+    touched = run_async(db.table("lessons").update({"updated_at": _now()}).eq("id", lesson_id).execute)
     db.table(table).delete().eq("lesson_id", lesson_id).execute()
     rows = [{**item, "lesson_id": lesson_id, "order_no": i} for i, item in enumerate(items, 1)]
     if rows:
         db.table(table).insert(rows).execute()
-    db.table("lessons").update({"updated_at": _now()}).eq("id", lesson_id).execute()
+    touched.result()
     return get_lesson(lesson_id)
 
 
@@ -222,11 +240,20 @@ def submit_lesson(lesson_id: str) -> dict:
         raise unprocessable("Bài cần có ít nhất 1 từ vựng hoặc 1 mẫu ngữ pháp trước khi gửi duyệt")
     if len(lesson["questions"]) < MIN_QUESTIONS_PER_LESSON:
         raise unprocessable(f"Bài cần ít nhất {MIN_QUESTIONS_PER_LESSON} câu hỏi kiểm tra trước khi gửi duyệt")
-    db.table("lessons").update({"status": "pending_review", "updated_at": _now()}).eq("id", lesson_id).execute()
-    for q in lesson["questions"]:
-        if q["status"] in EDITABLE:
-            db.table("questions").update({"status": "pending_review", "updated_at": _now()}).eq("id", q["id"]).execute()
-    return get_lesson(lesson_id)
+    now = _now()
+    ids = [q["id"] for q in lesson["questions"] if q["status"] in EDITABLE]
+    # Một lệnh cho cả bài, một lệnh cho mọi câu hỏi cần gửi, chạy song song; không đọc lại cả bài lần nữa
+    writes = [db.table("lessons").update({"status": "pending_review", "updated_at": now}).eq("id", lesson_id).execute]
+    if ids:
+        writes.append(db.table("questions").update({"status": "pending_review", "updated_at": now}).in_("id", ids).execute)
+    parallel(*writes)
+    sent = set(ids)
+    return {
+        **lesson,
+        "status": "pending_review",
+        "updated_at": now,
+        "questions": [{**q, "status": "pending_review", "updated_at": now} if q["id"] in sent else q for q in lesson["questions"]],
+    }
 
 
 # ================================================================ câu hỏi (UC26)

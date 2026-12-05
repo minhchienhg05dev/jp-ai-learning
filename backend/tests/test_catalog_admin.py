@@ -98,7 +98,9 @@ def test_full_flow_editor_to_learner(ctx):
     # Chưa đủ nội dung -> không gửi duyệt được
     assert ed.post(f"/api/admin/content/lessons/{lid}/submit").status_code == 422
 
-    assert ed.put(f"/api/admin/content/lessons/{lid}/vocabulary", json={"items": VOCAB}).status_code == 200
+    saved = ed.put(f"/api/admin/content/lessons/{lid}/vocabulary", json={"items": VOCAB})
+    assert saved.status_code == 200 and len(saved.json()["vocabulary"]) == len(VOCAB)
+    assert len([v for v in db.tables["vocabulary"] if v["lesson_id"] == lid]) == len(VOCAB)
     assert ed.put(f"/api/admin/content/lessons/{lid}/grammar", json={"items": GRAMMAR}).status_code == 200
     codes = [ed.post("/api/admin/content/questions", json=_question(lid, n)).json()["code"] for n in (1, 2, 3)]
     assert codes == ["Q_N5_L03_001", "Q_N5_L03_002", "Q_N5_L03_003"]
@@ -106,6 +108,9 @@ def test_full_flow_editor_to_learner(ctx):
     detail = ed.post(f"/api/admin/content/lessons/{lid}/submit").json()
     assert detail["status"] == "pending_review"
     assert {q["status"] for q in detail["questions"]} == {"pending_review"}
+    # database cũng đã đổi, không chỉ kết quả trả về
+    assert next(l for l in db.tables["lessons"] if l["id"] == lid)["status"] == "pending_review"
+    assert {q["status"] for q in db.tables["questions"] if q["lesson_id"] == lid} == {"pending_review"}
 
     # Đang chờ duyệt thì không sửa được
     assert ed.put(f"/api/admin/content/lessons/{lid}", json={"title": "Đổi tên"}).status_code == 409
