@@ -1,0 +1,488 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N4_L09",
+    "order_no": 4,
+    "title": "Bài 9 - Làm theo hướng dẫn",
+    "level": "N4",
+    "description": "～とおりに (đúng như), ～たあとで (sau khi), ～て／～ないで (làm V2 trong trạng thái có hoặc không V1)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "説明します",
+      "furigana": "せつめいします",
+      "meaning_vi": "giải thích",
+      "example_ja": "先生が説明したとおりに、やってください。",
+      "example_vi": "Hãy làm đúng như thầy đã giải thích.",
+      "han_viet": "THUYẾT MINH"
+    },
+    {
+      "order_no": 2,
+      "word": "作り方",
+      "furigana": "つくりかた",
+      "meaning_vi": "cách làm, cách nấu",
+      "example_ja": "カレーの作り方を教えてください。",
+      "example_vi": "Hãy chỉ cho tôi cách nấu cà ri.",
+      "han_viet": "TÁC PHƯƠNG"
+    },
+    {
+      "order_no": 3,
+      "word": "道具",
+      "furigana": "どうぐ",
+      "meaning_vi": "dụng cụ",
+      "example_ja": "この道具は何に使いますか。",
+      "example_vi": "Dụng cụ này dùng vào việc gì?",
+      "han_viet": "ĐẠO CỤ"
+    },
+    {
+      "order_no": 4,
+      "word": "組み立てます",
+      "furigana": "くみたてます",
+      "meaning_vi": "lắp ráp",
+      "example_ja": "説明書のとおりに、机を組み立てました。",
+      "example_vi": "Tôi đã lắp bàn đúng như sách hướng dẫn.",
+      "han_viet": "TỔ LẬP"
+    },
+    {
+      "order_no": 5,
+      "word": "説明書",
+      "furigana": "せつめいしょ",
+      "meaning_vi": "sách hướng dẫn",
+      "example_ja": "使う前に、説明書を読んでください。",
+      "example_vi": "Trước khi dùng, hãy đọc sách hướng dẫn.",
+      "han_viet": "THUYẾT MINH THƯ"
+    },
+    {
+      "order_no": 6,
+      "word": "線",
+      "furigana": "せん",
+      "meaning_vi": "đường kẻ",
+      "example_ja": "線のとおりに紙を切ってください。",
+      "example_vi": "Hãy cắt giấy theo đường kẻ.",
+      "han_viet": "TUYẾN"
+    },
+    {
+      "order_no": 7,
+      "word": "砂糖",
+      "furigana": "さとう",
+      "meaning_vi": "đường (để ăn)",
+      "example_ja": "砂糖を入れないで、コーヒーを飲みます。",
+      "example_vi": "Tôi uống cà phê không cho đường.",
+      "han_viet": "SA ĐƯỜNG"
+    },
+    {
+      "order_no": 8,
+      "word": "しょうゆ",
+      "furigana": "しょうゆ",
+      "meaning_vi": "xì dầu, nước tương",
+      "example_ja": "しょうゆを少し入れます。",
+      "example_vi": "Cho một ít xì dầu."
+    },
+    {
+      "order_no": 9,
+      "word": "塩",
+      "furigana": "しお",
+      "meaning_vi": "muối",
+      "example_ja": "塩を少し入れてください。",
+      "example_vi": "Hãy cho một ít muối.",
+      "han_viet": "DIÊM"
+    },
+    {
+      "order_no": 10,
+      "word": "曲がります",
+      "furigana": "まがります",
+      "meaning_vi": "rẽ",
+      "example_ja": "二つ目の角を右に曲がってください。",
+      "example_vi": "Hãy rẽ phải ở góc thứ hai.",
+      "han_viet": "KHÚC"
+    },
+    {
+      "order_no": 11,
+      "word": "角",
+      "furigana": "かど",
+      "meaning_vi": "góc (đường, phố)",
+      "example_ja": "角に銀行があります。",
+      "example_vi": "Ở góc đường có ngân hàng.",
+      "han_viet": "GIÁC"
+    },
+    {
+      "order_no": 12,
+      "word": "信号",
+      "furigana": "しんごう",
+      "meaning_vi": "đèn giao thông",
+      "example_ja": "信号を渡ったあとで、右に曲がってください。",
+      "example_vi": "Qua đèn giao thông rồi thì rẽ phải.",
+      "han_viet": "TÍN HIỆU"
+    },
+    {
+      "order_no": 13,
+      "word": "渡ります",
+      "furigana": "わたります",
+      "meaning_vi": "băng qua, đi qua",
+      "example_ja": "橋を渡ります。",
+      "example_vi": "Đi qua cầu.",
+      "han_viet": "ĐỘ"
+    },
+    {
+      "order_no": 14,
+      "word": "寝坊します",
+      "furigana": "ねぼうします",
+      "meaning_vi": "ngủ quên, ngủ dậy muộn",
+      "example_ja": "けさ寝坊しました。",
+      "example_vi": "Sáng nay tôi ngủ quên.",
+      "han_viet": "TẨM PHƯỜNG"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "説",
+      "on_reading": "セツ、ゼイ",
+      "kun_reading": "と(く)",
+      "han_viet": "THUYẾT",
+      "meaning_vi": "giải thích, thuyết",
+      "radical": "言",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "説明",
+          "furigana": "せつめい",
+          "meaning_vi": "giải thích"
+        },
+        {
+          "word": "小説",
+          "furigana": "しょうせつ",
+          "meaning_vi": "tiểu thuyết"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "明",
+      "on_reading": "メイ、ミョウ",
+      "kun_reading": "あか(るい)、あ(ける)",
+      "han_viet": "MINH",
+      "meaning_vi": "sáng",
+      "radical": "日",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "説明",
+          "furigana": "せつめい",
+          "meaning_vi": "giải thích"
+        },
+        {
+          "word": "明るい",
+          "furigana": "あかるい",
+          "meaning_vi": "sáng sủa"
+        },
+        {
+          "word": "明日",
+          "furigana": "あした",
+          "meaning_vi": "ngày mai"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "作",
+      "on_reading": "サク、サ",
+      "kun_reading": "つく(る)",
+      "han_viet": "TÁC",
+      "meaning_vi": "làm, tạo ra",
+      "radical": "人 (亻)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "作る",
+          "furigana": "つくる",
+          "meaning_vi": "làm, nấu"
+        },
+        {
+          "word": "作文",
+          "furigana": "さくぶん",
+          "meaning_vi": "bài văn"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "方",
+      "on_reading": "ホウ",
+      "kun_reading": "かた",
+      "han_viet": "PHƯƠNG",
+      "meaning_vi": "phương hướng, cách, vị (người)",
+      "radical": "方",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "作り方",
+          "furigana": "つくりかた",
+          "meaning_vi": "cách làm"
+        },
+        {
+          "word": "夕方",
+          "furigana": "ゆうがた",
+          "meaning_vi": "chiều tối"
+        },
+        {
+          "word": "方法",
+          "furigana": "ほうほう",
+          "meaning_vi": "phương pháp"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "道",
+      "on_reading": "ドウ、トウ",
+      "kun_reading": "みち",
+      "han_viet": "ĐẠO",
+      "meaning_vi": "con đường",
+      "radical": "辵 (辶)",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "道",
+          "furigana": "みち",
+          "meaning_vi": "đường"
+        },
+        {
+          "word": "道具",
+          "furigana": "どうぐ",
+          "meaning_vi": "dụng cụ"
+        },
+        {
+          "word": "水道",
+          "furigana": "すいどう",
+          "meaning_vi": "nước máy"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(từ điển／た) とおりに、～ ／ N の とおりに、～",
+      "meaning_vi": "làm đúng như…, theo đúng…",
+      "usage": "Làm theo hướng dẫn, mẫu có sẵn. V(từ điển) とおりに: theo điều sắp nói hoặc làm (私が言うとおりに). V(た) とおりに: theo điều đã nói hoặc làm (先生が言ったとおりに). Sau danh từ: N のとおりに hoặc N どおりに.",
+      "notes": "Cũng dùng để nói kết quả đúng như dự đoán: 思ったとおり、いい天気になりました.",
+      "examples": [
+        {
+          "ja": "私が言うとおりに、書いてください。",
+          "vi": "Hãy viết đúng như tôi nói."
+        },
+        {
+          "ja": "説明書のとおりに、机を組み立てました。",
+          "vi": "Tôi đã lắp bàn đúng như sách hướng dẫn."
+        },
+        {
+          "ja": "地図のとおりに行ったら、すぐ駅に着きました。",
+          "vi": "Đi theo đúng bản đồ thì tôi đến ga ngay."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(た) あとで、～ ／ N の あとで、～",
+      "meaning_vi": "sau khi V / sau N…",
+      "usage": "Nói thứ tự hai việc: việc sau xảy ra sau việc trước. So với ～てから (N5): ～てから nhấn mạnh làm ngay tiếp theo, ～たあとで chỉ thứ tự trước sau.",
+      "notes": "Động từ trước あとで luôn ở thể た, kể cả khi nói về tương lai.",
+      "examples": [
+        {
+          "ja": "仕事が終わったあとで、飲みに行きませんか。",
+          "vi": "Sau khi xong việc, cùng đi uống nhé?"
+        },
+        {
+          "ja": "信号を渡ったあとで、右に曲がってください。",
+          "vi": "Qua đèn giao thông rồi thì rẽ phải."
+        },
+        {
+          "ja": "会議のあとで、少し話があります。",
+          "vi": "Sau cuộc họp, tôi có chút chuyện muốn nói."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V1 て、V2 ／ V1 ないで、V2",
+      "meaning_vi": "làm V2 trong trạng thái (có / không) V1; không V1 mà V2",
+      "usage": "V1 chỉ cách thức, trạng thái kèm theo khi làm V2: 傘を持って出かけます, 砂糖を入れないで飲みます. ～ないで còn có nghĩa 'thay vì V1 thì làm V2': どこへも行かないで、うちで休みました.",
+      "notes": "Phân biệt ～ないで (không V1 mà V2) với ～なくて (vì không V1, học ở bài sau).",
+      "examples": [
+        {
+          "ja": "砂糖を入れないで、コーヒーを飲みます。",
+          "vi": "Tôi uống cà phê không cho đường."
+        },
+        {
+          "ja": "眼鏡をかけて、新聞を読みます。",
+          "vi": "Tôi đeo kính để đọc báo."
+        },
+        {
+          "ja": "日曜日はどこへも行かないで、うちで休みました。",
+          "vi": "Chủ nhật tôi không đi đâu cả mà nghỉ ở nhà."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L09_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "説明書の（　）に、組み立ててください。",
+      "options": [
+        {
+          "key": "A",
+          "text": "とおり",
+          "explain": "Đúng: N のとおりに = theo đúng N."
+        },
+        {
+          "key": "B",
+          "text": "あと",
+          "explain": "Sai: のあとに nghĩa là 'sau', không hợp nghĩa."
+        },
+        {
+          "key": "C",
+          "text": "まえ",
+          "explain": "Sai: のまえに nghĩa là 'trước', không hợp nghĩa."
+        },
+        {
+          "key": "D",
+          "text": "ながら",
+          "explain": "Sai: ながら đi sau động từ, không đi sau の."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Làm theo hướng dẫn: N のとおりに. 説明書のとおりに組み立てます."
+    },
+    {
+      "code": "Q_N4_L09_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "仕事が（　）あとで、飲みに行きませんか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "終わった",
+          "explain": "Đúng: động từ trước あとで luôn ở thể た."
+        },
+        {
+          "key": "B",
+          "text": "終わる",
+          "explain": "Sai: trước あとで không dùng thể từ điển."
+        },
+        {
+          "key": "C",
+          "text": "終わって",
+          "explain": "Sai: thể て không đi với あとで."
+        },
+        {
+          "key": "D",
+          "text": "終わり",
+          "explain": "Sai: dạng ます bỏ ます không đi với あとで."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "V(た) あとで: sau khi V. 終わったあとで."
+    },
+    {
+      "code": "Q_N4_L09_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Tôi uống cà phê mà không cho đường.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "砂糖を入れないで、コーヒーを飲みます。",
+          "explain": "Đúng: ～ないで chỉ trạng thái không làm V1 khi làm V2."
+        },
+        {
+          "key": "B",
+          "text": "砂糖を入れなくて、コーヒーを飲みます。",
+          "explain": "Sai: ～なくて chỉ nguyên nhân, không chỉ cách thức."
+        },
+        {
+          "key": "C",
+          "text": "砂糖を入れながら、コーヒーを飲みます。",
+          "explain": "Sai: nghĩa là vừa cho đường vừa uống."
+        },
+        {
+          "key": "D",
+          "text": "砂糖を入れたあとで、コーヒーを飲みます。",
+          "explain": "Sai: nghĩa là cho đường rồi mới uống, ngược ý."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Làm V2 mà không V1: V1 ないで、V2."
+    },
+    {
+      "code": "Q_N4_L09_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「角を右に曲がってください。」の「曲がって」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "rẽ",
+          "explain": "Đúng: 曲がる là rẽ."
+        },
+        {
+          "key": "B",
+          "text": "băng qua",
+          "explain": "Sai: băng qua là 渡る."
+        },
+        {
+          "key": "C",
+          "text": "dừng lại",
+          "explain": "Sai: dừng lại là 止まる."
+        },
+        {
+          "key": "D",
+          "text": "đi thẳng",
+          "explain": "Sai: đi thẳng là まっすぐ行く."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "曲がります (まがります): rẽ. 右に曲がる = rẽ phải."
+    },
+    {
+      "code": "Q_N4_L09_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「説明」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "せつめい",
+          "explain": "Đúng: 説明 đọc là せつめい."
+        },
+        {
+          "key": "B",
+          "text": "せつみょう",
+          "explain": "Sai: 明 đọc みょう ở một số từ khác, trong 説明 đọc là めい."
+        },
+        {
+          "key": "C",
+          "text": "ぜつめい",
+          "explain": "Sai: 説 đọc là せつ, không có âm đục."
+        },
+        {
+          "key": "D",
+          "text": "せつめ",
+          "explain": "Sai: thiếu い, phải là めい."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "説明 (THUYẾT MINH) đọc là せつめい, nghĩa là giải thích."
+    }
+  ]
+}
