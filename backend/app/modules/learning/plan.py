@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from fastapi import HTTPException
 
-from app.core.supabase import get_admin_client, parallel
+from app.core.supabase import get_admin_client, parallel, run_async
 from app.modules.ai import common
 from app.modules.learning.service import build_roadmap
 from app.modules.progress.activity import today_vn
@@ -55,13 +55,22 @@ def compute(user_id: str) -> dict:
     db = get_admin_client()
     today = today_vn()
     since = (today - timedelta(days=13)).isoformat()
-    roadmap, prof, days, mistakes, srs_items = parallel(
-        lambda: build_roadmap(user_id),
-        lambda: _profile(db, user_id),
-        lambda: db.table("study_days").select("day, minutes").eq("user_id", user_id).gte("day", since).execute().data,
-        lambda: db.table("mistake_items").select("question_id").eq("user_id", user_id).is_("resolved_at", "null").execute().data,
-        lambda: db.table("srs_items").select("due_at").eq("user_id", user_id).execute().data,
-    )
+    def mistakes_with_skill():
+        # sổ tay lỗi sai rồi kỹ năng của các câu đó, nối tiếp trong một luồng (chạy cùng lúc với việc dựng lộ trình)
+        rows = db.table("mistake_items").select("question_id").eq("user_id", user_id).is_("resolved_at", "null").execute().data
+        if not rows:
+            return rows, []
+        return rows, db.table("questions").select("id, skill").in_("id", [m["question_id"] for m in rows]).execute().data
+
+    jobs = [
+        run_async(lambda: _profile(db, user_id)),
+        run_async(lambda: db.table("study_days").select("day, minutes").eq("user_id", user_id).gte("day", since).execute().data),
+        run_async(mistakes_with_skill),
+        run_async(lambda: db.table("srs_items").select("due_at").eq("user_id", user_id).execute().data),
+    ]
+    # build_roadmap tự chạy song song bên trong, nên gọi ở luồng chính để không lồng parallel trong parallel
+    roadmap = build_roadmap(user_id)
+    prof, days, (mistakes, mistake_qs), srs_items = [j.result() for j in jobs]
     lessons = [lsn for m in roadmap["milestones"] for lsn in m["lessons"]]
     remaining = [lsn for lsn in lessons if not lsn["is_completed"]]
     done = len(lessons) - len(remaining)
@@ -129,9 +138,8 @@ def compute(user_id: str) -> dict:
 
     # Kỹ năng yếu từ sổ tay lỗi sai
     focus = []
-    if mistakes:
-        qs = db.table("questions").select("id, skill").in_("id", [m["question_id"] for m in mistakes]).execute().data
-        for skill, n in Counter(q["skill"] for q in qs).most_common(3):
+    if mistake_qs:
+        for skill, n in Counter(q["skill"] for q in mistake_qs).most_common(3):
             label, link, action = SKILLS.get(skill, (skill, "/so-tay-loi-sai", "Xem lại câu sai"))
             focus.append({"skill": skill, "label": label, "count": n, "action": action, "link": link})
 
@@ -176,7 +184,8 @@ def _vn(iso: str) -> str:
     return date.fromisoformat(iso[:10]).strftime("%d/%m/%Y")
 
 
-def _note(db, user_id: str, plan: dict) -> tuple[str, bool]:
+def _note(db, user_id: str, plan: dict, later: list | None = None) -> tuple[str, bool]:
+    """later: danh sách để nhận việc ghi nhật ký, người gọi chạy song song với việc khác. Không truyền thì ghi ngay."""
     started = common.now_ms()
     summary = (
         f"Đã xong {plan['progress']['done']}/{plan['progress']['total']} bài tuyến {plan['roadmap']['level']}. "
@@ -191,7 +200,13 @@ def _note(db, user_id: str, plan: dict) -> tuple[str, bool]:
         data = None
     if data:
         return data["note"].strip(), True
-    common.log(db, user_id, "plan", "fallback", started)
+    def write_log():
+        common.log(db, user_id, "plan", "fallback", started)
+
+    if later is None:
+        write_log()
+    else:
+        later.append(write_log)
     if plan["status"] == "done":
         return "Chúc mừng bạn đã đi hết tuyến! Làm vài đề thi thử để chắc kiến thức nhé.", False
     first = plan["weeks"][0]["lessons"]
@@ -201,24 +216,36 @@ def _note(db, user_id: str, plan: dict) -> tuple[str, bool]:
 
 def get_plan(user_id: str, refresh: bool = False) -> dict:
     db = get_admin_client()
-    saved = common.get_items(user_id, "plan", "current")
+    # Đọc kế hoạch đã lưu cùng lúc với việc tính số liệu mới (trước đây đọc xong mới tính)
+    pending = run_async(lambda: common.get_items(user_id, "plan", "current"))
+    cur = compute(user_id)
+    saved = pending.result()
     old = saved[0]["content"] if saved else None
     fresh = old and not refresh and old.get("generated_at") and (
         datetime.now(timezone.utc) - datetime.fromisoformat(old["generated_at"])
     ).days < REFRESH_DAYS
     if fresh:
         # số liệu tiến độ luôn cập nhật, phần kế hoạch giữ nguyên tới kỳ tối ưu tiếp theo
-        cur = compute(user_id)
         done = set(cur["completed_ids"])
         weeks = [{**w, "lessons": [{**lsn, "done": lsn["id"] in done} for lsn in w["lessons"]]} for w in old["weeks"]]
         return {**old, "weeks": weeks, "progress": cur["progress"], "due": cur["due"], "next_refresh": _next(old)}
-    plan = compute(user_id)
+    plan = cur
     plan["changes"] = _changes(old, plan)
-    plan["note"], plan["ai_generated"] = _note(db, user_id, plan)
+    later: list = []
+    plan["note"], plan["ai_generated"] = _note(db, user_id, plan, later)
     plan["next_refresh"] = _next(plan)
-    try:
-        common.save_item(user_id, "plan", "current", plan)
-    except HTTPException:
+    item_id = saved[0].get("id") if saved else None
+
+    def save() -> bool:
+        try:
+            common.save_item(user_id, "plan", "current", plan, item_id=item_id)
+            return True
+        except HTTPException:
+            return False
+
+    # Lưu kế hoạch và ghi nhật ký cùng lúc
+    saved_ok = parallel(save, *later)[0]
+    if not saved_ok:
         plan["unsaved"] = True  # chưa chạy migration 003: vẫn trả kế hoạch, chỉ là không nhớ được lần sau
     return plan
 
