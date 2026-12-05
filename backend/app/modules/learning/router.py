@@ -20,6 +20,16 @@ def my_roadmap(user: CurrentUser = Depends(get_current_user)):
     return service.get_my_roadmap(user.id)
 
 
+@router.get("/roadmaps", summary="Các tuyến (N5 - N1) kèm tiến độ của tôi, để đổi tuyến")
+def my_roadmaps(user: CurrentUser = Depends(get_current_user)):
+    return service.list_my_roadmaps(user.id)
+
+
+@router.post("/roadmaps/{code}/start", response_model=RoadmapOut, summary="Bắt đầu hoặc chuyển sang một tuyến")
+def start_roadmap(code: str, user: CurrentUser = Depends(get_current_user)):
+    return service.start_roadmap(user.id, code.strip().upper())
+
+
 @router.get("/lessons/{lesson_id}", response_model=LessonDetail, summary="Chi tiết bài học (UC08, UC09, UC10)")
 def lesson_detail(lesson_id: UUID, user: CurrentUser = Depends(get_current_user)):
     return service.get_lesson_detail(user.id, str(lesson_id))
