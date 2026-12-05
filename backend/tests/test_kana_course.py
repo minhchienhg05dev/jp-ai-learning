@@ -52,7 +52,7 @@ def _add_kana(db: FakeSupabase) -> list[str]:
 def ctx(monkeypatch):
     db = FakeSupabase()
     state: dict = {}
-    for _, data in import_seed.load_files([]):
+    for _, data in import_seed.load_files(import_seed.level_files("N5")):
         import_seed.import_one(db, data, state)
     kana_ids = _add_kana(db)
     for mod in (learning_service, kana_service, activity, quiz_service, exam_service, guest_service):

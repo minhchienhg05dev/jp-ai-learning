@@ -12,7 +12,7 @@ from app.modules.admin_content import service as admin_service
 from scripts import import_seed
 from tests.fake_supabase import FakeSupabase
 
-FILES = [data for _, data in import_seed.load_files([])]
+FILES = [data for _, data in import_seed.load_files(import_seed.level_files("N5"))]  # các test dựa trên thứ tự bài N5
 EDITOR = CurrentUser(id="ed1", email="bt@ekigo.vn", role="editor")
 MODERATOR = CurrentUser(id="mod1", email="kd@ekigo.vn", role="moderator")
 

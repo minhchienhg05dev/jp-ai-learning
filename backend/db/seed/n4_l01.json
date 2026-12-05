@@ -1,0 +1,501 @@
+{
+  "roadmap": {
+    "code": "ROADMAP_N4",
+    "title": "Lộ trình JLPT N4",
+    "level": "N4",
+    "description": "25 bài trong 5 chặng, nối tiếp N5: nói tự nhiên hơn, dự định và điều kiện, mục đích và bị động, cho nhận lịch sự, tin đồn, sai khiến và kính ngữ.",
+    "estimated_weeks": 24
+  },
+  "milestone": {
+    "order_no": 1,
+    "title": "Chặng 1 - Nói tự nhiên hơn",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N4_L01",
+    "order_no": 1,
+    "title": "Bài 1 - Giải thích và nhờ vả lịch sự",
+    "level": "N4",
+    "description": "～んです để giải thích và hỏi lý do, ～ていただけませんか để nhờ lịch sự, từ để hỏi + ～たらいいですか để xin lời khuyên.",
+    "is_sample": true
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "会議",
+      "furigana": "かいぎ",
+      "meaning_vi": "cuộc họp",
+      "example_ja": "午後3時から会議があります。",
+      "example_vi": "Từ 3 giờ chiều có cuộc họp.",
+      "han_viet": "HỘI NGHỊ"
+    },
+    {
+      "order_no": 2,
+      "word": "仕事",
+      "furigana": "しごと",
+      "meaning_vi": "công việc",
+      "example_ja": "仕事は何時に終わりますか。",
+      "example_vi": "Công việc kết thúc lúc mấy giờ?",
+      "han_viet": "SĨ SỰ"
+    },
+    {
+      "order_no": 3,
+      "word": "社長",
+      "furigana": "しゃちょう",
+      "meaning_vi": "giám đốc",
+      "example_ja": "社長は今会議に出ているんです。",
+      "example_vi": "Giám đốc bây giờ đang dự họp ạ.",
+      "han_viet": "XÃ TRƯỞNG"
+    },
+    {
+      "order_no": 4,
+      "word": "遅れます",
+      "furigana": "おくれます",
+      "meaning_vi": "đến muộn, bị trễ",
+      "example_ja": "電車が止まって、会議に遅れました。",
+      "example_vi": "Tàu dừng nên tôi đến cuộc họp muộn.",
+      "han_viet": "TRÌ"
+    },
+    {
+      "order_no": 5,
+      "word": "間に合います",
+      "furigana": "まにあいます",
+      "meaning_vi": "kịp (giờ)",
+      "example_ja": "走ったら、電車に間に合いました。",
+      "example_vi": "Tôi chạy nên đã kịp tàu.",
+      "han_viet": "GIAN HỢP"
+    },
+    {
+      "order_no": 6,
+      "word": "やめます",
+      "furigana": "やめます",
+      "meaning_vi": "bỏ, thôi (thói quen, việc làm)",
+      "example_ja": "去年たばこをやめました。",
+      "example_vi": "Năm ngoái tôi đã bỏ thuốc lá."
+    },
+    {
+      "order_no": 7,
+      "word": "片づけます",
+      "furigana": "かたづけます",
+      "meaning_vi": "dọn dẹp, sắp xếp gọn",
+      "example_ja": "帰る前に、机の上を片づけてください。",
+      "example_vi": "Trước khi về, hãy dọn gọn mặt bàn.",
+      "han_viet": "PHIẾN"
+    },
+    {
+      "order_no": 8,
+      "word": "連絡します",
+      "furigana": "れんらくします",
+      "meaning_vi": "liên lạc",
+      "example_ja": "あとで電話で連絡します。",
+      "example_vi": "Lát nữa tôi sẽ liên lạc bằng điện thoại.",
+      "han_viet": "LIÊN LẠC"
+    },
+    {
+      "order_no": 9,
+      "word": "気分",
+      "furigana": "きぶん",
+      "meaning_vi": "tâm trạng, cảm giác trong người",
+      "example_ja": "きょうはちょっと気分が悪いんです。",
+      "example_vi": "Hôm nay tôi thấy trong người hơi khó chịu.",
+      "han_viet": "KHÍ PHÂN"
+    },
+    {
+      "order_no": 10,
+      "word": "遠慮します",
+      "furigana": "えんりょします",
+      "meaning_vi": "ngại, xin phép từ chối khéo",
+      "example_ja": "すみません、きょうは遠慮します。",
+      "example_vi": "Xin lỗi, hôm nay tôi xin phép không tham gia.",
+      "han_viet": "VIỄN LỰ"
+    },
+    {
+      "order_no": 11,
+      "word": "ごみ",
+      "furigana": "ごみ",
+      "meaning_vi": "rác",
+      "example_ja": "ごみはどこに出したらいいですか。",
+      "example_vi": "Rác thì nên bỏ ở đâu ạ?"
+    },
+    {
+      "order_no": 12,
+      "word": "燃えるごみ",
+      "furigana": "もえるごみ",
+      "meaning_vi": "rác cháy được",
+      "example_ja": "燃えるごみは月曜日と木曜日に出します。",
+      "example_vi": "Rác cháy được thì bỏ vào thứ Hai và thứ Năm.",
+      "han_viet": "NHIÊN"
+    },
+    {
+      "order_no": 13,
+      "word": "道",
+      "furigana": "みち",
+      "meaning_vi": "đường, con đường",
+      "example_ja": "駅までの道を教えていただけませんか。",
+      "example_vi": "Anh chỉ giúp tôi đường đến ga được không ạ?",
+      "han_viet": "ĐẠO"
+    },
+    {
+      "order_no": 14,
+      "word": "番号",
+      "furigana": "ばんごう",
+      "meaning_vi": "số (thứ tự, điện thoại)",
+      "example_ja": "電話番号を教えていただけませんか。",
+      "example_vi": "Anh cho tôi xin số điện thoại được không ạ?",
+      "han_viet": "PHIÊN HIỆU"
+    },
+    {
+      "order_no": 15,
+      "word": "都合",
+      "furigana": "つごう",
+      "meaning_vi": "sự thuận tiện (thời gian, hoàn cảnh)",
+      "example_ja": "あしたは都合が悪いんです。",
+      "example_vi": "Ngày mai tôi không tiện.",
+      "han_viet": "ĐÔ HỢP"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "会",
+      "on_reading": "カイ、エ",
+      "kun_reading": "あ(う)",
+      "han_viet": "HỘI",
+      "meaning_vi": "gặp gỡ, hội họp",
+      "radical": "人",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "会社",
+          "furigana": "かいしゃ",
+          "meaning_vi": "công ty"
+        },
+        {
+          "word": "会議",
+          "furigana": "かいぎ",
+          "meaning_vi": "cuộc họp"
+        },
+        {
+          "word": "会う",
+          "furigana": "あう",
+          "meaning_vi": "gặp"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "社",
+      "on_reading": "シャ",
+      "kun_reading": "やしろ",
+      "han_viet": "XÃ",
+      "meaning_vi": "công ty, xã hội, đền thờ",
+      "radical": "示 (礻)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "会社",
+          "furigana": "かいしゃ",
+          "meaning_vi": "công ty"
+        },
+        {
+          "word": "社長",
+          "furigana": "しゃちょう",
+          "meaning_vi": "giám đốc"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "仕",
+      "on_reading": "シ、ジ",
+      "kun_reading": "つか(える)",
+      "han_viet": "SĨ",
+      "meaning_vi": "làm việc, phục vụ",
+      "radical": "人 (亻)",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "仕事",
+          "furigana": "しごと",
+          "meaning_vi": "công việc"
+        },
+        {
+          "word": "仕方",
+          "furigana": "しかた",
+          "meaning_vi": "cách làm"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "事",
+      "on_reading": "ジ、ズ",
+      "kun_reading": "こと",
+      "han_viet": "SỰ",
+      "meaning_vi": "việc, sự việc",
+      "radical": "亅",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "仕事",
+          "furigana": "しごと",
+          "meaning_vi": "công việc"
+        },
+        {
+          "word": "食事",
+          "furigana": "しょくじ",
+          "meaning_vi": "bữa ăn"
+        },
+        {
+          "word": "用事",
+          "furigana": "ようじ",
+          "meaning_vi": "việc bận"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "教",
+      "on_reading": "キョウ",
+      "kun_reading": "おし(える)、おそ(わる)",
+      "han_viet": "GIÁO",
+      "meaning_vi": "dạy, giáo dục",
+      "radical": "攴 (攵)",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "教室",
+          "furigana": "きょうしつ",
+          "meaning_vi": "lớp học"
+        },
+        {
+          "word": "教える",
+          "furigana": "おしえる",
+          "meaning_vi": "dạy, chỉ cho"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "(thể thông thường) ん です / ん ですか",
+      "meaning_vi": "giải thích lý do, hoàn cảnh; hỏi để hiểu rõ tình huống",
+      "usage": "Văn nói. Dùng khi giải thích lý do (～んです) hoặc khi thấy điều gì và muốn hỏi thêm (～んですか). Danh từ và tính từ đuôi な thêm な: 病気なんです, 暇なんです.",
+      "notes": "Không dùng cho câu trình bày sự thật bình thường. Dùng quá nhiều nghe như đang trách hoặc phàn nàn.",
+      "examples": [
+        {
+          "ja": "どうして遅れたんですか。…電車が止まったんです。",
+          "vi": "Sao bạn đến muộn vậy? …Vì tàu bị dừng."
+        },
+        {
+          "ja": "いい時計ですね。どこで買ったんですか。",
+          "vi": "Đồng hồ đẹp nhỉ. Bạn mua ở đâu vậy?"
+        },
+        {
+          "ja": "きょうはもう帰ります。ちょっと気分が悪いんです。",
+          "vi": "Hôm nay tôi xin về trước. Tôi thấy trong người hơi khó chịu."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て いただけませんか",
+      "meaning_vi": "có thể … giúp tôi được không ạ (nhờ rất lịch sự)",
+      "usage": "Lịch sự hơn ～てください. Hay mở đầu bằng ～んですが để nêu hoàn cảnh trước khi nhờ.",
+      "notes": "Với bạn bè, người thân dùng ～てくれない？",
+      "examples": [
+        {
+          "ja": "すみません、駅までの道を教えていただけませんか。",
+          "vi": "Xin lỗi, anh chỉ giúp tôi đường đến ga được không ạ?"
+        },
+        {
+          "ja": "日本語で手紙を書いたんですが、ちょっと見ていただけませんか。",
+          "vi": "Tôi đã viết thư bằng tiếng Nhật, chị xem qua giúp tôi được không ạ?"
+        },
+        {
+          "ja": "電話番号を教えていただけませんか。",
+          "vi": "Anh cho tôi xin số điện thoại được không ạ?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "từ để hỏi + V たら いいですか",
+      "meaning_vi": "nên làm thế nào, ở đâu, khi nào… (xin lời khuyên, chỉ dẫn)",
+      "usage": "Dùng khi không biết phải làm gì. Thường đi sau ～んですが: ～んですが、どうしたらいいですか.",
+      "notes": "Người trả lời dùng ～たらいいですよ hoặc ～てください.",
+      "examples": [
+        {
+          "ja": "ごみはどこに出したらいいですか。",
+          "vi": "Rác thì nên bỏ ở đâu ạ?"
+        },
+        {
+          "ja": "日本語が上手になりたいんですが、どうしたらいいですか。",
+          "vi": "Tôi muốn giỏi tiếng Nhật, tôi nên làm thế nào ạ?"
+        },
+        {
+          "ja": "会議に間に合わないんですが、だれに連絡したらいいですか。",
+          "vi": "Tôi không kịp cuộc họp, tôi nên liên lạc với ai ạ?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L01_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "どうして遅れたんですか。…電車が（　）んです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "止まった",
+          "explain": "Đúng: ～んです đi sau thể thông thường; việc đã xảy ra nên dùng thể た."
+        },
+        {
+          "key": "B",
+          "text": "止まって",
+          "explain": "Sai: thể て không nối trực tiếp với ～んです."
+        },
+        {
+          "key": "C",
+          "text": "止まりました",
+          "explain": "Sai: ～んです đi sau thể thông thường, không đi sau thể ます."
+        },
+        {
+          "key": "D",
+          "text": "止まる",
+          "explain": "Sai: thể từ điển chỉ việc chưa xảy ra hoặc thói quen; ở đây tàu đã dừng rồi."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Giải thích lý do bằng (thể thông thường) + んです: 止まった + んです = 止まったんです (vì tàu đã dừng)."
+    },
+    {
+      "code": "Q_N4_L01_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Anh chỉ giúp tôi đường đến ga được không ạ?」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "駅までの道を教えていただけませんか。",
+          "explain": "Đúng: ～ていただけませんか là cách nhờ rất lịch sự."
+        },
+        {
+          "key": "B",
+          "text": "駅までの道を教えていただきませんか。",
+          "explain": "Sai: không có cách nói ～ていただきませんか để nhờ vả."
+        },
+        {
+          "key": "C",
+          "text": "駅までの道を教えてもいいですか。",
+          "explain": "Sai: ～てもいいですか là xin phép mình được làm, không phải nhờ người khác."
+        },
+        {
+          "key": "D",
+          "text": "駅までの道を教えましょうか。",
+          "explain": "Sai: ～ましょうか là mình đề nghị làm giúp người khác."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nhờ người khác làm gì một cách lịch sự: V て いただけませんか."
+    },
+    {
+      "code": "Q_N4_L01_003",
+      "skill": "grammar",
+      "jlpt_type": "question_word",
+      "difficulty": 0.3,
+      "question_text": "ごみは（　）出したらいいですか。…あそこの箱に出してください。",
+      "options": [
+        {
+          "key": "A",
+          "text": "どこに",
+          "explain": "Đúng: câu trả lời chỉ nơi chốn (あそこの箱に) nên hỏi どこに."
+        },
+        {
+          "key": "B",
+          "text": "いつ",
+          "explain": "Sai: いつ hỏi thời gian, nhưng câu trả lời là nơi chốn."
+        },
+        {
+          "key": "C",
+          "text": "だれに",
+          "explain": "Sai: だれに hỏi người nhận."
+        },
+        {
+          "key": "D",
+          "text": "どうして",
+          "explain": "Sai: どうして hỏi lý do."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Từ để hỏi + ～たらいいですか để xin chỉ dẫn. Câu trả lời là nơi chốn nên dùng どこに."
+    },
+    {
+      "code": "Q_N4_L01_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.4,
+      "question_text": "「あしたは都合が悪いんです。」の「都合が悪い」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "không tiện (về thời gian, hoàn cảnh)",
+          "explain": "Đúng: 都合が悪い nghĩa là không tiện, bận."
+        },
+        {
+          "key": "B",
+          "text": "thấy trong người khó chịu",
+          "explain": "Sai: nghĩa này là 気分が悪い."
+        },
+        {
+          "key": "C",
+          "text": "thời tiết xấu",
+          "explain": "Sai: nghĩa này là 天気が悪い."
+        },
+        {
+          "key": "D",
+          "text": "học kém",
+          "explain": "Sai: nghĩa này là 成績が悪い."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "都合 (ĐÔ HỢP) là sự thuận tiện. 都合が悪い = không tiện, thường dùng để từ chối lời hẹn."
+    },
+    {
+      "code": "Q_N4_L01_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「仕事」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "しごと",
+          "explain": "Đúng: 仕事 đọc là しごと."
+        },
+        {
+          "key": "B",
+          "text": "しこと",
+          "explain": "Sai: こと chuyển thành âm đục ごと trong từ ghép này."
+        },
+        {
+          "key": "C",
+          "text": "じごと",
+          "explain": "Sai: 仕 đọc là し."
+        },
+        {
+          "key": "D",
+          "text": "しじ",
+          "explain": "Sai: 事 ở đây đọc theo âm Kun ごと, không đọc じ."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "仕事 (SĨ SỰ) đọc là しごと, nghĩa là công việc."
+    }
+  ]
+}

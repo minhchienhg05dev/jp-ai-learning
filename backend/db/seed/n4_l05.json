@@ -1,0 +1,484 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N4_L05",
+    "order_no": 5,
+    "title": "Bài 5 - Chuẩn bị sẵn",
+    "level": "N4",
+    "description": "～てあります (trạng thái do ai đó làm sẵn), ～ておきます (làm trước, để nguyên), まだ～ています (vẫn đang)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "準備します",
+      "furigana": "じゅんびします",
+      "meaning_vi": "chuẩn bị",
+      "example_ja": "パーティーの準備をしておきます。",
+      "example_vi": "Tôi sẽ chuẩn bị sẵn cho bữa tiệc.",
+      "han_viet": "CHUẨN BỊ"
+    },
+    {
+      "order_no": 2,
+      "word": "地図",
+      "furigana": "ちず",
+      "meaning_vi": "bản đồ",
+      "example_ja": "壁に町の地図がはってあります。",
+      "example_vi": "Trên tường có dán bản đồ thị trấn.",
+      "han_viet": "ĐỊA ĐỒ"
+    },
+    {
+      "order_no": 3,
+      "word": "壁",
+      "furigana": "かべ",
+      "meaning_vi": "bức tường",
+      "example_ja": "壁にカレンダーをはります。",
+      "example_vi": "Tôi dán tờ lịch lên tường.",
+      "han_viet": "BÍCH"
+    },
+    {
+      "order_no": 4,
+      "word": "はります",
+      "furigana": "はります",
+      "meaning_vi": "dán",
+      "example_ja": "封筒に切手をはってください。",
+      "example_vi": "Hãy dán tem lên phong bì."
+    },
+    {
+      "order_no": 5,
+      "word": "飾ります",
+      "furigana": "かざります",
+      "meaning_vi": "trang trí",
+      "example_ja": "玄関に花が飾ってあります。",
+      "example_vi": "Ở lối vào có trang trí hoa.",
+      "han_viet": "SỨC"
+    },
+    {
+      "order_no": 6,
+      "word": "並べます",
+      "furigana": "ならべます",
+      "meaning_vi": "xếp, bày ra",
+      "example_ja": "机の上にコップが並べてあります。",
+      "example_vi": "Cốc đã được xếp sẵn trên bàn.",
+      "han_viet": "TỊNH"
+    },
+    {
+      "order_no": 7,
+      "word": "しまいます",
+      "furigana": "しまいます",
+      "meaning_vi": "cất (vào chỗ)",
+      "example_ja": "使った本は棚にしまってください。",
+      "example_vi": "Sách dùng xong hãy cất lên giá."
+    },
+    {
+      "order_no": 8,
+      "word": "引き出し",
+      "furigana": "ひきだし",
+      "meaning_vi": "ngăn kéo",
+      "example_ja": "はさみは引き出しに入れてあります。",
+      "example_vi": "Kéo đã được để sẵn trong ngăn kéo.",
+      "han_viet": "DẪN XUẤT"
+    },
+    {
+      "order_no": 9,
+      "word": "戻します",
+      "furigana": "もどします",
+      "meaning_vi": "trả về chỗ cũ",
+      "example_ja": "使ったら、元の場所に戻しておいてください。",
+      "example_vi": "Dùng xong hãy để lại chỗ cũ.",
+      "han_viet": "LỆ"
+    },
+    {
+      "order_no": 10,
+      "word": "予定",
+      "furigana": "よてい",
+      "meaning_vi": "kế hoạch, lịch trình",
+      "example_ja": "来週の予定は手帳に書いてあります。",
+      "example_vi": "Lịch tuần sau đã được ghi trong sổ tay.",
+      "han_viet": "DỰ ĐỊNH"
+    },
+    {
+      "order_no": 11,
+      "word": "メモ",
+      "furigana": "メモ",
+      "meaning_vi": "giấy ghi chú, ghi nhớ",
+      "example_ja": "大切なことはメモしておきます。",
+      "example_vi": "Việc quan trọng thì tôi ghi chú sẵn."
+    },
+    {
+      "order_no": 12,
+      "word": "紙",
+      "furigana": "かみ",
+      "meaning_vi": "giấy",
+      "example_ja": "会議の前に、紙とペンを準備しておいてください。",
+      "example_vi": "Trước cuộc họp, hãy chuẩn bị sẵn giấy và bút.",
+      "han_viet": "CHỈ"
+    },
+    {
+      "order_no": 13,
+      "word": "会議室",
+      "furigana": "かいぎしつ",
+      "meaning_vi": "phòng họp",
+      "example_ja": "会議室の窓はまだ開いています。",
+      "example_vi": "Cửa sổ phòng họp vẫn còn đang mở.",
+      "han_viet": "HỘI NGHỊ THẤT"
+    },
+    {
+      "order_no": 14,
+      "word": "本屋",
+      "furigana": "ほんや",
+      "meaning_vi": "hiệu sách",
+      "example_ja": "駅の前の本屋はまだ開いていますか。",
+      "example_vi": "Hiệu sách trước ga vẫn còn mở cửa chứ?",
+      "han_viet": "BẢN ỐC"
+    },
+    {
+      "order_no": 15,
+      "word": "そのままにします",
+      "furigana": "そのままにします",
+      "meaning_vi": "để nguyên như vậy",
+      "example_ja": "窓はそのままにしておいてください。",
+      "example_vi": "Cửa sổ cứ để nguyên như vậy nhé."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "屋",
+      "on_reading": "オク",
+      "kun_reading": "や",
+      "han_viet": "ỐC",
+      "meaning_vi": "nhà, cửa hàng",
+      "radical": "尸",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "部屋",
+          "furigana": "へや",
+          "meaning_vi": "căn phòng"
+        },
+        {
+          "word": "本屋",
+          "furigana": "ほんや",
+          "meaning_vi": "hiệu sách"
+        },
+        {
+          "word": "屋上",
+          "furigana": "おくじょう",
+          "meaning_vi": "sân thượng"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "室",
+      "on_reading": "シツ",
+      "kun_reading": "むろ",
+      "han_viet": "THẤT",
+      "meaning_vi": "phòng",
+      "radical": "宀",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "教室",
+          "furigana": "きょうしつ",
+          "meaning_vi": "lớp học"
+        },
+        {
+          "word": "会議室",
+          "furigana": "かいぎしつ",
+          "meaning_vi": "phòng họp"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "紙",
+      "on_reading": "シ",
+      "kun_reading": "かみ",
+      "han_viet": "CHỈ",
+      "meaning_vi": "giấy",
+      "radical": "糸",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "紙",
+          "furigana": "かみ",
+          "meaning_vi": "giấy"
+        },
+        {
+          "word": "手紙",
+          "furigana": "てがみ",
+          "meaning_vi": "bức thư"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "地",
+      "on_reading": "チ、ジ",
+      "kun_reading": null,
+      "han_viet": "ĐỊA",
+      "meaning_vi": "đất, mặt đất",
+      "radical": "土",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "地図",
+          "furigana": "ちず",
+          "meaning_vi": "bản đồ"
+        },
+        {
+          "word": "地下鉄",
+          "furigana": "ちかてつ",
+          "meaning_vi": "tàu điện ngầm"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "図",
+      "on_reading": "ズ、ト",
+      "kun_reading": "はか(る)",
+      "han_viet": "ĐỒ",
+      "meaning_vi": "bản vẽ, hình, sơ đồ",
+      "radical": "囗",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "地図",
+          "furigana": "ちず",
+          "meaning_vi": "bản đồ"
+        },
+        {
+          "word": "図書館",
+          "furigana": "としょかん",
+          "meaning_vi": "thư viện"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N が V(tha động từ) て あります",
+      "meaning_vi": "N đã được (ai đó) làm sẵn và vẫn ở trạng thái đó",
+      "usage": "Dùng với tha động từ, nhấn mạnh trạng thái là kết quả có chủ ý của người làm. Hay dùng: (nơi) に N が ～てあります, hoặc N は (nơi) に ～てあります.",
+      "notes": "So sánh: 窓が開いています (chỉ tả trạng thái) và 窓が開けてあります (có người đã mở, có mục đích).",
+      "examples": [
+        {
+          "ja": "壁にカレンダーがはってあります。",
+          "vi": "Trên tường có dán tờ lịch."
+        },
+        {
+          "ja": "会議室の机の上に資料が並べてあります。",
+          "vi": "Tài liệu đã được bày sẵn trên bàn phòng họp."
+        },
+        {
+          "ja": "予定はメモに書いてありますから、見てください。",
+          "vi": "Lịch trình đã ghi sẵn trong giấy nhớ, bạn xem nhé."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て おきます",
+      "meaning_vi": "làm sẵn trước; làm rồi để nguyên",
+      "usage": "(1) Làm trước để chuẩn bị: 旅行の前にホテルを予約しておきます. (2) Xử lý xong xuôi: 使ったはさみは元の場所に戻しておいてください. (3) Giữ nguyên trạng thái: 窓は開けておいてください. Văn nói rút gọn: ～とく.",
+      "notes": "Dùng ～ておいてください để nhờ người khác làm sẵn.",
+      "examples": [
+        {
+          "ja": "友達が来る前に、部屋を掃除しておきます。",
+          "vi": "Trước khi bạn đến, tôi dọn phòng sẵn."
+        },
+        {
+          "ja": "会議の前に、資料を読んでおいてください。",
+          "vi": "Hãy đọc trước tài liệu trước cuộc họp."
+        },
+        {
+          "ja": "暑いですから、窓は開けておいてください。",
+          "vi": "Trời nóng nên cứ để cửa sổ mở nhé."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "まだ V て います",
+      "meaning_vi": "vẫn còn đang… (chưa kết thúc)",
+      "usage": "Diễn tả trạng thái hoặc hành động vẫn tiếp diễn: まだ雨が降っています.",
+      "notes": "まだ + ～ていません = chưa làm (N5); まだ + ～ています = vẫn đang làm.",
+      "examples": [
+        {
+          "ja": "まだ雨が降っていますか。…ええ、まだ降っています。",
+          "vi": "Trời vẫn còn mưa à? …Vâng, vẫn đang mưa."
+        },
+        {
+          "ja": "会議はまだ続いています。",
+          "vi": "Cuộc họp vẫn đang tiếp tục."
+        },
+        {
+          "ja": "弟はまだ寝ています。",
+          "vi": "Em trai tôi vẫn còn đang ngủ."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L05_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "壁に地図（　）はってあります。",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Đúng: trong mẫu tả trạng thái ～てあります, đối tượng chuyển thành が."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: ～てあります tả trạng thái nên đối tượng dùng が, không dùng を."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi diễn ra hành động."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に đã dùng để chỉ nơi (壁に)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "(nơi) に N が V(tha động từ) てあります: 壁に地図がはってあります = trên tường có dán bản đồ."
+    },
+    {
+      "code": "Q_N4_L05_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Trước khi đi du lịch, tôi đặt khách sạn sẵn.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "旅行の前に、ホテルを予約しておきます。",
+          "explain": "Đúng: ～ておきます là làm trước để chuẩn bị."
+        },
+        {
+          "key": "B",
+          "text": "旅行の前に、ホテルが予約しておきます。",
+          "explain": "Sai: ～ておきます là hành động có chủ ý, đối tượng dùng を."
+        },
+        {
+          "key": "C",
+          "text": "旅行のあとで、ホテルを予約しておきます。",
+          "explain": "Sai: あとで là 'sau khi', ngược với 'trước khi'."
+        },
+        {
+          "key": "D",
+          "text": "旅行の前に、ホテルを予約しておいてください。",
+          "explain": "Sai: ～ておいてください là nhờ người khác làm, không phải tôi tự làm."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Làm sẵn để chuẩn bị: V て おきます. 旅行の前にホテルを予約しておきます."
+    },
+    {
+      "code": "Q_N4_L05_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "子どもは（　）寝ていますか。…ええ、まだ寝ています。",
+      "options": [
+        {
+          "key": "A",
+          "text": "まだ",
+          "explain": "Đúng: câu trả lời là まだ寝ています (vẫn đang ngủ) nên câu hỏi dùng まだ."
+        },
+        {
+          "key": "B",
+          "text": "もう",
+          "explain": "Sai: もう寝ていますか nghĩa là 'đã ngủ rồi à', không khớp với câu trả lời まだ."
+        },
+        {
+          "key": "C",
+          "text": "いつも",
+          "explain": "Sai: いつも hỏi về thói quen, không khớp với câu trả lời."
+        },
+        {
+          "key": "D",
+          "text": "あまり",
+          "explain": "Sai: あまり đi với thể phủ định."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "まだ V ています: vẫn đang làm. まだ寝ていますか = vẫn còn ngủ à?"
+    },
+    {
+      "code": "Q_N4_L05_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「引き出し」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ngăn kéo",
+          "explain": "Đúng: 引き出し (ひきだし) là ngăn kéo."
+        },
+        {
+          "key": "B",
+          "text": "giá sách",
+          "explain": "Sai: giá sách là 本棚."
+        },
+        {
+          "key": "C",
+          "text": "bức tường",
+          "explain": "Sai: bức tường là 壁."
+        },
+        {
+          "key": "D",
+          "text": "tủ lạnh",
+          "explain": "Sai: tủ lạnh là 冷蔵庫."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "引き出し nghĩa là ngăn kéo (kéo ra: 引き + 出す)."
+    },
+    {
+      "code": "Q_N4_L05_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「地図」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ちず",
+          "explain": "Đúng: 地図 đọc là ちず."
+        },
+        {
+          "key": "B",
+          "text": "じず",
+          "explain": "Sai: trong từ này 地 đọc là ち."
+        },
+        {
+          "key": "C",
+          "text": "ちと",
+          "explain": "Sai: 図 trong từ này đọc là ず."
+        },
+        {
+          "key": "D",
+          "text": "ちづ",
+          "explain": "Sai: viết đúng chính tả là ず, không phải づ."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "地図 (ĐỊA ĐỒ) đọc là ちず, nghĩa là bản đồ."
+    }
+  ]
+}

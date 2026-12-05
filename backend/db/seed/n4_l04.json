@@ -1,0 +1,505 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N4_L04",
+    "order_no": 4,
+    "title": "Bài 4 - Trạng thái và lỡ làm",
+    "level": "N4",
+    "description": "Tự động từ và tha động từ, ～ています chỉ trạng thái (ドアが開いています), ～てしまいます／～てしまいました."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "開きます",
+      "furigana": "あきます",
+      "meaning_vi": "(cửa) mở ra",
+      "example_ja": "風で窓が開きました。",
+      "example_vi": "Cửa sổ bị gió thổi mở ra.",
+      "han_viet": "KHAI"
+    },
+    {
+      "order_no": 2,
+      "word": "閉まります",
+      "furigana": "しまります",
+      "meaning_vi": "(cửa) đóng lại",
+      "example_ja": "この店は夜8時に閉まります。",
+      "example_vi": "Cửa hàng này đóng cửa lúc 8 giờ tối.",
+      "han_viet": "BẾ"
+    },
+    {
+      "order_no": 3,
+      "word": "つきます",
+      "furigana": "つきます",
+      "meaning_vi": "(đèn, điện) bật, sáng",
+      "example_ja": "会議室の電気がついています。",
+      "example_vi": "Đèn phòng họp đang bật."
+    },
+    {
+      "order_no": 4,
+      "word": "消えます",
+      "furigana": "きえます",
+      "meaning_vi": "(đèn, lửa) tắt",
+      "example_ja": "急に電気が消えました。",
+      "example_vi": "Đột nhiên đèn tắt.",
+      "han_viet": "TIÊU"
+    },
+    {
+      "order_no": 5,
+      "word": "壊れます",
+      "furigana": "こわれます",
+      "meaning_vi": "hỏng",
+      "example_ja": "このいすは壊れています。",
+      "example_vi": "Cái ghế này bị hỏng.",
+      "han_viet": "HOẠI"
+    },
+    {
+      "order_no": 6,
+      "word": "割れます",
+      "furigana": "われます",
+      "meaning_vi": "vỡ",
+      "example_ja": "コップが割れています。",
+      "example_vi": "Cái cốc bị vỡ.",
+      "han_viet": "CÁT"
+    },
+    {
+      "order_no": 7,
+      "word": "折れます",
+      "furigana": "おれます",
+      "meaning_vi": "gãy",
+      "example_ja": "強い風で木の枝が折れました。",
+      "example_vi": "Cành cây bị gãy vì gió mạnh.",
+      "han_viet": "CHIẾT"
+    },
+    {
+      "order_no": 8,
+      "word": "汚れます",
+      "furigana": "よごれます",
+      "meaning_vi": "bẩn",
+      "example_ja": "シャツが汚れていますよ。",
+      "example_vi": "Áo sơ mi của bạn bị bẩn kìa.",
+      "han_viet": "Ô"
+    },
+    {
+      "order_no": 9,
+      "word": "外れます",
+      "furigana": "はずれます",
+      "meaning_vi": "tuột ra, bung ra",
+      "example_ja": "ボタンが外れています。",
+      "example_vi": "Cúc áo bị bung ra.",
+      "han_viet": "NGOẠI"
+    },
+    {
+      "order_no": 10,
+      "word": "止まります",
+      "furigana": "とまります",
+      "meaning_vi": "dừng lại, ngừng",
+      "example_ja": "エレベーターが止まっています。",
+      "example_vi": "Thang máy đang dừng.",
+      "han_viet": "CHỈ"
+    },
+    {
+      "order_no": 11,
+      "word": "落ちます",
+      "furigana": "おちます",
+      "meaning_vi": "rơi, rớt",
+      "example_ja": "財布が落ちていますよ。",
+      "example_vi": "Ví của bạn rơi kìa.",
+      "han_viet": "LẠC"
+    },
+    {
+      "order_no": 12,
+      "word": "なくします",
+      "furigana": "なくします",
+      "meaning_vi": "làm mất",
+      "example_ja": "鍵をなくしてしまいました。",
+      "example_vi": "Tôi lỡ làm mất chìa khoá rồi."
+    },
+    {
+      "order_no": 13,
+      "word": "忘れ物",
+      "furigana": "わすれもの",
+      "meaning_vi": "đồ để quên",
+      "example_ja": "電車に忘れ物をしてしまいました。",
+      "example_vi": "Tôi lỡ để quên đồ trên tàu.",
+      "han_viet": "VONG VẬT"
+    },
+    {
+      "order_no": 14,
+      "word": "全部",
+      "furigana": "ぜんぶ",
+      "meaning_vi": "tất cả, toàn bộ",
+      "example_ja": "ケーキを全部食べてしまいました。",
+      "example_vi": "Tôi đã ăn hết sạch bánh rồi.",
+      "han_viet": "TOÀN BỘ"
+    },
+    {
+      "order_no": 15,
+      "word": "終電",
+      "furigana": "しゅうでん",
+      "meaning_vi": "chuyến tàu cuối (trong ngày)",
+      "example_ja": "終電はもう出てしまいました。",
+      "example_vi": "Chuyến tàu cuối đã chạy mất rồi.",
+      "han_viet": "CHUNG ĐIỆN"
+    },
+    {
+      "order_no": 16,
+      "word": "切れます",
+      "furigana": "きれます",
+      "meaning_vi": "(pin) hết; (dây) đứt",
+      "example_ja": "電池が切れてしまいました。",
+      "example_vi": "Pin hết mất rồi.",
+      "han_viet": "THIẾT"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "開",
+      "on_reading": "カイ",
+      "kun_reading": "あ(く)、あ(ける)、ひら(く)",
+      "han_viet": "KHAI",
+      "meaning_vi": "mở",
+      "radical": "門",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "開く",
+          "furigana": "あく",
+          "meaning_vi": "(cửa) mở ra"
+        },
+        {
+          "word": "開ける",
+          "furigana": "あける",
+          "meaning_vi": "mở (cửa)"
+        },
+        {
+          "word": "開始",
+          "furigana": "かいし",
+          "meaning_vi": "bắt đầu"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "始",
+      "on_reading": "シ",
+      "kun_reading": "はじ(まる)、はじ(める)",
+      "han_viet": "THỦY",
+      "meaning_vi": "bắt đầu",
+      "radical": "女",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "始まる",
+          "furigana": "はじまる",
+          "meaning_vi": "(việc) bắt đầu"
+        },
+        {
+          "word": "始める",
+          "furigana": "はじめる",
+          "meaning_vi": "bắt đầu (làm)"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "終",
+      "on_reading": "シュウ",
+      "kun_reading": "お(わる)、お(える)",
+      "han_viet": "CHUNG",
+      "meaning_vi": "kết thúc",
+      "radical": "糸",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "終わる",
+          "furigana": "おわる",
+          "meaning_vi": "kết thúc"
+        },
+        {
+          "word": "終電",
+          "furigana": "しゅうでん",
+          "meaning_vi": "chuyến tàu cuối"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "止",
+      "on_reading": "シ",
+      "kun_reading": "と(まる)、と(める)",
+      "han_viet": "CHỈ",
+      "meaning_vi": "dừng",
+      "radical": "止",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "止まる",
+          "furigana": "とまる",
+          "meaning_vi": "dừng lại"
+        },
+        {
+          "word": "止める",
+          "furigana": "とめる",
+          "meaning_vi": "dừng (xe), tắt (máy)"
+        },
+        {
+          "word": "中止",
+          "furigana": "ちゅうし",
+          "meaning_vi": "huỷ bỏ"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "切",
+      "on_reading": "セツ、サイ",
+      "kun_reading": "き(る)、き(れる)",
+      "han_viet": "THIẾT",
+      "meaning_vi": "cắt",
+      "radical": "刀",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "切る",
+          "furigana": "きる",
+          "meaning_vi": "cắt"
+        },
+        {
+          "word": "大切",
+          "furigana": "たいせつ",
+          "meaning_vi": "quan trọng"
+        },
+        {
+          "word": "切手",
+          "furigana": "きって",
+          "meaning_vi": "tem thư"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "N が V(tự động từ) て います",
+      "meaning_vi": "N đang ở trạng thái (kết quả của một thay đổi)",
+      "usage": "Với tự động từ chỉ thay đổi xảy ra tức thì (開く, 壊れる, 消える…), ～ています diễn tả trạng thái còn lại sau thay đổi: 窓が開いています = cửa sổ đang mở.",
+      "notes": "Khi tả tình trạng nhìn thấy trước mắt, chủ ngữ dùng が. Khi lấy làm chủ đề thì dùng は: この窓は開いています.",
+      "examples": [
+        {
+          "ja": "窓が開いています。閉めましょうか。",
+          "vi": "Cửa sổ đang mở. Tôi đóng lại nhé?"
+        },
+        {
+          "ja": "このいすは壊れていますから、座らないでください。",
+          "vi": "Cái ghế này bị hỏng nên đừng ngồi."
+        },
+        {
+          "ja": "会議室の電気が消えています。",
+          "vi": "Đèn phòng họp đang tắt."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て しまいました ／ V て しまいます",
+      "meaning_vi": "đã làm xong hết; lỡ làm (tiếc nuối)",
+      "usage": "Hai nghĩa: (1) hoàn thành trọn vẹn: 宿題は全部やってしまいました. (2) lỡ làm việc đáng tiếc: 財布をなくしてしまいました. Văn nói rút gọn: ～ちゃった, ～じゃった.",
+      "notes": "～てしまいます (thì hiện tại, tương lai) nghĩa là sẽ làm cho xong: あしたまでにレポートを書いてしまいます.",
+      "examples": [
+        {
+          "ja": "この本はもう全部読んでしまいました。",
+          "vi": "Cuốn sách này tôi đã đọc xong hết rồi."
+        },
+        {
+          "ja": "電車に傘を忘れてしまいました。",
+          "vi": "Tôi lỡ để quên ô trên tàu mất rồi."
+        },
+        {
+          "ja": "きょうの夜までにこの仕事をやってしまいます。",
+          "vi": "Tôi sẽ làm xong việc này trước tối nay."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "Tự động từ (N が V) và tha động từ (N を V)",
+      "meaning_vi": "cặp động từ: sự việc tự xảy ra và có người tác động",
+      "usage": "Tha động từ có người làm, đối tượng dùng を: ドアを開けます (mở cửa). Tự động từ tả sự việc tự xảy ra, chủ ngữ dùng が: ドアが開きます (cửa mở ra). Các cặp hay gặp: 開ける・開く, 閉める・閉まる, つける・つく, 消す・消える, 止める・止まる, 始める・始まる.",
+      "notes": "Tả trạng thái thì dùng tự động từ + ています (ドアが開いています). Với tha động từ có mẫu ～てあります (bài sau).",
+      "examples": [
+        {
+          "ja": "私はドアを開けました。ドアが開きました。",
+          "vi": "Tôi mở cửa. Cửa đã mở ra."
+        },
+        {
+          "ja": "会議は10時に始まります。部長が会議を始めます。",
+          "vi": "Cuộc họp bắt đầu lúc 10 giờ. Trưởng phòng khai mạc cuộc họp."
+        },
+        {
+          "ja": "ここに車を止めないでください。",
+          "vi": "Xin đừng dừng (đỗ) xe ở đây."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L04_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "窓（　）開いています。",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Đúng: 開く là tự động từ; tả trạng thái trước mắt nên chủ ngữ dùng が."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を dùng với tha động từ 開ける, không dùng với 開く."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi diễn ra hành động hoặc phương tiện."
+        },
+        {
+          "key": "D",
+          "text": "へ",
+          "explain": "Sai: へ chỉ hướng di chuyển."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "N が V(tự động từ) ています: 窓が開いています = cửa sổ đang mở."
+    },
+    {
+      "code": "Q_N4_L04_002",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.4,
+      "question_text": "暗いですね。電気を（　）ましょうか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "つけ",
+          "explain": "Đúng: có を nên dùng tha động từ つけます (bật)."
+        },
+        {
+          "key": "B",
+          "text": "つき",
+          "explain": "Sai: つきます là tự động từ, không đi với を."
+        },
+        {
+          "key": "C",
+          "text": "消し",
+          "explain": "Sai: 消します là tắt, ngược ý vì trời đang tối."
+        },
+        {
+          "key": "D",
+          "text": "消え",
+          "explain": "Sai: 消えます là tự động từ và nghĩa cũng ngược."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Cặp つける (tha) ・ つく (tự). Có を và có người làm nên dùng 電気をつけましょうか."
+    },
+    {
+      "code": "Q_N4_L04_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Tôi lỡ làm mất chìa khoá rồi.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "鍵をなくしてしまいました。",
+          "explain": "Đúng: ～てしまいました diễn tả việc lỡ làm, tiếc nuối."
+        },
+        {
+          "key": "B",
+          "text": "鍵をなくしておきました。",
+          "explain": "Sai: ～ておきました là làm sẵn để chuẩn bị (bài sau)."
+        },
+        {
+          "key": "C",
+          "text": "鍵がなくしてしまいました。",
+          "explain": "Sai: なくす là tha động từ nên đối tượng dùng を."
+        },
+        {
+          "key": "D",
+          "text": "鍵をなくしています。",
+          "explain": "Sai: câu này không mang sắc thái lỡ làm, tiếc nuối."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Lỡ làm việc đáng tiếc: V て しまいました. 鍵をなくしてしまいました."
+    },
+    {
+      "code": "Q_N4_L04_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「コップが割れています。」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cái cốc bị vỡ.",
+          "explain": "Đúng: 割れる là vỡ; ～ています chỉ trạng thái đã vỡ."
+        },
+        {
+          "key": "B",
+          "text": "Cái cốc bị bẩn.",
+          "explain": "Sai: bẩn là 汚れています."
+        },
+        {
+          "key": "C",
+          "text": "Cái cốc bị rơi.",
+          "explain": "Sai: rơi là 落ちています."
+        },
+        {
+          "key": "D",
+          "text": "Cái cốc bị mất.",
+          "explain": "Sai: mất là なくなっています."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "割れる (われる): vỡ. コップが割れています = cốc đang ở trạng thái bị vỡ."
+    },
+    {
+      "code": "Q_N4_L04_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.4,
+      "question_text": "「始まります」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "はじまります",
+          "explain": "Đúng: 始まります đọc là はじまります."
+        },
+        {
+          "key": "B",
+          "text": "しまります",
+          "explain": "Sai: しまります là 閉まります (đóng)."
+        },
+        {
+          "key": "C",
+          "text": "はじめます",
+          "explain": "Sai: はじめます là 始めます (tha động từ), khác đuôi."
+        },
+        {
+          "key": "D",
+          "text": "はしまります",
+          "explain": "Sai: 始 đọc là はじ (âm đục)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "始まる (tự động từ) đọc là はじまる; 始める (tha động từ) đọc là はじめる."
+    }
+  ]
+}
