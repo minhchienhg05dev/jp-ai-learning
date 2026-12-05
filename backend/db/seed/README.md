@@ -28,17 +28,17 @@ Sau đó vào **Quản trị > Kiểm duyệt**, bằng tài khoản kiểm duy�
 
 ## Lộ trình N4 (`n4_lXX.json`)
 
-Nối tiếp N5, dự kiến **25 bài trong 5 chặng** (mỗi chặng 5 bài). File `n4_l01.json` có khối `roadmap` (`ROADMAP_N4`). Chặng N4 đánh số từ 1, không có chặng chữ cái.
+Nối tiếp N5, **25 bài trong 5 chặng** (mỗi chặng 5 bài), bám theo Minna no Nihongo bài 26 - 50. File `n4_l01.json` có khối `roadmap` (`ROADMAP_N4`); file đầu của mỗi chặng ghi `milestone.title`. Chặng N4 đánh số từ 1, không có chặng chữ cái. Mỗi bài: 14 - 16 từ vựng, 5 Kanji (125 chữ N4, không trùng 80 chữ N5), 3 mẫu ngữ pháp x 3 ví dụ, 5 câu hỏi (3 ngữ pháp, 1 từ vựng, 1 Kanji).
 
 | Chặng | Bài | Nội dung chính |
 |---|---|---|
 | 1. Nói tự nhiên hơn | 1 - 5 | ～んです, ～ていただけませんか, thể khả năng, ～ながら, ～し, tự/tha động từ, ～てしまう, ～てある, ～ておく |
-| 2. Dự định, lời khuyên, điều kiện | 6 - 10 | (đang soạn) |
-| 3. Mục đích và thay đổi | 11 - 15 | (đang soạn) |
-| 4. Cho nhận và cảm nhận | 16 - 20 | (đang soạn) |
-| 5. Tin đồn, sai khiến, kính ngữ | 21 - 25 | (đang soạn) |
+| 2. Dự định, lời khuyên, điều kiện | 6 - 10 | ～ようと思っています, ～つもり, ～予定, ～たほうがいい, ～でしょう, ～かもしれない, thể mệnh lệnh/cấm chỉ, ～という意味, ～とおりに, ～たあとで, ～ば, ～なら, ～ば～ほど |
+| 3. Mục đích và thay đổi | 11 - 15 | ～ように, ～ようになる, ～ようにする, thể bị động, danh từ hóa ～の, nguyên nhân ～て／で／ので, ～か, ～かどうか, ～てみる |
+| 4. Cho nhận và cảm nhận | 16 - 20 | ～てあげる／もらう／くれる (いただく, くださる), ～ために, ～のに (mục đích), ～そうです (vẻ ngoài), ～てくる／ていく, ～すぎる, ～やすい／にくい, ～くする, ～場合, ～のに (vậy mà), ～と |
+| 5. Tin đồn, sai khiến, kính ngữ | 21 - 25 | ～たばかり, ～はず, ～ところ, ～そうです (nghe nói), ～ようです, ～がします, thể sai khiến, ～させていただけませんか, tôn kính ngữ, khiêm nhường ngữ |
 
-Nạp riêng N4 vào hàng Chờ duyệt (không đụng tới bài N5):
+Nạp riêng N4 vào hàng Chờ duyệt (không đụng tới bài N5; bài N4 đã xuất bản thì giữ nguyên):
 
 ```bash
 python -m scripts.import_seed --check --level N4
