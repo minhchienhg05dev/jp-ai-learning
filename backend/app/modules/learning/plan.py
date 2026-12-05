@@ -221,7 +221,9 @@ def get_plan(user_id: str, refresh: bool = False) -> dict:
     cur = compute(user_id)
     saved = pending.result()
     old = saved[0]["content"] if saved else None
-    fresh = old and not refresh and old.get("generated_at") and (
+    # Đã đổi tuyến (ví dụ N5 -> N4) thì kế hoạch cũ không còn dùng được: lập mới ngay, không chờ hết tuần
+    switched = bool(old) and (old.get("roadmap") or {}).get("code") != cur["roadmap"]["code"]
+    fresh = old and not switched and not refresh and old.get("generated_at") and (
         datetime.now(timezone.utc) - datetime.fromisoformat(old["generated_at"])
     ).days < REFRESH_DAYS
     if fresh:
@@ -230,7 +232,10 @@ def get_plan(user_id: str, refresh: bool = False) -> dict:
         weeks = [{**w, "lessons": [{**lsn, "done": lsn["id"] in done} for lsn in w["lessons"]]} for w in old["weeks"]]
         return {**old, "weeks": weeks, "progress": cur["progress"], "due": cur["due"], "next_refresh": _next(old)}
     plan = cur
-    plan["changes"] = _changes(old, plan)
+    if switched:
+        plan["changes"] = [f"Bạn đã chuyển sang {plan['roadmap']['title']}. Kế hoạch được lập mới cho tuyến này."]
+    else:
+        plan["changes"] = _changes(old, plan)
     later: list = []
     plan["note"], plan["ai_generated"] = _note(db, user_id, plan, later)
     plan["next_refresh"] = _next(plan)

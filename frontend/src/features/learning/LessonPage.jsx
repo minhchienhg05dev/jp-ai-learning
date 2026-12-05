@@ -13,6 +13,8 @@ function useNeighbors(lessonId) {
   if (!roadmap) return {};
   const all = roadmap.milestones.flatMap((m) => m.lessons);
   const i = all.findIndex((l) => l.id === lessonId);
+  // bài của tuyến cũ (đã đổi tuyến, mở lại để ôn) không nằm trong tuyến đang học: không hiện ga trước, ga sau
+  if (i < 0) return { outside: true };
   return { prev: all[i - 1], next: all[i + 1] };
 }
 
@@ -49,7 +51,7 @@ function Part({ to, title, detail, done, last }) {
 export default function LessonPage() {
   const { lessonId } = useParams();
   const { lesson, error, loading } = useLesson(lessonId);
-  const { prev, next } = useNeighbors(lessonId);
+  const { prev, next, outside } = useNeighbors(lessonId);
   if (loading || error) return <PageState loading={loading} error={error} />;
   // Bài chữ cái (mở từ kế hoạch học, đường dẫn cũ...) có màn học riêng
   if (lesson.kind === "kana") return <Navigate to={`/hoc/chu-cai/${lesson.id}`} replace />;
@@ -74,10 +76,12 @@ export default function LessonPage() {
           {lesson.description && <p className="mt-2 max-w-prose text-muted">{lesson.description}</p>}
         </div>
         <div className="h-2.5" style={{ background: lineColor(lesson.level) }} />
-        <div className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
-          <Neighbor lesson={prev} side="prev" />
-          <Neighbor lesson={next} side="next" />
-        </div>
+        {!outside && (
+          <div className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
+            <Neighbor lesson={prev} side="prev" />
+            <Neighbor lesson={next} side="next" />
+          </div>
+        )}
       </div>
 
       <h2 className="mt-8 text-lg font-bold">Học theo thứ tự</h2>

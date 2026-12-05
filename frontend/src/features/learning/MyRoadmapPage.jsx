@@ -19,7 +19,7 @@ import {
   PenLine,
   TrainFront,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
 import {
@@ -29,7 +29,9 @@ import {
   Stamp,
   lineColor,
 } from "../../components/transit";
-import { prefetch, useApi } from "../../lib/cache";
+import { api } from "../../lib/api";
+import { invalidate, prefetch, refresh, useApi } from "../../lib/cache";
+import { toast } from "../../lib/toast";
 import { PageState } from "./LessonShell";
 import PlanPanel from "./PlanPanel";
 
@@ -80,9 +82,11 @@ const stepsDone = (l) =>
 const nextStep = (l) => STEPS.find((s) => !s.done(l)) || STEPS[3];
 
 // ---------------------------------------------------------------- 1. Hành trình JLPT
-function Journey({ level, ratio, catalog }) {
+function Journey({ level, ratio, catalog, lines }) {
   const cur = LEVELS.indexOf(level);
   const byLevel = Object.fromEntries((catalog || []).map((r) => [r.level, r]));
+  // lines: tiến độ của chính người học ở từng tuyến (/learning/roadmaps). Chưa tải xong thì đoán theo vị trí tuyến.
+  const lineBy = Object.fromEntries((lines || []).map((r) => [r.level, r]));
   // vị trí đoàn tàu: giữa các ga cấp độ, nhích dần theo tiến độ tuyến hiện tại
   const trainAt = ((cur + Math.min(ratio, 0.999)) / (LEVELS.length - 1)) * 100;
 
@@ -122,8 +126,18 @@ function Journey({ level, ratio, catalog }) {
         </div>
         <ol className="relative grid grid-cols-5">
           {LEVELS.map((lv, i) => {
-            const state = i < cur ? "done" : i === cur ? "current" : "next";
-            const info = byLevel[lv];
+            const line = lineBy[lv];
+            const state =
+              i === cur
+                ? "current"
+                : lines
+                  ? line?.is_completed
+                    ? "done"
+                    : "next"
+                  : i < cur
+                    ? "done"
+                    : "next";
+            const info = line || byLevel[lv];
             return (
               <li key={lv} className="flex flex-col items-center text-center">
                 <span
@@ -152,9 +166,11 @@ function Journey({ level, ratio, catalog }) {
                     ? `Đang học · ${pct(ratio)}%`
                     : state === "done"
                       ? "Đã xong"
-                      : info?.lesson_count
-                        ? `${info.lesson_count} bài · đang chờ`
-                        : "Sắp mở"}
+                      : line?.joined && line.lesson_count
+                        ? `Đã đi ${line.done_count}/${line.lesson_count} ga`
+                        : info?.lesson_count
+                          ? `${info.lesson_count} bài · đang chờ`
+                          : "Sắp mở"}
                 </span>
                 {info?.estimated_weeks && state !== "done" && (
                   <span className="hidden text-[0.7rem] text-muted sm:block">
@@ -166,6 +182,56 @@ function Journey({ level, ratio, catalog }) {
           })}
         </ol>
       </div>
+    </div>
+  );
+}
+
+// Đổi tuyến: tiến độ từng tuyến giữ nguyên, đổi qua lại được; bài tuyến cũ vẫn mở để ôn.
+function useSwitchLine() {
+  const [busy, setBusy] = useState("");
+  const start = async (line) => {
+    const name = LINES[line.level]?.name || line.title;
+    if (!window.confirm(`Chuyển sang ${name}? Tiến độ tuyến hiện tại vẫn được giữ, bạn có thể quay lại bất cứ lúc nào.`)) return;
+    setBusy(line.code);
+    try {
+      await api.post(`/learning/roadmaps/${line.code}/start`);
+      invalidate("/progress"); // trang Tiến độ tính theo tuyến đang học
+      refresh("/learning/"); // lộ trình, danh sách tuyến, kế hoạch học
+      toast(`Đã chuyển sang ${name}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setBusy("");
+    }
+  };
+  return { busy, start };
+}
+
+function LineSwitcher({ lines, busy, onStart }) {
+  const others = (lines || []).filter((l) => !l.is_active && l.lesson_count > 0);
+  if (!others.length) return null;
+  return (
+    <div className="panel mt-3 flex flex-wrap items-center gap-3 p-4">
+      <div className="min-w-[12rem] flex-1">
+        <p className="font-semibold">Đổi tuyến</p>
+        <p className="text-sm text-muted">Tiến độ từng tuyến được giữ nguyên, bài đã học vẫn mở để ôn.</p>
+      </div>
+      {others.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          onClick={() => onStart(l)}
+          disabled={Boolean(busy)}
+          className="btn btn-ghost gap-2 py-2 text-sm"
+        >
+          <LineMark level={l.level} />
+          {busy === l.code ? "Đang chuyển..." : LINES[l.level]?.name || l.title}
+          <span className="text-muted tabular-nums">
+            {l.joined ? `${l.done_count}/${l.lesson_count}` : `${l.lesson_count} bài`}
+          </span>
+        </button>
+      ))}
     </div>
   );
 }
@@ -547,6 +613,8 @@ function Legend({ color }) {
 export default function MyRoadmapPage() {
   const { data: roadmap, error, loading } = useApi("/learning/my-roadmap");
   const { data: catalog } = useApi("/catalog/roadmaps");
+  const { data: lines } = useApi("/learning/roadmaps");
+  const { busy, start } = useSwitchLine();
 
   // Tải trước nội dung các bài đã mở khoá: bấm vào là hiện ngay
   useEffect(() => {
@@ -577,6 +645,8 @@ export default function MyRoadmapPage() {
     (r) => r.id === roadmap.id || r.code === roadmap.code,
   )?.estimated_weeks;
   const nextLevel = LEVELS[LEVELS.indexOf(level) + 1];
+  const nextLine = lines?.find((l) => l.level === nextLevel && l.lesson_count > 0);
+  const finished = all.length > 0 && done === all.length;
 
   let index = 0;
   let prevTitle = null;
@@ -598,7 +668,8 @@ export default function MyRoadmapPage() {
       )}
 
       <div className="mt-6" data-tour="hoc-hanh-trinh">
-        <Journey level={level} ratio={ratio} catalog={catalog} />
+        <Journey level={level} ratio={ratio} catalog={catalog} lines={lines} />
+        <LineSwitcher lines={lines} busy={busy} onStart={start} />
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3" data-tour="hoc-so-lieu">
@@ -737,20 +808,34 @@ export default function MyRoadmapPage() {
           <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-line p-5">
             <LineMark
               level={nextLevel}
-              className={done === all.length && all.length ? "" : "opacity-50"}
+              className={finished ? "" : "opacity-50"}
             />
             <div className="min-w-0 flex-1">
               <p className="font-semibold">
                 Ga đổi tuyến: {LINES[nextLevel].name}
               </p>
               <p className="text-sm text-muted">
-                Qua hết các ga của tuyến {level} để chuyển sang{" "}
-                {LINES[nextLevel].name} ({LINES[nextLevel].sub}).
+                {!nextLine
+                  ? `${LINES[nextLevel].name} (${LINES[nextLevel].sub}) đang được biên soạn.`
+                  : finished
+                    ? `Bạn đã qua hết các ga tuyến ${level}. Lên tàu ${LINES[nextLevel].name} để học tiếp.`
+                    : `Nên qua hết các ga tuyến ${level} trước. Đã vững rồi thì có thể chuyển ngay, tiến độ tuyến ${level} vẫn được giữ.`}
               </p>
             </div>
-            <Link to={`/lo-trinh`} className="btn btn-ghost">
-              Xem các tuyến
-            </Link>
+            {nextLine ? (
+              <button
+                type="button"
+                onClick={() => start(nextLine)}
+                disabled={Boolean(busy)}
+                className={`btn ${finished ? "btn-primary" : "btn-ghost"}`}
+              >
+                {busy === nextLine.code ? "Đang chuyển..." : `Lên tàu ${LINES[nextLevel].name}`}
+              </button>
+            ) : (
+              <Link to={`/lo-trinh`} className="btn btn-ghost">
+                Xem các tuyến
+              </Link>
+            )}
           </div>
         )}
       </div>

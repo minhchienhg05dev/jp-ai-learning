@@ -56,13 +56,18 @@ def _load_roadmap(db, user_id: str) -> tuple[dict, list[dict], list[dict], list[
     if not rows:
         raise _not_found("Chưa có lộ trình học nào được xuất bản")
     roadmap = rows[0]
+    milestones, lessons = _roadmap_content(db, roadmap["id"])
+    return roadmap, milestones, lessons, progress
 
-    milestones = db.table("milestones").select("*").eq("roadmap_id", roadmap["id"]).order("order_no").execute().data
+
+def _roadmap_content(db, roadmap_id: str) -> tuple[list[dict], list[dict]]:
+    """Các chặng (theo thứ tự) và các bài đã xuất bản của một lộ trình."""
+    milestones = db.table("milestones").select("*").eq("roadmap_id", roadmap_id).order("order_no").execute().data
     ms_ids = [m["id"] for m in milestones]
     lessons = (
         db.table("lessons").select("*").in_("milestone_id", ms_ids).eq("status", "published").execute().data if ms_ids else []
     )
-    return roadmap, milestones, lessons, progress
+    return milestones, lessons
 
 
 def build_roadmap(user_id: str) -> dict:
@@ -121,11 +126,116 @@ def get_my_roadmap(user_id: str) -> dict:
     return build_roadmap(user_id)
 
 
+# ---------------------------------------------------------------- đổi tuyến (N5 -> N4 ...)
+LEVEL_ORDER = {"N5": 0, "N4": 1, "N3": 2, "N2": 3, "N1": 4}
+
+
+def list_my_roadmaps(user_id: str) -> list[dict]:
+    """Các lộ trình đã xuất bản kèm tiến độ của người học: số bài, số bài đã xong, tuyến đang học, tuyến đã từng học."""
+    db = get_admin_client()
+    roadmaps, milestones, mine, progress = parallel(
+        lambda: db.table("roadmaps").select("*").eq("status", "published").execute().data,
+        lambda: db.table("milestones").select("id, roadmap_id").execute().data,
+        lambda: db.table("user_roadmaps").select("roadmap_id, is_active").eq("user_id", user_id).execute().data,
+        lambda: db.table("lesson_progress").select("lesson_id, completed_at").eq("user_id", user_id).execute().data,
+    )
+    rm_ids = {r["id"] for r in roadmaps}
+    ms_rm = {m["id"]: m["roadmap_id"] for m in milestones if m["roadmap_id"] in rm_ids}
+    lessons = (
+        db.table("lessons").select("id, milestone_id").in_("milestone_id", list(ms_rm)).eq("status", "published").execute().data
+        if ms_rm
+        else []
+    )
+    done = {p["lesson_id"] for p in progress if p.get("completed_at")}
+    joined = {r["roadmap_id"] for r in mine}
+    active = next((r["roadmap_id"] for r in mine if r.get("is_active")), None)
+    if active is None:  # chưa từng mở trang lộ trình: tuyến mặc định (N5) sẽ được gán khi mở
+        active = next((r["id"] for r in roadmaps if r["code"] == DEFAULT_ROADMAP_CODE), None)
+    count: dict[str, int] = {}
+    finished: dict[str, int] = {}
+    for lesson in lessons:
+        rid = ms_rm[lesson["milestone_id"]]
+        count[rid] = count.get(rid, 0) + 1
+        finished[rid] = finished.get(rid, 0) + (lesson["id"] in done)
+    out = [
+        {
+            "code": r["code"],
+            "title": r["title"],
+            "level": r["level"],
+            "description": r.get("description"),
+            "estimated_weeks": r.get("estimated_weeks"),
+            "lesson_count": count.get(r["id"], 0),
+            "done_count": finished.get(r["id"], 0),
+            "is_active": r["id"] == active,
+            "joined": r["id"] in joined or r["id"] == active,
+            "is_completed": count.get(r["id"], 0) > 0 and finished.get(r["id"], 0) == count.get(r["id"], 0),
+        }
+        for r in roadmaps
+    ]
+    return sorted(out, key=lambda r: (LEVEL_ORDER.get(r["level"], 9), r["code"]))
+
+
+def start_roadmap(user_id: str, code: str) -> dict:
+    """Chuyển sang (hoặc quay lại) một lộ trình. Tiến độ các tuyến giữ nguyên; bài tuyến cũ vẫn mở được để ôn."""
+    db = get_admin_client()
+    rows = db.table("roadmaps").select("*").eq("code", code).eq("status", "published").limit(1).execute().data
+    if not rows:
+        raise _not_found("Không tìm thấy tuyến này")
+    roadmap = rows[0]
+    mine, (_, lessons) = parallel(
+        lambda: db.table("user_roadmaps").select("*").eq("user_id", user_id).execute().data,
+        lambda: _roadmap_content(db, roadmap["id"]),
+    )
+    if not lessons:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Tuyến {roadmap['level']} chưa có bài nào được xuất bản")
+    active = [r for r in mine if r.get("is_active")]
+    if any(r["roadmap_id"] == roadmap["id"] for r in active):
+        return build_roadmap(user_id)  # đang học tuyến này rồi
+    # Mỗi người chỉ có một tuyến đang học (index one_active_roadmap_per_user): tắt tuyến cũ trước, rồi mới bật tuyến mới
+    for r in active:
+        db.table("user_roadmaps").update({"is_active": False}).eq("id", r["id"]).execute()
+    existing = next((r for r in mine if r["roadmap_id"] == roadmap["id"]), None)
+    now = datetime.now(timezone.utc).isoformat()
+    if existing:
+        db.table("user_roadmaps").update({"is_active": True, "activated_at": now}).eq("id", existing["id"]).execute()
+    else:
+        db.table("user_roadmaps").insert({"user_id": user_id, "roadmap_id": roadmap["id"], "is_active": True}).execute()
+    return build_roadmap(user_id)
+
+
 # ---------------------------------------------------------------- kiểm tra quyền vào bài
 def lesson_context(user_id: str, lesson_id: str) -> dict:
     """Bài trong lộ trình đang học, kèm tiến độ, chặng và bài kế tiếp. Bài còn khoá thì báo 403, không có thì 404.
+    Bài của tuyến khác mà người học đã từng học (đã đổi tuyến) vẫn mở được để ôn, theo đúng luật khoá của tuyến đó.
     Dùng chung cho bài thường và bài chữ cái (module kana)."""
-    _, milestones, lessons, progress = _load_roadmap(get_admin_client(), user_id)
+    db = get_admin_client()
+    _, milestones, lessons, progress = _load_roadmap(db, user_id)
+    found = _locate(lesson_id, milestones, lessons, progress)
+    if found is None:
+        other = _joined_roadmap_of_lesson(db, user_id, lesson_id)
+        if other:
+            found = _locate(lesson_id, *_roadmap_content(db, other), progress)
+    if found is None:
+        raise _not_found("Bài học không có trong lộ trình của bạn")
+    return found
+
+
+def _joined_roadmap_of_lesson(db, user_id: str, lesson_id: str) -> str | None:
+    """Id lộ trình chứa bài, nếu người học đã từng học lộ trình đó (có dòng user_roadmaps); không thì None."""
+    rows = db.table("lessons").select("milestone_id").eq("id", lesson_id).eq("status", "published").limit(1).execute().data
+    if not rows or not rows[0].get("milestone_id"):
+        return None
+    ms = db.table("milestones").select("roadmap_id").eq("id", rows[0]["milestone_id"]).limit(1).execute().data
+    if not ms:
+        return None
+    joined = (
+        db.table("user_roadmaps").select("id").eq("user_id", user_id).eq("roadmap_id", ms[0]["roadmap_id"]).limit(1).execute().data
+    )
+    return ms[0]["roadmap_id"] if joined else None
+
+
+def _locate(lesson_id: str, milestones: list[dict], lessons: list[dict], progress: list[dict]) -> dict | None:
+    """Tìm bài trong một lộ trình theo luật mở khoá tuần tự. Còn khoá thì 403; không thuộc lộ trình này thì None."""
     progress_by_lesson = {p["lesson_id"]: p for p in progress}
     ms_order = {m["id"]: i for i, m in enumerate(milestones)}
     ordered = sorted(lessons, key=lambda x: (ms_order.get(x["milestone_id"], 0), x["order_no"]))
@@ -146,7 +256,7 @@ def lesson_context(user_id: str, lesson_id: str) -> dict:
                 "next": ordered[i + 1] if i + 1 < len(ordered) else None,
             }
         previous_completed = p.get("completed_at") is not None
-    raise _not_found("Bài học không có trong lộ trình của bạn")
+    return None
 
 
 def _require_unlocked(user_id: str, lesson_id: str) -> dict:
