@@ -137,6 +137,9 @@ def test_login_ok_and_wrong_password(ctx):
     client.post("/api/auth/register", json=GOOD)
     r = client.post("/api/auth/login", json={"email": GOOD["email"], "password": GOOD["password"]})
     assert r.status_code == 200 and r.json()["access_token"] == "at-u1"
+    # thông tin người dùng lấy từ hồ sơ đã đọc khi kiểm tra khoá, không đọc lại
+    assert r.json()["user"]["display_name"] == "Minh" and r.json()["user"]["role"] == "learner"
+    # ngày hoạt động ghi sau khi trả kết quả (BackgroundTasks), TestClient chờ xong mới trả về
     assert db.tables["profiles"][0]["last_active_date"]
 
     wrong = client.post("/api/auth/login", json={"email": GOOD["email"], "password": "Sai123456"})
