@@ -103,11 +103,15 @@ def ask_json(db, user_id: str, feature: str, log_name: str, system: str, prompt:
 
 
 # ------------------------------------------------------------- lưu kết quả của người học (bảng ai_items)
-def save_item(user_id: str, kind: str, key: str, content: dict) -> dict:
-    """Lưu / cập nhật một mục (câu chuyện gợi nhớ, kế hoạch học...) theo (người dùng, loại, khoá)."""
+def save_item(user_id: str, kind: str, key: str, content: dict, item_id: str | None = None) -> dict:
+    """Lưu / cập nhật một mục (câu chuyện gợi nhớ, kế hoạch học...) theo (người dùng, loại, khoá).
+    item_id: id của mục đã đọc được trước đó thì cập nhật thẳng, khỏi tìm lại (bớt một lượt đi mạng)."""
     db = get_admin_client()
     now = datetime.now(timezone.utc).isoformat()
     try:
+        if item_id:
+            db.table("ai_items").update({"content": content, "updated_at": now}).eq("id", item_id).eq("user_id", user_id).execute()
+            return {"id": item_id, "kind": kind, "key": key, "content": content, "updated_at": now}
         rows = db.table("ai_items").select("id").eq("user_id", user_id).eq("kind", kind).eq("key", key).execute().data
         if rows:
             db.table("ai_items").update({"content": content, "updated_at": now}).eq("id", rows[0]["id"]).execute()

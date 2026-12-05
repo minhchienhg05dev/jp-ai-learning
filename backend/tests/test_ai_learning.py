@@ -130,6 +130,10 @@ def test_plan_generate_behind_and_weekly(ctx):
     assert again["weeks"][0]["lessons"][0]["done"] is True
     fresh = c.post("/api/learning/plan/refresh").json()
     assert fresh["generated_at"] != p["generated_at"] and any("xong thêm 1 bài" in x for x in fresh["changes"])
+    # lưu đè đúng một dòng (cập nhật thẳng theo id), và nhật ký dự phòng vẫn được ghi
+    rows = [r for r in db.tables["ai_items"] if r["kind"] == "plan"]
+    assert len(rows) == 1 and rows[0]["content"]["generated_at"] == fresh["generated_at"]
+    assert len([x for x in db.tables["ai_logs"] if x["feature"] == "plan" and x["status"] == "fallback"]) == 2
 
 
 def test_plan_focus_from_mistakes(ctx):
