@@ -1,0 +1,488 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N4_L03",
+    "order_no": 3,
+    "title": "Bài 3 - Vừa làm vừa…, kể lý do",
+    "level": "N4",
+    "description": "～ながら (vừa… vừa…), ～し、～し (liệt kê lý do), ～ています chỉ thói quen và công việc."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "運動します",
+      "furigana": "うんどうします",
+      "meaning_vi": "vận động, tập thể dục",
+      "example_ja": "毎朝公園で運動しています。",
+      "example_vi": "Sáng nào tôi cũng tập thể dục ở công viên.",
+      "han_viet": "VẬN ĐỘNG"
+    },
+    {
+      "order_no": 2,
+      "word": "歌手",
+      "furigana": "かしゅ",
+      "meaning_vi": "ca sĩ",
+      "example_ja": "好きな歌手はだれですか。",
+      "example_vi": "Ca sĩ bạn thích là ai?",
+      "han_viet": "CA THỦ"
+    },
+    {
+      "order_no": 3,
+      "word": "番組",
+      "furigana": "ばんぐみ",
+      "meaning_vi": "chương trình (TV, radio)",
+      "example_ja": "テレビの番組を見ながら晩ご飯を食べます。",
+      "example_vi": "Tôi vừa xem chương trình TV vừa ăn tối.",
+      "han_viet": "PHIÊN TỔ"
+    },
+    {
+      "order_no": 4,
+      "word": "アルバイト",
+      "furigana": "アルバイト",
+      "meaning_vi": "việc làm thêm",
+      "example_ja": "弟はアルバイトをしながら大学に通っています。",
+      "example_vi": "Em trai tôi vừa làm thêm vừa đi học đại học."
+    },
+    {
+      "order_no": 5,
+      "word": "通います",
+      "furigana": "かよいます",
+      "meaning_vi": "đi lại đều đặn (đi học, đi làm)",
+      "example_ja": "毎日自転車で大学に通っています。",
+      "example_vi": "Hằng ngày tôi đi xe đạp đến trường đại học.",
+      "han_viet": "THÔNG"
+    },
+    {
+      "order_no": 6,
+      "word": "店員",
+      "furigana": "てんいん",
+      "meaning_vi": "nhân viên cửa hàng",
+      "example_ja": "この店の店員はとても親切です。",
+      "example_vi": "Nhân viên cửa hàng này rất tử tế.",
+      "han_viet": "ĐIẾM VIÊN"
+    },
+    {
+      "order_no": 7,
+      "word": "給料",
+      "furigana": "きゅうりょう",
+      "meaning_vi": "tiền lương",
+      "example_ja": "この会社は給料もいいし、休みも多いです。",
+      "example_vi": "Công ty này lương cao, ngày nghỉ cũng nhiều.",
+      "han_viet": "CẤP LIỆU"
+    },
+    {
+      "order_no": 8,
+      "word": "優しい",
+      "furigana": "やさしい",
+      "meaning_vi": "hiền, tốt bụng",
+      "example_ja": "田中さんは優しいし、おもしろいです。",
+      "example_vi": "Anh Tanaka vừa hiền vừa vui tính.",
+      "han_viet": "ƯU"
+    },
+    {
+      "order_no": 9,
+      "word": "親切",
+      "furigana": "しんせつ",
+      "meaning_vi": "tử tế, tốt bụng",
+      "example_ja": "この町の人はみんな親切です。",
+      "example_vi": "Người ở thị trấn này ai cũng tử tế.",
+      "han_viet": "THÂN THIẾT"
+    },
+    {
+      "order_no": 10,
+      "word": "値段",
+      "furigana": "ねだん",
+      "meaning_vi": "giá cả",
+      "example_ja": "この店は値段も安いし、味もいいです。",
+      "example_vi": "Quán này giá rẻ, mà vị cũng ngon.",
+      "han_viet": "TRỊ ĐOẠN"
+    },
+    {
+      "order_no": 11,
+      "word": "人気",
+      "furigana": "にんき",
+      "meaning_vi": "được yêu thích, nổi tiếng",
+      "example_ja": "この歌手は若い人に人気があります。",
+      "example_vi": "Ca sĩ này được giới trẻ yêu thích.",
+      "han_viet": "NHÂN KHÍ"
+    },
+    {
+      "order_no": 12,
+      "word": "経験",
+      "furigana": "けいけん",
+      "meaning_vi": "kinh nghiệm",
+      "example_ja": "この仕事は経験がなくても大丈夫です。",
+      "example_vi": "Công việc này không có kinh nghiệm cũng không sao.",
+      "han_viet": "KINH NGHIỆM"
+    },
+    {
+      "order_no": 13,
+      "word": "習います",
+      "furigana": "ならいます",
+      "meaning_vi": "học (từ ai đó)",
+      "example_ja": "週に2回ピアノを習っています。",
+      "example_vi": "Tôi học piano mỗi tuần 2 lần.",
+      "han_viet": "TẬP"
+    },
+    {
+      "order_no": 14,
+      "word": "歩きます",
+      "furigana": "あるきます",
+      "meaning_vi": "đi bộ",
+      "example_ja": "音楽を聞きながら歩くのが好きです。",
+      "example_vi": "Tôi thích vừa nghe nhạc vừa đi bộ.",
+      "han_viet": "BỘ"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "歩",
+      "on_reading": "ホ、ブ",
+      "kun_reading": "ある(く)",
+      "han_viet": "BỘ",
+      "meaning_vi": "đi bộ, bước",
+      "radical": "止",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "歩く",
+          "furigana": "あるく",
+          "meaning_vi": "đi bộ"
+        },
+        {
+          "word": "散歩",
+          "furigana": "さんぽ",
+          "meaning_vi": "đi dạo"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "歌",
+      "on_reading": "カ",
+      "kun_reading": "うた、うた(う)",
+      "han_viet": "CA",
+      "meaning_vi": "bài hát, hát",
+      "radical": "欠",
+      "stroke_count": 14,
+      "compounds": [
+        {
+          "word": "歌",
+          "furigana": "うた",
+          "meaning_vi": "bài hát"
+        },
+        {
+          "word": "歌手",
+          "furigana": "かしゅ",
+          "meaning_vi": "ca sĩ"
+        },
+        {
+          "word": "歌う",
+          "furigana": "うたう",
+          "meaning_vi": "hát"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "運",
+      "on_reading": "ウン",
+      "kun_reading": "はこ(ぶ)",
+      "han_viet": "VẬN",
+      "meaning_vi": "vận chuyển, vận may",
+      "radical": "辵 (辶)",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "運動",
+          "furigana": "うんどう",
+          "meaning_vi": "vận động"
+        },
+        {
+          "word": "運転",
+          "furigana": "うんてん",
+          "meaning_vi": "lái xe"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "動",
+      "on_reading": "ドウ",
+      "kun_reading": "うご(く)",
+      "han_viet": "ĐỘNG",
+      "meaning_vi": "chuyển động",
+      "radical": "力",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "運動",
+          "furigana": "うんどう",
+          "meaning_vi": "vận động"
+        },
+        {
+          "word": "動物",
+          "furigana": "どうぶつ",
+          "meaning_vi": "động vật"
+        },
+        {
+          "word": "動く",
+          "furigana": "うごく",
+          "meaning_vi": "chuyển động, chạy (máy)"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "料",
+      "on_reading": "リョウ",
+      "kun_reading": null,
+      "han_viet": "LIỆU",
+      "meaning_vi": "nguyên liệu, tiền phí",
+      "radical": "斗",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "料理",
+          "furigana": "りょうり",
+          "meaning_vi": "món ăn, nấu ăn"
+        },
+        {
+          "word": "給料",
+          "furigana": "きゅうりょう",
+          "meaning_vi": "tiền lương"
+        },
+        {
+          "word": "料金",
+          "furigana": "りょうきん",
+          "meaning_vi": "phí, cước"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V1(ます bỏ ます) ながら V2",
+      "meaning_vi": "vừa V1 vừa V2 (cùng một người, cùng lúc)",
+      "usage": "Hành động chính là V2, V1 là hành động kèm theo. Cũng dùng cho hai việc song song trong thời gian dài: 働きながら大学で勉強しています.",
+      "notes": "Hai hành động phải do cùng một người làm.",
+      "examples": [
+        {
+          "ja": "音楽を聞きながら勉強します。",
+          "vi": "Tôi vừa nghe nhạc vừa học."
+        },
+        {
+          "ja": "テレビを見ながら晩ご飯を食べないでください。",
+          "vi": "Đừng vừa xem TV vừa ăn tối."
+        },
+        {
+          "ja": "弟はアルバイトをしながら大学に通っています。",
+          "vi": "Em trai tôi vừa làm thêm vừa đi học đại học."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) し、(thể thông thường) し、～",
+      "meaning_vi": "vừa… lại vừa… (liệt kê lý do, đặc điểm)",
+      "usage": "Liệt kê 2–3 lý do hoặc đặc điểm, thường cùng chiều tốt hoặc cùng chiều xấu. Hay đi với も: 値段も安いし、味もいいし….",
+      "notes": "Có thể chỉ nêu một lý do với し để ngầm hiểu còn lý do khác: 雨も降っているし、きょうはうちで休みます.",
+      "examples": [
+        {
+          "ja": "この店は安いし、おいしいし、店員も親切です。",
+          "vi": "Quán này vừa rẻ vừa ngon, nhân viên lại tử tế."
+        },
+        {
+          "ja": "雨も降っているし、きょうはうちで休みます。",
+          "vi": "Trời lại đang mưa, nên hôm nay tôi nghỉ ở nhà."
+        },
+        {
+          "ja": "田中さんは優しいし、頭もいいし、みんなに人気があります。",
+          "vi": "Anh Tanaka vừa hiền vừa thông minh, nên được mọi người yêu quý."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て います (thói quen, công việc)",
+      "meaning_vi": "thường xuyên làm V; đang làm công việc gì (trong thời gian dài)",
+      "usage": "Diễn tả thói quen lặp lại (毎朝走っています) hoặc nghề nghiệp, công việc kéo dài (銀行で働いています).",
+      "notes": "Cùng hình thức với ～ています 'đang làm' đã học ở N5; phân biệt nhờ ngữ cảnh và các từ như 毎朝, 週に2回.",
+      "examples": [
+        {
+          "ja": "毎朝30分運動しています。",
+          "vi": "Sáng nào tôi cũng tập thể dục 30 phút."
+        },
+        {
+          "ja": "姉は病院で看護師をしています。",
+          "vi": "Chị tôi làm y tá ở bệnh viện."
+        },
+        {
+          "ja": "週に2回ピアノを習っています。",
+          "vi": "Tôi học piano mỗi tuần 2 lần."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L03_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.3,
+      "question_text": "音楽を（　）ながら、勉強します。",
+      "options": [
+        {
+          "key": "A",
+          "text": "聞き",
+          "explain": "Đúng: ながら đi sau động từ thể ます bỏ ます: 聞きます → 聞き."
+        },
+        {
+          "key": "B",
+          "text": "聞く",
+          "explain": "Sai: không dùng thể từ điển trước ながら."
+        },
+        {
+          "key": "C",
+          "text": "聞いて",
+          "explain": "Sai: không dùng thể て trước ながら."
+        },
+        {
+          "key": "D",
+          "text": "聞いた",
+          "explain": "Sai: không dùng thể た trước ながら."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "V(ます bỏ ます) + ながら: 聞きながら = vừa nghe vừa…"
+    },
+    {
+      "code": "Q_N4_L03_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Căn phòng này vừa rộng vừa sáng.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "この部屋は広いし、明るいです。",
+          "explain": "Đúng: し đi sau thể thông thường của tính từ (広い)."
+        },
+        {
+          "key": "B",
+          "text": "この部屋は広いながら、明るいです。",
+          "explain": "Sai: ながら dùng cho hai hành động cùng lúc, không dùng để liệt kê tính chất."
+        },
+        {
+          "key": "C",
+          "text": "この部屋は広くし、明るいです。",
+          "explain": "Sai: し đi sau thể thông thường 広い, không đi sau 広く."
+        },
+        {
+          "key": "D",
+          "text": "この部屋は広いでし、明るいです。",
+          "explain": "Sai: tính từ đuôi い không thêm で trước し."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Liệt kê đặc điểm: (thể thông thường) し、～. 広いし、明るいです."
+    },
+    {
+      "code": "Q_N4_L03_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Anh trai tôi làm việc ở ngân hàng.」兄は銀行で（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "働いています",
+          "explain": "Đúng: công việc hiện tại kéo dài dùng ～ています."
+        },
+        {
+          "key": "B",
+          "text": "働きながらいます",
+          "explain": "Sai: ながら phải nối với một động từ khác, không đi với います."
+        },
+        {
+          "key": "C",
+          "text": "働いてあります",
+          "explain": "Sai: ～てあります chỉ dùng với tha động từ có đối tượng."
+        },
+        {
+          "key": "D",
+          "text": "働いておきます",
+          "explain": "Sai: ～ておきます là làm sẵn để chuẩn bị, không chỉ nghề nghiệp."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nói về công việc, nghề nghiệp hiện tại: V て います. 銀行で働いています."
+    },
+    {
+      "code": "Q_N4_L03_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「給料」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "tiền lương",
+          "explain": "Đúng: 給料 (CẤP LIỆU) là tiền lương."
+        },
+        {
+          "key": "B",
+          "text": "giá cả",
+          "explain": "Sai: giá cả là 値段."
+        },
+        {
+          "key": "C",
+          "text": "tiền thối lại",
+          "explain": "Sai: tiền thối lại là お釣り."
+        },
+        {
+          "key": "D",
+          "text": "học phí",
+          "explain": "Sai: học phí là 授業料."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "給料 đọc là きゅうりょう, nghĩa là tiền lương."
+    },
+    {
+      "code": "Q_N4_L03_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「運動」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "うんどう",
+          "explain": "Đúng: 運動 đọc là うんどう, có trường âm ở cuối."
+        },
+        {
+          "key": "B",
+          "text": "うんとう",
+          "explain": "Sai: 動 đọc là どう (âm đục)."
+        },
+        {
+          "key": "C",
+          "text": "うんど",
+          "explain": "Sai: thiếu trường âm, phải là どう."
+        },
+        {
+          "key": "D",
+          "text": "うんどお",
+          "explain": "Sai: trường âm của お viết bằng う: どう."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "運動 (VẬN ĐỘNG) đọc là うんどう, nghĩa là vận động, tập thể dục."
+    }
+  ]
+}

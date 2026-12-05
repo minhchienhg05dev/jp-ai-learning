@@ -6,6 +6,7 @@ Phụ trách: Chiến. Chạy ở thư mục `backend`, đã bật `.venv`.
     python -m scripts.import_seed                    # kiểm tra rồi nạp tất cả file n*_l*.json
     python -m scripts.import_seed n5_l02.json        # chỉ nạp một file
     python -m scripts.import_seed --review           # nạp bài ở trạng thái Chờ duyệt (đi qua kiểm duyệt bốn mắt)
+    python -m scripts.import_seed --review --level N4   # chỉ nạp các file của một cấp độ (n4_l*.json)
     python -m scripts.import_seed --to-excel bai_n5.xlsx   # gom các file JSON thành một file Excel theo mẫu nhập bài
 
 Mặc định bài và câu hỏi được nạp ở trạng thái Đã xuất bản. Với --review, bài và câu hỏi vào hàng chờ ở trang
@@ -147,7 +148,8 @@ def import_one(db, data: dict, state: dict, review: bool = False, created_by: st
             .execute()
         )
         state["roadmap"] = roadmap
-    elif "roadmap" not in state:
+    elif "roadmap" not in state or state["roadmap"].get("level") != level:
+        # chưa có lộ trình, hoặc lộ trình nhớ từ file trước thuộc cấp độ khác (ví dụ nạp N4 rồi tới N5)
         code = f"ROADMAP_{level}"
         found = db.table("roadmaps").select("*").eq("code", code).limit(1).execute().data
         if not found:
@@ -293,6 +295,11 @@ def import_one(db, data: dict, state: dict, review: bool = False, created_by: st
 
 
 # --------------------------------------------------------------------------- chạy
+def level_files(level: str) -> list[str]:
+    """Tên các file seed của một cấp độ theo thứ tự, ví dụ level_files("N4") -> ["n4_l01.json", ...]."""
+    return [p.name for p in sorted(SEED_DIR.glob(f"{level.lower()}_l*.json"))]
+
+
 def load_files(names: list[str]) -> list[tuple[str, dict]]:
     paths = [SEED_DIR / n for n in names] if names else sorted(SEED_DIR.glob("n*_l*.json"))
     if not paths:
@@ -314,9 +321,15 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="chỉ kiểm tra file, không nạp")
     parser.add_argument("--review", action="store_true", help="nạp ở trạng thái Chờ duyệt thay vì Đã xuất bản")
     parser.add_argument("--to-excel", metavar="FILE", help="không nạp, chỉ ghi các file JSON ra một file Excel theo mẫu")
+    parser.add_argument("--level", choices=sorted(LEVELS), help="chỉ lấy các file của một cấp độ, ví dụ --level N4")
     args = parser.parse_args()
 
-    files = load_files(args.files)
+    names = args.files
+    if args.level:
+        names = [n for n in (names or level_files(args.level)) if n.lower().startswith(args.level.lower() + "_")]
+        if not names:
+            sys.exit(f"Không có file nào của cấp {args.level} trong {SEED_DIR}")
+    files = load_files(names)
     all_errors: list[str] = []
     for name, data in files:
         all_errors += validate(data, name)

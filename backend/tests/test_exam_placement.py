@@ -34,7 +34,7 @@ MOCK = {
 def ctx(monkeypatch):
     db = FakeSupabase()
     state: dict = {}
-    for _, data in import_seed.load_files([]):
+    for _, data in import_seed.load_files(import_seed.level_files("N5")):
         import_seed.import_one(db, data, state)
     db.tables["mock_exams"] = [dict(MOCK)]
     for mod in (exam_service, guest_service, learning_service, quiz_service):

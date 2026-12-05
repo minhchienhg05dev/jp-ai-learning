@@ -26,6 +26,28 @@ python -m scripts.import_seed --review    # nạp: bài 2 - 25 vào hàng Chờ 
 
 Sau đó vào **Quản trị > Kiểm duyệt**, bằng tài khoản kiểm duyệt viên: xem từng bài, bấm Duyệt rồi Xuất bản.
 
+## Lộ trình N4 (`n4_lXX.json`)
+
+Nối tiếp N5, dự kiến **25 bài trong 5 chặng** (mỗi chặng 5 bài). File `n4_l01.json` có khối `roadmap` (`ROADMAP_N4`). Chặng N4 đánh số từ 1, không có chặng chữ cái.
+
+| Chặng | Bài | Nội dung chính |
+|---|---|---|
+| 1. Nói tự nhiên hơn | 1 - 5 | ～んです, ～ていただけませんか, thể khả năng, ～ながら, ～し, tự/tha động từ, ～てしまう, ～てある, ～ておく |
+| 2. Dự định, lời khuyên, điều kiện | 6 - 10 | (đang soạn) |
+| 3. Mục đích và thay đổi | 11 - 15 | (đang soạn) |
+| 4. Cho nhận và cảm nhận | 16 - 20 | (đang soạn) |
+| 5. Tin đồn, sai khiến, kính ngữ | 21 - 25 | (đang soạn) |
+
+Nạp riêng N4 vào hàng Chờ duyệt (không đụng tới bài N5):
+
+```bash
+python -m scripts.import_seed --check --level N4
+python -m scripts.import_seed --review --level N4
+```
+
+Lộ trình N4 hiện "Sắp mở" với học viên cho tới khi có bài được duyệt và xuất bản.
+
+
 ## Quy tắc khi soạn (theo báo cáo, mục 4.6 và BR08, BR12)
 
 | Phần | Quy tắc |

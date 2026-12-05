@@ -1,0 +1,473 @@
+{
+  "milestone": {
+    "order_no": 1
+  },
+  "lesson": {
+    "code": "N4_L02",
+    "order_no": 2,
+    "title": "Bài 2 - Làm được và nhìn thấy",
+    "level": "N4",
+    "description": "Thể khả năng của động từ, 見えます・聞こえます, ～しか～ません."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "見えます",
+      "furigana": "みえます",
+      "meaning_vi": "nhìn thấy (tự nhiên thấy)",
+      "example_ja": "窓から海が見えます。",
+      "example_vi": "Từ cửa sổ nhìn thấy biển.",
+      "han_viet": "KIẾN"
+    },
+    {
+      "order_no": 2,
+      "word": "聞こえます",
+      "furigana": "きこえます",
+      "meaning_vi": "nghe thấy (tự nhiên nghe thấy)",
+      "example_ja": "隣の部屋から音楽が聞こえます。",
+      "example_vi": "Nghe thấy tiếng nhạc từ phòng bên cạnh.",
+      "han_viet": "VĂN"
+    },
+    {
+      "order_no": 3,
+      "word": "漢字",
+      "furigana": "かんじ",
+      "meaning_vi": "chữ Hán",
+      "example_ja": "漢字を百ぐらい書けます。",
+      "example_vi": "Tôi viết được khoảng 100 chữ Hán.",
+      "han_viet": "HÁN TỰ"
+    },
+    {
+      "order_no": 4,
+      "word": "写真",
+      "furigana": "しゃしん",
+      "meaning_vi": "ảnh, bức ảnh",
+      "example_ja": "ここで写真が撮れますか。",
+      "example_vi": "Ở đây có chụp ảnh được không?",
+      "han_viet": "TẢ CHÂN"
+    },
+    {
+      "order_no": 5,
+      "word": "音",
+      "furigana": "おと",
+      "meaning_vi": "tiếng, âm thanh (của vật)",
+      "example_ja": "雨の音が聞こえます。",
+      "example_vi": "Nghe thấy tiếng mưa.",
+      "han_viet": "ÂM"
+    },
+    {
+      "order_no": 6,
+      "word": "声",
+      "furigana": "こえ",
+      "meaning_vi": "giọng, tiếng (người, con vật)",
+      "example_ja": "子どもの声が聞こえます。",
+      "example_vi": "Nghe thấy tiếng trẻ con.",
+      "han_viet": "THANH"
+    },
+    {
+      "order_no": 7,
+      "word": "景色",
+      "furigana": "けしき",
+      "meaning_vi": "phong cảnh",
+      "example_ja": "山の上から町の景色がよく見えます。",
+      "example_vi": "Từ trên núi nhìn rõ phong cảnh thị trấn.",
+      "han_viet": "CẢNH SẮC"
+    },
+    {
+      "order_no": 8,
+      "word": "覚えます",
+      "furigana": "おぼえます",
+      "meaning_vi": "nhớ, học thuộc",
+      "example_ja": "毎日新しい言葉を十覚えます。",
+      "example_vi": "Mỗi ngày tôi học thuộc 10 từ mới.",
+      "han_viet": "GIÁC"
+    },
+    {
+      "order_no": 9,
+      "word": "直します",
+      "furigana": "なおします",
+      "meaning_vi": "sửa, chữa",
+      "example_ja": "この時計は直せますか。",
+      "example_vi": "Cái đồng hồ này có sửa được không?",
+      "han_viet": "TRỰC"
+    },
+    {
+      "order_no": 10,
+      "word": "はっきり",
+      "furigana": "はっきり",
+      "meaning_vi": "rõ ràng",
+      "example_ja": "声がはっきり聞こえません。",
+      "example_vi": "Không nghe rõ giọng."
+    },
+    {
+      "order_no": 11,
+      "word": "遠く",
+      "furigana": "とおく",
+      "meaning_vi": "nơi xa, ở xa",
+      "example_ja": "遠くに山が見えます。",
+      "example_vi": "Nhìn thấy núi ở đằng xa.",
+      "han_viet": "VIỄN"
+    },
+    {
+      "order_no": 12,
+      "word": "自由に",
+      "furigana": "じゆうに",
+      "meaning_vi": "tự do, thoải mái",
+      "example_ja": "ここでは自由に写真が撮れます。",
+      "example_vi": "Ở đây có thể chụp ảnh thoải mái.",
+      "han_viet": "TỰ DO"
+    },
+    {
+      "order_no": 13,
+      "word": "動物",
+      "furigana": "どうぶつ",
+      "meaning_vi": "động vật",
+      "example_ja": "この動物園では珍しい動物が見られます。",
+      "example_vi": "Ở vườn thú này có thể xem những loài vật hiếm.",
+      "han_viet": "ĐỘNG VẬT"
+    },
+    {
+      "order_no": 14,
+      "word": "珍しい",
+      "furigana": "めずらしい",
+      "meaning_vi": "hiếm, lạ",
+      "example_ja": "これは珍しい花ですね。",
+      "example_vi": "Đây là loài hoa hiếm nhỉ.",
+      "han_viet": "TRÂN"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "漢",
+      "on_reading": "カン",
+      "kun_reading": null,
+      "han_viet": "HÁN",
+      "meaning_vi": "Hán (Trung Hoa), người Hán",
+      "radical": "水 (氵)",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "漢字",
+          "furigana": "かんじ",
+          "meaning_vi": "chữ Hán"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "字",
+      "on_reading": "ジ",
+      "kun_reading": "あざ",
+      "han_viet": "TỰ",
+      "meaning_vi": "chữ",
+      "radical": "子",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "漢字",
+          "furigana": "かんじ",
+          "meaning_vi": "chữ Hán"
+        },
+        {
+          "word": "文字",
+          "furigana": "もじ",
+          "meaning_vi": "chữ viết"
+        },
+        {
+          "word": "数字",
+          "furigana": "すうじ",
+          "meaning_vi": "chữ số"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "写",
+      "on_reading": "シャ",
+      "kun_reading": "うつ(す)、うつ(る)",
+      "han_viet": "TẢ",
+      "meaning_vi": "chép, chụp",
+      "radical": "冖",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "写真",
+          "furigana": "しゃしん",
+          "meaning_vi": "ảnh"
+        },
+        {
+          "word": "写す",
+          "furigana": "うつす",
+          "meaning_vi": "chép lại, chụp lại"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "真",
+      "on_reading": "シン",
+      "kun_reading": "ま",
+      "han_viet": "CHÂN",
+      "meaning_vi": "thật, chính",
+      "radical": "目",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "写真",
+          "furigana": "しゃしん",
+          "meaning_vi": "ảnh"
+        },
+        {
+          "word": "真ん中",
+          "furigana": "まんなか",
+          "meaning_vi": "chính giữa"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "音",
+      "on_reading": "オン、イン",
+      "kun_reading": "おと、ね",
+      "han_viet": "ÂM",
+      "meaning_vi": "âm thanh, tiếng",
+      "radical": "音",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "音楽",
+          "furigana": "おんがく",
+          "meaning_vi": "âm nhạc"
+        },
+        {
+          "word": "音",
+          "furigana": "おと",
+          "meaning_vi": "tiếng, âm thanh"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể khả năng: V(e)る ・ V られる ・ できる ・ 来られる",
+      "meaning_vi": "có thể làm V",
+      "usage": "Nhóm I: đổi đuôi -u thành -e rồi thêm る (書く→書ける, 話す→話せる, 待つ→待てる). Nhóm II: bỏ る, thêm られる (食べる→食べられる, 見る→見られる). Nhóm III: する→できる, 来る→来られる. Tân ngữ thường đổi を thành が: 漢字が書けます.",
+      "notes": "Động từ khả năng chia như động từ nhóm II: 書けます, 書けない, 書けて. Không dùng thể khả năng với わかる, 見える, 聞こえる vì bản thân chúng đã mang nghĩa khả năng.",
+      "examples": [
+        {
+          "ja": "ミラーさんは漢字が読めます。",
+          "vi": "Anh Miller đọc được chữ Hán."
+        },
+        {
+          "ja": "この店ではカードが使えますか。",
+          "vi": "Ở cửa hàng này có dùng được thẻ không?"
+        },
+        {
+          "ja": "あしたは来られますか。…すみません、あしたは来られません。",
+          "vi": "Ngày mai bạn đến được không? …Xin lỗi, mai tôi không đến được."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N が 見えます ／ N が 聞こえます",
+      "meaning_vi": "nhìn thấy / nghe thấy N (tự lọt vào mắt, vào tai)",
+      "usage": "Dùng khi hình ảnh, âm thanh tự đến mà mình không chủ ý. Còn 見られます, 聞けます (thể khả năng) là có điều kiện hoặc có cơ hội để xem, để nghe.",
+      "notes": "見えます, 聞こえます là tự động từ nên đối tượng đánh dấu bằng が, không dùng を.",
+      "examples": [
+        {
+          "ja": "窓から富士山が見えます。",
+          "vi": "Từ cửa sổ nhìn thấy núi Phú Sĩ."
+        },
+        {
+          "ja": "隣の部屋からピアノの音が聞こえます。",
+          "vi": "Nghe thấy tiếng đàn piano từ phòng bên cạnh."
+        },
+        {
+          "ja": "新しい映画館で、毎週新しい映画が見られます。",
+          "vi": "Ở rạp mới, tuần nào cũng xem được phim mới."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N しか V ない",
+      "meaning_vi": "chỉ có N (nhấn mạnh là ít, không đủ)",
+      "usage": "しか luôn đi với thể phủ định. しか thay cho が, を; với các trợ từ khác thì đứng sau trợ từ đó: 日曜日にしか休めません.",
+      "notes": "だけ mang nghĩa trung tính (chỉ), còn しか～ない mang cảm giác ít ỏi, tiếc.",
+      "examples": [
+        {
+          "ja": "財布に千円しかありません。",
+          "vi": "Trong ví chỉ còn 1.000 yên."
+        },
+        {
+          "ja": "漢字はまだ五十しか書けません。",
+          "vi": "Tôi mới chỉ viết được 50 chữ Hán."
+        },
+        {
+          "ja": "日曜日しか休めません。",
+          "vi": "Tôi chỉ nghỉ được vào Chủ nhật."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L02_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "「話す」の可能形はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "話せる",
+          "explain": "Đúng: động từ nhóm I đổi す thành せ rồi thêm る."
+        },
+        {
+          "key": "B",
+          "text": "話される",
+          "explain": "Sai: đây là thể bị động hoặc tôn kính."
+        },
+        {
+          "key": "C",
+          "text": "話させる",
+          "explain": "Sai: đây là thể sai khiến."
+        },
+        {
+          "key": "D",
+          "text": "話れる",
+          "explain": "Sai: không có dạng này."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thể khả năng nhóm I: đổi đuôi -u thành -e + る. 話す (hanasu) → 話せる (hanaseru)."
+    },
+    {
+      "code": "Q_N4_L02_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "隣の部屋から音楽（　）聞こえます。",
+      "options": [
+        {
+          "key": "A",
+          "text": "が",
+          "explain": "Đúng: 聞こえます là tự động từ, đối tượng nghe thấy đánh dấu bằng が."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を dùng với 聞きます (chủ ý nghe), không dùng với 聞こえます."
+        },
+        {
+          "key": "C",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi diễn ra hành động."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: に chỉ nơi tồn tại hoặc đích đến."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "N が 見えます／聞こえます: thứ tự nhiên lọt vào mắt, tai đánh dấu bằng が."
+    },
+    {
+      "code": "Q_N4_L02_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Tôi chỉ có 500 yên.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "500円しかありません。",
+          "explain": "Đúng: しか đi với thể phủ định, nhấn mạnh là ít."
+        },
+        {
+          "key": "B",
+          "text": "500円しかあります。",
+          "explain": "Sai: しか bắt buộc đi với thể phủ định."
+        },
+        {
+          "key": "C",
+          "text": "500円だけありません。",
+          "explain": "Sai: だけ đi với khẳng định (500円だけあります); câu này sai nghĩa."
+        },
+        {
+          "key": "D",
+          "text": "500円もありません。",
+          "explain": "Sai: ～もありません nghĩa là 'đến 500 yên cũng không có' (có ít hơn 500 yên)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "N しか ～ない: chỉ có N. 500円しかありません = chỉ có 500 yên (ít quá)."
+    },
+    {
+      "code": "Q_N4_L02_004",
+      "skill": "vocabulary",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.3,
+      "question_text": "窓から海が（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "見えます",
+          "explain": "Đúng: biển tự lọt vào tầm mắt, dùng 見えます với が."
+        },
+        {
+          "key": "B",
+          "text": "見ます",
+          "explain": "Sai: 見ます là chủ ý nhìn, đối tượng dùng を chứ không dùng が."
+        },
+        {
+          "key": "C",
+          "text": "見せます",
+          "explain": "Sai: 見せます là cho người khác xem."
+        },
+        {
+          "key": "D",
+          "text": "見つけます",
+          "explain": "Sai: 見つけます là tìm thấy, phát hiện ra (dùng を)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "海が見えます: nhìn thấy biển (tự nhiên thấy, không chủ ý)."
+    },
+    {
+      "code": "Q_N4_L02_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「写真」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "しゃしん",
+          "explain": "Đúng: 写真 đọc là しゃしん."
+        },
+        {
+          "key": "B",
+          "text": "しゃじん",
+          "explain": "Sai: 真 đọc là しん, không biến thành âm đục."
+        },
+        {
+          "key": "C",
+          "text": "さしん",
+          "explain": "Sai: 写 đọc là しゃ (âm ghép), không phải さ."
+        },
+        {
+          "key": "D",
+          "text": "しゃしゅん",
+          "explain": "Sai: 真 đọc là しん."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "写真 (TẢ CHÂN) đọc là しゃしん, nghĩa là ảnh."
+    }
+  ]
+}
