@@ -87,6 +87,23 @@ def test_roles(ctx):
     assert as_user(EDITOR).post("/api/admin/content/reviews", json={"entity_type": "lesson", "entity_id": "x", "decision": "approve"}).status_code == 403
 
 
+def test_review_queue_loose_question_and_empty(ctx):
+    """Câu hỏi lẻ (thêm vào bài đã xuất bản) hiện riêng trong hàng chờ, kèm mã bài và tên người soạn."""
+    as_user, db, ids = ctx
+    mod = as_user(MODERATOR)
+    assert mod.get("/api/admin/content/reviews/queue").json() == []
+
+    ed = as_user(EDITOR)
+    q = ed.post("/api/admin/content/questions", json=_question(ids["l1"], 9)).json()
+    assert ed.post(f"/api/admin/content/questions/{q['id']}/submit").status_code == 200
+
+    queue = as_user(MODERATOR).get("/api/admin/content/reviews/queue").json()
+    l1_code = next(l["code"] for l in db.tables["lessons"] if l["id"] == ids["l1"])
+    assert [(i["entity_type"], i["id"], i["lesson_code"], i["created_by_name"]) for i in queue] == [
+        ("question", q["id"], l1_code, "Biên tập")
+    ]
+
+
 # ---------------------------------------------------------------- UC23 + UC26 + UC25 trọn luồng demo bước 7 - 8
 def test_full_flow_editor_to_learner(ctx):
     as_user, db, _ = ctx

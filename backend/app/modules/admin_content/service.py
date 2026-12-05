@@ -319,18 +319,24 @@ def archive_question(question_id: str) -> dict:
 
 # ================================================================ kiểm duyệt và xuất bản (UC25)
 def review_queue() -> list[dict]:
+    # 2 đợt song song thay vì 4 truy vấn nối tiếp: (bài, câu hỏi chờ duyệt) rồi (mã bài của câu lẻ, tên người soạn)
     db = get_admin_client()
-    lessons = db.table("lessons").select("*").eq("status", "pending_review").order("updated_at").execute().data
-    questions = db.table("questions").select("*").eq("status", "pending_review").order("updated_at").execute().data
+    lessons_res, questions_res = parallel(
+        db.table("lessons").select("*").eq("status", "pending_review").order("updated_at").execute,
+        db.table("questions").select("*").eq("status", "pending_review").order("updated_at").execute,
+    )
+    lessons, questions = lessons_res.data, questions_res.data
     pending_lesson_ids = {l["id"] for l in lessons}
     # Câu hỏi đi kèm bài đang chờ duyệt được duyệt cùng bài, không hiện riêng
     loose = [q for q in questions if q.get("lesson_id") not in pending_lesson_ids]
-    lesson_codes = {}
-    if loose:
-        ids = list({q["lesson_id"] for q in loose if q.get("lesson_id")})
-        if ids:
-            lesson_codes = {l["id"]: l["code"] for l in db.table("lessons").select("id,code").in_("id", ids).execute().data}
-    names = _names(db, {r.get("created_by") for r in lessons + loose})
+    ids = list({q["lesson_id"] for q in loose if q.get("lesson_id")})
+
+    def codes() -> dict:
+        if not ids:
+            return {}
+        return {l["id"]: l["code"] for l in db.table("lessons").select("id,code").in_("id", ids).execute().data}
+
+    lesson_codes, names = parallel(codes, lambda: _names(db, {r.get("created_by") for r in lessons + loose}))
     items = [
         {
             "entity_type": "lesson",
