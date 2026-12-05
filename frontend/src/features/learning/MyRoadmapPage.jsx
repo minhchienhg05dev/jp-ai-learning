@@ -208,9 +208,16 @@ function useSwitchLine() {
   return { busy, start };
 }
 
+// Lý do chưa lên được tuyến: cần xong 80% ga của tuyến ngay dưới (backend tính, xem learning/service.py)
+const needText = (l) =>
+  l.need
+    ? `Cần xong ${l.need.required}/${l.need.total} ga tuyến ${l.need.level} (bạn đang ${l.need.done}/${l.need.total})`
+    : "";
+
 function LineSwitcher({ lines, busy, onStart }) {
   const others = (lines || []).filter((l) => !l.is_active && l.lesson_count > 0);
   if (!others.length) return null;
+  const blocked = others.filter((l) => !l.can_start);
   return (
     <div className="panel mt-3 flex flex-wrap items-center gap-3 p-4">
       <div className="min-w-[12rem] flex-1">
@@ -222,7 +229,8 @@ function LineSwitcher({ lines, busy, onStart }) {
           key={l.code}
           type="button"
           onClick={() => onStart(l)}
-          disabled={Boolean(busy)}
+          disabled={Boolean(busy) || !l.can_start}
+          title={l.can_start ? undefined : needText(l)}
           className="btn btn-ghost gap-2 py-2 text-sm"
         >
           <LineMark level={l.level} />
@@ -232,6 +240,16 @@ function LineSwitcher({ lines, busy, onStart }) {
           </span>
         </button>
       ))}
+      {blocked.length > 0 && (
+        <p className="w-full text-sm text-muted">
+          {blocked.map((l) => `${LINES[l.level]?.name || l.title}: ${needText(l).toLowerCase()}`).join(". ")}.{" "}
+          Đã vững rồi?{" "}
+          <Link to="/danh-gia-nang-luc" className="font-medium text-brand hover:underline">
+            Làm test đầu vào
+          </Link>{" "}
+          để bỏ qua các ga đã vững.
+        </p>
+      )}
     </div>
   );
 }
@@ -819,15 +837,17 @@ export default function MyRoadmapPage() {
                   ? `${LINES[nextLevel].name} (${LINES[nextLevel].sub}) đang được biên soạn.`
                   : finished
                     ? `Bạn đã qua hết các ga tuyến ${level}. Lên tàu ${LINES[nextLevel].name} để học tiếp.`
-                    : `Nên qua hết các ga tuyến ${level} trước. Đã vững rồi thì có thể chuyển ngay, tiến độ tuyến ${level} vẫn được giữ.`}
+                    : nextLine.can_start
+                      ? `Bạn đã đủ điều kiện lên ${LINES[nextLevel].name}. Tiến độ tuyến ${level} vẫn được giữ, quay lại lúc nào cũng được.`
+                      : `${needText(nextLine)} để lên ${LINES[nextLevel].name}. Đã vững rồi thì làm test đầu vào để bỏ qua các ga đã vững.`}
               </p>
             </div>
             {nextLine ? (
               <button
                 type="button"
                 onClick={() => start(nextLine)}
-                disabled={Boolean(busy)}
-                className={`btn ${finished ? "btn-primary" : "btn-ghost"}`}
+                disabled={Boolean(busy) || !nextLine.can_start}
+                className={`btn ${nextLine.can_start ? "btn-primary" : "btn-ghost"}`}
               >
                 {busy === nextLine.code ? "Đang chuyển..." : `Lên tàu ${LINES[nextLevel].name}`}
               </button>
