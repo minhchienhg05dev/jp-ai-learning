@@ -7,7 +7,7 @@ Phân quyền dùng chung nằm ở app/core/security.py (get_current_user, requ
 """
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, Response
 
-from app.core.security import CurrentUser, bearer_token, forget_token, get_current_user
+from app.core.security import CurrentUser, bearer_token, get_current_user, revoke_token
 from app.modules.auth import service
 from app.modules.auth.schemas import (
     LoginIn,
@@ -54,7 +54,10 @@ def refresh(body: RefreshIn):
 
 
 @router.post("/logout", status_code=204, summary="Đăng xuất")
-def logout(authorization: str | None = Header(default=None)) -> Response:
-    # Token nằm ở trình duyệt; frontend tự xoá. Thu hồi phiên phía server để Đợt 2.
-    forget_token(bearer_token(authorization))
+def logout(background: BackgroundTasks, authorization: str | None = Header(default=None)) -> Response:
+    # Chặn token ngay ở backend, rồi báo Supabase thu hồi phiên sau khi đã trả kết quả (người dùng khỏi chờ).
+    token = bearer_token(authorization)
+    revoke_token(token)
+    if token:
+        background.add_task(service.end_session, token)
     return Response(status_code=204)

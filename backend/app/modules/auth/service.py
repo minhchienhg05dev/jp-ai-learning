@@ -163,6 +163,15 @@ def login(email: str, password: str, background=None) -> dict:
 
 
 # ---------------------------------------------------------------- phiên
+def end_session(token: str) -> None:
+    """Thu hồi phiên của token trên Supabase (chỉ thiết bị này, thiết bị khác vẫn đăng nhập).
+    Token đã hết hạn hoặc sai thì bỏ qua: backend đã chặn token bằng revoke_token rồi."""
+    try:
+        get_admin_client().auth.admin.sign_out(token, "local")
+    except Exception as exc:  # noqa: BLE001
+        logger.info("Không thu hồi được phiên trên Supabase (bỏ qua): %s", exc)
+
+
 def me(user_id: str, email: str | None) -> dict:
     return _me(user_id, email)
 

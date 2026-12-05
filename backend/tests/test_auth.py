@@ -243,8 +243,8 @@ def test_google_complete_bad_token(ctx, monkeypatch):
     assert r.status_code == 401
 
 
-def test_token_checked_once_then_cached_and_forgotten_on_logout(monkeypatch):
-    """Token đã kiểm tra được nhớ tạm, request sau không hỏi lại Supabase; đăng xuất thì quên."""
+def test_token_checked_once_then_cached_and_revoked_on_logout(monkeypatch):
+    """Token đã kiểm tra được nhớ tạm, request sau không hỏi lại Supabase; đăng xuất thì token cũ bị từ chối."""
     from app.core import security
 
     db = FakeSupabase()
@@ -255,7 +255,8 @@ def test_token_checked_once_then_cached_and_forgotten_on_logout(monkeypatch):
         calls.append(token)
         return SimpleNamespace(user=SimpleNamespace(id="u9", email="a@b.vn"))
 
-    db.auth = SimpleNamespace(get_user=get_user)
+    signed_out = []
+    db.auth = SimpleNamespace(get_user=get_user, admin=SimpleNamespace(sign_out=lambda jwt, scope: signed_out.append((jwt, scope))))
     monkeypatch.setattr(security, "get_admin_client", lambda: db)
     security.forget_token("tok-cache")
     client = TestClient(app)
@@ -267,6 +268,43 @@ def test_token_checked_once_then_cached_and_forgotten_on_logout(monkeypatch):
     assert calls == ["tok-cache"]
 
     assert client.post("/api/auth/logout", headers=h).status_code == 204
-    client.get("/api/auth/me", headers=h)
-    assert calls == ["tok-cache", "tok-cache"]
+    assert signed_out == [("tok-cache", "local")]  # Supabase được báo thu hồi phiên của thiết bị này
+    r = client.get("/api/auth/me", headers=h)
+    assert r.status_code == 401 and "đăng nhập lại" in r.json()["detail"]
+    assert calls == ["tok-cache"]  # bị chặn ngay ở backend, không cần hỏi Supabase
+    security._revoked.pop("tok-cache", None)
     security.forget_token("tok-cache")
+
+
+def test_logout_survives_supabase_error(monkeypatch):
+    """Supabase lỗi khi thu hồi phiên (token hết hạn, mất mạng) thì đăng xuất vẫn thành công và token vẫn bị chặn."""
+    from app.core import security
+
+    def boom(jwt, scope):
+        raise RuntimeError("mất mạng")
+
+    db = FakeSupabase()
+    db.auth = SimpleNamespace(admin=SimpleNamespace(sign_out=boom))
+    monkeypatch.setattr(service, "get_admin_client", lambda: db)
+    client = TestClient(app)
+    h = {"Authorization": "Bearer tok-loi"}
+    assert client.post("/api/auth/logout", headers=h).status_code == 204
+    assert client.get("/api/auth/me", headers=h).status_code == 401
+    security._revoked.pop("tok-loi", None)
+
+
+def test_revoked_token_kept_until_jwt_expiry():
+    """Token bị thu hồi được giữ trong danh sách đúng bằng thời hạn còn lại của JWT."""
+    import base64
+    import json
+    import time
+
+    from app.core import security
+
+    payload = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 120}).encode()).decode().rstrip("=")
+    token = f"h.{payload}.sig"
+    assert 100 < security._seconds_left(token) <= 120
+    assert security._seconds_left("khong-phai-jwt") == 3600.0
+    security.revoke_token(token)
+    assert security._is_revoked(token)
+    security._revoked.pop(token, None)

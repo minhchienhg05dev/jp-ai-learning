@@ -11,6 +11,8 @@ Cách dùng trong router:
     @router.post("/publish", dependencies=[Depends(require_roles("moderator", "superadmin"))])
     def publish(...): ...
 """
+import base64
+import json
 import threading
 import time
 from dataclasses import dataclass
@@ -70,10 +72,43 @@ def _remember(token: str, user: CurrentUser) -> None:
 
 
 def forget_token(token: str | None) -> None:
-    """Gọi khi đăng xuất để token đó không còn được nhận từ bộ nhớ tạm."""
+    """Bỏ token khỏi bộ nhớ tạm (lần sau sẽ hỏi lại Supabase)."""
     if token:
         with _cache_lock:
             _cache.pop(token, None)
+
+
+# Token đã đăng xuất: từ chối ngay tới khi token tự hết hạn. Supabase cũng được báo thu hồi phiên,
+# nhưng access token là JWT nên vẫn có thể được chấp nhận ở nơi khác tới lúc hết hạn; danh sách này chặn ở backend.
+_revoked: dict[str, float] = {}
+
+
+def _seconds_left(token: str) -> float:
+    """Số giây còn lại của JWT theo trường exp (không kiểm chữ ký, chỉ để biết giữ trong danh sách bao lâu)."""
+    try:
+        payload = token.split(".")[1]
+        exp = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))["exp"]
+        return max(0.0, float(exp) - time.time())
+    except Exception:
+        return 3600.0  # không đọc được thì giữ bằng thời hạn mặc định của Supabase
+
+
+def revoke_token(token: str | None) -> None:
+    """Gọi khi đăng xuất: token này bị từ chối từ giờ cho tới khi hết hạn."""
+    if not token:
+        return
+    now = time.monotonic()
+    with _cache_lock:
+        _cache.pop(token, None)
+        for k in [k for k, until in _revoked.items() if until <= now]:
+            _revoked.pop(k, None)
+        _revoked[token] = now + _seconds_left(token)
+
+
+def _is_revoked(token: str) -> bool:
+    with _cache_lock:
+        until = _revoked.get(token)
+        return until is not None and until > time.monotonic()
 
 
 def forget_user(user_id: str) -> None:
@@ -93,6 +128,8 @@ def get_current_user(authorization: str | None = Header(default=None)) -> Curren
     token = bearer_token(authorization)
     if not token:
         raise _unauthorized("Thiếu token đăng nhập")
+    if _is_revoked(token):
+        raise _unauthorized("Phiên đăng nhập đã kết thúc, vui lòng đăng nhập lại")
     if (hit := _cached(token)) is not None:
         return hit
 
