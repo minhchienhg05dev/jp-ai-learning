@@ -5,7 +5,7 @@ Phân quyền dùng chung nằm ở app/core/security.py (get_current_user, requ
 Đăng nhập Google: GET /auth/google/url -> Google -> trang /dang-nhap/google -> POST /auth/oauth/complete.
 Đợt 2: OTP email (BR02), khóa tạm khi sai 5 lần (BR03), 2FA cho Admin (BR04).
 """
-from fastapi import APIRouter, Depends, Header, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, Response
 
 from app.core.security import CurrentUser, bearer_token, forget_token, get_current_user
 from app.modules.auth import service
@@ -29,8 +29,8 @@ def register(body: RegisterIn):
 
 
 @router.post("/login", response_model=SessionOut, summary="Đăng nhập (UC04)")
-def login(body: LoginIn):
-    return service.login(body.email, body.password)
+def login(body: LoginIn, background: BackgroundTasks):
+    return service.login(body.email, body.password, background)
 
 
 @router.get("/google/url", response_model=OAuthUrlOut, summary="Lấy đường dẫn đăng nhập bằng Google")

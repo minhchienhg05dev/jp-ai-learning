@@ -46,7 +46,10 @@ def _profile(user_id: str) -> dict:
 
 
 def _me(user_id: str, email: str | None) -> dict:
-    p = _profile(user_id)
+    return _user_out(user_id, email, _profile(user_id))
+
+
+def _user_out(user_id: str, email: str | None, p: dict) -> dict:
     return {
         "id": user_id,
         "email": email,
@@ -57,13 +60,20 @@ def _me(user_id: str, email: str | None) -> dict:
     }
 
 
-def _session_out(session, user) -> dict:
+def _session_out(session, user, profile: dict | None = None) -> dict:
+    """profile: hồ sơ đã đọc sẵn thì truyền vào để khỏi đọc lại (mỗi lần đọc ~270 ms)."""
     return {
         "access_token": session.access_token,
         "refresh_token": session.refresh_token,
         "expires_in": session.expires_in or 3600,
-        "user": _me(user.id, user.email),
+        "user": _me(user.id, user.email) if profile is None else _user_out(user.id, user.email, profile),
     }
+
+
+def touch_last_active(user_id: str) -> None:
+    get_admin_client().table("profiles").update(
+        {"last_active_date": datetime.now(VN_TZ).date().isoformat()}
+    ).eq("id", user_id).execute()
 
 
 # Lỗi Supabase Auth hay gặp khi đăng ký -> câu báo cho người dùng
@@ -128,7 +138,8 @@ def register(email: str, password: str, display_name: str, accept_terms: bool) -
 
 
 # ---------------------------------------------------------------- đăng nhập
-def login(email: str, password: str) -> dict:
+def login(email: str, password: str, background=None) -> dict:
+    """background: BackgroundTasks của FastAPI. Có thì ghi ngày hoạt động sau khi đã trả kết quả, người dùng khỏi chờ."""
     try:
         res = get_auth_client().auth.sign_in_with_password({"email": email, "password": password})
     except AuthApiError as exc:
@@ -144,10 +155,11 @@ def login(email: str, password: str) -> dict:
     if profile.get("is_locked"):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Tài khoản đang bị khóa, vui lòng liên hệ quản trị viên")
 
-    get_admin_client().table("profiles").update(
-        {"last_active_date": datetime.now(VN_TZ).date().isoformat()}
-    ).eq("id", res.user.id).execute()
-    return _session_out(res.session, res.user)
+    if background is not None:
+        background.add_task(touch_last_active, res.user.id)
+    else:
+        touch_last_active(res.user.id)
+    return _session_out(res.session, res.user, profile)
 
 
 # ---------------------------------------------------------------- phiên
@@ -216,5 +228,6 @@ def oauth_complete(access_token: str, refresh_token: str, expires_in: int) -> di
         "access_token": access_token,
         "refresh_token": refresh_token,
         "expires_in": expires_in,
-        "user": _me(user.id, user.email),
+        # Hồ sơ vừa đọc cộng phần vừa ghi, khỏi đọc lại
+        "user": _user_out(user.id, user.email, {**profile, **update}),
     }
