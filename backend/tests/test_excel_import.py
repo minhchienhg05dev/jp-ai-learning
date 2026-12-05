@@ -137,7 +137,7 @@ def test_compounds_and_blank_question_codes():
         {"word": "人口", "furigana": "じんこう", "meaning_vi": "dân số; số người"},
         {"word": "人", "furigana": "ひと", "meaning_vi": ""},
     ]
-    assert [q["code"] for q in lessons[0]["questions"]] == ["Q_N5_L01_001", "Q_N5_L01_002", "Q_N5_L01_003"]
+    assert [q["code"] for q in lessons[0]["questions"]] == [f"Q_N5_L01_{i:03d}" for i in range(1, 6)]
 
 
 def test_not_an_excel_file():

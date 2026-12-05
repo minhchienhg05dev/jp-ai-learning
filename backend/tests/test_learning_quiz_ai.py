@@ -90,7 +90,7 @@ def test_mark_progress(ctx):
 def test_quiz_hides_answers(ctx):
     client, _, ids = ctx
     start = client.post(f"/api/quiz/lessons/{ids['l1']}/start").json()
-    assert len(start["questions"]) == 3
+    assert len(start["questions"]) == 5
     text = json.dumps(start)
     assert "correct_key" not in text and "explain" not in text
 
@@ -102,13 +102,13 @@ def test_quiz_locked_lesson(ctx):
 
 def test_quiz_fail_then_pass_unlocks_next(ctx):
     client, db, ids = ctx
-    # Lần 1: sai 1/3 -> 0.667 < 0.8, chưa đạt; câu sai vào sổ tay
+    # Lần 1: sai 2/5 -> 0.6 < 0.8, chưa đạt; câu sai vào sổ tay (sai 1/5 = 0.8 vẫn đạt)
     s1 = client.post(f"/api/quiz/lessons/{ids['l1']}/start").json()
-    r1 = client.post(f"/api/quiz/attempts/{s1['attempt_id']}/submit", json={"answers": _answers(s1, wrong=1)}).json()
-    assert r1["correct"] == 2 and r1["passed"] is False and r1["newly_completed"] is False
+    r1 = client.post(f"/api/quiz/attempts/{s1['attempt_id']}/submit", json={"answers": _answers(s1, wrong=2)}).json()
+    assert r1["correct"] == 3 and r1["passed"] is False and r1["newly_completed"] is False
     wrong = next(d for d in r1["details"] if not d["is_correct"])
     assert wrong["explanation"] and all(o["explain"] for o in wrong["options"])
-    assert len(client.get("/api/quiz/mistakes").json()) == 1
+    assert len(client.get("/api/quiz/mistakes").json()) == 2
     assert client.get(f"/api/learning/lessons/{ids['l2']}").status_code == 403
 
     # Nộp lại cùng lượt -> 409
@@ -120,7 +120,7 @@ def test_quiz_fail_then_pass_unlocks_next(ctx):
     r2 = client.post(f"/api/quiz/attempts/{s2['attempt_id']}/submit", json={"answers": _answers(s2)}).json()
     assert r2["passed"] is True and r2["newly_completed"] is True
     assert client.get(f"/api/learning/lessons/{ids['l2']}").status_code == 200
-    assert len(client.get("/api/quiz/mistakes").json()) == 1
+    assert len(client.get("/api/quiz/mistakes").json()) == 2
 
     # Lần 3: đúng tiếp -> đúng 2 lần liên tiếp ở 2 lượt khác nhau -> gỡ khỏi sổ tay (BR19)
     s3 = client.post(f"/api/quiz/lessons/{ids['l1']}/start").json()

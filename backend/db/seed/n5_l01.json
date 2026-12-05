@@ -74,6 +74,30 @@
       ],
       "correct_key": "C",
       "explanation": "Phủ định của N1 は N2 です là N1 は N2 じゃ ありません."
+    },
+    {
+      "code": "Q_N5_L01_004", "skill": "kanji", "jlpt_type": "kanji_reading", "difficulty": 0.3,
+      "question_text": "「日本人」の読み方はどれですか。",
+      "options": [
+        { "key": "A", "text": "にほんにん", "explain": "Sai: 人 sau tên nước đọc là じん, không đọc là にん." },
+        { "key": "B", "text": "にちほんじん", "explain": "Sai: 日本 đọc là にほん, không đọc từng chữ thành にちほん." },
+        { "key": "C", "text": "にほんじん", "explain": "Đúng: 日本人 đọc là にほんじん, nghĩa là người Nhật." },
+        { "key": "D", "text": "ひのもとじん", "explain": "Sai: ひのもと là cách đọc cổ của 日本, không dùng trong từ này." }
+      ],
+      "correct_key": "C",
+      "explanation": "日本人 (NHẬT BẢN NHÂN) đọc là にほんじん. 人 đứng sau tên nước đọc là じん, ví dụ ベトナムじん (người Việt Nam)."
+    },
+    {
+      "code": "Q_N5_L01_005", "skill": "grammar", "jlpt_type": "particle_choice", "difficulty": 0.3,
+      "question_text": "「Bạn Minh có phải là sinh viên không?」 ミンさんは がくせいです（　）。",
+      "options": [
+        { "key": "A", "text": "は", "explain": "Sai: は đánh dấu chủ đề, không đứng ở cuối câu." },
+        { "key": "B", "text": "か", "explain": "Đúng: thêm か vào cuối câu để biến thành câu hỏi." },
+        { "key": "C", "text": "を", "explain": "Sai: を đánh dấu tân ngữ của động từ." },
+        { "key": "D", "text": "に", "explain": "Sai: に chỉ nơi đến hoặc thời điểm." }
+      ],
+      "correct_key": "B",
+      "explanation": "N1 は N2 ですか: câu hỏi có hoặc không. Trả lời: はい、がくせいです hoặc いいえ、がくせいじゃ ありません."
     }
   ]
 }
