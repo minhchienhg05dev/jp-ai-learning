@@ -1,4 +1,5 @@
-"""Đổi tuyến (N5 -> N4 ...): danh sách tuyến, chuyển tuyến và quay lại, ôn bài tuyến cũ, kế hoạch học lập lại."""
+"""Đổi tuyến (N5 -> N4 ...): danh sách tuyến, điều kiện lên tuyến (xong 80% tuyến dưới), chuyển và quay lại,
+ôn bài tuyến cũ, kế hoạch học lập lại."""
 import pytest
 from fastapi.testclient import TestClient
 
@@ -43,6 +44,12 @@ def _mine(db):
     return [r for r in db.tables.get("user_roadmaps", []) if r["user_id"] == "u1"]
 
 
+def _done(db, *lesson_ids):
+    db.tables["lesson_progress"] = [
+        {"user_id": "u1", "lesson_id": i, "completed_at": "2026-11-01T00:00:00+00:00"} for i in lesson_ids
+    ]
+
+
 def test_list_roadmaps_default_n5(ctx):
     c, _, _ = ctx
     lines = c.get("/api/learning/roadmaps").json()
@@ -51,11 +58,16 @@ def test_list_roadmaps_default_n5(ctx):
     assert n5["is_active"] and n5["joined"] and n5["lesson_count"] == 2 and n5["done_count"] == 0 and not n5["is_completed"]
     assert not n4["is_active"] and not n4["joined"] and n4["lesson_count"] == 2
     assert n3["lesson_count"] == 0 and not n3["is_completed"]
+    # N5 là tuyến thấp nhất: không cần điều kiện; N4 cần xong 80% của 2 ga N5 (= 2 ga); N3 chưa có bài
+    assert n5["can_start"] and n5["need"] is None
+    assert not n4["can_start"] and n4["need"] == {"level": "N5", "code": "ROADMAP_N5", "required": 2, "done": 0, "total": 2}
+    assert not n3["can_start"]
 
 
 def test_switch_to_n4_keeps_old_lessons_and_back(ctx):
     c, db, ids = ctx
     assert c.get("/api/learning/my-roadmap").json()["code"] == "ROADMAP_N5"
+    _done(db, ids["l1"], ids["l2"])  # xong tuyến N5 (đủ điều kiện lên N4)
 
     r = c.post("/api/learning/roadmaps/ROADMAP_N4/start")
     assert r.status_code == 200 and r.json()["code"] == "ROADMAP_N4"
@@ -67,9 +79,9 @@ def test_switch_to_n4_keeps_old_lessons_and_back(ctx):
     # bài N4: bài 1 mở, bài 2 khoá
     assert c.get(f"/api/learning/lessons/{N4A}").status_code == 200
     assert c.get(f"/api/learning/lessons/{N4B}").status_code == 403
-    # bài tuyến N5 đã từng học vẫn mở được để ôn, vẫn theo luật khoá của N5
+    # bài tuyến N5 đã từng học vẫn mở được để ôn
     assert c.get(f"/api/learning/lessons/{ids['l1']}").status_code == 200
-    assert c.get(f"/api/learning/lessons/{ids['l2']}").status_code == 403
+    assert c.get(f"/api/learning/lessons/{ids['l2']}").status_code == 200
 
     lines = {x["code"]: x for x in c.get("/api/learning/roadmaps").json()}
     assert lines["ROADMAP_N4"]["is_active"] and lines["ROADMAP_N5"]["joined"] and not lines["ROADMAP_N5"]["is_active"]
@@ -110,7 +122,8 @@ def test_completed_roadmap_flag(ctx):
 
 
 def test_plan_rebuilt_after_switch(ctx):
-    c, _, _ = ctx
+    c, db, ids = ctx
+    _done(db, ids["l1"], ids["l2"])
     p = c.get("/api/learning/plan").json()
     assert p["roadmap"]["code"] == "ROADMAP_N5"
     assert c.post("/api/learning/roadmaps/ROADMAP_N4/start").status_code == 200
@@ -118,3 +131,40 @@ def test_plan_rebuilt_after_switch(ctx):
     assert p2["roadmap"]["code"] == "ROADMAP_N4"
     assert p2["weeks"][0]["lessons"][0]["code"] == "N4_L01"
     assert p2["changes"][0].startswith("Bạn đã chuyển sang")
+
+
+def test_gate_blocks_until_80_percent_of_lower_line(ctx):
+    c, db, ids = ctx
+    c.get("/api/learning/my-roadmap")
+    r = c.post("/api/learning/roadmaps/ROADMAP_N4/start")
+    assert r.status_code == 403 and "Cần xong ít nhất 2/2 ga tuyến N5" in r.json()["detail"] and "test đầu vào" in r.json()["detail"]
+    _done(db, ids["l1"])  # 1/2 = 50%: chưa đủ
+    assert c.post("/api/learning/roadmaps/ROADMAP_N4/start").status_code == 403
+    assert [x["roadmap_id"] for x in _mine(db) if x["is_active"]] == ["r1"]  # bị chặn thì không đổi gì
+    _done(db, ids["l1"], ids["l2"])  # 2/2: đủ
+    assert c.post("/api/learning/roadmaps/ROADMAP_N4/start").json()["code"] == "ROADMAP_N4"
+
+
+def test_back_down_and_rejoin_need_no_gate(ctx):
+    """Quay về tuyến dưới luôn được; vào lại tuyến đã từng học cũng được dù tuyến dưới có thêm bài chưa học."""
+    c, db, ids = ctx
+    c.get("/api/learning/my-roadmap")
+    _done(db, ids["l1"], ids["l2"])
+    assert c.post("/api/learning/roadmaps/ROADMAP_N4/start").status_code == 200
+    _done(db)  # ví dụ tuyến N5 vừa xuất bản thêm bài: tỉ lệ đã xong tụt xuống
+    assert c.post("/api/learning/roadmaps/ROADMAP_N5/start").json()["code"] == "ROADMAP_N5"
+    n4 = next(x for x in c.get("/api/learning/roadmaps").json() if x["code"] == "ROADMAP_N4")
+    assert n4["joined"] and n4["can_start"] and n4["need"] is None
+    assert c.post("/api/learning/roadmaps/ROADMAP_N4/start").json()["code"] == "ROADMAP_N4"
+
+
+def test_old_line_lessons_keep_lock_rule(ctx):
+    """Đang học N4, mở lại bài N5: bài N5 vẫn theo luật khoá tuần tự của tuyến N5."""
+    c, db, ids = ctx
+    db.tables["user_roadmaps"] = [
+        {"id": "ur1", "user_id": "u1", "roadmap_id": "r1", "is_active": False},
+        {"id": "ur4", "user_id": "u1", "roadmap_id": "r4", "is_active": True},
+    ]
+    assert c.get("/api/learning/my-roadmap").json()["code"] == "ROADMAP_N4"
+    assert c.get(f"/api/learning/lessons/{ids['l1']}").status_code == 200
+    assert c.get(f"/api/learning/lessons/{ids['l2']}").status_code == 403

@@ -187,7 +187,7 @@ def _finish(db, a: dict) -> dict:
     weakest = min(skill_list, key=lambda s: s["ratio"]) if skill_list else None
 
     if mastered >= n_lessons:
-        band, band_text = "N5+", "Bạn đã vững nội dung N5 hiện có. Tuyến N4 đang được biên soạn."
+        band, band_text = "N5+", "Bạn đã vững nội dung N5 hiện có, có thể học tiếp tuyến N4."
     elif mastered >= n_lessons * 2 / 3:
         band, band_text = "N5 khá", "Bạn nắm phần lớn N5, chỉ cần ôn những chặng cuối."
     elif mastered >= n_lessons / 3:

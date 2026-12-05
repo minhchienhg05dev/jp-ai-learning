@@ -3,11 +3,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, ChevronDown, Gauge, Timer, TrainFront, XCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CountUp, Reveal } from "../../components/fx";
-import { lineColor } from "../../components/transit";
+import { LINES, lineColor } from "../../components/transit";
 import { api } from "../../lib/api";
-import { refresh } from "../../lib/cache";
+import { invalidate, refresh, useApi } from "../../lib/cache";
 import { celebrate } from "../../lib/celebrate";
 import { deviceId } from "../../lib/device";
 import { toast } from "../../lib/toast";
@@ -71,8 +71,11 @@ function TrainResult({ mastered, total }) {
   );
 }
 
-function Result({ kind, data, onApply, onRetry, applying }) {
+function Result({ kind, data, onApply, onRetry, applying, nextLine }) {
   const r = data.result;
+  // Vững hết N5 và đã có tuyến N4: cho áp dụng rồi lên tàu luôn (áp dụng xong là đủ điều kiện 80%)
+  const goNext = kind !== "guest" && nextLine && r.mastered_lessons >= r.total_lessons;
+  const nextName = nextLine ? LINES[nextLine.level]?.name || nextLine.title : "";
   useEffect(() => {
     if (r.mastered_lessons > 0) celebrate(0.8);
   }, [r.mastered_lessons]);
@@ -130,12 +133,24 @@ function Result({ kind, data, onApply, onRetry, applying }) {
               </button>
             </>
           ) : r.applied ? (
-            <Link to="/hoc" className="btn btn-primary">
-              Đã áp dụng, mở lộ trình
-            </Link>
+            <>
+              {goNext && (
+                <button className="btn btn-primary" disabled={applying} onClick={() => onApply(nextLine)}>
+                  Lên tàu {nextName}
+                </button>
+              )}
+              <Link to="/hoc" className={`btn ${goNext ? "btn-ghost" : "btn-primary"}`}>
+                Đã áp dụng, mở lộ trình
+              </Link>
+            </>
           ) : r.mastered_lessons > 0 ? (
             <>
-              <button className="btn btn-primary" disabled={applying} onClick={onApply}>
+              {goNext && (
+                <button className="btn btn-primary" disabled={applying} onClick={() => onApply(nextLine)}>
+                  Áp dụng và lên tàu {nextName}
+                </button>
+              )}
+              <button className={`btn ${goNext ? "btn-ghost" : "btn-primary"}`} disabled={applying} onClick={() => onApply()}>
                 Đồng ý: mở khoá tới {r.start_lesson?.title || "ga đề xuất"}
               </button>
               <Link to="/hoc" className="btn btn-ghost">
@@ -194,6 +209,10 @@ export default function AdaptiveTest({ kind }) {
   const [error, setError] = useState("");
   const [chosen, setChosen] = useState(null);
   const guest = kind === "guest";
+  const navigate = useNavigate();
+  // Tuyến ngay trên N5 (N4) đã có bài: dùng cho nút "Áp dụng và lên tàu" ở kết quả test đầu vào
+  const { data: lines } = useApi(guest ? null : "/learning/roadmaps");
+  const nextLine = lines?.find((l) => l.level === "N4" && l.lesson_count > 0);
 
   // làm dở (cùng thiết bị) thì mở lại
   useEffect(() => {
@@ -288,15 +307,25 @@ export default function AdaptiveTest({ kind }) {
         kind={kind}
         data={data}
         applying={busy}
+        nextLine={nextLine}
         onRetry={() => {
           setData(null);
           setError("");
         }}
-        onApply={async () => {
+        onApply={async (line) => {
           setBusy(true);
           try {
-            const r = await api.post(`/placement/${data.attempt_id}/apply`);
+            const r = data.result.applied ? data.result : await api.post(`/placement/${data.attempt_id}/apply`);
             setData({ ...data, result: r });
+            if (line) {
+              // áp dụng xong là đã qua hết ga N5 nên đủ điều kiện lên tuyến sau
+              await api.post(`/learning/roadmaps/${line.code}/start`);
+              invalidate("/progress");
+              refresh("/learning/");
+              toast(`Đã mở khoá các ga đã vững và chuyển sang ${LINES[line.level]?.name || line.title}`);
+              navigate("/hoc");
+              return;
+            }
             refresh("/learning/");
             toast("Đã mở khoá các ga bạn đã vững");
           } catch (e) {

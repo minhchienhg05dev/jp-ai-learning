@@ -128,6 +128,25 @@ def get_my_roadmap(user_id: str) -> dict:
 
 # ---------------------------------------------------------------- đổi tuyến (N5 -> N4 ...)
 LEVEL_ORDER = {"N5": 0, "N4": 1, "N3": 2, "N2": 3, "N1": 4}
+# Lên tuyến cao hơn: phải xong từ 80% số ga đã xuất bản của tuyến ngay dưới (cùng ngưỡng 80% để qua một bài).
+# Ga do test đầu vào mở khoá (áp dụng kết quả) cũng tính là đã xong. Quay về tuyến dưới, vào lại tuyến đã học: luôn được.
+GATE_PERCENT = 80
+
+
+def _gate(level: str, lines: list[dict]) -> dict | None:
+    """Điều kiện còn thiếu để lên tuyến cấp `level`; None nếu không cần điều kiện hoặc đã đủ.
+    Một cấp có thể có nhiều lộ trình (admin tạo thêm): chỉ cần đủ ở một lộ trình của cấp ngay dưới."""
+    t = LEVEL_ORDER.get(level)
+    if not t:  # N5 (thấp nhất) hoặc cấp lạ
+        return None
+    lower = [l for l in lines if LEVEL_ORDER.get(l["level"]) == t - 1 and l["lesson_count"] > 0]
+    if not lower:
+        return None
+    best = max(lower, key=lambda l: l["done_count"] / l["lesson_count"])
+    required = (best["lesson_count"] * GATE_PERCENT + 99) // 100  # làm tròn lên, tính bằng số nguyên
+    if best["done_count"] >= required:
+        return None
+    return {"level": best["level"], "code": best["code"], "required": required, "done": best["done_count"], "total": best["lesson_count"]}
 
 
 def list_my_roadmaps(user_id: str) -> list[dict]:
@@ -159,6 +178,7 @@ def list_my_roadmaps(user_id: str) -> list[dict]:
         finished[rid] = finished.get(rid, 0) + (lesson["id"] in done)
     out = [
         {
+            "id": r["id"],
             "code": r["code"],
             "title": r["title"],
             "level": r["level"],
@@ -172,34 +192,40 @@ def list_my_roadmaps(user_id: str) -> list[dict]:
         }
         for r in roadmaps
     ]
+    for line in out:
+        line["need"] = None if line["joined"] else _gate(line["level"], out)
+        line["can_start"] = line["lesson_count"] > 0 and line["need"] is None
     return sorted(out, key=lambda r: (LEVEL_ORDER.get(r["level"], 9), r["code"]))
 
 
 def start_roadmap(user_id: str, code: str) -> dict:
     """Chuyển sang (hoặc quay lại) một lộ trình. Tiến độ các tuyến giữ nguyên; bài tuyến cũ vẫn mở được để ôn."""
-    db = get_admin_client()
-    rows = db.table("roadmaps").select("*").eq("code", code).eq("status", "published").limit(1).execute().data
-    if not rows:
+    line = next((l for l in list_my_roadmaps(user_id) if l["code"] == code), None)
+    if line is None:
         raise _not_found("Không tìm thấy tuyến này")
-    roadmap = rows[0]
-    mine, (_, lessons) = parallel(
-        lambda: db.table("user_roadmaps").select("*").eq("user_id", user_id).execute().data,
-        lambda: _roadmap_content(db, roadmap["id"]),
-    )
-    if not lessons:
-        raise HTTPException(status.HTTP_409_CONFLICT, f"Tuyến {roadmap['level']} chưa có bài nào được xuất bản")
-    active = [r for r in mine if r.get("is_active")]
-    if any(r["roadmap_id"] == roadmap["id"] for r in active):
+    if not line["lesson_count"]:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Tuyến {line['level']} chưa có bài nào được xuất bản")
+    if line["is_active"]:
         return build_roadmap(user_id)  # đang học tuyến này rồi
+    if not line["can_start"]:
+        n = line["need"]
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            f"Cần xong ít nhất {n['required']}/{n['total']} ga tuyến {n['level']} để lên tuyến {line['level']} "
+            f"(bạn đã xong {n['done']}). Hoặc làm test đầu vào để bỏ qua các ga đã vững.",
+        )
+    db = get_admin_client()
+    mine = db.table("user_roadmaps").select("*").eq("user_id", user_id).execute().data
+    active = [r for r in mine if r.get("is_active")]
     # Mỗi người chỉ có một tuyến đang học (index one_active_roadmap_per_user): tắt tuyến cũ trước, rồi mới bật tuyến mới
     for r in active:
         db.table("user_roadmaps").update({"is_active": False}).eq("id", r["id"]).execute()
-    existing = next((r for r in mine if r["roadmap_id"] == roadmap["id"]), None)
+    existing = next((r for r in mine if r["roadmap_id"] == line["id"]), None)
     now = datetime.now(timezone.utc).isoformat()
     if existing:
         db.table("user_roadmaps").update({"is_active": True, "activated_at": now}).eq("id", existing["id"]).execute()
     else:
-        db.table("user_roadmaps").insert({"user_id": user_id, "roadmap_id": roadmap["id"], "is_active": True}).execute()
+        db.table("user_roadmaps").insert({"user_id": user_id, "roadmap_id": line["id"], "is_active": True}).execute()
     return build_roadmap(user_id)
 
 
