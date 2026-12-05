@@ -10,9 +10,10 @@ const QuestionBankPage = lazyPreload(() => import("./QuestionBankPage"));
 const ReviewQueuePage = lazyPreload(() => import("./ReviewQueuePage"));
 const RoadmapBuilderPage = lazyPreload(() => import("./RoadmapBuilderPage"));
 const AssistantPage = lazyPreload(() => import("./AssistantPage"));
+const ImportExcelPage = lazyPreload(() => import("./ImportExcelPage"));
 
 export function preloadAdmin() {
-  [AdminHomePage, LessonEditorPage, LessonListPage, QuestionBankPage, ReviewQueuePage, RoadmapBuilderPage, AssistantPage].forEach((page) =>
+  [AdminHomePage, LessonEditorPage, LessonListPage, QuestionBankPage, ReviewQueuePage, RoadmapBuilderPage, AssistantPage, ImportExcelPage].forEach((page) =>
     page.preload(),
   );
 }
@@ -25,6 +26,7 @@ const routes = [
   { path: "/admin/kiem-duyet", element: <ReviewQueuePage />, access: "admin", title: "Kiểm duyệt và xuất bản" },
   { path: "/admin/lo-trinh", element: <RoadmapBuilderPage />, access: "admin", title: "Thiết kế lộ trình" },
   { path: "/admin/tro-ly", element: <AssistantPage />, access: "admin", title: "Trợ lý soạn bài" },
+  { path: "/admin/nhap-excel", element: <ImportExcelPage />, access: "admin", title: "Nhập bài từ Excel" },
 ];
 
 export default routes;

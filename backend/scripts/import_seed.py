@@ -6,6 +6,7 @@ Phụ trách: Chiến. Chạy ở thư mục `backend`, đã bật `.venv`.
     python -m scripts.import_seed                    # kiểm tra rồi nạp tất cả file n*_l*.json
     python -m scripts.import_seed n5_l02.json        # chỉ nạp một file
     python -m scripts.import_seed --review           # nạp bài ở trạng thái Chờ duyệt (đi qua kiểm duyệt bốn mắt)
+    python -m scripts.import_seed --to-excel bai_n5.xlsx   # gom các file JSON thành một file Excel theo mẫu nhập bài
 
 Mặc định bài và câu hỏi được nạp ở trạng thái Đã xuất bản. Với --review, bài và câu hỏi vào hàng chờ ở trang
 Quản trị > Kiểm duyệt; người kiểm duyệt bấm Duyệt rồi Xuất bản thì học viên mới thấy. Bài đã xuất bản sẽ được
@@ -117,9 +118,11 @@ def _one(result) -> dict:
     return result.data[0]
 
 
-def import_one(db, data: dict, state: dict, review: bool = False) -> None:
+def import_one(db, data: dict, state: dict, review: bool = False, created_by: str | None = None) -> dict:
     """Nạp một file bài học. `state` giữ roadmap của file trước (file sau có thể không ghi lại roadmap).
-    review=True: bài và câu hỏi ở trạng thái Chờ duyệt; bài đã xuất bản thì bỏ qua."""
+    review=True: bài và câu hỏi ở trạng thái Chờ duyệt; bài đã xuất bản thì bỏ qua.
+    created_by: người nhập (trang Nhập từ Excel ghi lại để người đó không tự duyệt bài của mình, BR13).
+    Trả về {code, skipped, vocabulary, kanji, grammar, questions}."""
     lesson = data["lesson"]
     level = lesson["level"]
     status = "pending_review" if review else "published"
@@ -187,24 +190,20 @@ def import_one(db, data: dict, state: dict, review: bool = False) -> None:
         existing = db.table("lessons").select("status").eq("code", lesson["code"]).limit(1).execute().data
         if existing and existing[0]["status"] == "published":
             print(f"  - {lesson['code']}: đã xuất bản, giữ nguyên nội dung")
-            return
-    row = _one(
-        db.table("lessons")
-        .upsert(
-            {
-                "code": lesson["code"],
-                "milestone_id": milestone["id"],
-                "order_no": lesson["order_no"],
-                "title": lesson["title"],
-                "level": level,
-                "description": lesson.get("description"),
-                "is_sample": lesson.get("is_sample", False),
-                "status": status,
-            },
-            on_conflict="code",
-        )
-        .execute()
-    )
+            return {"code": lesson["code"], "skipped": True}
+    lesson_row = {
+        "code": lesson["code"],
+        "milestone_id": milestone["id"],
+        "order_no": lesson["order_no"],
+        "title": lesson["title"],
+        "level": level,
+        "description": lesson.get("description"),
+        "is_sample": lesson.get("is_sample", False),
+        "status": status,
+    }
+    if created_by:
+        lesson_row["created_by"] = created_by
+    row = _one(db.table("lessons").upsert(lesson_row, on_conflict="code").execute())
     lesson_id = row["id"]
 
     # 4. Từ vựng, Kanji, ngữ pháp: xoá bản cũ của bài rồi ghi lại đúng theo file.
@@ -272,6 +271,7 @@ def import_one(db, data: dict, state: dict, review: bool = False) -> None:
             "correct_key": q["correct_key"],
             "explanation": q["explanation"],
             "status": status,
+            **({"created_by": created_by} if created_by else {}),
         }
         for q in data.get("questions", [])
     ]
@@ -282,6 +282,14 @@ def import_one(db, data: dict, state: dict, review: bool = False) -> None:
         f"  ✓ {lesson['code']}{' (chờ duyệt)' if review else ''}: {len(vocab_rows)} từ vựng, {len(kanji_rows)} Kanji, "
         f"{len(grammar_rows)} mẫu ngữ pháp, {len(question_rows)} câu hỏi"
     )
+    return {
+        "code": lesson["code"],
+        "skipped": False,
+        "vocabulary": len(vocab_rows),
+        "kanji": len(kanji_rows),
+        "grammar": len(grammar_rows),
+        "questions": len(question_rows),
+    }
 
 
 # --------------------------------------------------------------------------- chạy
@@ -305,6 +313,7 @@ def main() -> None:
     parser.add_argument("files", nargs="*", help="tên file trong db/seed (bỏ trống = tất cả n*_l*.json)")
     parser.add_argument("--check", action="store_true", help="chỉ kiểm tra file, không nạp")
     parser.add_argument("--review", action="store_true", help="nạp ở trạng thái Chờ duyệt thay vì Đã xuất bản")
+    parser.add_argument("--to-excel", metavar="FILE", help="không nạp, chỉ ghi các file JSON ra một file Excel theo mẫu")
     args = parser.parse_args()
 
     files = load_files(args.files)
@@ -318,6 +327,12 @@ def main() -> None:
         sys.exit(1)
     print(f"Đã kiểm tra {len(files)} file: hợp lệ.")
     if args.check:
+        return
+    if args.to_excel:
+        from app.modules.admin_content.excel_import import seed_to_workbook
+
+        Path(args.to_excel).write_bytes(seed_to_workbook([data for _, data in files]))
+        print(f"Đã ghi {len(files)} bài ra {args.to_excel}. Mở bằng Excel, sửa rồi tải lên ở Quản trị > Nhập từ Excel.")
         return
 
     # Chỉ import khi thật sự nạp, để --check chạy được mà không cần .env

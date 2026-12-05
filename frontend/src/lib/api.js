@@ -73,13 +73,15 @@ async function refreshSession() {
 }
 
 async function send(method, path, body) {
-  const headers = { "Content-Type": "application/json" };
+  // Gửi file (FormData) thì để trình duyệt tự đặt Content-Type kèm boundary
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
+  const headers = isForm ? {} : { "Content-Type": "application/json" };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   return fetch(`${BASE_URL}${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
 }
 
@@ -115,8 +117,16 @@ async function download(path, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// Tải file lên (nhập bài từ Excel...): gửi dạng multipart, trường "file"
+function upload(path, file) {
+  const form = new FormData();
+  form.append("file", file);
+  return request("POST", path, form);
+}
+
 export const api = {
   download,
+  upload,
   get: (path) => request("GET", path),
   post: (path, body) => request("POST", path, body ?? {}),
   put: (path, body) => request("PUT", path, body ?? {}),
