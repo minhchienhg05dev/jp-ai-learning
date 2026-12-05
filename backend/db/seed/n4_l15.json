@@ -1,0 +1,484 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N4_L15",
+    "order_no": 5,
+    "title": "Bài 15 - Thử xem",
+    "level": "N4",
+    "description": "Câu hỏi lồng: từ để hỏi + ～か, ～かどうか (có… hay không), ～てみます (thử làm)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "答え",
+      "furigana": "こたえ",
+      "meaning_vi": "câu trả lời, đáp án",
+      "example_ja": "答えをここに書いてください。",
+      "example_vi": "Hãy viết câu trả lời vào đây.",
+      "han_viet": "ĐÁP"
+    },
+    {
+      "order_no": 2,
+      "word": "答えます",
+      "furigana": "こたえます",
+      "meaning_vi": "trả lời",
+      "example_ja": "質問に答えてください。",
+      "example_vi": "Hãy trả lời câu hỏi.",
+      "han_viet": "ĐÁP"
+    },
+    {
+      "order_no": 3,
+      "word": "問題",
+      "furigana": "もんだい",
+      "meaning_vi": "câu hỏi (bài thi), vấn đề",
+      "example_ja": "この問題は難しいです。",
+      "example_vi": "Câu hỏi này khó.",
+      "han_viet": "VẤN ĐỀ"
+    },
+    {
+      "order_no": 4,
+      "word": "話題",
+      "furigana": "わだい",
+      "meaning_vi": "chủ đề câu chuyện",
+      "example_ja": "今いちばんの話題は何ですか。",
+      "example_vi": "Chủ đề được bàn tán nhiều nhất bây giờ là gì?",
+      "han_viet": "THOẠI ĐỀ"
+    },
+    {
+      "order_no": 5,
+      "word": "考え",
+      "furigana": "かんがえ",
+      "meaning_vi": "ý kiến, suy nghĩ",
+      "example_ja": "それはいい考えですね。",
+      "example_vi": "Đó là một ý hay.",
+      "han_viet": "KHẢO"
+    },
+    {
+      "order_no": 6,
+      "word": "味",
+      "furigana": "あじ",
+      "meaning_vi": "vị",
+      "example_ja": "このスープは味が薄いです。",
+      "example_vi": "Món súp này vị nhạt.",
+      "han_viet": "VỊ"
+    },
+    {
+      "order_no": 7,
+      "word": "確かめます",
+      "furigana": "たしかめます",
+      "meaning_vi": "kiểm tra lại cho chắc",
+      "example_ja": "もう一度確かめてください。",
+      "example_vi": "Hãy kiểm tra lại một lần nữa.",
+      "han_viet": "XÁC"
+    },
+    {
+      "order_no": 8,
+      "word": "調べます",
+      "furigana": "しらべます",
+      "meaning_vi": "tra cứu, điều tra",
+      "example_ja": "辞書で意味を調べます。",
+      "example_vi": "Tôi tra nghĩa bằng từ điển.",
+      "han_viet": "ĐIỀU"
+    },
+    {
+      "order_no": 9,
+      "word": "間違い",
+      "furigana": "まちがい",
+      "meaning_vi": "lỗi sai",
+      "example_ja": "間違いを直してください。",
+      "example_vi": "Hãy sửa lỗi sai.",
+      "han_viet": "GIAN VI"
+    },
+    {
+      "order_no": 10,
+      "word": "正しい",
+      "furigana": "ただしい",
+      "meaning_vi": "đúng, chính xác",
+      "example_ja": "正しい答えを選んでください。",
+      "example_vi": "Hãy chọn câu trả lời đúng.",
+      "han_viet": "CHÍNH"
+    },
+    {
+      "order_no": 11,
+      "word": "試着します",
+      "furigana": "しちゃくします",
+      "meaning_vi": "mặc thử",
+      "example_ja": "この服を試着してみてもいいですか。",
+      "example_vi": "Tôi mặc thử bộ đồ này được không?",
+      "han_viet": "THÍ TRƯỚC"
+    },
+    {
+      "order_no": 12,
+      "word": "届きます",
+      "furigana": "とどきます",
+      "meaning_vi": "(đồ, thư) được gửi tới",
+      "example_ja": "荷物が届きました。",
+      "example_vi": "Hành lý đã được giao tới.",
+      "han_viet": "GIỚI"
+    },
+    {
+      "order_no": 13,
+      "word": "荷物",
+      "furigana": "にもつ",
+      "meaning_vi": "hành lý, đồ đạc",
+      "example_ja": "荷物はどこに置きますか。",
+      "example_vi": "Hành lý để ở đâu ạ?",
+      "han_viet": "HÀ VẬT"
+    },
+    {
+      "order_no": 14,
+      "word": "交番",
+      "furigana": "こうばん",
+      "meaning_vi": "đồn cảnh sát nhỏ",
+      "example_ja": "交番で道を聞きました。",
+      "example_vi": "Tôi đã hỏi đường ở đồn cảnh sát.",
+      "han_viet": "GIAO PHIÊN"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "答",
+      "on_reading": "トウ",
+      "kun_reading": "こた(える)、こた(え)",
+      "han_viet": "ĐÁP",
+      "meaning_vi": "trả lời",
+      "radical": "竹",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "答え",
+          "furigana": "こたえ",
+          "meaning_vi": "câu trả lời"
+        },
+        {
+          "word": "答える",
+          "furigana": "こたえる",
+          "meaning_vi": "trả lời"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "問",
+      "on_reading": "モン",
+      "kun_reading": "と(う)",
+      "han_viet": "VẤN",
+      "meaning_vi": "hỏi",
+      "radical": "口",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "問題",
+          "furigana": "もんだい",
+          "meaning_vi": "câu hỏi, vấn đề"
+        },
+        {
+          "word": "質問",
+          "furigana": "しつもん",
+          "meaning_vi": "câu hỏi"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "題",
+      "on_reading": "ダイ",
+      "kun_reading": null,
+      "han_viet": "ĐỀ",
+      "meaning_vi": "đề, chủ đề",
+      "radical": "頁",
+      "stroke_count": 18,
+      "compounds": [
+        {
+          "word": "問題",
+          "furigana": "もんだい",
+          "meaning_vi": "câu hỏi, vấn đề"
+        },
+        {
+          "word": "宿題",
+          "furigana": "しゅくだい",
+          "meaning_vi": "bài tập về nhà"
+        },
+        {
+          "word": "話題",
+          "furigana": "わだい",
+          "meaning_vi": "chủ đề"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "考",
+      "on_reading": "コウ",
+      "kun_reading": "かんが(える)",
+      "han_viet": "KHẢO",
+      "meaning_vi": "suy nghĩ",
+      "radical": "老 (耂)",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "考える",
+          "furigana": "かんがえる",
+          "meaning_vi": "suy nghĩ"
+        },
+        {
+          "word": "考え",
+          "furigana": "かんがえ",
+          "meaning_vi": "ý kiến"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "味",
+      "on_reading": "ミ",
+      "kun_reading": "あじ",
+      "han_viet": "VỊ",
+      "meaning_vi": "vị",
+      "radical": "口",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "味",
+          "furigana": "あじ",
+          "meaning_vi": "vị"
+        },
+        {
+          "word": "意味",
+          "furigana": "いみ",
+          "meaning_vi": "ý nghĩa"
+        },
+        {
+          "word": "趣味",
+          "furigana": "しゅみ",
+          "meaning_vi": "sở thích"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Từ để hỏi + (thể thông thường) か、～",
+      "meaning_vi": "(biết, cho biết…) cái gì, ở đâu, khi nào…",
+      "usage": "Lồng câu hỏi có từ để hỏi vào câu lớn: 会議は何時に始まるか、知っていますか. Danh từ và tính từ đuôi な bỏ だ: 何が問題か.",
+      "notes": "Hay đi với 知っています, わかりません, 教えてください, 調べます.",
+      "examples": [
+        {
+          "ja": "会議が何時に始まるか、知っていますか。",
+          "vi": "Bạn có biết cuộc họp bắt đầu lúc mấy giờ không?"
+        },
+        {
+          "ja": "どこで財布をなくしたか、わかりません。",
+          "vi": "Tôi không biết đã làm mất ví ở đâu."
+        },
+        {
+          "ja": "この漢字をどう読むか、教えてください。",
+          "vi": "Hãy chỉ cho tôi chữ Hán này đọc thế nào."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) か どうか、～",
+      "meaning_vi": "có… hay không",
+      "usage": "Lồng câu hỏi có hoặc không: 荷物が届いたかどうか、確かめてください. Danh từ và tính từ đuôi な bỏ だ: 本当かどうか.",
+      "notes": "Không dùng từ để hỏi trong mẫu かどうか.",
+      "examples": [
+        {
+          "ja": "荷物が届いたかどうか、確かめてください。",
+          "vi": "Hãy kiểm tra xem hành lý đã tới chưa."
+        },
+        {
+          "ja": "この答えが正しいかどうか、わかりません。",
+          "vi": "Tôi không biết câu trả lời này đúng hay không."
+        },
+        {
+          "ja": "パーティーに行くかどうか、まだ決めていません。",
+          "vi": "Tôi vẫn chưa quyết định có đi tiệc hay không."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て みます",
+      "meaning_vi": "thử làm V",
+      "usage": "Làm thử để biết kết quả hoặc cảm giác: この服を着てみます; 一度日本の温泉に行ってみたいです.",
+      "notes": "Hay gặp: ～てみてください (hãy thử), ～てみたい (muốn thử).",
+      "examples": [
+        {
+          "ja": "道がわからないので、交番で聞いてみます。",
+          "vi": "Không biết đường nên tôi thử hỏi ở đồn cảnh sát."
+        },
+        {
+          "ja": "この服を試着してみてもいいですか。",
+          "vi": "Tôi mặc thử bộ đồ này được không?"
+        },
+        {
+          "ja": "このお菓子、おいしいですよ。食べてみてください。",
+          "vi": "Bánh này ngon lắm. Bạn ăn thử đi."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L15_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "会議が何時に（　）、知っていますか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "始まるか",
+          "explain": "Đúng: câu có từ để hỏi (何時) lồng vào bằng ～か."
+        },
+        {
+          "key": "B",
+          "text": "始まるかどうか",
+          "explain": "Sai: đã có từ để hỏi 何時 nên không dùng かどうか."
+        },
+        {
+          "key": "C",
+          "text": "始まりますか",
+          "explain": "Sai: câu hỏi lồng dùng thể thông thường, không dùng thể ます."
+        },
+        {
+          "key": "D",
+          "text": "始まると",
+          "explain": "Sai: と không dùng để lồng câu hỏi."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Từ để hỏi + (thể thông thường) か: 何時に始まるか、知っていますか."
+    },
+    {
+      "code": "Q_N4_L15_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "この答えが正しい（　）、わかりません。",
+      "options": [
+        {
+          "key": "A",
+          "text": "かどうか",
+          "explain": "Đúng: câu hỏi có hoặc không lồng vào bằng かどうか."
+        },
+        {
+          "key": "B",
+          "text": "か何か",
+          "explain": "Sai: か何か nghĩa là 'hay cái gì đó', không hợp."
+        },
+        {
+          "key": "C",
+          "text": "ので",
+          "explain": "Sai: ので chỉ lý do."
+        },
+        {
+          "key": "D",
+          "text": "と思って",
+          "explain": "Sai: không hợp nghĩa và cấu trúc."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Có… hay không: (thể thông thường) かどうか."
+    },
+    {
+      "code": "Q_N4_L15_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "「Tôi thử hỏi ở đồn cảnh sát.」交番で（　）みます。",
+      "options": [
+        {
+          "key": "A",
+          "text": "聞いて",
+          "explain": "Đúng: ～てみます dùng thể て: 聞く → 聞いて."
+        },
+        {
+          "key": "B",
+          "text": "聞きて",
+          "explain": "Sai: thể て của 聞く là 聞いて."
+        },
+        {
+          "key": "C",
+          "text": "聞く",
+          "explain": "Sai: みます đi sau thể て."
+        },
+        {
+          "key": "D",
+          "text": "聞いた",
+          "explain": "Sai: みます đi sau thể て, không đi sau thể た."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thử làm: V て みます. 聞いてみます."
+    },
+    {
+      "code": "Q_N4_L15_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「確かめます」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "kiểm tra lại cho chắc",
+          "explain": "Đúng: 確かめます là kiểm tra lại cho chắc chắn."
+        },
+        {
+          "key": "B",
+          "text": "tra cứu",
+          "explain": "Sai: tra cứu là 調べます."
+        },
+        {
+          "key": "C",
+          "text": "trả lời",
+          "explain": "Sai: trả lời là 答えます."
+        },
+        {
+          "key": "D",
+          "text": "suy nghĩ",
+          "explain": "Sai: suy nghĩ là 考えます."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "確かめます (たしかめます): xác nhận, kiểm tra lại."
+    },
+    {
+      "code": "Q_N4_L15_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「問題」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "もんだい",
+          "explain": "Đúng: 問題 đọc là もんだい."
+        },
+        {
+          "key": "B",
+          "text": "もんたい",
+          "explain": "Sai: 題 đọc là だい (có âm đục)."
+        },
+        {
+          "key": "C",
+          "text": "もうだい",
+          "explain": "Sai: 問 đọc là もん."
+        },
+        {
+          "key": "D",
+          "text": "ぶんだい",
+          "explain": "Sai: 問 đọc là もん, không phải ぶん."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "問題 (VẤN ĐỀ) đọc là もんだい."
+    }
+  ]
+}

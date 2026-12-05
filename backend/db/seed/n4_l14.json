@@ -1,0 +1,476 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N4_L14",
+    "order_no": 4,
+    "title": "Bài 14 - Vì thế nên",
+    "level": "N4",
+    "description": "～て／～なくて／～くて (nguyên nhân dẫn tới cảm xúc, trạng thái), N で (vì sự cố), ～ので (vì… nên, lịch sự)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "急に",
+      "furigana": "きゅうに",
+      "meaning_vi": "đột nhiên",
+      "example_ja": "急に電気が消えました。",
+      "example_vi": "Đột nhiên đèn tắt.",
+      "han_viet": "CẤP"
+    },
+    {
+      "order_no": 2,
+      "word": "心",
+      "furigana": "こころ",
+      "meaning_vi": "trái tim, tấm lòng",
+      "example_ja": "あの人は心が温かいです。",
+      "example_vi": "Người đó có tấm lòng ấm áp.",
+      "han_viet": "TÂM"
+    },
+    {
+      "order_no": 3,
+      "word": "悪い",
+      "furigana": "わるい",
+      "meaning_vi": "xấu, tệ",
+      "example_ja": "天気が悪いので、出かけません。",
+      "example_vi": "Thời tiết xấu nên tôi không ra ngoài.",
+      "han_viet": "ÁC"
+    },
+    {
+      "order_no": 4,
+      "word": "暑さ",
+      "furigana": "あつさ",
+      "meaning_vi": "cái nóng",
+      "example_ja": "ことしの夏の暑さは大変です。",
+      "example_vi": "Cái nóng mùa hè năm nay thật khủng khiếp.",
+      "han_viet": "THỬ"
+    },
+    {
+      "order_no": 5,
+      "word": "寒さ",
+      "furigana": "さむさ",
+      "meaning_vi": "cái lạnh",
+      "example_ja": "寒さに気をつけてください。",
+      "example_vi": "Hãy cẩn thận với cái lạnh.",
+      "han_viet": "HÀN"
+    },
+    {
+      "order_no": 6,
+      "word": "事故",
+      "furigana": "じこ",
+      "meaning_vi": "tai nạn, sự cố",
+      "example_ja": "事故で電車が遅れました。",
+      "example_vi": "Tàu bị trễ vì tai nạn.",
+      "han_viet": "SỰ CỐ"
+    },
+    {
+      "order_no": 7,
+      "word": "地震",
+      "furigana": "じしん",
+      "meaning_vi": "động đất",
+      "example_ja": "地震でビルが壊れました。",
+      "example_vi": "Tòa nhà bị hỏng vì động đất.",
+      "han_viet": "ĐỊA CHẤN"
+    },
+    {
+      "order_no": 8,
+      "word": "びっくりします",
+      "furigana": "びっくりします",
+      "meaning_vi": "giật mình, ngạc nhiên",
+      "example_ja": "ニュースを聞いて、びっくりしました。",
+      "example_vi": "Nghe tin mà tôi giật mình."
+    },
+    {
+      "order_no": 9,
+      "word": "がっかりします",
+      "furigana": "がっかりします",
+      "meaning_vi": "thất vọng",
+      "example_ja": "試合に負けて、がっかりしました。",
+      "example_vi": "Thua trận nên tôi thất vọng."
+    },
+    {
+      "order_no": 10,
+      "word": "残念",
+      "furigana": "ざんねん",
+      "meaning_vi": "đáng tiếc",
+      "example_ja": "パーティーに行けなくて、残念です。",
+      "example_vi": "Không đi dự tiệc được, tiếc quá.",
+      "han_viet": "TÀN NIỆM"
+    },
+    {
+      "order_no": 11,
+      "word": "恥ずかしい",
+      "furigana": "はずかしい",
+      "meaning_vi": "xấu hổ, ngại",
+      "example_ja": "みんなの前で間違えて、恥ずかしかったです。",
+      "example_vi": "Nhầm trước mặt mọi người nên tôi xấu hổ.",
+      "han_viet": "SỈ"
+    },
+    {
+      "order_no": 12,
+      "word": "うれしい",
+      "furigana": "うれしい",
+      "meaning_vi": "vui mừng",
+      "example_ja": "試験に合格して、うれしいです。",
+      "example_vi": "Thi đỗ nên tôi vui lắm."
+    },
+    {
+      "order_no": 13,
+      "word": "悲しい",
+      "furigana": "かなしい",
+      "meaning_vi": "buồn",
+      "example_ja": "その話を聞いて、悲しくなりました。",
+      "example_vi": "Nghe câu chuyện đó tôi thấy buồn.",
+      "han_viet": "BI"
+    },
+    {
+      "order_no": 14,
+      "word": "亡くなります",
+      "furigana": "なくなります",
+      "meaning_vi": "qua đời, mất",
+      "example_ja": "祖父は去年病気で亡くなりました。",
+      "example_vi": "Ông tôi mất năm ngoái vì bệnh.",
+      "han_viet": "VONG"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "急",
+      "on_reading": "キュウ",
+      "kun_reading": "いそ(ぐ)",
+      "han_viet": "CẤP",
+      "meaning_vi": "gấp, vội",
+      "radical": "心",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "急ぐ",
+          "furigana": "いそぐ",
+          "meaning_vi": "vội"
+        },
+        {
+          "word": "急に",
+          "furigana": "きゅうに",
+          "meaning_vi": "đột nhiên"
+        },
+        {
+          "word": "急行",
+          "furigana": "きゅうこう",
+          "meaning_vi": "tàu nhanh"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "心",
+      "on_reading": "シン",
+      "kun_reading": "こころ",
+      "han_viet": "TÂM",
+      "meaning_vi": "tim, tấm lòng",
+      "radical": "心",
+      "stroke_count": 4,
+      "compounds": [
+        {
+          "word": "心",
+          "furigana": "こころ",
+          "meaning_vi": "tấm lòng"
+        },
+        {
+          "word": "心配",
+          "furigana": "しんぱい",
+          "meaning_vi": "lo lắng"
+        },
+        {
+          "word": "安心",
+          "furigana": "あんしん",
+          "meaning_vi": "yên tâm"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "悪",
+      "on_reading": "アク、オ",
+      "kun_reading": "わる(い)",
+      "han_viet": "ÁC",
+      "meaning_vi": "xấu, ác",
+      "radical": "心",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "悪い",
+          "furigana": "わるい",
+          "meaning_vi": "xấu, tệ"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "暑",
+      "on_reading": "ショ",
+      "kun_reading": "あつ(い)",
+      "han_viet": "THỬ",
+      "meaning_vi": "nóng (thời tiết)",
+      "radical": "日",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "暑い",
+          "furigana": "あつい",
+          "meaning_vi": "nóng"
+        },
+        {
+          "word": "暑さ",
+          "furigana": "あつさ",
+          "meaning_vi": "cái nóng"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "寒",
+      "on_reading": "カン",
+      "kun_reading": "さむ(い)",
+      "han_viet": "HÀN",
+      "meaning_vi": "lạnh",
+      "radical": "宀",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "寒い",
+          "furigana": "さむい",
+          "meaning_vi": "lạnh"
+        },
+        {
+          "word": "寒さ",
+          "furigana": "さむさ",
+          "meaning_vi": "cái lạnh"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V て ／ V なくて ／ Aい くて ／ Aな で、(cảm xúc, trạng thái)",
+      "meaning_vi": "vì… nên (cảm thấy)…",
+      "usage": "Vế trước là nguyên nhân, vế sau là cảm xúc hoặc trạng thái không chủ ý: ニュースを聞いて、びっくりしました; 家族に会えなくて、寂しいです.",
+      "notes": "Vế sau không dùng câu ý chí, mời, nhờ (không nói ×暑くて、窓を開けてください); khi đó dùng ので hoặc から.",
+      "examples": [
+        {
+          "ja": "ニュースを聞いて、びっくりしました。",
+          "vi": "Nghe tin mà tôi giật mình."
+        },
+        {
+          "ja": "家族に会えなくて、寂しいです。",
+          "vi": "Không gặp được gia đình nên tôi thấy buồn."
+        },
+        {
+          "ja": "問題が難しくて、わかりませんでした。",
+          "vi": "Câu hỏi khó quá nên tôi không hiểu."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N で、～ (nguyên nhân)",
+      "meaning_vi": "vì N (sự cố, thiên tai, bệnh tật) nên…",
+      "usage": "Danh từ chỉ sự việc như 事故, 地震, 病気, 台風, 雨 + で: 事故で電車が遅れました.",
+      "notes": "Vế sau thường là kết quả, không dùng câu ý chí.",
+      "examples": [
+        {
+          "ja": "事故で電車が遅れました。",
+          "vi": "Tàu bị trễ vì tai nạn."
+        },
+        {
+          "ja": "地震でビルが壊れました。",
+          "vi": "Tòa nhà bị hỏng vì động đất."
+        },
+        {
+          "ja": "病気で学校を休みました。",
+          "vi": "Tôi nghỉ học vì ốm."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "(thể thông thường) ので、～",
+      "meaning_vi": "vì… nên… (nêu lý do nhẹ nhàng, lịch sự)",
+      "usage": "Nêu lý do khách quan, mềm mỏng hơn から, hay dùng khi xin phép hoặc giải thích: 用事があるので、先に帰ってもいいですか. Danh từ và tính từ đuôi な: ～なので.",
+      "notes": "Khi rất lịch sự có thể dùng ～ますので.",
+      "examples": [
+        {
+          "ja": "用事があるので、先に帰ってもいいですか。",
+          "vi": "Vì tôi có việc nên tôi về trước có được không?"
+        },
+        {
+          "ja": "きょうは暑いので、窓を開けましょう。",
+          "vi": "Hôm nay nóng nên mở cửa sổ ra đi."
+        },
+        {
+          "ja": "あしたは休みなので、ゆっくり寝ます。",
+          "vi": "Mai là ngày nghỉ nên tôi sẽ ngủ thong thả."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L14_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "ニュースを（　）、びっくりしました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "聞いて",
+          "explain": "Đúng: thể て chỉ nguyên nhân dẫn tới cảm xúc."
+        },
+        {
+          "key": "B",
+          "text": "聞くので",
+          "explain": "Sai: việc nghe đã xảy ra, và ので không hợp với cảm xúc tức thời ở đây."
+        },
+        {
+          "key": "C",
+          "text": "聞きながら",
+          "explain": "Sai: ながら là vừa… vừa…, không chỉ nguyên nhân."
+        },
+        {
+          "key": "D",
+          "text": "聞かないで",
+          "explain": "Sai: nghĩa là 'không nghe mà…', ngược ý."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nguyên nhân dẫn tới cảm xúc: V て、(cảm xúc). 聞いて、びっくりしました."
+    },
+    {
+      "code": "Q_N4_L14_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "事故（　）電車が遅れました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "で",
+          "explain": "Đúng: N で chỉ nguyên nhân (sự cố)."
+        },
+        {
+          "key": "B",
+          "text": "に",
+          "explain": "Sai: に không chỉ nguyên nhân ở đây."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: を chỉ tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "が",
+          "explain": "Sai: câu đã có chủ ngữ 電車が."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Vì sự cố: N で. 事故で電車が遅れました."
+    },
+    {
+      "code": "Q_N4_L14_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Vì có việc nên tôi xin về trước có được không?」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用事があるので、先に帰ってもいいですか。",
+          "explain": "Đúng: ので nêu lý do lịch sự khi xin phép."
+        },
+        {
+          "key": "B",
+          "text": "用事があって、先に帰ってもいいですか。",
+          "explain": "Sai: vế sau là xin phép nên không dùng て chỉ nguyên nhân."
+        },
+        {
+          "key": "C",
+          "text": "用事があるのに、先に帰ってもいいですか。",
+          "explain": "Sai: のに nghĩa là 'vậy mà', không phải lý do."
+        },
+        {
+          "key": "D",
+          "text": "用事があるなら、先に帰ってもいいですか。",
+          "explain": "Sai: なら nghĩa là 'nếu', không phải lý do."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nêu lý do lịch sự: (thể thông thường) ので、～."
+    },
+    {
+      "code": "Q_N4_L14_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「がっかりしました」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "thất vọng",
+          "explain": "Đúng: がっかりする là thất vọng."
+        },
+        {
+          "key": "B",
+          "text": "giật mình",
+          "explain": "Sai: giật mình là びっくりする."
+        },
+        {
+          "key": "C",
+          "text": "xấu hổ",
+          "explain": "Sai: xấu hổ là 恥ずかしい."
+        },
+        {
+          "key": "D",
+          "text": "yên tâm",
+          "explain": "Sai: yên tâm là 安心する."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "がっかりします: thất vọng."
+    },
+    {
+      "code": "Q_N4_L14_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「急に」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "きゅうに",
+          "explain": "Đúng: 急に đọc là きゅうに."
+        },
+        {
+          "key": "B",
+          "text": "いそに",
+          "explain": "Sai: 急 đọc いそ trong 急ぐ, còn 急に đọc là きゅうに."
+        },
+        {
+          "key": "C",
+          "text": "きゅに",
+          "explain": "Sai: thiếu trường âm, phải là きゅう."
+        },
+        {
+          "key": "D",
+          "text": "ぎゅうに",
+          "explain": "Sai: 急 đọc là きゅう, không có âm đục."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "急に (CẤP) đọc là きゅうに: đột nhiên."
+    }
+  ]
+}

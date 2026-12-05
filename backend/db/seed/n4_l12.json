@@ -1,0 +1,482 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N4_L12",
+    "order_no": 2,
+    "title": "Bài 12 - Bị làm gì",
+    "level": "N4",
+    "description": "Thể bị động: N1 は N2 に V(bị động), bị làm gì với đồ vật của mình, nói khách quan về sự việc và によって."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "親",
+      "furigana": "おや",
+      "meaning_vi": "cha mẹ",
+      "example_ja": "子どものとき、よく親にしかられました。",
+      "example_vi": "Hồi nhỏ tôi hay bị bố mẹ mắng.",
+      "han_viet": "THÂN"
+    },
+    {
+      "order_no": 2,
+      "word": "しかります",
+      "furigana": "しかります",
+      "meaning_vi": "mắng",
+      "example_ja": "きのう先生にしかられました。",
+      "example_vi": "Hôm qua tôi bị thầy mắng."
+    },
+    {
+      "order_no": 3,
+      "word": "ほめます",
+      "furigana": "ほめます",
+      "meaning_vi": "khen",
+      "example_ja": "先生にほめられました。",
+      "example_vi": "Tôi được thầy khen."
+    },
+    {
+      "order_no": 4,
+      "word": "起こします",
+      "furigana": "おこします",
+      "meaning_vi": "đánh thức",
+      "example_ja": "朝6時に母に起こされました。",
+      "example_vi": "Tôi bị mẹ đánh thức lúc 6 giờ sáng.",
+      "han_viet": "KHỞI"
+    },
+    {
+      "order_no": 5,
+      "word": "発明します",
+      "furigana": "はつめいします",
+      "meaning_vi": "phát minh",
+      "example_ja": "電話はベルによって発明されました。",
+      "example_vi": "Điện thoại được Bell phát minh.",
+      "han_viet": "PHÁT MINH"
+    },
+    {
+      "order_no": 6,
+      "word": "世界",
+      "furigana": "せかい",
+      "meaning_vi": "thế giới",
+      "example_ja": "この本は世界中で読まれています。",
+      "example_vi": "Cuốn sách này được đọc khắp thế giới.",
+      "han_viet": "THẾ GIỚI"
+    },
+    {
+      "order_no": 7,
+      "word": "踏みます",
+      "furigana": "ふみます",
+      "meaning_vi": "giẫm, đạp lên",
+      "example_ja": "電車の中で足を踏まれました。",
+      "example_vi": "Tôi bị giẫm vào chân trên tàu.",
+      "han_viet": "ĐẠP"
+    },
+    {
+      "order_no": 8,
+      "word": "盗みます",
+      "furigana": "ぬすみます",
+      "meaning_vi": "ăn trộm",
+      "example_ja": "泥棒に財布を盗まれました。",
+      "example_vi": "Tôi bị kẻ trộm lấy mất ví.",
+      "han_viet": "ĐẠO"
+    },
+    {
+      "order_no": 9,
+      "word": "頼みます",
+      "furigana": "たのみます",
+      "meaning_vi": "nhờ",
+      "example_ja": "部長に仕事を頼まれました。",
+      "example_vi": "Tôi được trưởng phòng nhờ một việc.",
+      "han_viet": "LẠI"
+    },
+    {
+      "order_no": 10,
+      "word": "招待します",
+      "furigana": "しょうたいします",
+      "meaning_vi": "mời",
+      "example_ja": "友達の結婚式に招待されました。",
+      "example_vi": "Tôi được mời dự đám cưới của bạn.",
+      "han_viet": "CHIÊU ĐÃI"
+    },
+    {
+      "order_no": 11,
+      "word": "言葉",
+      "furigana": "ことば",
+      "meaning_vi": "từ ngữ, lời nói",
+      "example_ja": "この言葉は今あまり使われていません。",
+      "example_vi": "Từ này bây giờ ít được dùng.",
+      "han_viet": "NGÔN DIỆP"
+    },
+    {
+      "order_no": 12,
+      "word": "建てます",
+      "furigana": "たてます",
+      "meaning_vi": "xây (nhà, công trình)",
+      "example_ja": "このお寺は600年前に建てられました。",
+      "example_vi": "Ngôi chùa này được xây cách đây 600 năm.",
+      "han_viet": "KIẾN"
+    },
+    {
+      "order_no": 13,
+      "word": "輸出します",
+      "furigana": "ゆしゅつします",
+      "meaning_vi": "xuất khẩu",
+      "example_ja": "日本の車は世界中に輸出されています。",
+      "example_vi": "Ô tô Nhật được xuất khẩu đi khắp thế giới.",
+      "han_viet": "THÂU XUẤT"
+    },
+    {
+      "order_no": 14,
+      "word": "泥棒",
+      "furigana": "どろぼう",
+      "meaning_vi": "kẻ trộm",
+      "example_ja": "泥棒に自転車を盗まれました。",
+      "example_vi": "Tôi bị kẻ trộm lấy mất xe đạp.",
+      "han_viet": "NÊ BỔNG"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "親",
+      "on_reading": "シン",
+      "kun_reading": "おや、した(しい)",
+      "han_viet": "THÂN",
+      "meaning_vi": "cha mẹ, thân thiết",
+      "radical": "見",
+      "stroke_count": 16,
+      "compounds": [
+        {
+          "word": "親",
+          "furigana": "おや",
+          "meaning_vi": "cha mẹ"
+        },
+        {
+          "word": "親切",
+          "furigana": "しんせつ",
+          "meaning_vi": "tử tế"
+        },
+        {
+          "word": "両親",
+          "furigana": "りょうしん",
+          "meaning_vi": "bố mẹ"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "言",
+      "on_reading": "ゲン、ゴン",
+      "kun_reading": "い(う)、こと",
+      "han_viet": "NGÔN",
+      "meaning_vi": "nói, lời",
+      "radical": "言",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "言う",
+          "furigana": "いう",
+          "meaning_vi": "nói"
+        },
+        {
+          "word": "言葉",
+          "furigana": "ことば",
+          "meaning_vi": "từ ngữ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "起",
+      "on_reading": "キ",
+      "kun_reading": "お(きる)、お(こす)",
+      "han_viet": "KHỞI",
+      "meaning_vi": "dậy, gây ra",
+      "radical": "走",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "起きる",
+          "furigana": "おきる",
+          "meaning_vi": "thức dậy"
+        },
+        {
+          "word": "起こす",
+          "furigana": "おこす",
+          "meaning_vi": "đánh thức"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "発",
+      "on_reading": "ハツ、ホツ",
+      "kun_reading": null,
+      "han_viet": "PHÁT",
+      "meaning_vi": "phát ra, xuất phát",
+      "radical": "癶",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "発明",
+          "furigana": "はつめい",
+          "meaning_vi": "phát minh"
+        },
+        {
+          "word": "出発",
+          "furigana": "しゅっぱつ",
+          "meaning_vi": "xuất phát"
+        },
+        {
+          "word": "発音",
+          "furigana": "はつおん",
+          "meaning_vi": "phát âm"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "世",
+      "on_reading": "セ、セイ",
+      "kun_reading": "よ",
+      "han_viet": "THẾ",
+      "meaning_vi": "đời, thế giới",
+      "radical": "一",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "世界",
+          "furigana": "せかい",
+          "meaning_vi": "thế giới"
+        },
+        {
+          "word": "世話",
+          "furigana": "せわ",
+          "meaning_vi": "chăm sóc"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể bị động: N1 は N2 に V(bị động)",
+      "meaning_vi": "N1 bị / được N2 làm V",
+      "usage": "Nhóm I: đổi -u thành -a rồi thêm れる (書く→書かれる, 言う→言われる). Nhóm II: る→られる (ほめる→ほめられる). Nhóm III: する→される, 来る→来られる. Người làm hành động đi với に: 私は先生にほめられました.",
+      "notes": "Động từ bị động chia như nhóm II. Thể bị động của nhóm II và 来る trùng hình thức với thể khả năng; phân biệt nhờ ngữ cảnh và trợ từ に.",
+      "examples": [
+        {
+          "ja": "私は先生にほめられました。",
+          "vi": "Tôi được thầy khen."
+        },
+        {
+          "ja": "子どものとき、よく親にしかられました。",
+          "vi": "Hồi nhỏ tôi hay bị bố mẹ mắng."
+        },
+        {
+          "ja": "朝6時に母に起こされました。",
+          "vi": "Tôi bị mẹ đánh thức lúc 6 giờ sáng."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N1 は N2 に N3 を V(bị động)",
+      "meaning_vi": "N1 bị N2 làm gì đó với N3 (đồ vật, bộ phận cơ thể của mình)",
+      "usage": "Đồ vật hoặc bộ phận cơ thể của người chịu ảnh hưởng đi với を: 私は電車で足を踏まれました. Thường mang cảm giác bị làm phiền.",
+      "notes": "Không nói 私の足は踏まれました; chủ ngữ là người chịu ảnh hưởng.",
+      "examples": [
+        {
+          "ja": "電車の中で足を踏まれました。",
+          "vi": "Tôi bị giẫm vào chân trên tàu."
+        },
+        {
+          "ja": "泥棒に財布を盗まれました。",
+          "vi": "Tôi bị kẻ trộm lấy mất ví."
+        },
+        {
+          "ja": "弟にケーキを食べられました。",
+          "vi": "Tôi bị em trai ăn mất bánh."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N(vật, sự việc) は V(bị động) ／ N2 に よって V(bị động)",
+      "meaning_vi": "N được làm (nói khách quan); được N2 tạo ra",
+      "usage": "Nói về sự việc, sản phẩm mà không cần nêu người làm: この本は世界中で読まれています. Người sáng tạo, phát minh, xây dựng thì dùng によって: 電話はベルによって発明されました.",
+      "notes": "Hay gặp trong tin tức, sách, khi giải thích lịch sử.",
+      "examples": [
+        {
+          "ja": "この本は世界中で読まれています。",
+          "vi": "Cuốn sách này được đọc khắp thế giới."
+        },
+        {
+          "ja": "このお寺は600年前に建てられました。",
+          "vi": "Ngôi chùa này được xây cách đây 600 năm."
+        },
+        {
+          "ja": "電話はベルによって発明されました。",
+          "vi": "Điện thoại được Bell phát minh."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L12_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「しかる」の受身形はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "しかられる",
+          "explain": "Đúng: nhóm I đổi -u thành -a + れる: しかる → しかられる."
+        },
+        {
+          "key": "B",
+          "text": "しかれる",
+          "explain": "Sai: đây là thể khả năng (mắng được)."
+        },
+        {
+          "key": "C",
+          "text": "しからせる",
+          "explain": "Sai: đây là thể sai khiến."
+        },
+        {
+          "key": "D",
+          "text": "しかりられる",
+          "explain": "Sai: không có dạng này."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thể bị động nhóm I: -u → -a + れる. しかる (shikaru) → しかられる (shikarareru)."
+    },
+    {
+      "code": "Q_N4_L12_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "私は先生（　）ほめられました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: người thực hiện hành động trong câu bị động đi với に."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: を không đánh dấu người làm hành động."
+        },
+        {
+          "key": "C",
+          "text": "が",
+          "explain": "Sai: câu đã có chủ ngữ 私は; người làm dùng に."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi chốn hoặc phương tiện."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "N1 は N2 に V(bị động): 私は先生にほめられました."
+    },
+    {
+      "code": "Q_N4_L12_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Tôi bị giẫm vào chân trên tàu.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "電車の中で足を踏まれました。",
+          "explain": "Đúng: bộ phận cơ thể của mình dùng を, động từ ở thể bị động."
+        },
+        {
+          "key": "B",
+          "text": "電車の中で足が踏みました。",
+          "explain": "Sai: động từ phải ở thể bị động."
+        },
+        {
+          "key": "C",
+          "text": "電車の中で足を踏みました。",
+          "explain": "Sai: câu này nghĩa là tôi giẫm (vào chân ai đó)."
+        },
+        {
+          "key": "D",
+          "text": "電車の中で足に踏まれました。",
+          "explain": "Sai: bộ phận bị ảnh hưởng dùng を; に dành cho người làm hành động."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Bị làm gì với bộ phận cơ thể: N を V(bị động). 足を踏まれました."
+    },
+    {
+      "code": "Q_N4_L12_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「ほめます」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "khen",
+          "explain": "Đúng: ほめます là khen."
+        },
+        {
+          "key": "B",
+          "text": "mắng",
+          "explain": "Sai: mắng là しかります."
+        },
+        {
+          "key": "C",
+          "text": "mời",
+          "explain": "Sai: mời là 招待します."
+        },
+        {
+          "key": "D",
+          "text": "nhờ",
+          "explain": "Sai: nhờ là 頼みます."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "ほめます: khen. Bị động: ほめられます (được khen)."
+    },
+    {
+      "code": "Q_N4_L12_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「世界」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "せかい",
+          "explain": "Đúng: 世界 đọc là せかい."
+        },
+        {
+          "key": "B",
+          "text": "せいかい",
+          "explain": "Sai: trong từ này 世 đọc là せ, không phải せい."
+        },
+        {
+          "key": "C",
+          "text": "よかい",
+          "explain": "Sai: trong từ ghép 世 đọc theo âm On."
+        },
+        {
+          "key": "D",
+          "text": "せがい",
+          "explain": "Sai: 界 đọc là かい, không có âm đục."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "世界 (THẾ GIỚI) đọc là せかい, nghĩa là thế giới."
+    }
+  ]
+}

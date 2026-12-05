@@ -1,0 +1,489 @@
+{
+  "milestone": {
+    "order_no": 3,
+    "title": "Chặng 3 - Mục đích và thay đổi",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N4_L11",
+    "order_no": 1,
+    "title": "Bài 11 - Để có thể",
+    "level": "N4",
+    "description": "～ように (để có thể, để không), ～ようになります (trở nên có thể), ～ようにします／ようにしてください (cố gắng)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "習慣",
+      "furigana": "しゅうかん",
+      "meaning_vi": "thói quen, tập quán",
+      "example_ja": "毎朝走る習慣があります。",
+      "example_vi": "Tôi có thói quen chạy bộ mỗi sáng.",
+      "han_viet": "TẬP QUÁN"
+    },
+    {
+      "order_no": 2,
+      "word": "勉強会",
+      "furigana": "べんきょうかい",
+      "meaning_vi": "buổi học nhóm",
+      "example_ja": "毎週金曜日に勉強会があります。",
+      "example_vi": "Thứ Sáu hằng tuần có buổi học nhóm.",
+      "han_viet": "MIỄN CƯỜNG HỘI"
+    },
+    {
+      "order_no": 3,
+      "word": "入試",
+      "furigana": "にゅうし",
+      "meaning_vi": "kỳ thi tuyển sinh",
+      "example_ja": "来月、大学の入試があります。",
+      "example_vi": "Tháng sau có kỳ thi tuyển sinh đại học.",
+      "han_viet": "NHẬP THÍ"
+    },
+    {
+      "order_no": 4,
+      "word": "受験します",
+      "furigana": "じゅけんします",
+      "meaning_vi": "dự thi",
+      "example_ja": "弟は今年大学を受験します。",
+      "example_vi": "Em trai tôi năm nay thi đại học.",
+      "han_viet": "THỤ NGHIỆM"
+    },
+    {
+      "order_no": 5,
+      "word": "強い",
+      "furigana": "つよい",
+      "meaning_vi": "mạnh",
+      "example_ja": "きょうは風が強いです。",
+      "example_vi": "Hôm nay gió mạnh.",
+      "han_viet": "CƯỜNG"
+    },
+    {
+      "order_no": 6,
+      "word": "弱い",
+      "furigana": "よわい",
+      "meaning_vi": "yếu",
+      "example_ja": "私は子どものとき、体が弱かったです。",
+      "example_vi": "Hồi nhỏ tôi yếu ớt.",
+      "han_viet": "NHƯỢC"
+    },
+    {
+      "order_no": 7,
+      "word": "健康",
+      "furigana": "けんこう",
+      "meaning_vi": "sức khỏe",
+      "example_ja": "健康に気をつけています。",
+      "example_vi": "Tôi chú ý giữ gìn sức khỏe.",
+      "han_viet": "KIỆN KHANG"
+    },
+    {
+      "order_no": 8,
+      "word": "聞き取ります",
+      "furigana": "ききとります",
+      "meaning_vi": "nghe hiểu, nghe ra",
+      "example_ja": "日本語のニュースが聞き取れるようになりました。",
+      "example_vi": "Tôi đã nghe hiểu được tin tức tiếng Nhật.",
+      "han_viet": "VĂN THỦ"
+    },
+    {
+      "order_no": 9,
+      "word": "細かい",
+      "furigana": "こまかい",
+      "meaning_vi": "nhỏ, chi tiết",
+      "example_ja": "細かい字が見えるように、眼鏡をかけます。",
+      "example_vi": "Tôi đeo kính để nhìn được chữ nhỏ.",
+      "han_viet": "TẾ"
+    },
+    {
+      "order_no": 10,
+      "word": "必ず",
+      "furigana": "かならず",
+      "meaning_vi": "nhất định, chắc chắn",
+      "example_ja": "毎日必ず漢字を五つ覚えるようにしています。",
+      "example_vi": "Ngày nào tôi cũng cố nhớ đúng 5 chữ Hán.",
+      "han_viet": "TẤT"
+    },
+    {
+      "order_no": 11,
+      "word": "なるべく",
+      "furigana": "なるべく",
+      "meaning_vi": "cố gắng hết mức có thể",
+      "example_ja": "なるべく野菜を食べるようにしています。",
+      "example_vi": "Tôi cố gắng ăn nhiều rau."
+    },
+    {
+      "order_no": 12,
+      "word": "早起き",
+      "furigana": "はやおき",
+      "meaning_vi": "dậy sớm",
+      "example_ja": "早起きするようにしています。",
+      "example_vi": "Tôi cố gắng dậy sớm.",
+      "han_viet": "TẢO KHỞI"
+    },
+    {
+      "order_no": 13,
+      "word": "太ります",
+      "furigana": "ふとります",
+      "meaning_vi": "béo lên, tăng cân",
+      "example_ja": "太らないように、毎朝運動しています。",
+      "example_vi": "Để không béo lên, sáng nào tôi cũng tập thể dục.",
+      "han_viet": "THÁI"
+    },
+    {
+      "order_no": 14,
+      "word": "やせます",
+      "furigana": "やせます",
+      "meaning_vi": "gầy đi, giảm cân",
+      "example_ja": "もう少しやせたいです。",
+      "example_vi": "Tôi muốn gầy đi một chút."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "習",
+      "on_reading": "シュウ",
+      "kun_reading": "なら(う)",
+      "han_viet": "TẬP",
+      "meaning_vi": "học, luyện tập",
+      "radical": "羽",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "習う",
+          "furigana": "ならう",
+          "meaning_vi": "học (từ ai)"
+        },
+        {
+          "word": "練習",
+          "furigana": "れんしゅう",
+          "meaning_vi": "luyện tập"
+        },
+        {
+          "word": "習慣",
+          "furigana": "しゅうかん",
+          "meaning_vi": "thói quen"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "強",
+      "on_reading": "キョウ、ゴウ",
+      "kun_reading": "つよ(い)",
+      "han_viet": "CƯỜNG",
+      "meaning_vi": "mạnh",
+      "radical": "弓",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "強い",
+          "furigana": "つよい",
+          "meaning_vi": "mạnh"
+        },
+        {
+          "word": "勉強",
+          "furigana": "べんきょう",
+          "meaning_vi": "học"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "勉",
+      "on_reading": "ベン",
+      "kun_reading": null,
+      "han_viet": "MIỄN",
+      "meaning_vi": "cố gắng",
+      "radical": "力",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "勉強",
+          "furigana": "べんきょう",
+          "meaning_vi": "học"
+        },
+        {
+          "word": "勉強会",
+          "furigana": "べんきょうかい",
+          "meaning_vi": "buổi học nhóm"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "試",
+      "on_reading": "シ",
+      "kun_reading": "ため(す)、こころ(みる)",
+      "han_viet": "THÍ",
+      "meaning_vi": "thử, thi",
+      "radical": "言",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "試験",
+          "furigana": "しけん",
+          "meaning_vi": "kỳ thi"
+        },
+        {
+          "word": "試合",
+          "furigana": "しあい",
+          "meaning_vi": "trận đấu"
+        },
+        {
+          "word": "入試",
+          "furigana": "にゅうし",
+          "meaning_vi": "thi tuyển sinh"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "験",
+      "on_reading": "ケン、ゲン",
+      "kun_reading": null,
+      "han_viet": "NGHIỆM",
+      "meaning_vi": "kiểm tra, thi",
+      "radical": "馬",
+      "stroke_count": 18,
+      "compounds": [
+        {
+          "word": "試験",
+          "furigana": "しけん",
+          "meaning_vi": "kỳ thi"
+        },
+        {
+          "word": "経験",
+          "furigana": "けいけん",
+          "meaning_vi": "kinh nghiệm"
+        },
+        {
+          "word": "受験",
+          "furigana": "じゅけん",
+          "meaning_vi": "dự thi"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(từ điển／ない) ように、～",
+      "meaning_vi": "để (có thể)…, để không…",
+      "usage": "Nêu mục đích. Vế trước là động từ không chủ ý (thể khả năng, わかる, 見える, 聞こえる, なる…) hoặc thể ない: 聞こえるように大きい声で話します, 忘れないようにメモします.",
+      "notes": "Với động từ có chủ ý (行く, 買う, 勉強する…) dùng ～ために (học ở bài sau).",
+      "examples": [
+        {
+          "ja": "後ろの人にも聞こえるように、大きい声で話してください。",
+          "vi": "Hãy nói to để người phía sau cũng nghe thấy."
+        },
+        {
+          "ja": "忘れないように、メモしておきます。",
+          "vi": "Tôi ghi lại để khỏi quên."
+        },
+        {
+          "ja": "細かい字が見えるように、眼鏡をかけます。",
+          "vi": "Tôi đeo kính để nhìn được chữ nhỏ."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(từ điển／khả năng) ように なります",
+      "meaning_vi": "trở nên (có thể)…, bắt đầu (có thói quen)…",
+      "usage": "Diễn tả thay đổi về khả năng hoặc thói quen theo thời gian: 日本語が話せるようになりました. Thói quen mất đi: ～なくなりました.",
+      "notes": "Hỏi: ～ようになりましたか。Trả lời chưa được: いいえ、まだ～ません.",
+      "examples": [
+        {
+          "ja": "毎日練習したら、泳げるようになりました。",
+          "vi": "Luyện tập mỗi ngày nên tôi đã bơi được."
+        },
+        {
+          "ja": "日本語のニュースが聞き取れるようになりました。",
+          "vi": "Tôi đã nghe hiểu được tin tức tiếng Nhật."
+        },
+        {
+          "ja": "日本へ来てから、毎朝ご飯を食べるようになりました。",
+          "vi": "Từ khi sang Nhật, tôi bắt đầu ăn cơm mỗi sáng."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(từ điển／ない) ように します ／ ように して ください",
+      "meaning_vi": "cố gắng (không) V; hãy cố gắng (không) V",
+      "usage": "Cố gắng tạo thói quen: なるべく野菜を食べるようにしています. Nhắc nhở lịch sự: 遅れないようにしてください.",
+      "notes": "～ようにしてください mềm hơn ～てください, hay dùng để nhắc thói quen, quy định.",
+      "examples": [
+        {
+          "ja": "なるべく野菜を食べるようにしています。",
+          "vi": "Tôi cố gắng ăn nhiều rau."
+        },
+        {
+          "ja": "太らないように、毎朝運動するようにしています。",
+          "vi": "Để không béo lên, tôi cố tập thể dục mỗi sáng."
+        },
+        {
+          "ja": "あしたは遅れないようにしてください。",
+          "vi": "Ngày mai hãy cố đừng đến muộn."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L11_001",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.5,
+      "question_text": "後ろの人にも（　）ように、大きい声で話してください。",
+      "options": [
+        {
+          "key": "A",
+          "text": "聞こえる",
+          "explain": "Đúng: mục đích với ように dùng động từ không chủ ý như 聞こえる."
+        },
+        {
+          "key": "B",
+          "text": "聞く",
+          "explain": "Sai: 聞く là hành động có chủ ý; 'để nghe thấy' phải dùng 聞こえる."
+        },
+        {
+          "key": "C",
+          "text": "聞こえて",
+          "explain": "Sai: trước ように dùng thể từ điển hoặc thể ない."
+        },
+        {
+          "key": "D",
+          "text": "聞こえた",
+          "explain": "Sai: trước ように không dùng thể た."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "V(không chủ ý) ように: để… 聞こえるように = để nghe thấy."
+    },
+    {
+      "code": "Q_N4_L11_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "日本語のニュースが聞き取れる（　）なりました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ように",
+          "explain": "Đúng: ～ようになりました diễn tả trở nên làm được."
+        },
+        {
+          "key": "B",
+          "text": "ために",
+          "explain": "Sai: ために chỉ mục đích, không đi với なります."
+        },
+        {
+          "key": "C",
+          "text": "ことに",
+          "explain": "Sai: ～ことになりました nghĩa là 'đã được quyết định', khác nghĩa."
+        },
+        {
+          "key": "D",
+          "text": "そうに",
+          "explain": "Sai: そうに nghĩa là 'trông có vẻ', không hợp."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thay đổi về khả năng: V(khả năng) ようになりました."
+    },
+    {
+      "code": "Q_N4_L11_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "「Tôi cố gắng ăn nhiều rau.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "なるべく野菜を食べるようにしています。",
+          "explain": "Đúng: ～ようにしています là cố gắng duy trì thói quen."
+        },
+        {
+          "key": "B",
+          "text": "なるべく野菜を食べるようになっています。",
+          "explain": "Sai: ～ようになる là sự thay đổi, không phải sự cố gắng."
+        },
+        {
+          "key": "C",
+          "text": "なるべく野菜を食べるようにしてください。",
+          "explain": "Sai: đây là lời nhắc người khác, không phải nói về mình."
+        },
+        {
+          "key": "D",
+          "text": "なるべく野菜を食べたほうがいいです。",
+          "explain": "Sai: đây là lời khuyên 'nên ăn', không phải 'tôi cố gắng'."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Cố gắng làm thường xuyên: V(từ điển) ようにしています."
+    },
+    {
+      "code": "Q_N4_L11_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「太ります」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "béo lên",
+          "explain": "Đúng: 太ります là béo lên, tăng cân."
+        },
+        {
+          "key": "B",
+          "text": "gầy đi",
+          "explain": "Sai: gầy đi là やせます."
+        },
+        {
+          "key": "C",
+          "text": "yếu",
+          "explain": "Sai: yếu là 弱い."
+        },
+        {
+          "key": "D",
+          "text": "khỏe mạnh",
+          "explain": "Sai: khỏe mạnh là 元気."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "太ります (ふとります): béo lên. Ngược lại là やせます."
+    },
+    {
+      "code": "Q_N4_L11_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「習慣」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "しゅうかん",
+          "explain": "Đúng: 習慣 đọc là しゅうかん."
+        },
+        {
+          "key": "B",
+          "text": "ならかん",
+          "explain": "Sai: trong từ ghép 習 đọc theo âm On là しゅう."
+        },
+        {
+          "key": "C",
+          "text": "しゅかん",
+          "explain": "Sai: thiếu trường âm, phải là しゅう."
+        },
+        {
+          "key": "D",
+          "text": "しゅうがん",
+          "explain": "Sai: 慣 đọc là かん, không có âm đục."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "習慣 (TẬP QUÁN) đọc là しゅうかん, nghĩa là thói quen."
+    }
+  ]
+}
