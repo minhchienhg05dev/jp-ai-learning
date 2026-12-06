@@ -44,10 +44,12 @@ export function load(path) {
   return promise;
 }
 
+// Trả về promise (không bao giờ lỗi) để có thể tải trước lần lượt từng mục
 export function prefetch(path) {
   const entry = store.get(path);
-  if (entry?.promise || (entry && Date.now() - entry.at < FRESH_MS)) return;
-  load(path).catch(() => {});
+  if (entry?.promise) return entry.promise.catch(() => {});
+  if (entry && Date.now() - entry.at < FRESH_MS) return Promise.resolve();
+  return load(path).catch(() => {});
 }
 
 export function setCached(path, updater) {

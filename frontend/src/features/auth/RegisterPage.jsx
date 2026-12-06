@@ -18,7 +18,7 @@ export default function RegisterPage() {
   const [done, setDone] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (isLoggedIn) return <Navigate to="/hoc" replace />;
+  if (isLoggedIn) return <Navigate to="/" replace />;
 
   const set = (key) => (e) =>
     setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
@@ -48,7 +48,7 @@ export default function RegisterPage() {
       });
       if (data.session) {
         saveSession(data.session.access_token, data.session.user, data.session.refresh_token);
-        navigate("/hoc", { replace: true });
+        navigate("/", { replace: true });
       } else {
         setDone(data.message);
       }

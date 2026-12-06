@@ -2,7 +2,7 @@
 // Thẻ lật 3D, tự đánh giá 4 mức (phím 1 - 4), câu trắc nghiệm có giải thích. Tạm dừng được, tiếp tục trong ngày.
 import { AnimatePresence, motion } from "motion/react";
 import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { CountUp, Reveal } from "../../components/fx";
@@ -88,7 +88,11 @@ function Start({ data, onStart, saved, onResume, lessonId }) {
           <div className="mt-4 grid grid-cols-3 gap-3 text-center">
             {[
               [s.in_session - s.mistakes, "thẻ đến hạn", CalendarClock],
-              [s.mistakes, "câu trong sổ tay lỗi sai", NotebookPen],
+              [
+                s.mistakes,
+                s.mistakes_total > s.mistakes ? `câu lỗi sai (sổ tay có ${s.mistakes_total}, phiên sau ôn tiếp)` : "câu trong sổ tay lỗi sai",
+                NotebookPen,
+              ],
               [s.minutes, "phút, ước lượng", Sparkles],
             ].map(([n, label, icon]) => (
               <div key={label} className="rounded-xl bg-surface-2 p-3">
@@ -280,10 +284,10 @@ function Summary({ stats, streak, onExtra, onRestart }) {
         <Flame size={52} className="animate-pulse" />
       </motion.div>
       <p className="mt-4 text-5xl font-extrabold">
-        <CountUp value={streak?.streak || 0} />
+        {streak === undefined ? "…" : <CountUp value={streak?.streak || 0} />}
         <span className="ml-2 text-xl font-bold text-muted">ngày liên tiếp</span>
       </p>
-      <p className="mt-1 text-sm text-muted">Dài nhất: {streak?.longest_streak || 0} ngày</p>
+      <p className="mt-1 text-sm text-muted">Dài nhất: {streak === undefined ? "…" : streak?.longest_streak || 0} ngày</p>
       <h2 className="mt-6 text-2xl font-bold">Xong phiên ôn: {total} mục</h2>
       <div className="mt-4 grid grid-cols-4 gap-2 text-sm">
         {RATINGS.map((r) => (
@@ -327,6 +331,11 @@ export default function SmartReviewPage() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
+  // Lưu kết quả ôn lần lượt ở phía sau: thẻ sau chờ thẻ trước lưu xong (tránh hai lượt ghi đè số liệu ngày học),
+  // còn người học sang thẻ mới ngay, không phải đợi mạng.
+  const saving = useRef(Promise.resolve());
+  const rated = useRef(null); // thẻ vừa chấm (mã phiên:vị trí), chặn bấm đúp hoặc gõ phím nhanh chấm 2 lần
+  const ended = useRef(null); // phiên đã kết thúc, chặn kết thúc 2 lần khi đang chờ lưu nốt
   const saved = useMemo(() => (lessonId ? null : loadSaved()), [lessonId, session, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const load = useCallback(() => {
@@ -340,6 +349,7 @@ export default function SmartReviewPage() {
   const start = async (extra) => {
     let cards = data.cards;
     if (extra) {
+      await saving.current; // đợi lưu xong phiên trước, tránh lấy lại thẻ vừa chấm
       const more = await api.get("/srs/today?extra=true").catch((e) => toast.error(e.message));
       if (!more?.cards.length) return toast.info("Không còn mục nào để ôn thêm");
       cards = more.cards;
@@ -350,17 +360,32 @@ export default function SmartReviewPage() {
     setResult(null);
   };
 
+  const send = useCallback((body) => {
+    const p = saving.current.then(() => api.post("/srs/review", body));
+    saving.current = p.catch(() => {});
+    return p;
+  }, []);
+
   const next = useCallback(
     async (s) => {
       setFlipped(false);
       setResult(null);
       if (s.index + 1 >= s.cards.length) {
+        if (ended.current === s.id) return;
+        ended.current = s.id;
         clearSaved();
         const reviewed = s.index + 1;
-        const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
-        refresh("/progress/");
-        setDone({ stats: s.stats, streak });
+        // Hiện màn kết quả ngay (số liệu phiên đã có sẵn). Chuỗi ngày học chờ server: lưu nốt các thẻ trong hàng
+        // rồi mới kết thúc phiên, có kết quả thì điền vào (trong lúc chờ màn hình hiện "…").
+        setDone({ id: s.id, stats: s.stats, streak: undefined });
         setSession(null);
+        saving.current = saving.current
+          .then(async () => {
+            const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
+            refresh("/progress/");
+            setDone((d) => (d && d.id === s.id ? { ...d, streak } : d));
+          })
+          .catch(() => {});
         return;
       }
       const ns = { ...s, index: s.index + 1 };
@@ -371,29 +396,28 @@ export default function SmartReviewPage() {
   );
 
   const rate = useCallback(
-    async (rating) => {
+    (rating) => {
       if (!card || busy || card.item_type === "question" || !flipped) return;
-      setBusy(true);
-      try {
-        await api.post("/srs/review", { item_type: card.item_type, item_id: card.item_id, session_id: session.id, rating });
-        rating === "again" ? sound.wrong() : sound.correct();
-        const s = { ...session, stats: { ...session.stats, [rating]: session.stats[rating] + 1 } };
-        // Quên thì đưa thẻ về cuối phiên để gặp lại (học lại trong phiên)
-        if (rating === "again" && session.cards.filter((c) => c.item_id === card.item_id).length < 3) s.cards = [...s.cards, { ...card }];
-        await next(s);
-      } catch (e) {
-        toast.error(e.message);
-      } finally {
-        setBusy(false);
-      }
+      const mark = `${session.id}:${session.index}`;
+      if (rated.current === mark) return;
+      rated.current = mark;
+      // Không chờ mạng: gửi vào hàng lưu rồi sang thẻ tiếp ngay. Lưu lỗi thì báo, thẻ sẽ gặp lại ở phiên sau.
+      send({ item_type: card.item_type, item_id: card.item_id, session_id: session.id, rating }).catch((e) =>
+        toast.error(`Chưa lưu được một thẻ vừa chấm: ${e.message}`),
+      );
+      rating === "again" ? sound.wrong() : sound.correct();
+      const s = { ...session, stats: { ...session.stats, [rating]: session.stats[rating] + 1 } };
+      // Quên thì đưa thẻ về cuối phiên để gặp lại (học lại trong phiên)
+      if (rating === "again" && session.cards.filter((c) => c.item_id === card.item_id).length < 3) s.cards = [...s.cards, { ...card }];
+      next(s);
     },
-    [card, busy, flipped, session, next],
+    [card, busy, flipped, session, next, send],
   );
 
   const choose = async (key) => {
     setBusy(true);
     try {
-      const r = await api.post("/srs/review", { item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key });
+      const r = await send({ item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key });
       r.is_correct ? sound.correct() : sound.wrong();
       setResult({ ...r, chosen: key });
       setSession((s) => ({
@@ -445,7 +469,7 @@ export default function SmartReviewPage() {
       </div>
 
       {done ? (
-        <Summary stats={done.stats} streak={done.streak} onExtra={() => start(true)} onRestart={() => { setDone(null); load(); }} />
+        <Summary stats={done.stats} streak={done.streak} onExtra={() => start(true)} onRestart={() => { setDone(null); setData(null); saving.current.then(load); }} />
       ) : !session ? (
         <Start data={data} onStart={start} saved={saved} onResume={() => setSession(saved)} lessonId={lessonId} />
       ) : (
