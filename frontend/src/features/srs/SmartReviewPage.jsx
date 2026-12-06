@@ -284,10 +284,10 @@ function Summary({ stats, streak, onExtra, onRestart }) {
         <Flame size={52} className="animate-pulse" />
       </motion.div>
       <p className="mt-4 text-5xl font-extrabold">
-        <CountUp value={streak?.streak || 0} />
+        {streak === undefined ? "…" : <CountUp value={streak?.streak || 0} />}
         <span className="ml-2 text-xl font-bold text-muted">ngày liên tiếp</span>
       </p>
-      <p className="mt-1 text-sm text-muted">Dài nhất: {streak?.longest_streak || 0} ngày</p>
+      <p className="mt-1 text-sm text-muted">Dài nhất: {streak === undefined ? "…" : streak?.longest_streak || 0} ngày</p>
       <h2 className="mt-6 text-2xl font-bold">Xong phiên ôn: {total} mục</h2>
       <div className="mt-4 grid grid-cols-4 gap-2 text-sm">
         {RATINGS.map((r) => (
@@ -349,6 +349,7 @@ export default function SmartReviewPage() {
   const start = async (extra) => {
     let cards = data.cards;
     if (extra) {
+      await saving.current; // đợi lưu xong phiên trước, tránh lấy lại thẻ vừa chấm
       const more = await api.get("/srs/today?extra=true").catch((e) => toast.error(e.message));
       if (!more?.cards.length) return toast.info("Không còn mục nào để ôn thêm");
       cards = more.cards;
@@ -374,13 +375,17 @@ export default function SmartReviewPage() {
         ended.current = s.id;
         clearSaved();
         const reviewed = s.index + 1;
-        setBusy(true);
-        await saving.current; // lưu xong mọi thẻ rồi mới kết thúc phiên (chuỗi ngày học, tiến độ)
-        setBusy(false);
-        const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
-        refresh("/progress/");
-        setDone({ stats: s.stats, streak });
+        // Hiện màn kết quả ngay (số liệu phiên đã có sẵn). Chuỗi ngày học chờ server: lưu nốt các thẻ trong hàng
+        // rồi mới kết thúc phiên, có kết quả thì điền vào (trong lúc chờ màn hình hiện "…").
+        setDone({ id: s.id, stats: s.stats, streak: undefined });
         setSession(null);
+        saving.current = saving.current
+          .then(async () => {
+            const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
+            refresh("/progress/");
+            setDone((d) => (d && d.id === s.id ? { ...d, streak } : d));
+          })
+          .catch(() => {});
         return;
       }
       const ns = { ...s, index: s.index + 1 };
@@ -464,7 +469,7 @@ export default function SmartReviewPage() {
       </div>
 
       {done ? (
-        <Summary stats={done.stats} streak={done.streak} onExtra={() => start(true)} onRestart={() => { setDone(null); load(); }} />
+        <Summary stats={done.stats} streak={done.streak} onExtra={() => start(true)} onRestart={() => { setDone(null); setData(null); saving.current.then(load); }} />
       ) : !session ? (
         <Start data={data} onStart={start} saved={saved} onResume={() => setSession(saved)} lessonId={lessonId} />
       ) : (
