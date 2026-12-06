@@ -1,7 +1,7 @@
 // Ôn tập hôm nay (UC22): thẻ đến hạn xếp theo xác suất còn nhớ, xen câu trong sổ tay lỗi sai.
 // Thẻ lật 3D, tự đánh giá 4 mức (phím 1 - 4), câu trắc nghiệm có giải thích. Tạm dừng được, tiếp tục trong ngày.
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, Volume2, X } from "lucide-react";
+import { BookOpenCheck, CalendarClock, Check, Flame, Loader2, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, Volume2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
@@ -40,6 +40,17 @@ function save(state) {
   } catch {
     /* bỏ qua */
   }
+}
+// Phiên dở lưu từ bản cũ: câu sổ tay chưa kèm đáp án thì lấy đáp án (và số lần sai, chuỗi đúng mới nhất) từ dữ liệu ôn
+// vừa tải của cùng câu, để vẫn chấm ngay. Câu không có trong dữ liệu mới thì giữ nguyên (chờ server chấm).
+function withAnswers(saved, data) {
+  const fresh = new Map((data?.cards || []).filter((c) => c.item_type === "question" && c.answer).map((c) => [c.item_id, c]));
+  if (!fresh.size) return saved;
+  const fill = (c) => {
+    const f = c.item_type === "question" && !c.answer ? fresh.get(c.item_id) : null;
+    return f ? { ...c, answer: f.answer, wrong_count: f.wrong_count, correct_streak: f.correct_streak } : c;
+  };
+  return { ...saved, cards: saved.cards.map(fill) };
 }
 function clearSaved() {
   try {
@@ -223,7 +234,7 @@ function ListenCard({ card, flipped, onFlip }) {
   );
 }
 
-function QuestionCard({ card, result, onChoose }) {
+function QuestionCard({ card, result, onChoose, waitKey }) {
   return (
     <div className="panel p-6">
       <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-err">
@@ -238,14 +249,25 @@ function QuestionCard({ card, result, onChoose }) {
           return (
             <motion.button
               key={o.key}
-              disabled={!!result}
+              disabled={!!result || !!waitKey}
               onClick={() => onChoose(o.key)}
               animate={isChosen && !isRight ? { x: [0, -6, 6, -4, 4, 0] } : {}}
-              className={`rounded-xl border-2 p-3 text-left transition-colors ${
-                isRight ? "border-ok bg-ok/10" : isChosen ? "border-err bg-err/10" : result ? "border-line opacity-70" : "border-line hover:border-brand"
+              className={`rounded-xl border-2 p-3 text-left transition-[colors,opacity] ${
+                isRight
+                  ? "border-ok bg-ok/10"
+                  : isChosen
+                    ? "border-err bg-err/10"
+                    : result
+                      ? "border-line opacity-70"
+                      : waitKey === o.key
+                        ? "border-brand bg-brand-soft"
+                        : waitKey
+                          ? "border-line opacity-50"
+                          : "border-line hover:border-brand"
               }`}
             >
               <span lang="ja" className="font-jp text-lg">{o.text}</span>
+              {waitKey === o.key && !result && <Loader2 size={16} className="ml-2 inline animate-spin text-brand" aria-hidden />}
               {result && explain && <span className="mt-1 block text-xs text-muted">{explain}</span>}
             </motion.button>
           );
@@ -330,6 +352,7 @@ export default function SmartReviewPage() {
   const [flipped, setFlipped] = useState(false);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [waitKey, setWaitKey] = useState(null); // câu sổ tay đang chờ server chấm (thẻ chưa kèm đáp án)
   const [done, setDone] = useState(null);
   // Lưu kết quả ôn lần lượt ở phía sau: thẻ sau chờ thẻ trước lưu xong (tránh hai lượt ghi đè số liệu ngày học),
   // còn người học sang thẻ mới ngay, không phải đợi mạng.
@@ -434,8 +457,9 @@ export default function SmartReviewPage() {
     const body = { item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key };
     const a = card.answer;
     if (!a) {
-      // Phiên khôi phục từ trước khi thẻ có kèm đáp án: chờ server chấm như cũ
+      // Thẻ chưa kèm đáp án (phiên lưu từ bản cũ, không bổ sung được): chờ server chấm, có hiệu ứng chờ
       setBusy(true);
+      setWaitKey(key);
       try {
         const r = await send(body);
         r.is_correct ? sound.correct() : sound.wrong();
@@ -446,6 +470,7 @@ export default function SmartReviewPage() {
         toast.error(e.message);
       } finally {
         setBusy(false);
+        setWaitKey(null);
       }
       return;
     }
@@ -519,7 +544,7 @@ export default function SmartReviewPage() {
       {done ? (
         <Summary stats={done.stats} streak={done.streak} onExtra={() => start(true)} onRestart={() => { setDone(null); setData(null); saving.current.then(load); }} />
       ) : !session ? (
-        <Start data={data} onStart={start} saved={saved} onResume={() => setSession(saved)} lessonId={lessonId} />
+        <Start data={data} onStart={start} saved={saved} onResume={() => setSession(withAnswers(saved, data))} lessonId={lessonId} />
       ) : (
         <div className="mx-auto max-w-2xl">
           <div className="mb-3 flex items-center gap-3">
@@ -542,7 +567,7 @@ export default function SmartReviewPage() {
               transition={{ duration: 0.28 }}
             >
               {card.item_type === "question" ? (
-                <QuestionCard card={card} result={result} onChoose={choose} />
+                <QuestionCard card={card} result={result} onChoose={choose} waitKey={waitKey} />
               ) : (
                 <FlashCard card={card} flipped={flipped} onFlip={() => { setFlipped((f) => !f); if (!flipped && card.item_type !== "grammar" && card.mode !== "listen") speakJa(card.front.furigana || card.front.jp); }} />
               )}
