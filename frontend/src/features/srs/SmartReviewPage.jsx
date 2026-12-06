@@ -348,14 +348,17 @@ export default function SmartReviewPage() {
 
   const start = async (extra) => {
     let cards = data.cards;
+    let preview = data.streak_preview;
     if (extra) {
       await saving.current; // đợi lưu xong phiên trước, tránh lấy lại thẻ vừa chấm
       const more = await api.get("/srs/today?extra=true").catch((e) => toast.error(e.message));
       if (!more?.cards.length) return toast.info("Không còn mục nào để ôn thêm");
       cards = more.cards;
+      preview = more.streak_preview;
     }
     setDone(null);
-    setSession({ id: uuid(), cards, index: 0, stats: { ...EMPTY_STATS } });
+    // preview: chuỗi ngày dự đoán (server tính sẵn theo đúng quy tắc) để màn kết quả hiện ngay, không chờ lưu
+    setSession({ id: uuid(), cards, index: 0, stats: { ...EMPTY_STATS }, preview });
     setFlipped(false);
     setResult(null);
   };
@@ -377,13 +380,14 @@ export default function SmartReviewPage() {
         const reviewed = s.index + 1;
         // Hiện màn kết quả ngay (số liệu phiên đã có sẵn). Chuỗi ngày học chờ server: lưu nốt các thẻ trong hàng
         // rồi mới kết thúc phiên, có kết quả thì điền vào (trong lúc chờ màn hình hiện "…").
-        setDone({ id: s.id, stats: s.stats, streak: undefined });
+        setDone({ id: s.id, stats: s.stats, streak: s.preview }); // chưa có (phiên khôi phục) thì hiện "…"
         setSession(null);
         saving.current = saving.current
           .then(async () => {
             const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
             refresh("/progress/");
-            setDone((d) => (d && d.id === s.id ? { ...d, streak } : d));
+            // số thật của server thay số dự đoán (thường trùng); server lỗi thì giữ số dự đoán
+            setDone((d) => (d && d.id === s.id ? { ...d, streak: streak ?? d.streak } : d));
           })
           .catch(() => {});
         return;

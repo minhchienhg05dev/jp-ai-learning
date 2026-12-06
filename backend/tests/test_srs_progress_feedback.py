@@ -172,3 +172,26 @@ def test_today_reports_whole_mistake_notebook(ctx):
     assert s["mistakes"] == 12 and s["mistakes_total"] == 16
     assert client.get("/api/srs/due").json()["mistakes"] == 16
     assert client.get("/api/srs/today?extra=true").json()["summary"]["mistakes_total"] == 0
+
+
+def test_streak_preview_matches_finish(ctx):
+    # Màn kết quả hiện ngay chuỗi dự đoán từ /srs/today; phải trùng số /srs/finish trả về sau khi lưu
+    from datetime import date as _date
+
+    client, db, _ = ctx
+    today = activity.today_vn()
+    cases = [
+        (None, 0, 0, 1, 1),                                  # chưa từng học -> 1
+        (today - timedelta(days=1), 4, 7, 5, 7),             # học hôm qua -> +1
+        (today - timedelta(days=3), 4, 7, 1, 7),             # nghỉ quá 1 ngày -> về 1
+        (today, 5, 5, 5, 5),                                 # hôm nay đã tính -> giữ nguyên
+        (today - timedelta(days=1), 7, 7, 8, 8),             # vượt kỷ lục cũ
+    ]
+    for last, count, longest, want, want_longest in cases:
+        db.tables["profiles"] = [{"id": "u1", "role": "learner", "daily_minutes": 30, "streak_count": count,
+                                  "streak_date": last.isoformat() if isinstance(last, _date) else None, "longest_streak": longest}]
+        db.tables["study_days"] = []
+        preview = client.get("/api/srs/today").json()["streak_preview"]
+        assert preview == {"streak": want, "longest_streak": want_longest}, (last, count)
+        done = client.post("/api/srs/finish", json={"reviewed": 3}).json()
+        assert done == preview
