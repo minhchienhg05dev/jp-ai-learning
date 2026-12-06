@@ -221,10 +221,31 @@ def _mistake_cards(db, user_id: str, limit: int) -> tuple[list[dict], int]:
     return out, total
 
 
-def _session_size(db, user_id: str) -> int:
-    rows = db.table("profiles").select("daily_minutes").eq("id", user_id).limit(1).execute().data
-    minutes = int((rows[0] if rows else {}).get("daily_minutes") or 30)
+def _profile(db, user_id: str) -> dict:
+    """Số phút học mỗi ngày (cỡ phiên) và chuỗi ngày học, đọc chung một lượt."""
+    rows = db.table("profiles").select("daily_minutes, streak_count, streak_date, longest_streak").eq("id", user_id).limit(1).execute().data
+    return rows[0] if rows else {}
+
+
+def _session_size(profile: dict) -> int:
+    minutes = int(profile.get("daily_minutes") or 30)
     return max(15, min(150, minutes * 2))  # khoảng nửa thời gian học dành cho ôn, mỗi thẻ ~15 giây
+
+
+def streak_after_session(profile: dict, today=None) -> dict:
+    """Chuỗi ngày sẽ là bao nhiêu nếu hôm nay xong một phiên ôn (đúng quy tắc activity._bump_streak, giờ Việt Nam).
+    Màn kết quả hiện ngay số này, không phải chờ /srs/finish lưu xong."""
+    today = today or activity.today_vn()
+    d = profile.get("streak_date")
+    last = datetime.fromisoformat(str(d)[:10]).date() if d else None
+    count = int(profile.get("streak_count") or 0)
+    if last == today:
+        streak = count
+    elif last == today - timedelta(days=1):
+        streak = count + 1
+    else:
+        streak = 1
+    return {"streak": streak, "longest_streak": max(streak, int(profile.get("longest_streak") or 0))}
 
 
 def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) -> dict:
@@ -233,7 +254,8 @@ def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) 
     db = get_admin_client()
     now = _now()
     all_items = db.table("srs_items").select("*").eq("user_id", user.id).execute().data
-    size = _session_size(db, user.id)
+    profile = _profile(db, user.id)
+    size = _session_size(profile)
 
     if lesson_id:
         ids = set()
@@ -271,6 +293,7 @@ def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) 
             "minutes": max(1, math.ceil(len(cards) * 15 / 60)),
         },
         "forecast": forecast(all_items, now),
+        "streak_preview": streak_after_session(profile),
     }
 
 
