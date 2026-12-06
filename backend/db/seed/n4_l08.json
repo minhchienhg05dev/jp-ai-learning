@@ -1,0 +1,483 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N4_L08",
+    "order_no": 3,
+    "title": "Bài 8 - Biển báo và mệnh lệnh",
+    "level": "N4",
+    "description": "Thể mệnh lệnh và thể cấm chỉ, 「…」と書いてあります／と読みます, X は Y という意味です."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "注意",
+      "furigana": "ちゅうい",
+      "meaning_vi": "chú ý, cảnh báo",
+      "example_ja": "「足元注意」と書いてあります。",
+      "example_vi": "Có ghi \"Chú ý dưới chân\".",
+      "han_viet": "CHÚ Ý"
+    },
+    {
+      "order_no": 2,
+      "word": "立入禁止",
+      "furigana": "たちいりきんし",
+      "meaning_vi": "cấm vào",
+      "example_ja": "この紙には「立入禁止」と書いてあります。",
+      "example_vi": "Tờ giấy này ghi \"Cấm vào\".",
+      "han_viet": "LẬP NHẬP CẤM CHỈ"
+    },
+    {
+      "order_no": 3,
+      "word": "使用中",
+      "furigana": "しようちゅう",
+      "meaning_vi": "đang sử dụng (có người)",
+      "example_ja": "トイレは今使用中です。",
+      "example_vi": "Nhà vệ sinh đang có người.",
+      "han_viet": "SỬ DỤNG TRUNG"
+    },
+    {
+      "order_no": 4,
+      "word": "入口",
+      "furigana": "いりぐち",
+      "meaning_vi": "lối vào",
+      "example_ja": "入口はどこですか。",
+      "example_vi": "Lối vào ở đâu ạ?",
+      "han_viet": "NHẬP KHẨU"
+    },
+    {
+      "order_no": 5,
+      "word": "出口",
+      "furigana": "でぐち",
+      "meaning_vi": "lối ra",
+      "example_ja": "出口は右です。",
+      "example_vi": "Lối ra ở bên phải.",
+      "han_viet": "XUẤT KHẨU"
+    },
+    {
+      "order_no": 6,
+      "word": "非常口",
+      "furigana": "ひじょうぐち",
+      "meaning_vi": "lối thoát hiểm",
+      "example_ja": "非常口はあそこです。",
+      "example_vi": "Lối thoát hiểm ở đằng kia.",
+      "han_viet": "PHI THƯỜNG KHẨU"
+    },
+    {
+      "order_no": 7,
+      "word": "意味",
+      "furigana": "いみ",
+      "meaning_vi": "ý nghĩa",
+      "example_ja": "この言葉はどういう意味ですか。",
+      "example_vi": "Từ này có nghĩa là gì?",
+      "han_viet": "Ý VỊ"
+    },
+    {
+      "order_no": 8,
+      "word": "規則",
+      "furigana": "きそく",
+      "meaning_vi": "quy tắc, nội quy",
+      "example_ja": "寮の規則を守ってください。",
+      "example_vi": "Hãy tuân thủ nội quy ký túc xá.",
+      "han_viet": "QUY TẮC"
+    },
+    {
+      "order_no": 9,
+      "word": "守ります",
+      "furigana": "まもります",
+      "meaning_vi": "giữ, tuân thủ",
+      "example_ja": "約束を守ります。",
+      "example_vi": "Tôi giữ lời hứa.",
+      "han_viet": "THỦ"
+    },
+    {
+      "order_no": 10,
+      "word": "投げます",
+      "furigana": "なげます",
+      "meaning_vi": "ném",
+      "example_ja": "ここでボールを投げてはいけません。",
+      "example_vi": "Không được ném bóng ở đây.",
+      "han_viet": "ĐẦU"
+    },
+    {
+      "order_no": 11,
+      "word": "逃げます",
+      "furigana": "にげます",
+      "meaning_vi": "chạy trốn, bỏ chạy",
+      "example_ja": "火事だ。早く逃げろ。",
+      "example_vi": "Cháy rồi! Chạy nhanh lên!",
+      "han_viet": "ĐÀO"
+    },
+    {
+      "order_no": 12,
+      "word": "火事",
+      "furigana": "かじ",
+      "meaning_vi": "hỏa hoạn, đám cháy",
+      "example_ja": "火事のときは、エレベーターを使わないでください。",
+      "example_vi": "Khi có hỏa hoạn, đừng dùng thang máy.",
+      "han_viet": "HỎA SỰ"
+    },
+    {
+      "order_no": 13,
+      "word": "マーク",
+      "furigana": "マーク",
+      "meaning_vi": "ký hiệu, biểu tượng",
+      "example_ja": "このマークはどういう意味ですか。",
+      "example_vi": "Ký hiệu này có nghĩa là gì?"
+    },
+    {
+      "order_no": 14,
+      "word": "禁煙",
+      "furigana": "きんえん",
+      "meaning_vi": "cấm hút thuốc",
+      "example_ja": "この店は全部禁煙です。",
+      "example_vi": "Quán này cấm hút thuốc toàn bộ.",
+      "han_viet": "CẤM YÊN"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "注",
+      "on_reading": "チュウ",
+      "kun_reading": "そそ(ぐ)",
+      "han_viet": "CHÚ",
+      "meaning_vi": "rót, chú ý",
+      "radical": "水 (氵)",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "注意",
+          "furigana": "ちゅうい",
+          "meaning_vi": "chú ý"
+        },
+        {
+          "word": "注文",
+          "furigana": "ちゅうもん",
+          "meaning_vi": "gọi món, đặt hàng"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "意",
+      "on_reading": "イ",
+      "kun_reading": null,
+      "han_viet": "Ý",
+      "meaning_vi": "ý, ý nghĩ",
+      "radical": "心",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "意味",
+          "furigana": "いみ",
+          "meaning_vi": "ý nghĩa"
+        },
+        {
+          "word": "注意",
+          "furigana": "ちゅうい",
+          "meaning_vi": "chú ý"
+        },
+        {
+          "word": "意見",
+          "furigana": "いけん",
+          "meaning_vi": "ý kiến"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "使",
+      "on_reading": "シ",
+      "kun_reading": "つか(う)",
+      "han_viet": "SỬ",
+      "meaning_vi": "dùng, sai khiến",
+      "radical": "人 (亻)",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "使う",
+          "furigana": "つかう",
+          "meaning_vi": "dùng"
+        },
+        {
+          "word": "使用中",
+          "furigana": "しようちゅう",
+          "meaning_vi": "đang sử dụng"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "用",
+      "on_reading": "ヨウ",
+      "kun_reading": "もち(いる)",
+      "han_viet": "DỤNG",
+      "meaning_vi": "dùng, việc",
+      "radical": "用",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "用事",
+          "furigana": "ようじ",
+          "meaning_vi": "việc bận"
+        },
+        {
+          "word": "使用",
+          "furigana": "しよう",
+          "meaning_vi": "sử dụng"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "口",
+      "on_reading": "コウ、ク",
+      "kun_reading": "くち",
+      "han_viet": "KHẨU",
+      "meaning_vi": "miệng, cửa",
+      "radical": "口",
+      "stroke_count": 3,
+      "compounds": [
+        {
+          "word": "口",
+          "furigana": "くち",
+          "meaning_vi": "miệng"
+        },
+        {
+          "word": "入口",
+          "furigana": "いりぐち",
+          "meaning_vi": "lối vào"
+        },
+        {
+          "word": "出口",
+          "furigana": "でぐち",
+          "meaning_vi": "lối ra"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể mệnh lệnh (V-え・V-ろ) ／ thể cấm chỉ (V(từ điển) な)",
+      "meaning_vi": "Làm đi! / Không được làm! (ra lệnh mạnh)",
+      "usage": "Nhóm I: đổi -u thành -e (行く→行け, 待つ→待て). Nhóm II: bỏ る thêm ろ (食べる→食べろ). Nhóm III: する→しろ, 来る→来い. Cấm chỉ: thể từ điển + な (行くな). Dùng khi khẩn cấp, trên biển báo, khi cổ vũ thể thao, hoặc nam giới nói với người dưới.",
+      "notes": "Rất mạnh, không dùng với người trên. Nói lịch sự thì dùng ～てください, ～ないでください.",
+      "examples": [
+        {
+          "ja": "火事だ。早く逃げろ。",
+          "vi": "Cháy rồi! Chạy nhanh lên!"
+        },
+        {
+          "ja": "がんばれ。走れ。",
+          "vi": "Cố lên! Chạy đi!"
+        },
+        {
+          "ja": "危ないから、ここで遊ぶな。",
+          "vi": "Nguy hiểm, đừng chơi ở đây."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "「…」と 書いて あります ／ 「…」と 読みます",
+      "meaning_vi": "có ghi là… / đọc là…",
+      "usage": "Hỏi và trả lời về chữ viết trên biển báo, giấy tờ: あそこに何と書いてありますか. Hỏi cách đọc: この漢字は何と読みますか. 何と đọc là なんと.",
+      "notes": "Phần trích dẫn đặt trong 「」 và đi với と.",
+      "examples": [
+        {
+          "ja": "あの紙に何と書いてありますか。…「立入禁止」と書いてあります。",
+          "vi": "Tờ giấy kia ghi gì vậy? …Ghi là \"Cấm vào\"."
+        },
+        {
+          "ja": "この漢字は何と読みますか。…「いりぐち」と読みます。",
+          "vi": "Chữ Hán này đọc là gì? …Đọc là \"iriguchi\"."
+        },
+        {
+          "ja": "ドアに「使用中」と書いてありますから、少し待ちましょう。",
+          "vi": "Trên cửa ghi \"Đang sử dụng\" nên chờ một chút nhé."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "X は Y と いう 意味です",
+      "meaning_vi": "X có nghĩa là Y",
+      "usage": "Giải thích nghĩa của từ, ký hiệu, biển báo. Hỏi nghĩa: X はどういう意味ですか.",
+      "notes": "Y có thể là một từ hoặc cả một câu ở thể thông thường.",
+      "examples": [
+        {
+          "ja": "このマークは「禁煙」という意味です。",
+          "vi": "Ký hiệu này có nghĩa là \"Cấm hút thuốc\"."
+        },
+        {
+          "ja": "「止まれ」は「止まってください」という意味です。",
+          "vi": "\"Tomare\" có nghĩa là \"Hãy dừng lại\"."
+        },
+        {
+          "ja": "「非常口」はどういう意味ですか。…火事のときに逃げる出口という意味です。",
+          "vi": "\"Hijouguchi\" nghĩa là gì? …Nghĩa là lối ra để thoát khi có hỏa hoạn."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L08_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "「待つ」の命令形はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "待て",
+          "explain": "Đúng: nhóm I đổi đuôi -u thành -e: 待つ → 待て."
+        },
+        {
+          "key": "B",
+          "text": "待ちろ",
+          "explain": "Sai: đuôi ろ chỉ dùng cho động từ nhóm II."
+        },
+        {
+          "key": "C",
+          "text": "待つな",
+          "explain": "Sai: đây là thể cấm chỉ (đừng chờ)."
+        },
+        {
+          "key": "D",
+          "text": "待とう",
+          "explain": "Sai: đây là thể ý chí (chờ nào)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thể mệnh lệnh nhóm I: -u → -e. 待つ (matsu) → 待て (mate)."
+    },
+    {
+      "code": "Q_N4_L08_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "このマークは「禁煙」（　）意味です。",
+      "options": [
+        {
+          "key": "A",
+          "text": "という",
+          "explain": "Đúng: X は Y という意味です."
+        },
+        {
+          "key": "B",
+          "text": "と言って",
+          "explain": "Sai: thể て không nối trực tiếp với danh từ 意味."
+        },
+        {
+          "key": "C",
+          "text": "と書いて",
+          "explain": "Sai: と書いて dùng cho chữ được viết, không giải thích nghĩa."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で không dùng trong mẫu giải thích nghĩa."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Giải thích nghĩa: X は Y という意味です."
+    },
+    {
+      "code": "Q_N4_L08_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Trên cửa có ghi là \"Đang sử dụng\".」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ドアに「使用中」と書いてあります。",
+          "explain": "Đúng: nơi có chữ dùng に, phần trích dẫn dùng と."
+        },
+        {
+          "key": "B",
+          "text": "ドアに「使用中」を書いてあります。",
+          "explain": "Sai: phần trích dẫn đi với と, không đi với を."
+        },
+        {
+          "key": "C",
+          "text": "ドアで「使用中」と書いてあります。",
+          "explain": "Sai: nơi có chữ viết dùng に, không dùng で."
+        },
+        {
+          "key": "D",
+          "text": "ドアに「使用中」と書いています。",
+          "explain": "Sai: 書いています nghĩa là có người đang viết."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Nói chữ đang được viết ở đâu: (nơi) に「…」と書いてあります."
+    },
+    {
+      "code": "Q_N4_L08_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「出口」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "lối ra",
+          "explain": "Đúng: 出口 là lối ra."
+        },
+        {
+          "key": "B",
+          "text": "lối vào",
+          "explain": "Sai: lối vào là 入口."
+        },
+        {
+          "key": "C",
+          "text": "lối thoát hiểm",
+          "explain": "Sai: lối thoát hiểm là 非常口."
+        },
+        {
+          "key": "D",
+          "text": "quầy lễ tân",
+          "explain": "Sai: quầy lễ tân là 受付."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "出口 (XUẤT KHẨU) đọc là でぐち: lối ra."
+    },
+    {
+      "code": "Q_N4_L08_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「注意」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ちゅうい",
+          "explain": "Đúng: 注意 đọc là ちゅうい."
+        },
+        {
+          "key": "B",
+          "text": "しゅうい",
+          "explain": "Sai: 注 đọc là ちゅう."
+        },
+        {
+          "key": "C",
+          "text": "ちゅい",
+          "explain": "Sai: thiếu trường âm, phải là ちゅう."
+        },
+        {
+          "key": "D",
+          "text": "ちゅうき",
+          "explain": "Sai: 意 đọc là い."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "注意 (CHÚ Ý) đọc là ちゅうい, nghĩa là chú ý, cảnh báo."
+    }
+  ]
+}

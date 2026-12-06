@@ -1,0 +1,478 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N4_L18",
+    "order_no": 3,
+    "title": "Bài 18 - Trông có vẻ",
+    "level": "N4",
+    "description": "～そうです (trông có vẻ, sắp), ～てきます (đi rồi về; thay đổi đến nay), ～ていきます (thay đổi từ nay về sau)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "色",
+      "furigana": "いろ",
+      "meaning_vi": "màu sắc",
+      "example_ja": "この色はあなたによく似合います。",
+      "example_vi": "Màu này rất hợp với bạn.",
+      "han_viet": "SẮC"
+    },
+    {
+      "order_no": 2,
+      "word": "赤い",
+      "furigana": "あかい",
+      "meaning_vi": "đỏ",
+      "example_ja": "赤いりんごはおいしそうです。",
+      "example_vi": "Quả táo đỏ trông ngon.",
+      "han_viet": "XÍCH"
+    },
+    {
+      "order_no": 3,
+      "word": "青い",
+      "furigana": "あおい",
+      "meaning_vi": "xanh (da trời, nước biển)",
+      "example_ja": "きょうは空が青いです。",
+      "example_vi": "Hôm nay trời xanh.",
+      "han_viet": "THANH"
+    },
+    {
+      "order_no": 4,
+      "word": "黒い",
+      "furigana": "くろい",
+      "meaning_vi": "đen",
+      "example_ja": "黒い雲が出てきました。",
+      "example_vi": "Mây đen kéo đến rồi.",
+      "han_viet": "HẮC"
+    },
+    {
+      "order_no": 5,
+      "word": "重い",
+      "furigana": "おもい",
+      "meaning_vi": "nặng",
+      "example_ja": "このかばんは重そうですね。",
+      "example_vi": "Cái túi này trông nặng nhỉ.",
+      "han_viet": "TRỌNG"
+    },
+    {
+      "order_no": 6,
+      "word": "軽い",
+      "furigana": "かるい",
+      "meaning_vi": "nhẹ",
+      "example_ja": "このパソコンは軽いです。",
+      "example_vi": "Cái máy tính này nhẹ.",
+      "han_viet": "KHINH"
+    },
+    {
+      "order_no": 7,
+      "word": "甘い",
+      "furigana": "あまい",
+      "meaning_vi": "ngọt",
+      "example_ja": "このケーキは甘そうです。",
+      "example_vi": "Cái bánh này trông ngọt.",
+      "han_viet": "CAM"
+    },
+    {
+      "order_no": 8,
+      "word": "辛い",
+      "furigana": "からい",
+      "meaning_vi": "cay",
+      "example_ja": "この料理は辛そうですね。",
+      "example_vi": "Món này trông cay nhỉ.",
+      "han_viet": "TÂN"
+    },
+    {
+      "order_no": 9,
+      "word": "増えます",
+      "furigana": "ふえます",
+      "meaning_vi": "tăng lên",
+      "example_ja": "外国人の観光客が増えてきました。",
+      "example_vi": "Khách du lịch nước ngoài đã tăng lên.",
+      "han_viet": "TĂNG"
+    },
+    {
+      "order_no": 10,
+      "word": "減ります",
+      "furigana": "へります",
+      "meaning_vi": "giảm đi",
+      "example_ja": "これから子どもの数は減っていくでしょう。",
+      "example_vi": "Từ nay số trẻ em có lẽ sẽ giảm dần.",
+      "han_viet": "GIẢM"
+    },
+    {
+      "order_no": 11,
+      "word": "だんだん",
+      "furigana": "だんだん",
+      "meaning_vi": "dần dần",
+      "example_ja": "だんだん寒くなってきました。",
+      "example_vi": "Trời đã dần lạnh lên."
+    },
+    {
+      "order_no": 12,
+      "word": "実",
+      "furigana": "み",
+      "meaning_vi": "quả (của cây)",
+      "example_ja": "木にたくさん実がなっています。",
+      "example_vi": "Cây đang có nhiều quả.",
+      "han_viet": "THỰC"
+    },
+    {
+      "order_no": 13,
+      "word": "枝",
+      "furigana": "えだ",
+      "meaning_vi": "cành cây",
+      "example_ja": "雪で枝が折れそうです。",
+      "example_vi": "Cành cây có vẻ sắp gãy vì tuyết.",
+      "han_viet": "CHI"
+    },
+    {
+      "order_no": 14,
+      "word": "人口",
+      "furigana": "じんこう",
+      "meaning_vi": "dân số",
+      "example_ja": "この町の人口はだんだん減っていきます。",
+      "example_vi": "Dân số thị trấn này sẽ giảm dần.",
+      "han_viet": "NHÂN KHẨU"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "色",
+      "on_reading": "ショク、シキ",
+      "kun_reading": "いろ",
+      "han_viet": "SẮC",
+      "meaning_vi": "màu",
+      "radical": "色",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "色",
+          "furigana": "いろ",
+          "meaning_vi": "màu"
+        },
+        {
+          "word": "景色",
+          "furigana": "けしき",
+          "meaning_vi": "phong cảnh"
+        },
+        {
+          "word": "茶色",
+          "furigana": "ちゃいろ",
+          "meaning_vi": "màu nâu"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "赤",
+      "on_reading": "セキ",
+      "kun_reading": "あか(い)",
+      "han_viet": "XÍCH",
+      "meaning_vi": "đỏ",
+      "radical": "赤",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "赤い",
+          "furigana": "あかい",
+          "meaning_vi": "đỏ"
+        },
+        {
+          "word": "赤ちゃん",
+          "furigana": "あかちゃん",
+          "meaning_vi": "em bé"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "青",
+      "on_reading": "セイ",
+      "kun_reading": "あお(い)",
+      "han_viet": "THANH",
+      "meaning_vi": "xanh",
+      "radical": "青",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "青い",
+          "furigana": "あおい",
+          "meaning_vi": "xanh"
+        },
+        {
+          "word": "青空",
+          "furigana": "あおぞら",
+          "meaning_vi": "trời xanh"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "黒",
+      "on_reading": "コク",
+      "kun_reading": "くろ(い)",
+      "han_viet": "HẮC",
+      "meaning_vi": "đen",
+      "radical": "黒",
+      "stroke_count": 11,
+      "compounds": [
+        {
+          "word": "黒い",
+          "furigana": "くろい",
+          "meaning_vi": "đen"
+        },
+        {
+          "word": "黒板",
+          "furigana": "こくばん",
+          "meaning_vi": "bảng đen"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "重",
+      "on_reading": "ジュウ、チョウ",
+      "kun_reading": "おも(い)、かさ(ねる)",
+      "han_viet": "TRỌNG",
+      "meaning_vi": "nặng, quan trọng",
+      "radical": "里",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "重い",
+          "furigana": "おもい",
+          "meaning_vi": "nặng"
+        },
+        {
+          "word": "体重",
+          "furigana": "たいじゅう",
+          "meaning_vi": "cân nặng"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Aい(bỏ い) そうです ／ Aな そうです ／ V(ます bỏ ます) そうです",
+      "meaning_vi": "trông có vẻ…; sắp…",
+      "usage": "Phán đoán từ những gì nhìn thấy: このケーキはおいしそうです. Với động từ: sự việc có vẻ sắp xảy ra: 雨が降りそうです. Ngoại lệ: いい → よさそう, ない → なさそう.",
+      "notes": "Không dùng với tính từ nhìn là biết ngay (không nói ×きれいそう, ×赤そう). Bổ nghĩa danh từ: おいしそうなケーキ; làm trạng từ: 楽しそうに話しています.",
+      "examples": [
+        {
+          "ja": "このケーキはおいしそうですね。",
+          "vi": "Cái bánh này trông ngon nhỉ."
+        },
+        {
+          "ja": "黒い雲がたくさんありますね。雨が降りそうです。",
+          "vi": "Nhiều mây đen quá. Có vẻ sắp mưa."
+        },
+        {
+          "ja": "このかばんは重そうですね。持ちましょうか。",
+          "vi": "Cái túi này trông nặng nhỉ. Để tôi xách giúp nhé?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V て きます",
+      "meaning_vi": "đi làm V rồi quay lại; (thay đổi) dần cho đến bây giờ",
+      "usage": "(1) Đi đâu đó làm việc rồi về: ちょっと飲み物を買ってきます. (2) Thay đổi từ trước đến hiện tại: 日本語がだんだんおもしろくなってきました.",
+      "notes": "Cũng diễn tả sự việc bắt đầu xuất hiện: 雨が降ってきました (trời bắt đầu mưa).",
+      "examples": [
+        {
+          "ja": "ちょっと飲み物を買ってきます。",
+          "vi": "Tôi đi mua đồ uống một chút rồi quay lại."
+        },
+        {
+          "ja": "だんだん暑くなってきました。",
+          "vi": "Trời đã dần nóng lên."
+        },
+        {
+          "ja": "あ、雨が降ってきましたね。",
+          "vi": "Ồ, trời bắt đầu mưa rồi nhỉ."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V て いきます",
+      "meaning_vi": "(thay đổi) từ nay về sau; tiếp tục… về sau",
+      "usage": "Thay đổi hoặc quá trình tiếp diễn từ hiện tại về tương lai: これから人口が減っていくでしょう.",
+      "notes": "Còn có nghĩa 'làm rồi đi', 'mang theo': 傘を持っていきます.",
+      "examples": [
+        {
+          "ja": "これから日本の人口は減っていくでしょう。",
+          "vi": "Từ nay dân số Nhật có lẽ sẽ giảm dần."
+        },
+        {
+          "ja": "これからも日本語の勉強を続けていきます。",
+          "vi": "Từ nay về sau tôi vẫn sẽ tiếp tục học tiếng Nhật."
+        },
+        {
+          "ja": "雨が降りそうですから、傘を持っていきます。",
+          "vi": "Có vẻ sắp mưa nên tôi mang ô theo."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L18_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "黒い雲がたくさんありますね。雨が（　）そうです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "降り",
+          "explain": "Đúng: 'có vẻ sắp' dùng V(ます bỏ ます) + そうです."
+        },
+        {
+          "key": "B",
+          "text": "降る",
+          "explain": "Sai: 降るそうです nghĩa là 'nghe nói sẽ mưa' (học ở bài sau), không phải nhìn thấy."
+        },
+        {
+          "key": "C",
+          "text": "降って",
+          "explain": "Sai: thể て không đi với そうです."
+        },
+        {
+          "key": "D",
+          "text": "降った",
+          "explain": "Sai: thể た không đi với そうです ở nghĩa này."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Trông sắp…: V(ます bỏ ます) そうです. 降ります → 降りそうです."
+    },
+    {
+      "code": "Q_N4_L18_002",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「いい」に「そうです」(trông có vẻ) をつけるとどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "よさそうです",
+          "explain": "Đúng: いい là ngoại lệ: いい → よさそう."
+        },
+        {
+          "key": "B",
+          "text": "いそうです",
+          "explain": "Sai: いい không bỏ い như tính từ thường."
+        },
+        {
+          "key": "C",
+          "text": "いいそうです",
+          "explain": "Sai: いいそうです nghĩa là 'nghe nói là tốt'."
+        },
+        {
+          "key": "D",
+          "text": "よそうです",
+          "explain": "Sai: phải thêm さ: よさそう."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Ngoại lệ: いい → よさそうです, ない → なさそうです."
+    },
+    {
+      "code": "Q_N4_L18_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "だんだん暑く（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "なってきました",
+          "explain": "Đúng: ～てきました diễn tả thay đổi dần đến hiện tại."
+        },
+        {
+          "key": "B",
+          "text": "なってみました",
+          "explain": "Sai: ～てみる là thử làm, không hợp với thời tiết."
+        },
+        {
+          "key": "C",
+          "text": "なっておきました",
+          "explain": "Sai: ～ておく là làm sẵn, không hợp."
+        },
+        {
+          "key": "D",
+          "text": "なってあげました",
+          "explain": "Sai: ～てあげる là làm cho người khác, không hợp."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thay đổi dần đến bây giờ: ～くなってきました."
+    },
+    {
+      "code": "Q_N4_L18_004",
+      "skill": "vocabulary",
+      "jlpt_type": "antonym",
+      "difficulty": 0.3,
+      "question_text": "「重い」の反対の意味の言葉はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "軽い",
+          "explain": "Đúng: 軽い (nhẹ) trái nghĩa với 重い (nặng)."
+        },
+        {
+          "key": "B",
+          "text": "甘い",
+          "explain": "Sai: 甘い là ngọt."
+        },
+        {
+          "key": "C",
+          "text": "辛い",
+          "explain": "Sai: 辛い là cay."
+        },
+        {
+          "key": "D",
+          "text": "黒い",
+          "explain": "Sai: 黒い là đen."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "重い (おもい, nặng) ↔ 軽い (かるい, nhẹ)."
+    },
+    {
+      "code": "Q_N4_L18_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「赤い」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "あかい",
+          "explain": "Đúng: 赤い đọc là あかい."
+        },
+        {
+          "key": "B",
+          "text": "あおい",
+          "explain": "Sai: あおい là 青い (xanh)."
+        },
+        {
+          "key": "C",
+          "text": "くろい",
+          "explain": "Sai: くろい là 黒い (đen)."
+        },
+        {
+          "key": "D",
+          "text": "しろい",
+          "explain": "Sai: しろい là 白い (trắng)."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "赤い (XÍCH) đọc là あかい: màu đỏ."
+    }
+  ]
+}

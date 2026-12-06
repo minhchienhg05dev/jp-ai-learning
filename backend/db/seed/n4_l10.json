@@ -1,0 +1,484 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N4_L10",
+    "order_no": 5,
+    "title": "Bài 10 - Nếu như",
+    "level": "N4",
+    "description": "Thể điều kiện ～ば, N なら (nếu là N thì), ～ば～ほど (càng… càng…)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "不便",
+      "furigana": "ふべん",
+      "meaning_vi": "bất tiện",
+      "example_ja": "駅から遠ければ、不便です。",
+      "example_vi": "Nếu xa ga thì bất tiện.",
+      "han_viet": "BẤT TIỆN"
+    },
+    {
+      "order_no": 2,
+      "word": "交通",
+      "furigana": "こうつう",
+      "meaning_vi": "giao thông",
+      "example_ja": "この町は交通が便利です。",
+      "example_vi": "Thị trấn này giao thông thuận tiện.",
+      "han_viet": "GIAO THÔNG"
+    },
+    {
+      "order_no": 3,
+      "word": "近所",
+      "furigana": "きんじょ",
+      "meaning_vi": "hàng xóm, khu quanh nhà",
+      "example_ja": "近所に大きいスーパーがあります。",
+      "example_vi": "Gần nhà có siêu thị lớn.",
+      "han_viet": "CẬN SỞ"
+    },
+    {
+      "order_no": 4,
+      "word": "遠足",
+      "furigana": "えんそく",
+      "meaning_vi": "chuyến dã ngoại (của trường)",
+      "example_ja": "雨が降れば、遠足は中止です。",
+      "example_vi": "Nếu trời mưa thì chuyến dã ngoại bị hủy.",
+      "han_viet": "VIỄN TÚC"
+    },
+    {
+      "order_no": 5,
+      "word": "中止",
+      "furigana": "ちゅうし",
+      "meaning_vi": "hủy, đình chỉ",
+      "example_ja": "あしたの試合は中止です。",
+      "example_vi": "Trận đấu ngày mai bị hủy.",
+      "han_viet": "TRUNG CHỈ"
+    },
+    {
+      "order_no": 6,
+      "word": "安心します",
+      "furigana": "あんしんします",
+      "meaning_vi": "yên tâm",
+      "example_ja": "電話があれば、母は安心します。",
+      "example_vi": "Có điện thoại thì mẹ sẽ yên tâm.",
+      "han_viet": "AN TÂM"
+    },
+    {
+      "order_no": 7,
+      "word": "早めに",
+      "furigana": "はやめに",
+      "meaning_vi": "sớm hơn một chút",
+      "example_ja": "あしたは早めに来てください。",
+      "example_vi": "Ngày mai hãy đến sớm một chút.",
+      "han_viet": "TẢO"
+    },
+    {
+      "order_no": 8,
+      "word": "安全",
+      "furigana": "あんぜん",
+      "meaning_vi": "an toàn",
+      "example_ja": "この道は夜でも安全です。",
+      "example_vi": "Con đường này ban đêm cũng an toàn.",
+      "han_viet": "AN TOÀN"
+    },
+    {
+      "order_no": 9,
+      "word": "機会",
+      "furigana": "きかい",
+      "meaning_vi": "cơ hội",
+      "example_ja": "機会があれば、また日本へ来たいです。",
+      "example_vi": "Nếu có cơ hội, tôi muốn lại đến Nhật.",
+      "han_viet": "CƠ HỘI"
+    },
+    {
+      "order_no": 10,
+      "word": "晴れます",
+      "furigana": "はれます",
+      "meaning_vi": "(trời) nắng, quang",
+      "example_ja": "あした晴れれば、山に登ります。",
+      "example_vi": "Nếu mai trời nắng, tôi sẽ leo núi.",
+      "han_viet": "TÌNH"
+    },
+    {
+      "order_no": 11,
+      "word": "調子",
+      "furigana": "ちょうし",
+      "meaning_vi": "tình trạng (sức khỏe, máy móc)",
+      "example_ja": "きょうは体の調子がいいです。",
+      "example_vi": "Hôm nay tôi thấy khỏe.",
+      "han_viet": "ĐIỀU TỬ"
+    },
+    {
+      "order_no": 12,
+      "word": "練習します",
+      "furigana": "れんしゅうします",
+      "meaning_vi": "luyện tập",
+      "example_ja": "練習すればするほど上手になります。",
+      "example_vi": "Càng luyện tập càng giỏi.",
+      "han_viet": "LUYỆN TẬP"
+    },
+    {
+      "order_no": 13,
+      "word": "方法",
+      "furigana": "ほうほう",
+      "meaning_vi": "phương pháp, cách",
+      "example_ja": "いい方法があれば、教えてください。",
+      "example_vi": "Nếu có cách hay thì chỉ cho tôi với.",
+      "han_viet": "PHƯƠNG PHÁP"
+    },
+    {
+      "order_no": 14,
+      "word": "近く",
+      "furigana": "ちかく",
+      "meaning_vi": "chỗ gần, gần",
+      "example_ja": "駅の近くに住んでいます。",
+      "example_vi": "Tôi sống gần ga.",
+      "han_viet": "CẬN"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "安",
+      "on_reading": "アン",
+      "kun_reading": "やす(い)",
+      "han_viet": "AN",
+      "meaning_vi": "yên ổn, rẻ",
+      "radical": "宀",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "安い",
+          "furigana": "やすい",
+          "meaning_vi": "rẻ"
+        },
+        {
+          "word": "安心",
+          "furigana": "あんしん",
+          "meaning_vi": "yên tâm"
+        },
+        {
+          "word": "安全",
+          "furigana": "あんぜん",
+          "meaning_vi": "an toàn"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "早",
+      "on_reading": "ソウ、サッ",
+      "kun_reading": "はや(い)",
+      "han_viet": "TẢO",
+      "meaning_vi": "sớm",
+      "radical": "日",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "早い",
+          "furigana": "はやい",
+          "meaning_vi": "sớm"
+        },
+        {
+          "word": "早めに",
+          "furigana": "はやめに",
+          "meaning_vi": "sớm hơn một chút"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "近",
+      "on_reading": "キン",
+      "kun_reading": "ちか(い)",
+      "han_viet": "CẬN",
+      "meaning_vi": "gần",
+      "radical": "辵 (辶)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "近い",
+          "furigana": "ちかい",
+          "meaning_vi": "gần"
+        },
+        {
+          "word": "近所",
+          "furigana": "きんじょ",
+          "meaning_vi": "hàng xóm"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "遠",
+      "on_reading": "エン",
+      "kun_reading": "とお(い)",
+      "han_viet": "VIỄN",
+      "meaning_vi": "xa",
+      "radical": "辵 (辶)",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "遠い",
+          "furigana": "とおい",
+          "meaning_vi": "xa"
+        },
+        {
+          "word": "遠足",
+          "furigana": "えんそく",
+          "meaning_vi": "dã ngoại"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "便",
+      "on_reading": "ベン、ビン",
+      "kun_reading": "たよ(り)",
+      "han_viet": "TIỆN",
+      "meaning_vi": "tiện lợi, thư tín",
+      "radical": "人 (亻)",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "便利",
+          "furigana": "べんり",
+          "meaning_vi": "tiện lợi"
+        },
+        {
+          "word": "不便",
+          "furigana": "ふべん",
+          "meaning_vi": "bất tiện"
+        },
+        {
+          "word": "郵便局",
+          "furigana": "ゆうびんきょく",
+          "meaning_vi": "bưu điện"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể điều kiện ～ば",
+      "meaning_vi": "nếu…",
+      "usage": "Nhóm I: đổi -u thành -e rồi thêm ば (行く→行けば). Nhóm II: る→れば (食べれば). Nhóm III: すれば, 来れば. Tính từ đuôi い: い→ければ (安ければ). Phủ định: ～なければ. Tính từ đuôi な và danh từ dùng なら (静かなら, 雨なら).",
+      "notes": "Khi hai vế cùng chủ ngữ và vế trước là động từ hành động, vế sau không dùng câu mời, nhờ, ý chí; khi đó dùng ～たら.",
+      "examples": [
+        {
+          "ja": "あした晴れれば、山に登ります。",
+          "vi": "Nếu mai trời nắng, tôi sẽ leo núi."
+        },
+        {
+          "ja": "安ければ、買いたいです。",
+          "vi": "Nếu rẻ thì tôi muốn mua."
+        },
+        {
+          "ja": "機会があれば、また日本へ来たいです。",
+          "vi": "Nếu có cơ hội, tôi muốn lại đến Nhật."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "N なら、～",
+      "meaning_vi": "nếu là N thì… (nói tiếp về chủ đề người kia vừa nêu)",
+      "usage": "Lấy chủ đề người khác vừa nói rồi đưa lời khuyên, thông tin: 温泉に行きたいんですが…。…温泉なら、箱根がいいですよ. Cũng đi sau động từ, tính từ: 行くなら (nếu định đi).",
+      "notes": "Vế sau thường là lời khuyên, ý kiến, thông tin hữu ích.",
+      "examples": [
+        {
+          "ja": "パソコンを買いたいんですが。…パソコンなら、駅の近くの店が安いですよ。",
+          "vi": "Tôi muốn mua máy tính. …Máy tính thì cửa hàng gần ga rẻ đấy."
+        },
+        {
+          "ja": "日本語の本なら、この図書館にたくさんあります。",
+          "vi": "Sách tiếng Nhật thì thư viện này có nhiều."
+        },
+        {
+          "ja": "京都へ行くなら、秋がいちばんいいですよ。",
+          "vi": "Nếu đi Kyoto thì mùa thu là đẹp nhất."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "～ば ～ほど",
+      "meaning_vi": "càng… càng…",
+      "usage": "Lặp lại cùng một từ: V-ば V(từ điển) ほど, Aい-ければ Aい ほど, Aな なら Aな ほど.",
+      "notes": "Vế sau là sự thay đổi tăng hoặc giảm theo vế trước.",
+      "examples": [
+        {
+          "ja": "練習すればするほど上手になります。",
+          "vi": "Càng luyện tập càng giỏi."
+        },
+        {
+          "ja": "駅に近ければ近いほど、部屋代は高くなります。",
+          "vi": "Càng gần ga thì tiền phòng càng đắt."
+        },
+        {
+          "ja": "日本語は勉強すればするほどおもしろくなります。",
+          "vi": "Tiếng Nhật càng học càng thấy thú vị."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L10_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "「安い」の「ば」の形はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "安ければ",
+          "explain": "Đúng: tính từ đuôi い đổi い thành ければ."
+        },
+        {
+          "key": "B",
+          "text": "安いば",
+          "explain": "Sai: không thêm ば trực tiếp sau い."
+        },
+        {
+          "key": "C",
+          "text": "安くば",
+          "explain": "Sai: phải là ければ."
+        },
+        {
+          "key": "D",
+          "text": "安いなら",
+          "explain": "Sai: đây là dạng なら, không phải dạng ば."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Tính từ đuôi い: い → ければ. 安い → 安ければ."
+    },
+    {
+      "code": "Q_N4_L10_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "パソコンを買いたいんですが。…パソコン（　）、駅の近くの店が安いですよ。",
+      "options": [
+        {
+          "key": "A",
+          "text": "なら",
+          "explain": "Đúng: N なら dùng để nói tiếp về chủ đề người kia vừa nêu."
+        },
+        {
+          "key": "B",
+          "text": "ば",
+          "explain": "Sai: ば không đi trực tiếp sau danh từ."
+        },
+        {
+          "key": "C",
+          "text": "たら",
+          "explain": "Sai: たら không đi trực tiếp sau danh từ (phải là だったら)."
+        },
+        {
+          "key": "D",
+          "text": "でも",
+          "explain": "Sai: でも nghĩa là 'dù là', không hợp nghĩa."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Tiếp chủ đề và đưa lời khuyên: N なら、～."
+    },
+    {
+      "code": "Q_N4_L10_003",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "練習（　）するほど上手になります。",
+      "options": [
+        {
+          "key": "A",
+          "text": "すれば",
+          "explain": "Đúng: mẫu càng… càng… là V-ば V(từ điển) ほど."
+        },
+        {
+          "key": "B",
+          "text": "したら",
+          "explain": "Sai: mẫu này dùng thể ば, không dùng たら."
+        },
+        {
+          "key": "C",
+          "text": "すると",
+          "explain": "Sai: mẫu này dùng thể ば."
+        },
+        {
+          "key": "D",
+          "text": "しても",
+          "explain": "Sai: ても nghĩa là 'dù', không hợp nghĩa."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Càng… càng…: 練習すればするほど."
+    },
+    {
+      "code": "Q_N4_L10_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「近所」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "hàng xóm, khu quanh nhà",
+          "explain": "Đúng: 近所 là khu quanh nhà, hàng xóm."
+        },
+        {
+          "key": "B",
+          "text": "giao thông",
+          "explain": "Sai: giao thông là 交通."
+        },
+        {
+          "key": "C",
+          "text": "phương pháp",
+          "explain": "Sai: phương pháp là 方法."
+        },
+        {
+          "key": "D",
+          "text": "chuyến dã ngoại",
+          "explain": "Sai: chuyến dã ngoại là 遠足."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "近所 (CẬN SỞ) đọc là きんじょ: khu quanh nhà, hàng xóm."
+    },
+    {
+      "code": "Q_N4_L10_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「安心」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "あんしん",
+          "explain": "Đúng: 安心 đọc là あんしん."
+        },
+        {
+          "key": "B",
+          "text": "やすしん",
+          "explain": "Sai: trong từ ghép 安 đọc theo âm On là あん."
+        },
+        {
+          "key": "C",
+          "text": "あんじん",
+          "explain": "Sai: 心 đọc là しん, không có âm đục."
+        },
+        {
+          "key": "D",
+          "text": "あんしい",
+          "explain": "Sai: 心 đọc là しん."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "安心 (AN TÂM) đọc là あんしん, nghĩa là yên tâm."
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "milestone": {
+    "order_no": 2
+  },
+  "lesson": {
+    "code": "N4_L07",
+    "order_no": 2,
+    "title": "Bài 7 - Lời khuyên và phỏng đoán",
+    "level": "N4",
+    "description": "～たほうがいい／～ないほうがいい (lời khuyên), ～でしょう (có lẽ), ～かもしれません (có thể)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "風邪",
+      "furigana": "かぜ",
+      "meaning_vi": "cảm, cảm lạnh",
+      "example_ja": "風邪をひきました。",
+      "example_vi": "Tôi bị cảm rồi.",
+      "han_viet": "PHONG TÀ"
+    },
+    {
+      "order_no": 2,
+      "word": "ひきます",
+      "furigana": "ひきます",
+      "meaning_vi": "bị (cảm)",
+      "example_ja": "冬はよく風邪をひきます。",
+      "example_vi": "Mùa đông tôi hay bị cảm."
+    },
+    {
+      "order_no": 3,
+      "word": "熱",
+      "furigana": "ねつ",
+      "meaning_vi": "sốt, nhiệt độ cơ thể",
+      "example_ja": "熱があるかもしれません。",
+      "example_vi": "Có thể tôi bị sốt.",
+      "han_viet": "NHIỆT"
+    },
+    {
+      "order_no": 4,
+      "word": "せき",
+      "furigana": "せき",
+      "meaning_vi": "ho",
+      "example_ja": "きのうからせきが出ます。",
+      "example_vi": "Từ hôm qua tôi bị ho."
+    },
+    {
+      "order_no": 5,
+      "word": "体",
+      "furigana": "からだ",
+      "meaning_vi": "cơ thể",
+      "example_ja": "体に気をつけてください。",
+      "example_vi": "Hãy giữ gìn sức khỏe nhé.",
+      "han_viet": "THỂ"
+    },
+    {
+      "order_no": 6,
+      "word": "気をつけます",
+      "furigana": "きをつけます",
+      "meaning_vi": "chú ý, cẩn thận",
+      "example_ja": "車に気をつけてください。",
+      "example_vi": "Hãy cẩn thận xe cộ.",
+      "han_viet": "KHÍ"
+    },
+    {
+      "order_no": 7,
+      "word": "病気",
+      "furigana": "びょうき",
+      "meaning_vi": "bệnh",
+      "example_ja": "病気のときは、無理をしないほうがいいです。",
+      "example_vi": "Khi bị bệnh thì không nên cố quá sức.",
+      "han_viet": "BỆNH KHÍ"
+    },
+    {
+      "order_no": 8,
+      "word": "無理をします",
+      "furigana": "むりをします",
+      "meaning_vi": "cố quá sức",
+      "example_ja": "無理をしないで、休んでください。",
+      "example_vi": "Đừng cố quá, hãy nghỉ đi.",
+      "han_viet": "VÔ LÝ"
+    },
+    {
+      "order_no": 9,
+      "word": "けが",
+      "furigana": "けが",
+      "meaning_vi": "vết thương, bị thương",
+      "example_ja": "サッカーで足にけがをしました。",
+      "example_vi": "Tôi bị thương ở chân khi đá bóng."
+    },
+    {
+      "order_no": 10,
+      "word": "入院します",
+      "furigana": "にゅういんします",
+      "meaning_vi": "nhập viện",
+      "example_ja": "祖母は先週から入院しています。",
+      "example_vi": "Bà tôi nằm viện từ tuần trước.",
+      "han_viet": "NHẬP VIỆN"
+    },
+    {
+      "order_no": 11,
+      "word": "退院します",
+      "furigana": "たいいんします",
+      "meaning_vi": "ra viện",
+      "example_ja": "来週退院できるでしょう。",
+      "example_vi": "Có lẽ tuần sau là ra viện được.",
+      "han_viet": "THOÁI VIỆN"
+    },
+    {
+      "order_no": 12,
+      "word": "医学",
+      "furigana": "いがく",
+      "meaning_vi": "y học",
+      "example_ja": "兄は大学で医学を勉強しています。",
+      "example_vi": "Anh tôi học y ở trường đại học.",
+      "han_viet": "Y HỌC"
+    },
+    {
+      "order_no": 13,
+      "word": "台風",
+      "furigana": "たいふう",
+      "meaning_vi": "bão",
+      "example_ja": "あしたは台風が来るでしょう。",
+      "example_vi": "Ngày mai có lẽ bão sẽ đến.",
+      "han_viet": "ĐÀI PHONG"
+    },
+    {
+      "order_no": 14,
+      "word": "もしかしたら",
+      "furigana": "もしかしたら",
+      "meaning_vi": "biết đâu, không chừng",
+      "example_ja": "もしかしたら、あしたは雪かもしれません。",
+      "example_vi": "Biết đâu mai có tuyết."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "病",
+      "on_reading": "ビョウ",
+      "kun_reading": "や(む)、やまい",
+      "han_viet": "BỆNH",
+      "meaning_vi": "bệnh",
+      "radical": "疒",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "病気",
+          "furigana": "びょうき",
+          "meaning_vi": "bệnh"
+        },
+        {
+          "word": "病院",
+          "furigana": "びょういん",
+          "meaning_vi": "bệnh viện"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "院",
+      "on_reading": "イン",
+      "kun_reading": null,
+      "han_viet": "VIỆN",
+      "meaning_vi": "viện, cơ sở lớn",
+      "radical": "阜 (阝)",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "病院",
+          "furigana": "びょういん",
+          "meaning_vi": "bệnh viện"
+        },
+        {
+          "word": "入院",
+          "furigana": "にゅういん",
+          "meaning_vi": "nhập viện"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "医",
+      "on_reading": "イ",
+      "kun_reading": null,
+      "han_viet": "Y",
+      "meaning_vi": "y, chữa bệnh",
+      "radical": "匸",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "医者",
+          "furigana": "いしゃ",
+          "meaning_vi": "bác sĩ"
+        },
+        {
+          "word": "医学",
+          "furigana": "いがく",
+          "meaning_vi": "y học"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "風",
+      "on_reading": "フウ、フ",
+      "kun_reading": "かぜ",
+      "han_viet": "PHONG",
+      "meaning_vi": "gió",
+      "radical": "風",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "風",
+          "furigana": "かぜ",
+          "meaning_vi": "gió"
+        },
+        {
+          "word": "台風",
+          "furigana": "たいふう",
+          "meaning_vi": "bão"
+        },
+        {
+          "word": "風邪",
+          "furigana": "かぜ",
+          "meaning_vi": "cảm lạnh"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "体",
+      "on_reading": "タイ",
+      "kun_reading": "からだ",
+      "han_viet": "THỂ",
+      "meaning_vi": "cơ thể, thân",
+      "radical": "人 (亻)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "体",
+          "furigana": "からだ",
+          "meaning_vi": "cơ thể"
+        },
+        {
+          "word": "体育",
+          "furigana": "たいいく",
+          "meaning_vi": "thể dục"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V た ほうが いいです ／ V ない ほうが いいです",
+      "meaning_vi": "nên V / không nên V (lời khuyên)",
+      "usage": "Khuyên người khác hoặc nói cách nào tốt hơn. Khẳng định dùng thể た (休んだほうがいい), phủ định dùng thể ない (行かないほうがいい).",
+      "notes": "Với người trên nên nói mềm hơn: ～たほうがいいと思いますよ.",
+      "examples": [
+        {
+          "ja": "熱がありますね。きょうは早く寝たほうがいいですよ。",
+          "vi": "Bạn bị sốt rồi. Hôm nay nên đi ngủ sớm."
+        },
+        {
+          "ja": "風邪のときは、お風呂に入らないほうがいいです。",
+          "vi": "Khi bị cảm thì không nên tắm bồn."
+        },
+        {
+          "ja": "日本へ行く前に、少し日本語を勉強したほうがいいですよ。",
+          "vi": "Trước khi sang Nhật, bạn nên học một ít tiếng Nhật."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) でしょう",
+      "meaning_vi": "có lẽ… (phỏng đoán có căn cứ)",
+      "usage": "Phỏng đoán dựa trên thông tin, hay dùng trong dự báo thời tiết. Danh từ và tính từ đuôi な bỏ だ: あしたは雨でしょう. Hỏi ý kiến người khác: ～でしょうか.",
+      "notes": "Đi với たぶん (chắc là) hoặc きっと (chắc chắn) để thể hiện mức độ chắc chắn.",
+      "examples": [
+        {
+          "ja": "あしたは雨が降るでしょう。",
+          "vi": "Ngày mai có lẽ trời sẽ mưa."
+        },
+        {
+          "ja": "台風が来ますから、あしたの試合はたぶん中止でしょう。",
+          "vi": "Vì có bão nên trận đấu ngày mai có lẽ sẽ bị hủy."
+        },
+        {
+          "ja": "ミラーさんは来るでしょうか。…ええ、きっと来るでしょう。",
+          "vi": "Anh Miller có đến không nhỉ? …Có, chắc chắn sẽ đến."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "(thể thông thường) かも しれません",
+      "meaning_vi": "có thể…, không chừng… (không chắc chắn)",
+      "usage": "Phỏng đoán kém chắc chắn hơn でしょう. Danh từ và tính từ đuôi な bỏ だ: 病気かもしれません. Văn nói: ～かもしれない, ～かも.",
+      "notes": "Hay đi với もしかしたら (biết đâu).",
+      "examples": [
+        {
+          "ja": "熱があるかもしれません。",
+          "vi": "Có thể tôi bị sốt."
+        },
+        {
+          "ja": "もしかしたら、あしたは雪かもしれません。",
+          "vi": "Biết đâu mai có tuyết."
+        },
+        {
+          "ja": "道が込んでいますから、会議に間に合わないかもしれません。",
+          "vi": "Đường đang tắc nên có thể không kịp cuộc họp."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L07_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "熱がありますね。きょうは早く（　）ほうがいいですよ。",
+      "options": [
+        {
+          "key": "A",
+          "text": "寝た",
+          "explain": "Đúng: lời khuyên khẳng định dùng thể た + ほうがいい."
+        },
+        {
+          "key": "B",
+          "text": "寝る",
+          "explain": "Sai: trong mẫu khuyên nhủ thường dùng thể た (寝たほうがいい)."
+        },
+        {
+          "key": "C",
+          "text": "寝て",
+          "explain": "Sai: thể て không đi với ほうがいい."
+        },
+        {
+          "key": "D",
+          "text": "寝ない",
+          "explain": "Sai: 寝ないほうがいい nghĩa là 'không nên ngủ', ngược ý."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Khuyên nên làm: V た ほうが いいです. 早く寝たほうがいいですよ."
+    },
+    {
+      "code": "Q_N4_L07_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Có thể ngày mai trời sẽ mưa.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "あしたは雨が降るかもしれません。",
+          "explain": "Đúng: かもしれません đi sau thể thông thường."
+        },
+        {
+          "key": "B",
+          "text": "あしたは雨が降りますかもしれません。",
+          "explain": "Sai: かもしれません không đi sau thể ます."
+        },
+        {
+          "key": "C",
+          "text": "あしたは雨だかもしれません。",
+          "explain": "Sai: danh từ đứng trước かもしれません bỏ だ (雨かもしれません)."
+        },
+        {
+          "key": "D",
+          "text": "あしたは雨が降ったほうがいいです。",
+          "explain": "Sai: câu này nghĩa là 'nên mưa', không phải phỏng đoán."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Phỏng đoán không chắc chắn: (thể thông thường) かもしれません."
+    },
+    {
+      "code": "Q_N4_L07_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "台風が来ますから、あしたの試合は（　）中止でしょう。",
+      "options": [
+        {
+          "key": "A",
+          "text": "たぶん",
+          "explain": "Đúng: たぶん (chắc là) đi với でしょう."
+        },
+        {
+          "key": "B",
+          "text": "あまり",
+          "explain": "Sai: あまり đi với thể phủ định."
+        },
+        {
+          "key": "C",
+          "text": "ぜんぜん",
+          "explain": "Sai: ぜんぜん đi với thể phủ định."
+        },
+        {
+          "key": "D",
+          "text": "もう",
+          "explain": "Sai: もう (đã, rồi) không hợp với phỏng đoán về ngày mai."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "たぶん ～でしょう: chắc là… Đây là cách nói phỏng đoán quen thuộc."
+    },
+    {
+      "code": "Q_N4_L07_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「入院します」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "nhập viện",
+          "explain": "Đúng: 入院します là nhập viện."
+        },
+        {
+          "key": "B",
+          "text": "ra viện",
+          "explain": "Sai: ra viện là 退院します."
+        },
+        {
+          "key": "C",
+          "text": "đi khám bệnh",
+          "explain": "Sai: đi khám bệnh là 病院へ行きます."
+        },
+        {
+          "key": "D",
+          "text": "đi thăm người ốm",
+          "explain": "Sai: đi thăm người ốm là お見舞いに行きます."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "入院 (NHẬP VIỆN): vào nằm viện. Ngược lại là 退院 (ra viện)."
+    },
+    {
+      "code": "Q_N4_L07_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「病気」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "びょうき",
+          "explain": "Đúng: 病気 đọc là びょうき."
+        },
+        {
+          "key": "B",
+          "text": "びょき",
+          "explain": "Sai: thiếu trường âm, phải là びょう."
+        },
+        {
+          "key": "C",
+          "text": "ひょうき",
+          "explain": "Sai: 病 đọc là びょう (có dấu đục)."
+        },
+        {
+          "key": "D",
+          "text": "びょうけ",
+          "explain": "Sai: 気 đọc là き."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "病気 (BỆNH KHÍ) đọc là びょうき, nghĩa là bệnh."
+    }
+  ]
+}

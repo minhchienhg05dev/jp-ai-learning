@@ -1,0 +1,481 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N4_L24",
+    "order_no": 4,
+    "title": "Bài 24 - Tôn kính ngữ",
+    "level": "N4",
+    "description": "お～になります, thể tôn kính ～れる／～られる, động từ tôn kính đặc biệt (いらっしゃる, 召し上がる, おっしゃる, ご覧になる, なさる) và お～ください."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "主人",
+      "furigana": "しゅじん",
+      "meaning_vi": "chồng (của mình)",
+      "example_ja": "主人は銀行に勤めています。",
+      "example_vi": "Chồng tôi làm việc ở ngân hàng.",
+      "han_viet": "CHỦ NHÂN"
+    },
+    {
+      "order_no": 2,
+      "word": "社員",
+      "furigana": "しゃいん",
+      "meaning_vi": "nhân viên công ty",
+      "example_ja": "この会社の社員は100人ぐらいです。",
+      "example_vi": "Công ty này có khoảng 100 nhân viên.",
+      "han_viet": "XÃ VIÊN"
+    },
+    {
+      "order_no": 3,
+      "word": "住まい",
+      "furigana": "すまい",
+      "meaning_vi": "nơi ở",
+      "example_ja": "お住まいはどちらですか。",
+      "example_vi": "Ngài sống ở đâu ạ?",
+      "han_viet": "TRÚ"
+    },
+    {
+      "order_no": 4,
+      "word": "町",
+      "furigana": "まち",
+      "meaning_vi": "thị trấn, phố",
+      "example_ja": "静かな町に住みたいです。",
+      "example_vi": "Tôi muốn sống ở một thị trấn yên tĩnh.",
+      "han_viet": "ĐINH"
+    },
+    {
+      "order_no": 5,
+      "word": "自分",
+      "furigana": "じぶん",
+      "meaning_vi": "bản thân, tự mình",
+      "example_ja": "自分の部屋は自分で掃除します。",
+      "example_vi": "Phòng của mình thì tự mình dọn.",
+      "han_viet": "TỰ PHÂN"
+    },
+    {
+      "order_no": 6,
+      "word": "お客様",
+      "furigana": "おきゃくさま",
+      "meaning_vi": "quý khách",
+      "example_ja": "お客様がいらっしゃいました。",
+      "example_vi": "Quý khách đã đến ạ.",
+      "han_viet": "KHÁCH DẠNG"
+    },
+    {
+      "order_no": 7,
+      "word": "部長",
+      "furigana": "ぶちょう",
+      "meaning_vi": "trưởng phòng",
+      "example_ja": "部長はもうお帰りになりました。",
+      "example_vi": "Trưởng phòng đã về rồi ạ.",
+      "han_viet": "BỘ TRƯỞNG"
+    },
+    {
+      "order_no": 8,
+      "word": "いらっしゃいます",
+      "furigana": "いらっしゃいます",
+      "meaning_vi": "có mặt, đi, đến (tôn kính)",
+      "example_ja": "先生は研究室にいらっしゃいます。",
+      "example_vi": "Thầy đang ở phòng nghiên cứu."
+    },
+    {
+      "order_no": 9,
+      "word": "召し上がります",
+      "furigana": "めしあがります",
+      "meaning_vi": "ăn, uống (tôn kính)",
+      "example_ja": "何を召し上がりますか。",
+      "example_vi": "Ngài dùng món gì ạ?",
+      "han_viet": "THIỆU THƯỢNG"
+    },
+    {
+      "order_no": 10,
+      "word": "おっしゃいます",
+      "furigana": "おっしゃいます",
+      "meaning_vi": "nói (tôn kính)",
+      "example_ja": "先生は何とおっしゃいましたか。",
+      "example_vi": "Thầy đã nói gì ạ?"
+    },
+    {
+      "order_no": 11,
+      "word": "ご覧になります",
+      "furigana": "ごらんになります",
+      "meaning_vi": "xem (tôn kính)",
+      "example_ja": "この写真をご覧になりましたか。",
+      "example_vi": "Ngài đã xem bức ảnh này chưa ạ?",
+      "han_viet": "LÃM"
+    },
+    {
+      "order_no": 12,
+      "word": "なさいます",
+      "furigana": "なさいます",
+      "meaning_vi": "làm (tôn kính)",
+      "example_ja": "週末は何をなさいますか。",
+      "example_vi": "Cuối tuần ngài làm gì ạ?"
+    },
+    {
+      "order_no": 13,
+      "word": "係員",
+      "furigana": "かかりいん",
+      "meaning_vi": "nhân viên phụ trách",
+      "example_ja": "わからないことは係員に聞いてください。",
+      "example_vi": "Điều gì không biết thì hãy hỏi nhân viên phụ trách.",
+      "han_viet": "HỆ VIÊN"
+    },
+    {
+      "order_no": 14,
+      "word": "地下",
+      "furigana": "ちか",
+      "meaning_vi": "tầng hầm, dưới mặt đất",
+      "example_ja": "駐車場は地下にあります。",
+      "example_vi": "Bãi đỗ xe ở dưới tầng hầm.",
+      "han_viet": "ĐỊA HẠ"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "主",
+      "on_reading": "シュ、ス",
+      "kun_reading": "ぬし、おも",
+      "han_viet": "CHỦ",
+      "meaning_vi": "chủ, chính",
+      "radical": "丶",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "主人",
+          "furigana": "しゅじん",
+          "meaning_vi": "chồng (mình)"
+        },
+        {
+          "word": "主に",
+          "furigana": "おもに",
+          "meaning_vi": "chủ yếu"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "員",
+      "on_reading": "イン",
+      "kun_reading": null,
+      "han_viet": "VIÊN",
+      "meaning_vi": "thành viên, nhân viên",
+      "radical": "口",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "会社員",
+          "furigana": "かいしゃいん",
+          "meaning_vi": "nhân viên công ty"
+        },
+        {
+          "word": "社員",
+          "furigana": "しゃいん",
+          "meaning_vi": "nhân viên"
+        },
+        {
+          "word": "店員",
+          "furigana": "てんいん",
+          "meaning_vi": "nhân viên cửa hàng"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "住",
+      "on_reading": "ジュウ",
+      "kun_reading": "す(む)",
+      "han_viet": "TRÚ",
+      "meaning_vi": "sống, cư trú",
+      "radical": "人 (亻)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "住む",
+          "furigana": "すむ",
+          "meaning_vi": "sống"
+        },
+        {
+          "word": "住所",
+          "furigana": "じゅうしょ",
+          "meaning_vi": "địa chỉ"
+        },
+        {
+          "word": "住まい",
+          "furigana": "すまい",
+          "meaning_vi": "nơi ở"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "町",
+      "on_reading": "チョウ",
+      "kun_reading": "まち",
+      "han_viet": "ĐINH",
+      "meaning_vi": "thị trấn, phố",
+      "radical": "田",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "町",
+          "furigana": "まち",
+          "meaning_vi": "thị trấn, phố"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "自",
+      "on_reading": "ジ、シ",
+      "kun_reading": "みずか(ら)",
+      "han_viet": "TỰ",
+      "meaning_vi": "tự mình",
+      "radical": "自",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "自分",
+          "furigana": "じぶん",
+          "meaning_vi": "bản thân"
+        },
+        {
+          "word": "自転車",
+          "furigana": "じてんしゃ",
+          "meaning_vi": "xe đạp"
+        },
+        {
+          "word": "自由",
+          "furigana": "じゆう",
+          "meaning_vi": "tự do"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "お V(ます bỏ ます) に なります",
+      "meaning_vi": "(người trên) làm V (tôn kính)",
+      "usage": "Nâng cao hành động của người trên hoặc khách: 社長はもうお帰りになりました. Với động từ dạng N + します có gốc Hán: ご～になります (ご説明になります).",
+      "notes": "Không dùng cho hành động của chính mình. Không dùng với động từ ngắn như 見る, 寝る, いる; những động từ này có dạng tôn kính riêng.",
+      "examples": [
+        {
+          "ja": "社長はもうお帰りになりました。",
+          "vi": "Giám đốc đã về rồi ạ."
+        },
+        {
+          "ja": "先生はこの本をお書きになりました。",
+          "vi": "Thầy đã viết cuốn sách này."
+        },
+        {
+          "ja": "何時ごろお出かけになりますか。",
+          "vi": "Khoảng mấy giờ ngài ra ngoài ạ?"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(a)れる ／ V られる (tôn kính)",
+      "meaning_vi": "(người trên) làm V (tôn kính, mức nhẹ)",
+      "usage": "Cùng hình thức với thể bị động nhưng dùng để tôn kính: 部長は何時に来られますか; 社長はもう帰られました.",
+      "notes": "Mức tôn kính thấp hơn お～になります, hay dùng ở công sở.",
+      "examples": [
+        {
+          "ja": "部長は何時に来られますか。",
+          "vi": "Trưởng phòng mấy giờ đến ạ?"
+        },
+        {
+          "ja": "社長はあしたアメリカへ行かれます。",
+          "vi": "Giám đốc ngày mai sẽ đi Mỹ."
+        },
+        {
+          "ja": "先生はいつ日本へ来られましたか。",
+          "vi": "Thầy sang Nhật khi nào ạ?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "Động từ tôn kính đặc biệt ／ お V(ます bỏ ます) ください",
+      "meaning_vi": "いらっしゃる, 召し上がる, おっしゃる, ご覧になる, なさる; xin mời…",
+      "usage": "Một số động từ có dạng tôn kính riêng: いる・行く・来る → いらっしゃる; 食べる・飲む → 召し上がる; 言う → おっしゃる; 見る → ご覧になる; する → なさる. Mời lịch sự: お V ください (お入りください, お待ちください).",
+      "notes": "いらっしゃる, おっしゃる, なさる chia thể ます thành ～います: いらっしゃいます, おっしゃいます, なさいます.",
+      "examples": [
+        {
+          "ja": "部長は今会議室にいらっしゃいます。",
+          "vi": "Trưởng phòng bây giờ đang ở phòng họp."
+        },
+        {
+          "ja": "どうぞ召し上がってください。",
+          "vi": "Xin mời dùng ạ."
+        },
+        {
+          "ja": "こちらでお待ちください。",
+          "vi": "Xin vui lòng đợi ở đây."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L24_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「帰る」をお～になります の形にするとどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "お帰りになります",
+          "explain": "Đúng: お + V(ます bỏ ます) + になります."
+        },
+        {
+          "key": "B",
+          "text": "お帰りします",
+          "explain": "Sai: お～します là khiêm nhường ngữ (bài sau), dùng cho hành động của mình."
+        },
+        {
+          "key": "C",
+          "text": "お帰るになります",
+          "explain": "Sai: phải dùng dạng ます bỏ ます (帰り), không dùng thể từ điển."
+        },
+        {
+          "key": "D",
+          "text": "帰りになります",
+          "explain": "Sai: thiếu お ở đầu."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Tôn kính: お V(ます bỏ ます) になります. 帰ります → お帰りになります."
+    },
+    {
+      "code": "Q_N4_L24_002",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.5,
+      "question_text": "「食べる」の尊敬語はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "召し上がる",
+          "explain": "Đúng: tôn kính của 食べる, 飲む là 召し上がる."
+        },
+        {
+          "key": "B",
+          "text": "いただく",
+          "explain": "Sai: いただく là khiêm nhường ngữ (bài sau), dùng cho mình."
+        },
+        {
+          "key": "C",
+          "text": "お食べになる",
+          "explain": "Sai: 食べる có dạng tôn kính riêng, không dùng お食べになる."
+        },
+        {
+          "key": "D",
+          "text": "食べさせる",
+          "explain": "Sai: đây là thể sai khiến."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "食べる・飲む → 召し上がる (tôn kính)."
+    },
+    {
+      "code": "Q_N4_L24_003",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.5,
+      "question_text": "部長は今会議室に（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "いらっしゃいます",
+          "explain": "Đúng: tôn kính của いる là いらっしゃる → いらっしゃいます."
+        },
+        {
+          "key": "B",
+          "text": "おります",
+          "explain": "Sai: おります là khiêm nhường ngữ (bài sau), dùng cho mình."
+        },
+        {
+          "key": "C",
+          "text": "いらっしゃります",
+          "explain": "Sai: chia sai, thể ます là いらっしゃいます."
+        },
+        {
+          "key": "D",
+          "text": "参ります",
+          "explain": "Sai: 参ります là khiêm nhường ngữ (bài sau) của 行く, 来る."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Người trên đang ở đâu: いらっしゃいます."
+    },
+    {
+      "code": "Q_N4_L24_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.4,
+      "question_text": "「召し上がります」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "ăn, uống (tôn kính)",
+          "explain": "Đúng: 召し上がります là ăn, uống (tôn kính)."
+        },
+        {
+          "key": "B",
+          "text": "nói (tôn kính)",
+          "explain": "Sai: nói (tôn kính) là おっしゃいます."
+        },
+        {
+          "key": "C",
+          "text": "xem (tôn kính)",
+          "explain": "Sai: xem (tôn kính) là ご覧になります."
+        },
+        {
+          "key": "D",
+          "text": "làm (tôn kính)",
+          "explain": "Sai: làm (tôn kính) là なさいます."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "召し上がります (めしあがります): ăn, uống (tôn kính)."
+    },
+    {
+      "code": "Q_N4_L24_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「自分」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "じぶん",
+          "explain": "Đúng: 自分 đọc là じぶん."
+        },
+        {
+          "key": "B",
+          "text": "じふん",
+          "explain": "Sai: 分 ở đây đọc là ぶん (có âm đục)."
+        },
+        {
+          "key": "C",
+          "text": "しぶん",
+          "explain": "Sai: 自 ở đây đọc là じ."
+        },
+        {
+          "key": "D",
+          "text": "じぷん",
+          "explain": "Sai: 分 ở đây đọc là ぶん, không phải ぷん."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "自分 (TỰ PHÂN) đọc là じぶん: bản thân."
+    }
+  ]
+}

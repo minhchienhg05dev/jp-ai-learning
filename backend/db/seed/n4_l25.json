@@ -1,0 +1,480 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N4_L25",
+    "order_no": 5,
+    "title": "Bài 25 - Khiêm nhường ngữ",
+    "level": "N4",
+    "description": "お～します／ご～します, động từ khiêm nhường đặc biệt (参る, おる, いただく, 申す, いたす, 拝見する, 伺う), thể lịch sự cao ～でございます／～ております."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "特に",
+      "furigana": "とくに",
+      "meaning_vi": "đặc biệt là",
+      "example_ja": "特に問題はありません。",
+      "example_vi": "Không có vấn đề gì đặc biệt.",
+      "han_viet": "ĐẶC"
+    },
+    {
+      "order_no": 2,
+      "word": "特別",
+      "furigana": "とくべつ",
+      "meaning_vi": "đặc biệt",
+      "example_ja": "きょうは特別な日です。",
+      "example_vi": "Hôm nay là một ngày đặc biệt.",
+      "han_viet": "ĐẶC BIỆT"
+    },
+    {
+      "order_no": 3,
+      "word": "別に",
+      "furigana": "べつに",
+      "meaning_vi": "(không)… lắm, (không) có gì đặc biệt",
+      "example_ja": "別に困っていません。",
+      "example_vi": "Tôi không gặp khó khăn gì cả.",
+      "han_viet": "BIỆT"
+    },
+    {
+      "order_no": 4,
+      "word": "研究します",
+      "furigana": "けんきゅうします",
+      "meaning_vi": "nghiên cứu",
+      "example_ja": "大学で日本の文化を研究しています。",
+      "example_vi": "Tôi đang nghiên cứu văn hóa Nhật ở đại học.",
+      "han_viet": "NGHIÊN CỨU"
+    },
+    {
+      "order_no": 5,
+      "word": "研究室",
+      "furigana": "けんきゅうしつ",
+      "meaning_vi": "phòng nghiên cứu",
+      "example_ja": "あしたの午後、研究室に伺います。",
+      "example_vi": "Chiều mai em xin đến phòng nghiên cứu ạ.",
+      "han_viet": "NGHIÊN CỨU THẤT"
+    },
+    {
+      "order_no": 6,
+      "word": "京都",
+      "furigana": "きょうと",
+      "meaning_vi": "Kyoto",
+      "example_ja": "京都へ行ったことがあります。",
+      "example_vi": "Tôi đã từng đến Kyoto.",
+      "han_viet": "KINH ĐÔ"
+    },
+    {
+      "order_no": 7,
+      "word": "参ります",
+      "furigana": "まいります",
+      "meaning_vi": "đi, đến (khiêm nhường)",
+      "example_ja": "あした10時に参ります。",
+      "example_vi": "Ngày mai 10 giờ tôi xin đến.",
+      "han_viet": "THAM"
+    },
+    {
+      "order_no": 8,
+      "word": "申します",
+      "furigana": "もうします",
+      "meaning_vi": "nói, tên là (khiêm nhường)",
+      "example_ja": "ミンと申します。",
+      "example_vi": "Tôi tên là Minh.",
+      "han_viet": "THÂN"
+    },
+    {
+      "order_no": 9,
+      "word": "いたします",
+      "furigana": "いたします",
+      "meaning_vi": "làm (khiêm nhường)",
+      "example_ja": "私がご説明いたします。",
+      "example_vi": "Tôi xin phép giải thích."
+    },
+    {
+      "order_no": 10,
+      "word": "拝見します",
+      "furigana": "はいけんします",
+      "meaning_vi": "xem (khiêm nhường)",
+      "example_ja": "お写真を拝見しました。",
+      "example_vi": "Tôi đã xem ảnh của ngài.",
+      "han_viet": "BÁI KIẾN"
+    },
+    {
+      "order_no": 11,
+      "word": "伺います",
+      "furigana": "うかがいます",
+      "meaning_vi": "hỏi; đến thăm (khiêm nhường)",
+      "example_ja": "ちょっと伺いますが、駅はどちらですか。",
+      "example_vi": "Cho tôi hỏi một chút, nhà ga ở hướng nào ạ?",
+      "han_viet": "TÝ"
+    },
+    {
+      "order_no": 12,
+      "word": "おります",
+      "furigana": "おります",
+      "meaning_vi": "có mặt, ở (khiêm nhường)",
+      "example_ja": "父は今、うちにおります。",
+      "example_vi": "Bố tôi bây giờ đang ở nhà."
+    },
+    {
+      "order_no": 13,
+      "word": "いただきます",
+      "furigana": "いただきます",
+      "meaning_vi": "nhận; ăn, uống (khiêm nhường)",
+      "example_ja": "先生にお土産をいただきました。",
+      "example_vi": "Tôi được thầy cho quà."
+    },
+    {
+      "order_no": 14,
+      "word": "ございます",
+      "furigana": "ございます",
+      "meaning_vi": "có (lịch sự cao)",
+      "example_ja": "お手洗いはあちらにございます。",
+      "example_vi": "Nhà vệ sinh ở đằng kia ạ."
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "特",
+      "on_reading": "トク",
+      "kun_reading": null,
+      "han_viet": "ĐẶC",
+      "meaning_vi": "đặc biệt",
+      "radical": "牛",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "特に",
+          "furigana": "とくに",
+          "meaning_vi": "đặc biệt là"
+        },
+        {
+          "word": "特別",
+          "furigana": "とくべつ",
+          "meaning_vi": "đặc biệt"
+        },
+        {
+          "word": "特急",
+          "furigana": "とっきゅう",
+          "meaning_vi": "tàu tốc hành đặc biệt"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "別",
+      "on_reading": "ベツ",
+      "kun_reading": "わか(れる)",
+      "han_viet": "BIỆT",
+      "meaning_vi": "khác, chia tay",
+      "radical": "刀 (刂)",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "特別",
+          "furigana": "とくべつ",
+          "meaning_vi": "đặc biệt"
+        },
+        {
+          "word": "別に",
+          "furigana": "べつに",
+          "meaning_vi": "(không)… lắm"
+        },
+        {
+          "word": "別れる",
+          "furigana": "わかれる",
+          "meaning_vi": "chia tay"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "研",
+      "on_reading": "ケン",
+      "kun_reading": "と(ぐ)",
+      "han_viet": "NGHIÊN",
+      "meaning_vi": "mài, nghiên cứu",
+      "radical": "石",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "研究",
+          "furigana": "けんきゅう",
+          "meaning_vi": "nghiên cứu"
+        },
+        {
+          "word": "研修",
+          "furigana": "けんしゅう",
+          "meaning_vi": "tập huấn"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "究",
+      "on_reading": "キュウ",
+      "kun_reading": "きわ(める)",
+      "han_viet": "CỨU",
+      "meaning_vi": "tìm hiểu tận cùng",
+      "radical": "穴",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "研究",
+          "furigana": "けんきゅう",
+          "meaning_vi": "nghiên cứu"
+        },
+        {
+          "word": "研究室",
+          "furigana": "けんきゅうしつ",
+          "meaning_vi": "phòng nghiên cứu"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "京",
+      "on_reading": "キョウ、ケイ",
+      "kun_reading": null,
+      "han_viet": "KINH",
+      "meaning_vi": "kinh đô",
+      "radical": "亠",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "東京",
+          "furigana": "とうきょう",
+          "meaning_vi": "Tokyo"
+        },
+        {
+          "word": "京都",
+          "furigana": "きょうと",
+          "meaning_vi": "Kyoto"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "お V(ます bỏ ます) します ／ ご N します",
+      "meaning_vi": "(tôi) xin làm V (khiêm nhường)",
+      "usage": "Hạ thấp hành động của mình khi làm việc liên quan đến người trên hoặc khách: 荷物をお持ちします; 会議室へご案内します. Lịch sự hơn nữa: お～いたします.",
+      "notes": "Chỉ dùng cho hành động có liên quan đến người kia; không dùng cho việc riêng của mình (không nói ×お食べします).",
+      "examples": [
+        {
+          "ja": "重そうですね。荷物をお持ちします。",
+          "vi": "Trông nặng nhỉ. Để tôi xách đồ giúp ạ."
+        },
+        {
+          "ja": "会議室へご案内します。",
+          "vi": "Tôi xin dẫn ngài đến phòng họp."
+        },
+        {
+          "ja": "あとで資料をお送りいたします。",
+          "vi": "Lát nữa tôi xin gửi tài liệu ạ."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "Động từ khiêm nhường đặc biệt",
+      "meaning_vi": "参ります, おります, いただきます, 申します, いたします, 拝見します, 伺います",
+      "usage": "Dùng cho hành động của mình (hoặc người phía mình) khi nói với người trên, khách: 行く・来る → 参る; いる → おる; 食べる・飲む・もらう → いただく; 言う → 申す; する → いたす; 見る → 拝見する; 聞く・訪ねる → 伺う.",
+      "notes": "Đối lập với tôn kính ngữ ở bài trước: いらっしゃる ↔ 参る／おる, 召し上がる ↔ いただく, おっしゃる ↔ 申す, ご覧になる ↔ 拝見する.",
+      "examples": [
+        {
+          "ja": "はじめまして。ベトナムから参りました、ミンと申します。",
+          "vi": "Xin chào. Tôi là Minh, đến từ Việt Nam."
+        },
+        {
+          "ja": "あしたの午後、研究室に伺ってもよろしいですか。",
+          "vi": "Chiều mai em đến phòng nghiên cứu của thầy có được không ạ?"
+        },
+        {
+          "ja": "先生の論文を拝見しました。",
+          "vi": "Em đã đọc luận văn của thầy ạ."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "～で ございます ／ ～て おります (lịch sự cao)",
+      "meaning_vi": "là… / đang… (cách nói rất lịch sự)",
+      "usage": "でございます thay cho です: こちらが特別メニューでございます. ございます thay cho あります. ～ております thay cho ～ています: 本日は10時まで営業しております.",
+      "notes": "Hay nghe ở cửa hàng, khách sạn, thông báo nhà ga.",
+      "examples": [
+        {
+          "ja": "お手洗いは地下1階でございます。",
+          "vi": "Nhà vệ sinh ở tầng hầm 1 ạ."
+        },
+        {
+          "ja": "こちらは特別なお茶でございます。",
+          "vi": "Đây là loại trà đặc biệt ạ."
+        },
+        {
+          "ja": "京都行きの新幹線は10分遅れております。",
+          "vi": "Tàu Shinkansen đi Kyoto đang trễ 10 phút ạ."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L25_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「持つ」をお～します の形にするとどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "お持ちします",
+          "explain": "Đúng: khiêm nhường: お + V(ます bỏ ます) + します."
+        },
+        {
+          "key": "B",
+          "text": "お持ちになります",
+          "explain": "Sai: お～になります là tôn kính ngữ, dùng cho người trên."
+        },
+        {
+          "key": "C",
+          "text": "お持ちます",
+          "explain": "Sai: thiếu し, phải là お持ちします."
+        },
+        {
+          "key": "D",
+          "text": "持たせます",
+          "explain": "Sai: đây là thể sai khiến."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Khiêm nhường: お V(ます bỏ ます) します. 持ちます → お持ちします."
+    },
+    {
+      "code": "Q_N4_L25_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "はじめまして。ミン（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "と申します",
+          "explain": "Đúng: giới thiệu tên mình một cách khiêm nhường: ～と申します."
+        },
+        {
+          "key": "B",
+          "text": "とおっしゃいます",
+          "explain": "Sai: おっしゃる là tôn kính ngữ, dùng cho người khác."
+        },
+        {
+          "key": "C",
+          "text": "と言われます",
+          "explain": "Sai: đây là thể bị động hoặc tôn kính, không dùng giới thiệu bản thân."
+        },
+        {
+          "key": "D",
+          "text": "といたします",
+          "explain": "Sai: いたす là 'làm', không dùng để nói tên."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Tự giới thiệu lịch sự: ～と申します."
+    },
+    {
+      "code": "Q_N4_L25_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.6,
+      "question_text": "「Em đã đọc (xem) luận văn của thầy ạ.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "先生の論文を拝見しました。",
+          "explain": "Đúng: hành động của mình dùng khiêm nhường ngữ 拝見する."
+        },
+        {
+          "key": "B",
+          "text": "先生の論文をご覧になりました。",
+          "explain": "Sai: ご覧になる là tôn kính ngữ, dùng cho hành động của thầy."
+        },
+        {
+          "key": "C",
+          "text": "先生の論文を見られました。",
+          "explain": "Sai: đây là tôn kính hoặc bị động, không dùng cho mình."
+        },
+        {
+          "key": "D",
+          "text": "先生の論文をお見しました。",
+          "explain": "Sai: 見る không có dạng お見します; dùng 拝見します."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Mình xem (khiêm nhường): 拝見します."
+    },
+    {
+      "code": "Q_N4_L25_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.4,
+      "question_text": "「伺います」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "hỏi; đến thăm (khiêm nhường)",
+          "explain": "Đúng: 伺います là khiêm nhường ngữ của 聞く (hỏi) và 訪ねる (thăm)."
+        },
+        {
+          "key": "B",
+          "text": "nói (khiêm nhường)",
+          "explain": "Sai: nói (khiêm nhường) là 申します."
+        },
+        {
+          "key": "C",
+          "text": "xem (khiêm nhường)",
+          "explain": "Sai: xem (khiêm nhường) là 拝見します."
+        },
+        {
+          "key": "D",
+          "text": "đi, đến (tôn kính)",
+          "explain": "Sai: đi, đến (tôn kính) là いらっしゃいます."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "伺います (うかがいます): hỏi; đến thăm (khiêm nhường)."
+    },
+    {
+      "code": "Q_N4_L25_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「研究」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "けんきゅう",
+          "explain": "Đúng: 研究 đọc là けんきゅう."
+        },
+        {
+          "key": "B",
+          "text": "けんく",
+          "explain": "Sai: 究 đọc là きゅう."
+        },
+        {
+          "key": "C",
+          "text": "げんきゅう",
+          "explain": "Sai: 研 đọc là けん, không có âm đục."
+        },
+        {
+          "key": "D",
+          "text": "けんきょう",
+          "explain": "Sai: 究 đọc là きゅう, không phải きょう."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "研究 (NGHIÊN CỨU) đọc là けんきゅう: nghiên cứu."
+    }
+  ]
+}

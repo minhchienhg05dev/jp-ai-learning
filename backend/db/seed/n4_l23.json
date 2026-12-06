@@ -1,0 +1,483 @@
+{
+  "milestone": {
+    "order_no": 5
+  },
+  "lesson": {
+    "code": "N4_L23",
+    "order_no": 3,
+    "title": "Bài 23 - Bắt và cho phép làm",
+    "level": "N4",
+    "description": "Thể sai khiến (bắt, cho làm), sai khiến cảm xúc (làm ai cười, lo lắng), ～させていただけませんか／～させてください (xin phép lịch sự)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "兄弟",
+      "furigana": "きょうだい",
+      "meaning_vi": "anh chị em",
+      "example_ja": "兄弟は何人ですか。",
+      "example_vi": "Bạn có mấy anh chị em?",
+      "han_viet": "HUYNH ĐỆ"
+    },
+    {
+      "order_no": 2,
+      "word": "姉",
+      "furigana": "あね",
+      "meaning_vi": "chị gái (của mình)",
+      "example_ja": "姉は銀行で働いています。",
+      "example_vi": "Chị tôi làm việc ở ngân hàng.",
+      "han_viet": "TỶ"
+    },
+    {
+      "order_no": 3,
+      "word": "妹",
+      "furigana": "いもうと",
+      "meaning_vi": "em gái (của mình)",
+      "example_ja": "妹にピアノを習わせています。",
+      "example_vi": "Tôi cho em gái đi học piano.",
+      "han_viet": "MUỘI"
+    },
+    {
+      "order_no": 4,
+      "word": "弟",
+      "furigana": "おとうと",
+      "meaning_vi": "em trai (của mình)",
+      "example_ja": "母は弟に野菜を食べさせました。",
+      "example_vi": "Mẹ bắt em trai ăn rau.",
+      "han_viet": "ĐỆ"
+    },
+    {
+      "order_no": 5,
+      "word": "家事",
+      "furigana": "かじ",
+      "meaning_vi": "việc nhà",
+      "example_ja": "家事は家族みんなでします。",
+      "example_vi": "Việc nhà thì cả nhà cùng làm.",
+      "han_viet": "GIA SỰ"
+    },
+    {
+      "order_no": 6,
+      "word": "習い事",
+      "furigana": "ならいごと",
+      "meaning_vi": "môn học thêm (năng khiếu)",
+      "example_ja": "子どもに習い事をさせています。",
+      "example_vi": "Tôi cho con đi học năng khiếu.",
+      "han_viet": "TẬP SỰ"
+    },
+    {
+      "order_no": 7,
+      "word": "塾",
+      "furigana": "じゅく",
+      "meaning_vi": "lớp học thêm",
+      "example_ja": "息子を塾に行かせています。",
+      "example_vi": "Tôi cho con trai đi học thêm.",
+      "han_viet": "THỤC"
+    },
+    {
+      "order_no": 8,
+      "word": "部下",
+      "furigana": "ぶか",
+      "meaning_vi": "cấp dưới",
+      "example_ja": "部長は部下に資料を作らせました。",
+      "example_vi": "Trưởng phòng bắt cấp dưới làm tài liệu.",
+      "han_viet": "BỘ HẠ"
+    },
+    {
+      "order_no": 9,
+      "word": "お使い",
+      "furigana": "おつかい",
+      "meaning_vi": "việc vặt (đi mua đồ giúp)",
+      "example_ja": "子どもをお使いに行かせました。",
+      "example_vi": "Tôi sai con đi mua đồ."
+    },
+    {
+      "order_no": 10,
+      "word": "泣きます",
+      "furigana": "なきます",
+      "meaning_vi": "khóc",
+      "example_ja": "弟を泣かせてしまいました。",
+      "example_vi": "Tôi lỡ làm em trai khóc mất.",
+      "han_viet": "KHẤP"
+    },
+    {
+      "order_no": 11,
+      "word": "笑います",
+      "furigana": "わらいます",
+      "meaning_vi": "cười",
+      "example_ja": "彼はいつもみんなを笑わせます。",
+      "example_vi": "Anh ấy lúc nào cũng làm mọi người cười.",
+      "han_viet": "TIẾU"
+    },
+    {
+      "order_no": 12,
+      "word": "早退します",
+      "furigana": "そうたいします",
+      "meaning_vi": "về sớm (trước giờ)",
+      "example_ja": "気分が悪いので、早退させていただけませんか。",
+      "example_vi": "Tôi thấy không khỏe, cho phép tôi về sớm được không ạ?",
+      "han_viet": "TẢO THOÁI"
+    },
+    {
+      "order_no": 13,
+      "word": "運びます",
+      "furigana": "はこびます",
+      "meaning_vi": "mang, chở, vận chuyển",
+      "example_ja": "重い荷物は私に運ばせてください。",
+      "example_vi": "Đồ nặng thì hãy để tôi mang.",
+      "han_viet": "VẬN"
+    },
+    {
+      "order_no": 14,
+      "word": "家内",
+      "furigana": "かない",
+      "meaning_vi": "vợ (của mình)",
+      "example_ja": "家内は今、出かけています。",
+      "example_vi": "Vợ tôi bây giờ đang ra ngoài.",
+      "han_viet": "GIA NỘI"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "兄",
+      "on_reading": "キョウ、ケイ",
+      "kun_reading": "あに",
+      "han_viet": "HUYNH",
+      "meaning_vi": "anh trai",
+      "radical": "儿",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "兄",
+          "furigana": "あに",
+          "meaning_vi": "anh trai (mình)"
+        },
+        {
+          "word": "兄弟",
+          "furigana": "きょうだい",
+          "meaning_vi": "anh chị em"
+        },
+        {
+          "word": "お兄さん",
+          "furigana": "おにいさん",
+          "meaning_vi": "anh trai (người khác)"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "弟",
+      "on_reading": "テイ、ダイ",
+      "kun_reading": "おとうと",
+      "han_viet": "ĐỆ",
+      "meaning_vi": "em trai",
+      "radical": "弓",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "弟",
+          "furigana": "おとうと",
+          "meaning_vi": "em trai"
+        },
+        {
+          "word": "兄弟",
+          "furigana": "きょうだい",
+          "meaning_vi": "anh chị em"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "姉",
+      "on_reading": "シ",
+      "kun_reading": "あね",
+      "han_viet": "TỶ",
+      "meaning_vi": "chị gái",
+      "radical": "女",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "姉",
+          "furigana": "あね",
+          "meaning_vi": "chị gái (mình)"
+        },
+        {
+          "word": "お姉さん",
+          "furigana": "おねえさん",
+          "meaning_vi": "chị gái (người khác)"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "妹",
+      "on_reading": "マイ",
+      "kun_reading": "いもうと",
+      "han_viet": "MUỘI",
+      "meaning_vi": "em gái",
+      "radical": "女",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "妹",
+          "furigana": "いもうと",
+          "meaning_vi": "em gái"
+        },
+        {
+          "word": "姉妹",
+          "furigana": "しまい",
+          "meaning_vi": "chị em gái"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "家",
+      "on_reading": "カ、ケ",
+      "kun_reading": "いえ、や",
+      "han_viet": "GIA",
+      "meaning_vi": "nhà",
+      "radical": "宀",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "家",
+          "furigana": "いえ",
+          "meaning_vi": "ngôi nhà"
+        },
+        {
+          "word": "家族",
+          "furigana": "かぞく",
+          "meaning_vi": "gia đình"
+        },
+        {
+          "word": "家事",
+          "furigana": "かじ",
+          "meaning_vi": "việc nhà"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "Thể sai khiến: N(người) に N を V(sai khiến) ／ N(người) を V(sai khiến)",
+      "meaning_vi": "bắt / cho (ai) làm V",
+      "usage": "Nhóm I: đổi -u thành -a rồi thêm せる (行く→行かせる, 書く→書かせる). Nhóm II: る→させる (食べる→食べさせる). Nhóm III: する→させる, 来る→来させる. Khi có tân ngữ, người bị sai khiến đi với に (母は弟に野菜を食べさせました); với tự động từ, người đi với を (子どもを塾に行かせます).",
+      "notes": "Dùng khi người trên khiến hoặc cho phép người dưới; không dùng với người trên.",
+      "examples": [
+        {
+          "ja": "母は弟に野菜を食べさせました。",
+          "vi": "Mẹ bắt em trai ăn rau."
+        },
+        {
+          "ja": "部長は部下に資料を作らせました。",
+          "vi": "Trưởng phòng bắt cấp dưới làm tài liệu."
+        },
+        {
+          "ja": "子どもを塾に行かせています。",
+          "vi": "Tôi cho con đi học thêm."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "Sai khiến: cho phép; khiến (ai) cảm thấy",
+      "meaning_vi": "cho phép (ai) làm; làm (ai) cười, khóc, lo…",
+      "usage": "Thể sai khiến cũng mang nghĩa cho phép: 父は私に留学させてくれました. Với động từ cảm xúc (泣く, 笑う, 心配する, 安心する), nó có nghĩa khiến ai đó cảm thấy, người bị ảnh hưởng đi với を: 子どもを泣かせました, 親を心配させました.",
+      "notes": "～させてくれます／～させてもらいます: được cho phép làm (thể hiện biết ơn).",
+      "examples": [
+        {
+          "ja": "父は私にアメリカへ留学させてくれました。",
+          "vi": "Bố đã cho tôi đi du học Mỹ."
+        },
+        {
+          "ja": "弟はいつも冗談を言って、みんなを笑わせます。",
+          "vi": "Em trai tôi hay nói đùa làm mọi người cười."
+        },
+        {
+          "ja": "遅く帰って、母を心配させてしまいました。",
+          "vi": "Tôi về muộn làm mẹ lo lắng mất rồi."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(sai khiến) て いただけませんか ／ V(sai khiến) て ください",
+      "meaning_vi": "cho phép tôi được V có được không ạ; hãy để tôi V",
+      "usage": "Xin phép làm gì đó một cách lịch sự: 気分が悪いので、早退させていただけませんか; ちょっと考えさせてください.",
+      "notes": "Rất hay dùng ở công sở, khi nói với cấp trên hoặc khách.",
+      "examples": [
+        {
+          "ja": "気分が悪いので、早退させていただけませんか。",
+          "vi": "Tôi thấy không khỏe, cho phép tôi về sớm được không ạ?"
+        },
+        {
+          "ja": "その仕事は私にやらせてください。",
+          "vi": "Việc đó hãy để tôi làm."
+        },
+        {
+          "ja": "ちょっと考えさせてください。",
+          "vi": "Hãy cho tôi suy nghĩ một chút."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L23_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.5,
+      "question_text": "「行く」の使役形はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "行かせる",
+          "explain": "Đúng: nhóm I đổi -u thành -a rồi thêm せる: 行く → 行かせる."
+        },
+        {
+          "key": "B",
+          "text": "行かれる",
+          "explain": "Sai: đây là thể bị động hoặc tôn kính."
+        },
+        {
+          "key": "C",
+          "text": "行ける",
+          "explain": "Sai: đây là thể khả năng."
+        },
+        {
+          "key": "D",
+          "text": "行きさせる",
+          "explain": "Sai: không có dạng này."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Thể sai khiến nhóm I: -u → -a + せる. 行く (iku) → 行かせる (ikaseru)."
+    },
+    {
+      "code": "Q_N4_L23_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.5,
+      "question_text": "母は弟（　）野菜を食べさせました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: câu đã có tân ngữ 野菜を, người bị sai khiến đi với に."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: câu đã có 野菜を; không dùng hai を."
+        },
+        {
+          "key": "C",
+          "text": "が",
+          "explain": "Sai: chủ ngữ là 母は; người bị sai khiến không dùng が."
+        },
+        {
+          "key": "D",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi chốn hoặc phương tiện."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Bắt ai làm gì (có tân ngữ): N(người) に N を V(sai khiến)."
+    },
+    {
+      "code": "Q_N4_L23_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.6,
+      "question_text": "「Cho phép tôi về sớm được không ạ?」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "早退させていただけませんか。",
+          "explain": "Đúng: xin phép lịch sự: V(sai khiến) ていただけませんか."
+        },
+        {
+          "key": "B",
+          "text": "早退していただけませんか。",
+          "explain": "Sai: câu này là nhờ người khác về sớm."
+        },
+        {
+          "key": "C",
+          "text": "早退させてもらいませんか。",
+          "explain": "Sai: ～ませんか là lời rủ, không phải xin phép."
+        },
+        {
+          "key": "D",
+          "text": "早退されていただけませんか。",
+          "explain": "Sai: dùng thể bị động là sai."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Xin phép mình được làm: V(sai khiến) ていただけませんか. 早退させていただけませんか."
+    },
+    {
+      "code": "Q_N4_L23_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「家事」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "việc nhà",
+          "explain": "Đúng: 家事 là việc nhà."
+        },
+        {
+          "key": "B",
+          "text": "hỏa hoạn",
+          "explain": "Sai: hỏa hoạn là 火事 (cũng đọc かじ nhưng khác chữ)."
+        },
+        {
+          "key": "C",
+          "text": "vợ (của mình)",
+          "explain": "Sai: vợ là 家内."
+        },
+        {
+          "key": "D",
+          "text": "lớp học thêm",
+          "explain": "Sai: lớp học thêm là 塾."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "家事 (GIA SỰ) đọc là かじ: việc nhà. Khác 火事 (hỏa hoạn) cùng cách đọc."
+    },
+    {
+      "code": "Q_N4_L23_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「兄弟」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "きょうだい",
+          "explain": "Đúng: 兄弟 đọc là きょうだい."
+        },
+        {
+          "key": "B",
+          "text": "けいだい",
+          "explain": "Sai: trong từ này 兄 đọc là きょう."
+        },
+        {
+          "key": "C",
+          "text": "あにおとうと",
+          "explain": "Sai: từ ghép này đọc theo âm On."
+        },
+        {
+          "key": "D",
+          "text": "きょうてい",
+          "explain": "Sai: 弟 ở đây đọc là だい."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "兄弟 (HUYNH ĐỆ) đọc là きょうだい: anh chị em."
+    }
+  ]
+}

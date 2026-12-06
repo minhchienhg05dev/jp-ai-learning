@@ -1,0 +1,498 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N4_L20",
+    "order_no": 5,
+    "title": "Bài 20 - Trường hợp và trái ngược",
+    "level": "N4",
+    "description": "～場合は (trong trường hợp), ～のに (vậy mà), V(từ điển) と、～ (hễ… là…)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "場合",
+      "furigana": "ばあい",
+      "meaning_vi": "trường hợp",
+      "example_ja": "雨の場合は、中止です。",
+      "example_vi": "Trường hợp trời mưa thì hủy.",
+      "han_viet": "TRƯỜNG HỢP"
+    },
+    {
+      "order_no": 2,
+      "word": "会場",
+      "furigana": "かいじょう",
+      "meaning_vi": "hội trường, nơi tổ chức",
+      "example_ja": "会場は駅の近くです。",
+      "example_vi": "Nơi tổ chức ở gần ga.",
+      "han_viet": "HỘI TRƯỜNG"
+    },
+    {
+      "order_no": 3,
+      "word": "待ち合わせ",
+      "furigana": "まちあわせ",
+      "meaning_vi": "cuộc hẹn gặp",
+      "example_ja": "待ち合わせは3時です。",
+      "example_vi": "Hẹn gặp lúc 3 giờ.",
+      "han_viet": "ĐÃI HỢP"
+    },
+    {
+      "order_no": 4,
+      "word": "夜中",
+      "furigana": "よなか",
+      "meaning_vi": "nửa đêm",
+      "example_ja": "夜中に地震がありました。",
+      "example_vi": "Nửa đêm có động đất.",
+      "han_viet": "DẠ TRUNG"
+    },
+    {
+      "order_no": 5,
+      "word": "今朝",
+      "furigana": "けさ",
+      "meaning_vi": "sáng nay",
+      "example_ja": "今朝は寒かったです。",
+      "example_vi": "Sáng nay trời lạnh.",
+      "han_viet": "KIM TRIÊU"
+    },
+    {
+      "order_no": 6,
+      "word": "昼休み",
+      "furigana": "ひるやすみ",
+      "meaning_vi": "giờ nghỉ trưa",
+      "example_ja": "昼休みは1時までです。",
+      "example_vi": "Giờ nghỉ trưa đến 1 giờ.",
+      "han_viet": "TRÚ HƯU"
+    },
+    {
+      "order_no": 7,
+      "word": "遅刻します",
+      "furigana": "ちこくします",
+      "meaning_vi": "đến muộn (giờ học, giờ làm)",
+      "example_ja": "早く起きたのに、遅刻しました。",
+      "example_vi": "Đã dậy sớm vậy mà vẫn đến muộn.",
+      "han_viet": "TRÌ KHẮC"
+    },
+    {
+      "order_no": 8,
+      "word": "故障します",
+      "furigana": "こしょうします",
+      "meaning_vi": "(máy móc) hỏng",
+      "example_ja": "エレベーターが故障しています。",
+      "example_vi": "Thang máy đang bị hỏng.",
+      "han_viet": "CỐ CHƯỚNG"
+    },
+    {
+      "order_no": 9,
+      "word": "停電",
+      "furigana": "ていでん",
+      "meaning_vi": "mất điện",
+      "example_ja": "停電の場合は、この電話を使ってください。",
+      "example_vi": "Trường hợp mất điện, hãy dùng điện thoại này.",
+      "han_viet": "ĐÌNH ĐIỆN"
+    },
+    {
+      "order_no": 10,
+      "word": "領収書",
+      "furigana": "りょうしゅうしょ",
+      "meaning_vi": "hóa đơn, biên lai",
+      "example_ja": "領収書をください。",
+      "example_vi": "Cho tôi xin hóa đơn.",
+      "han_viet": "LÃNH THU THƯ"
+    },
+    {
+      "order_no": 11,
+      "word": "文句",
+      "furigana": "もんく",
+      "meaning_vi": "lời phàn nàn",
+      "example_ja": "弟はいつも文句を言います。",
+      "example_vi": "Em trai tôi lúc nào cũng phàn nàn.",
+      "han_viet": "VĂN CÚ"
+    },
+    {
+      "order_no": 12,
+      "word": "まじめ",
+      "furigana": "まじめ",
+      "meaning_vi": "nghiêm túc, chăm chỉ",
+      "example_ja": "まじめに勉強したのに、試験に落ちました。",
+      "example_vi": "Học nghiêm túc vậy mà vẫn thi trượt."
+    },
+    {
+      "order_no": 13,
+      "word": "咲きます",
+      "furigana": "さきます",
+      "meaning_vi": "(hoa) nở",
+      "example_ja": "春になると、桜が咲きます。",
+      "example_vi": "Cứ đến xuân là hoa anh đào nở.",
+      "han_viet": "TIẾU"
+    },
+    {
+      "order_no": 14,
+      "word": "回します",
+      "furigana": "まわします",
+      "meaning_vi": "xoay, vặn",
+      "example_ja": "これを右に回すと、音が大きくなります。",
+      "example_vi": "Xoay cái này sang phải là tiếng to lên.",
+      "han_viet": "HỒI"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "場",
+      "on_reading": "ジョウ",
+      "kun_reading": "ば",
+      "han_viet": "TRƯỜNG",
+      "meaning_vi": "nơi, chỗ",
+      "radical": "土",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "場所",
+          "furigana": "ばしょ",
+          "meaning_vi": "địa điểm"
+        },
+        {
+          "word": "場合",
+          "furigana": "ばあい",
+          "meaning_vi": "trường hợp"
+        },
+        {
+          "word": "会場",
+          "furigana": "かいじょう",
+          "meaning_vi": "hội trường"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "待",
+      "on_reading": "タイ",
+      "kun_reading": "ま(つ)",
+      "han_viet": "ĐÃI",
+      "meaning_vi": "chờ đợi",
+      "radical": "彳",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "待つ",
+          "furigana": "まつ",
+          "meaning_vi": "chờ"
+        },
+        {
+          "word": "招待",
+          "furigana": "しょうたい",
+          "meaning_vi": "mời"
+        },
+        {
+          "word": "待ち合わせ",
+          "furigana": "まちあわせ",
+          "meaning_vi": "hẹn gặp"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "夜",
+      "on_reading": "ヤ",
+      "kun_reading": "よる、よ",
+      "han_viet": "DẠ",
+      "meaning_vi": "đêm",
+      "radical": "夕",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "夜",
+          "furigana": "よる",
+          "meaning_vi": "đêm"
+        },
+        {
+          "word": "夜中",
+          "furigana": "よなか",
+          "meaning_vi": "nửa đêm"
+        },
+        {
+          "word": "今夜",
+          "furigana": "こんや",
+          "meaning_vi": "tối nay"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "朝",
+      "on_reading": "チョウ",
+      "kun_reading": "あさ",
+      "han_viet": "TRIÊU",
+      "meaning_vi": "buổi sáng",
+      "radical": "月",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "朝",
+          "furigana": "あさ",
+          "meaning_vi": "buổi sáng"
+        },
+        {
+          "word": "今朝",
+          "furigana": "けさ",
+          "meaning_vi": "sáng nay"
+        },
+        {
+          "word": "毎朝",
+          "furigana": "まいあさ",
+          "meaning_vi": "mỗi sáng"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "昼",
+      "on_reading": "チュウ",
+      "kun_reading": "ひる",
+      "han_viet": "TRÚ",
+      "meaning_vi": "ban ngày, buổi trưa",
+      "radical": "日",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "昼",
+          "furigana": "ひる",
+          "meaning_vi": "buổi trưa"
+        },
+        {
+          "word": "昼休み",
+          "furigana": "ひるやすみ",
+          "meaning_vi": "nghỉ trưa"
+        },
+        {
+          "word": "昼食",
+          "furigana": "ちゅうしょく",
+          "meaning_vi": "bữa trưa"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(thể thông thường)／Aい／Aな／N の 場合は、～",
+      "meaning_vi": "trong trường hợp…, nếu…",
+      "usage": "Nêu trường hợp giả định (thường là sự cố) và cách xử lý, hay gặp trong hướng dẫn, quy định: 火事の場合は、非常口から逃げてください.",
+      "notes": "Trang trọng hơn たら, ば. Tính từ đuôi な thêm な (必要な場合), danh từ thêm の (雨の場合).",
+      "examples": [
+        {
+          "ja": "火事の場合は、エレベーターを使わないでください。",
+          "vi": "Trong trường hợp hỏa hoạn, đừng dùng thang máy."
+        },
+        {
+          "ja": "会議に遅れる場合は、必ず連絡してください。",
+          "vi": "Trường hợp đến họp muộn, nhất định hãy liên lạc."
+        },
+        {
+          "ja": "領収書が必要な場合は、言ってください。",
+          "vi": "Nếu cần hóa đơn thì hãy nói."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "(thể thông thường) のに、～",
+      "meaning_vi": "vậy mà…, thế mà… (kết quả trái với mong đợi)",
+      "usage": "Thể hiện ngạc nhiên, bất mãn hoặc tiếc nuối khi kết quả ngược với dự đoán: 約束したのに、友達は来ませんでした. Danh từ và tính từ đuôi な: ～なのに.",
+      "notes": "Vế sau không dùng câu ý chí, mời, nhờ. Khác với のに chỉ mục đích ở bài 17.",
+      "examples": [
+        {
+          "ja": "約束したのに、友達は来ませんでした。",
+          "vi": "Đã hẹn rồi vậy mà bạn tôi không đến."
+        },
+        {
+          "ja": "一生懸命勉強したのに、試験に落ちました。",
+          "vi": "Đã học chăm chỉ vậy mà vẫn thi trượt."
+        },
+        {
+          "ja": "日曜日なのに、会社へ行かなければなりません。",
+          "vi": "Chủ nhật vậy mà tôi vẫn phải đến công ty."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(từ điển) と、～",
+      "meaning_vi": "hễ… là…, cứ… thì… (kết quả tự nhiên, tất yếu)",
+      "usage": "Vế sau là kết quả luôn xảy ra: quy luật tự nhiên, cách dùng máy móc, chỉ đường: このボタンを押すと、切符が出ます; 春になると、桜が咲きます.",
+      "notes": "Vế sau không dùng câu ý chí, mời, nhờ, xin phép; khi đó dùng ～たら.",
+      "examples": [
+        {
+          "ja": "このボタンを押すと、切符が出ます。",
+          "vi": "Ấn nút này là vé ra."
+        },
+        {
+          "ja": "春になると、桜が咲きます。",
+          "vi": "Cứ đến mùa xuân là hoa anh đào nở."
+        },
+        {
+          "ja": "右へ曲がると、駅があります。",
+          "vi": "Rẽ phải là thấy nhà ga."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L20_001",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "火事の（　）は、エレベーターを使わないでください。",
+      "options": [
+        {
+          "key": "A",
+          "text": "場合",
+          "explain": "Đúng: N の場合は = trong trường hợp N."
+        },
+        {
+          "key": "B",
+          "text": "ところ",
+          "explain": "Sai: ところ chỉ thời điểm của hành động (học ở bài sau), không chỉ trường hợp."
+        },
+        {
+          "key": "C",
+          "text": "ので",
+          "explain": "Sai: ので chỉ lý do, không đi sau の như vậy."
+        },
+        {
+          "key": "D",
+          "text": "ばかり",
+          "explain": "Sai: ばかり nghĩa là 'toàn là', không hợp."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Trong trường hợp…: N の場合は、～."
+    },
+    {
+      "code": "Q_N4_L20_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "約束した（　）、友達は来ませんでした。",
+      "options": [
+        {
+          "key": "A",
+          "text": "のに",
+          "explain": "Đúng: kết quả trái mong đợi: ～のに."
+        },
+        {
+          "key": "B",
+          "text": "ので",
+          "explain": "Sai: ので là 'vì… nên…', không hợp nghĩa."
+        },
+        {
+          "key": "C",
+          "text": "ために",
+          "explain": "Sai: ために chỉ mục đích."
+        },
+        {
+          "key": "D",
+          "text": "なら",
+          "explain": "Sai: なら nghĩa là 'nếu'."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Vậy mà…: (thể thông thường) のに、～."
+    },
+    {
+      "code": "Q_N4_L20_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "このボタンを（　）、切符が出ます。",
+      "options": [
+        {
+          "key": "A",
+          "text": "押すと",
+          "explain": "Đúng: kết quả tất yếu khi dùng máy: V(từ điển) と."
+        },
+        {
+          "key": "B",
+          "text": "押しても",
+          "explain": "Sai: ても nghĩa là 'dù', ngược ý."
+        },
+        {
+          "key": "C",
+          "text": "押すのに",
+          "explain": "Sai: のに nghĩa là 'vậy mà', không hợp."
+        },
+        {
+          "key": "D",
+          "text": "押さないと",
+          "explain": "Sai: nghĩa là 'nếu không ấn', ngược ý."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Hễ… là…: V(từ điển) と、～. 押すと、切符が出ます."
+    },
+    {
+      "code": "Q_N4_L20_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「遅刻します」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "đến muộn",
+          "explain": "Đúng: 遅刻します là đến muộn (giờ học, giờ làm)."
+        },
+        {
+          "key": "B",
+          "text": "(máy) hỏng",
+          "explain": "Sai: máy hỏng là 故障します."
+        },
+        {
+          "key": "C",
+          "text": "mất điện",
+          "explain": "Sai: mất điện là 停電."
+        },
+        {
+          "key": "D",
+          "text": "phàn nàn",
+          "explain": "Sai: phàn nàn là 文句を言います."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "遅刻 (TRÌ KHẮC) đọc là ちこく: đến muộn."
+    },
+    {
+      "code": "Q_N4_L20_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.4,
+      "question_text": "「今朝」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "けさ",
+          "explain": "Đúng: 今朝 là cách đọc đặc biệt けさ."
+        },
+        {
+          "key": "B",
+          "text": "こんあさ",
+          "explain": "Sai: 今朝 không đọc từng chữ."
+        },
+        {
+          "key": "C",
+          "text": "いまあさ",
+          "explain": "Sai: 今朝 không đọc từng chữ."
+        },
+        {
+          "key": "D",
+          "text": "こんちょう",
+          "explain": "Sai: 今朝 có cách đọc đặc biệt là けさ."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "今朝 đọc đặc biệt là けさ: sáng nay."
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "milestone": {
+    "order_no": 4
+  },
+  "lesson": {
+    "code": "N4_L17",
+    "order_no": 2,
+    "title": "Bài 17 - Để làm gì",
+    "level": "N4",
+    "description": "～ために (để, vì), ～のに使います／必要です／かかります (dùng để, cần để), N に役に立ちます／いい (có ích cho, tốt cho)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "品物",
+      "furigana": "しなもの",
+      "meaning_vi": "hàng hóa",
+      "example_ja": "この店の品物はみんな安いです。",
+      "example_vi": "Hàng hóa ở cửa hàng này đều rẻ.",
+      "han_viet": "PHẨM VẬT"
+    },
+    {
+      "order_no": 2,
+      "word": "売れます",
+      "furigana": "うれます",
+      "meaning_vi": "bán chạy, bán được",
+      "example_ja": "この本はよく売れています。",
+      "example_vi": "Cuốn sách này đang bán chạy.",
+      "han_viet": "MẠI"
+    },
+    {
+      "order_no": 3,
+      "word": "店長",
+      "furigana": "てんちょう",
+      "meaning_vi": "cửa hàng trưởng",
+      "example_ja": "店長に聞いてみます。",
+      "example_vi": "Tôi thử hỏi cửa hàng trưởng.",
+      "han_viet": "ĐIẾM TRƯỞNG"
+    },
+    {
+      "order_no": 4,
+      "word": "物価",
+      "furigana": "ぶっか",
+      "meaning_vi": "vật giá, giá cả sinh hoạt",
+      "example_ja": "東京は物価が高いです。",
+      "example_vi": "Tokyo giá cả sinh hoạt đắt.",
+      "han_viet": "VẬT GIÁ"
+    },
+    {
+      "order_no": 5,
+      "word": "貯金します",
+      "furigana": "ちょきんします",
+      "meaning_vi": "tiết kiệm tiền",
+      "example_ja": "車を買うために、貯金しています。",
+      "example_vi": "Tôi đang tiết kiệm để mua ô tô.",
+      "han_viet": "TRỮ KIM"
+    },
+    {
+      "order_no": 6,
+      "word": "必要",
+      "furigana": "ひつよう",
+      "meaning_vi": "cần thiết",
+      "example_ja": "旅行にパスポートが必要です。",
+      "example_vi": "Đi du lịch cần hộ chiếu.",
+      "han_viet": "TẤT YẾU"
+    },
+    {
+      "order_no": 7,
+      "word": "役に立ちます",
+      "furigana": "やくにたちます",
+      "meaning_vi": "có ích",
+      "example_ja": "この辞書はとても役に立ちます。",
+      "example_vi": "Cuốn từ điển này rất có ích.",
+      "han_viet": "DỊCH LẬP"
+    },
+    {
+      "order_no": 8,
+      "word": "はさみ",
+      "furigana": "はさみ",
+      "meaning_vi": "cái kéo",
+      "example_ja": "はさみは紙を切るのに使います。",
+      "example_vi": "Kéo dùng để cắt giấy."
+    },
+    {
+      "order_no": 9,
+      "word": "費用",
+      "furigana": "ひよう",
+      "meaning_vi": "chi phí",
+      "example_ja": "留学の費用はいくらぐらいですか。",
+      "example_vi": "Chi phí du học khoảng bao nhiêu?",
+      "han_viet": "PHÍ DỤNG"
+    },
+    {
+      "order_no": 10,
+      "word": "平和",
+      "furigana": "へいわ",
+      "meaning_vi": "hòa bình",
+      "example_ja": "世界の平和のために、何ができますか。",
+      "example_vi": "Chúng ta có thể làm gì cho hòa bình thế giới?",
+      "han_viet": "BÌNH HÒA"
+    },
+    {
+      "order_no": 11,
+      "word": "選びます",
+      "furigana": "えらびます",
+      "meaning_vi": "chọn",
+      "example_ja": "プレゼントを選ぶのに時間がかかりました。",
+      "example_vi": "Chọn quà mất nhiều thời gian.",
+      "han_viet": "TUYỂN"
+    },
+    {
+      "order_no": 12,
+      "word": "計算します",
+      "furigana": "けいさんします",
+      "meaning_vi": "tính toán",
+      "example_ja": "この機械は計算するのに使います。",
+      "example_vi": "Cái máy này dùng để tính toán.",
+      "han_viet": "KẾ TOÁN"
+    },
+    {
+      "order_no": 13,
+      "word": "通勤",
+      "furigana": "つうきん",
+      "meaning_vi": "việc đi làm (hằng ngày)",
+      "example_ja": "通勤に1時間かかります。",
+      "example_vi": "Đi làm mất 1 tiếng.",
+      "han_viet": "THÔNG CẦN"
+    },
+    {
+      "order_no": 14,
+      "word": "売店",
+      "furigana": "ばいてん",
+      "meaning_vi": "quầy bán hàng (ở ga, bệnh viện)",
+      "example_ja": "駅の売店で新聞を買いました。",
+      "example_vi": "Tôi đã mua báo ở quầy bán hàng trong ga.",
+      "han_viet": "MẠI ĐIẾM"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "物",
+      "on_reading": "ブツ、モツ",
+      "kun_reading": "もの",
+      "han_viet": "VẬT",
+      "meaning_vi": "vật, đồ",
+      "radical": "牛",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "物",
+          "furigana": "もの",
+          "meaning_vi": "đồ vật"
+        },
+        {
+          "word": "品物",
+          "furigana": "しなもの",
+          "meaning_vi": "hàng hóa"
+        },
+        {
+          "word": "物価",
+          "furigana": "ぶっか",
+          "meaning_vi": "vật giá"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "品",
+      "on_reading": "ヒン",
+      "kun_reading": "しな",
+      "han_viet": "PHẨM",
+      "meaning_vi": "hàng hóa, phẩm chất",
+      "radical": "口",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "品物",
+          "furigana": "しなもの",
+          "meaning_vi": "hàng hóa"
+        },
+        {
+          "word": "食品",
+          "furigana": "しょくひん",
+          "meaning_vi": "thực phẩm"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "買",
+      "on_reading": "バイ",
+      "kun_reading": "か(う)",
+      "han_viet": "MÃI",
+      "meaning_vi": "mua",
+      "radical": "貝",
+      "stroke_count": 12,
+      "compounds": [
+        {
+          "word": "買う",
+          "furigana": "かう",
+          "meaning_vi": "mua"
+        },
+        {
+          "word": "買い物",
+          "furigana": "かいもの",
+          "meaning_vi": "mua sắm"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "売",
+      "on_reading": "バイ",
+      "kun_reading": "う(る)、う(れる)",
+      "han_viet": "MẠI",
+      "meaning_vi": "bán",
+      "radical": "士",
+      "stroke_count": 7,
+      "compounds": [
+        {
+          "word": "売る",
+          "furigana": "うる",
+          "meaning_vi": "bán"
+        },
+        {
+          "word": "売り場",
+          "furigana": "うりば",
+          "meaning_vi": "quầy bán"
+        },
+        {
+          "word": "売店",
+          "furigana": "ばいてん",
+          "meaning_vi": "quầy bán hàng"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "店",
+      "on_reading": "テン",
+      "kun_reading": "みせ",
+      "han_viet": "ĐIẾM",
+      "meaning_vi": "cửa hàng",
+      "radical": "广",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "店",
+          "furigana": "みせ",
+          "meaning_vi": "cửa hàng"
+        },
+        {
+          "word": "店員",
+          "furigana": "てんいん",
+          "meaning_vi": "nhân viên cửa hàng"
+        },
+        {
+          "word": "店長",
+          "furigana": "てんちょう",
+          "meaning_vi": "cửa hàng trưởng"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(từ điển) ために、～ ／ N の ために、～",
+      "meaning_vi": "để (mục đích có chủ ý); vì (lợi ích của) N",
+      "usage": "Vế trước là động từ có chủ ý, cùng chủ ngữ với vế sau: 家を買うために貯金しています. N のために: vì N (家族のために働きます).",
+      "notes": "So sánh ように (bài 11): ように đi với động từ không chủ ý (thể khả năng, わかる…) hoặc thể ない.",
+      "examples": [
+        {
+          "ja": "家を買うために、貯金しています。",
+          "vi": "Tôi đang tiết kiệm để mua nhà."
+        },
+        {
+          "ja": "日本の大学に入るために、毎日勉強しています。",
+          "vi": "Tôi học mỗi ngày để vào đại học Nhật."
+        },
+        {
+          "ja": "家族のために、一生懸命働きます。",
+          "vi": "Tôi làm việc chăm chỉ vì gia đình."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(từ điển) のに 使います／必要です／かかります",
+      "meaning_vi": "dùng để V; cần để V; tốn (thời gian, tiền) để V",
+      "usage": "の biến động từ thành danh từ, に chỉ mục đích sử dụng: はさみは紙を切るのに使います; 家を建てるのに3000万円かかります. Với danh từ: N に使います (この部屋は会議に使います).",
+      "notes": "Đây là のに chỉ mục đích, khác với のに 'vậy mà' sẽ học ở bài 20.",
+      "examples": [
+        {
+          "ja": "はさみは紙を切るのに使います。",
+          "vi": "Kéo dùng để cắt giấy."
+        },
+        {
+          "ja": "引っ越しするのに3日かかりました。",
+          "vi": "Chuyển nhà mất 3 ngày."
+        },
+        {
+          "ja": "日本で生活するのに、どのくらい費用が必要ですか。",
+          "vi": "Sống ở Nhật cần chi phí khoảng bao nhiêu?"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "N に Adj ／ N に 役に立ちます",
+      "meaning_vi": "tốt cho N, tiện cho N, có ích cho N",
+      "usage": "に chỉ đối tượng hoặc mục đích: この辞書は勉強に役に立ちます; たばこは体に悪いです.",
+      "notes": "Hay gặp: 体にいい／悪い, 旅行に便利, 仕事に必要.",
+      "examples": [
+        {
+          "ja": "この辞書は日本語の勉強に役に立ちます。",
+          "vi": "Từ điển này có ích cho việc học tiếng Nhật."
+        },
+        {
+          "ja": "このかばんは軽くて、旅行に便利です。",
+          "vi": "Cái túi này nhẹ, tiện cho đi du lịch."
+        },
+        {
+          "ja": "たばこは体に悪いです。",
+          "vi": "Thuốc lá có hại cho sức khỏe."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L17_001",
+      "skill": "grammar",
+      "jlpt_type": "verb_choice",
+      "difficulty": 0.5,
+      "question_text": "家を（　）ために、貯金しています。",
+      "options": [
+        {
+          "key": "A",
+          "text": "買う",
+          "explain": "Đúng: ために đi với động từ có chủ ý ở thể từ điển."
+        },
+        {
+          "key": "B",
+          "text": "買える",
+          "explain": "Sai: thể khả năng là không chủ ý, phải dùng ように (買えるように)."
+        },
+        {
+          "key": "C",
+          "text": "買った",
+          "explain": "Sai: trước ために không dùng thể た khi chỉ mục đích."
+        },
+        {
+          "key": "D",
+          "text": "買って",
+          "explain": "Sai: thể て không đi với ために."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Mục đích có chủ ý: V(từ điển) ために. 買うために."
+    },
+    {
+      "code": "Q_N4_L17_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "はさみは紙を切る（　）使います。",
+      "options": [
+        {
+          "key": "A",
+          "text": "のに",
+          "explain": "Đúng: V のに使います = dùng để V."
+        },
+        {
+          "key": "B",
+          "text": "のを",
+          "explain": "Sai: のを làm tân ngữ, không chỉ mục đích sử dụng."
+        },
+        {
+          "key": "C",
+          "text": "ので",
+          "explain": "Sai: ので chỉ lý do."
+        },
+        {
+          "key": "D",
+          "text": "ように",
+          "explain": "Sai: không dùng ように trong mẫu chỉ công dụng."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Công dụng: V(từ điển) のに使います."
+    },
+    {
+      "code": "Q_N4_L17_003",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "この辞書は日本語の勉強（　）役に立ちます。",
+      "options": [
+        {
+          "key": "A",
+          "text": "に",
+          "explain": "Đúng: N に役に立ちます = có ích cho N."
+        },
+        {
+          "key": "B",
+          "text": "で",
+          "explain": "Sai: で chỉ nơi chốn hoặc phương tiện."
+        },
+        {
+          "key": "C",
+          "text": "を",
+          "explain": "Sai: 役に立つ không có tân ngữ."
+        },
+        {
+          "key": "D",
+          "text": "が",
+          "explain": "Sai: chủ ngữ đã là この辞書."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Có ích cho việc gì: N に役に立ちます."
+    },
+    {
+      "code": "Q_N4_L17_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「品物」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "hàng hóa",
+          "explain": "Đúng: 品物 là hàng hóa."
+        },
+        {
+          "key": "B",
+          "text": "vật giá",
+          "explain": "Sai: vật giá là 物価."
+        },
+        {
+          "key": "C",
+          "text": "chi phí",
+          "explain": "Sai: chi phí là 費用."
+        },
+        {
+          "key": "D",
+          "text": "quầy bán hàng",
+          "explain": "Sai: quầy bán hàng là 売店."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "品物 (PHẨM VẬT) đọc là しなもの: hàng hóa."
+    },
+    {
+      "code": "Q_N4_L17_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「店長」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "てんちょう",
+          "explain": "Đúng: 店長 đọc là てんちょう."
+        },
+        {
+          "key": "B",
+          "text": "みせちょう",
+          "explain": "Sai: trong từ ghép 店 đọc theo âm On là てん."
+        },
+        {
+          "key": "C",
+          "text": "てんちょ",
+          "explain": "Sai: thiếu trường âm, phải là ちょう."
+        },
+        {
+          "key": "D",
+          "text": "でんちょう",
+          "explain": "Sai: 店 đọc là てん, không có âm đục."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "店長 (ĐIẾM TRƯỞNG) đọc là てんちょう: cửa hàng trưởng."
+    }
+  ]
+}

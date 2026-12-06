@@ -1,0 +1,481 @@
+{
+  "milestone": {
+    "order_no": 2,
+    "title": "Chặng 2 - Dự định, lời khuyên, điều kiện",
+    "pass_ratio": 0.8
+  },
+  "lesson": {
+    "code": "N4_L06",
+    "order_no": 1,
+    "title": "Bài 6 - Kế hoạch của tôi",
+    "level": "N4",
+    "description": "～ようと思っています (đang định), ～つもりです (quyết định), ～予定です (lịch đã sắp xếp)."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "計画",
+      "furigana": "けいかく",
+      "meaning_vi": "kế hoạch",
+      "example_ja": "夏休みの計画を立てています。",
+      "example_vi": "Tôi đang lập kế hoạch cho kỳ nghỉ hè.",
+      "han_viet": "KẾ HOẠCH"
+    },
+    {
+      "order_no": 2,
+      "word": "立てます",
+      "furigana": "たてます",
+      "meaning_vi": "lập (kế hoạch)",
+      "example_ja": "友達と旅行の計画を立てました。",
+      "example_vi": "Tôi đã lập kế hoạch du lịch cùng bạn.",
+      "han_viet": "LẬP"
+    },
+    {
+      "order_no": 3,
+      "word": "夏休み",
+      "furigana": "なつやすみ",
+      "meaning_vi": "kỳ nghỉ hè",
+      "example_ja": "夏休みに北海道へ行くつもりです。",
+      "example_vi": "Kỳ nghỉ hè tôi định đi Hokkaido.",
+      "han_viet": "HẠ HƯU"
+    },
+    {
+      "order_no": 4,
+      "word": "冬休み",
+      "furigana": "ふゆやすみ",
+      "meaning_vi": "kỳ nghỉ đông",
+      "example_ja": "冬休みは国へ帰ろうと思っています。",
+      "example_vi": "Kỳ nghỉ đông tôi định về nước.",
+      "han_viet": "ĐÔNG HƯU"
+    },
+    {
+      "order_no": 5,
+      "word": "旅館",
+      "furigana": "りょかん",
+      "meaning_vi": "nhà trọ kiểu Nhật",
+      "example_ja": "京都の旅館に泊まる予定です。",
+      "example_vi": "Theo kế hoạch tôi sẽ trọ ở một nhà trọ kiểu Nhật ở Kyoto.",
+      "han_viet": "LỮ QUÁN"
+    },
+    {
+      "order_no": 6,
+      "word": "泊まります",
+      "furigana": "とまります",
+      "meaning_vi": "trọ, nghỉ lại (qua đêm)",
+      "example_ja": "友達のうちに一晩泊まりました。",
+      "example_vi": "Tôi đã ngủ lại nhà bạn một đêm.",
+      "han_viet": "BẠC"
+    },
+    {
+      "order_no": 7,
+      "word": "留学します",
+      "furigana": "りゅうがくします",
+      "meaning_vi": "du học",
+      "example_ja": "来年、日本へ留学するつもりです。",
+      "example_vi": "Năm sau tôi định đi du học Nhật.",
+      "han_viet": "LƯU HỌC"
+    },
+    {
+      "order_no": 8,
+      "word": "卒業します",
+      "furigana": "そつぎょうします",
+      "meaning_vi": "tốt nghiệp",
+      "example_ja": "来年の3月に大学を卒業します。",
+      "example_vi": "Tháng 3 năm sau tôi tốt nghiệp đại học.",
+      "han_viet": "TỐT NGHIỆP"
+    },
+    {
+      "order_no": 9,
+      "word": "就職します",
+      "furigana": "しゅうしょくします",
+      "meaning_vi": "đi làm, vào làm ở công ty",
+      "example_ja": "卒業したら、日本の会社に就職しようと思っています。",
+      "example_vi": "Tốt nghiệp xong tôi định vào làm ở một công ty Nhật.",
+      "han_viet": "TỰU CHỨC"
+    },
+    {
+      "order_no": 10,
+      "word": "引っ越します",
+      "furigana": "ひっこします",
+      "meaning_vi": "chuyển nhà",
+      "example_ja": "来月引っ越す予定です。",
+      "example_vi": "Dự kiến tháng sau tôi chuyển nhà.",
+      "han_viet": "DẪN VIỆT"
+    },
+    {
+      "order_no": 11,
+      "word": "将来",
+      "furigana": "しょうらい",
+      "meaning_vi": "tương lai",
+      "example_ja": "将来、医者になろうと思っています。",
+      "example_vi": "Sau này tôi định làm bác sĩ.",
+      "han_viet": "TƯƠNG LAI"
+    },
+    {
+      "order_no": 12,
+      "word": "夢",
+      "furigana": "ゆめ",
+      "meaning_vi": "giấc mơ, ước mơ",
+      "example_ja": "私の夢は自分の店を持つことです。",
+      "example_vi": "Ước mơ của tôi là có cửa hàng của riêng mình.",
+      "han_viet": "MỘNG"
+    },
+    {
+      "order_no": 13,
+      "word": "決めます",
+      "furigana": "きめます",
+      "meaning_vi": "quyết định",
+      "example_ja": "旅行の日はまだ決めていません。",
+      "example_vi": "Tôi vẫn chưa quyết định ngày đi du lịch.",
+      "han_viet": "QUYẾT"
+    },
+    {
+      "order_no": 14,
+      "word": "一生懸命",
+      "furigana": "いっしょうけんめい",
+      "meaning_vi": "hết sức, chăm chỉ",
+      "example_ja": "毎日一生懸命勉強しています。",
+      "example_vi": "Ngày nào tôi cũng học hết sức chăm chỉ.",
+      "han_viet": "NHẤT SINH HUYỀN MỆNH"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "旅",
+      "on_reading": "リョ",
+      "kun_reading": "たび",
+      "han_viet": "LỮ",
+      "meaning_vi": "chuyến đi, du lịch",
+      "radical": "方",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "旅行",
+          "furigana": "りょこう",
+          "meaning_vi": "du lịch"
+        },
+        {
+          "word": "旅館",
+          "furigana": "りょかん",
+          "meaning_vi": "nhà trọ kiểu Nhật"
+        },
+        {
+          "word": "旅",
+          "furigana": "たび",
+          "meaning_vi": "chuyến đi"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "計",
+      "on_reading": "ケイ",
+      "kun_reading": "はか(る)",
+      "han_viet": "KẾ",
+      "meaning_vi": "đo, tính, kế",
+      "radical": "言",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "計画",
+          "furigana": "けいかく",
+          "meaning_vi": "kế hoạch"
+        },
+        {
+          "word": "時計",
+          "furigana": "とけい",
+          "meaning_vi": "đồng hồ"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "画",
+      "on_reading": "ガ、カク",
+      "kun_reading": null,
+      "han_viet": "HỌA, HOẠCH",
+      "meaning_vi": "tranh, nét vẽ, kế hoạch",
+      "radical": "田",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "映画",
+          "furigana": "えいが",
+          "meaning_vi": "phim"
+        },
+        {
+          "word": "計画",
+          "furigana": "けいかく",
+          "meaning_vi": "kế hoạch"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "夏",
+      "on_reading": "カ",
+      "kun_reading": "なつ",
+      "han_viet": "HẠ",
+      "meaning_vi": "mùa hè",
+      "radical": "夊",
+      "stroke_count": 10,
+      "compounds": [
+        {
+          "word": "夏",
+          "furigana": "なつ",
+          "meaning_vi": "mùa hè"
+        },
+        {
+          "word": "夏休み",
+          "furigana": "なつやすみ",
+          "meaning_vi": "kỳ nghỉ hè"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "冬",
+      "on_reading": "トウ",
+      "kun_reading": "ふゆ",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "mùa đông",
+      "radical": "冫",
+      "stroke_count": 5,
+      "compounds": [
+        {
+          "word": "冬",
+          "furigana": "ふゆ",
+          "meaning_vi": "mùa đông"
+        },
+        {
+          "word": "冬休み",
+          "furigana": "ふゆやすみ",
+          "meaning_vi": "kỳ nghỉ đông"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(thể ý chí) と 思って います",
+      "meaning_vi": "đang định V (ý định đã có từ trước và vẫn giữ)",
+      "usage": "Nói về dự định đã nghĩ từ trước. ～と思います chỉ ý định ngay lúc nói; ～と思っています còn dùng được cho người thứ ba: 兄は車を買おうと思っています.",
+      "notes": "Hỏi dự định: 夏休みは何をしようと思っていますか。",
+      "examples": [
+        {
+          "ja": "夏休みは北海道へ行こうと思っています。",
+          "vi": "Kỳ nghỉ hè tôi định đi Hokkaido."
+        },
+        {
+          "ja": "来年、車を買おうと思っています。",
+          "vi": "Năm sau tôi định mua ô tô."
+        },
+        {
+          "ja": "兄は会社をやめようと思っています。",
+          "vi": "Anh trai tôi đang định nghỉ việc ở công ty."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(từ điển) つもりです ／ V ない つもりです",
+      "meaning_vi": "định sẽ V / định không V (ý định chắc chắn)",
+      "usage": "Ý định đã quyết, chắc chắn hơn ～ようと思っています. Phủ định là ～ないつもりです (định không làm).",
+      "notes": "Không dùng つもり để hỏi dự định của người trên vì nghe thiếu lịch sự; hỏi bằng ～ご予定ですか.",
+      "examples": [
+        {
+          "ja": "来年、日本へ留学するつもりです。",
+          "vi": "Năm sau tôi định đi du học Nhật."
+        },
+        {
+          "ja": "あしたからたばこは吸わないつもりです。",
+          "vi": "Từ mai tôi định không hút thuốc nữa."
+        },
+        {
+          "ja": "大学を卒業したら、国へ帰るつもりです。",
+          "vi": "Tốt nghiệp đại học xong tôi định về nước."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(từ điển) 予定です ／ N の 予定です",
+      "meaning_vi": "theo kế hoạch, dự kiến sẽ… (lịch đã sắp xếp)",
+      "usage": "Nói về lịch trình đã được định sẵn, không phải ý muốn cá nhân: 会議は3時に終わる予定です, 出張の予定です.",
+      "notes": "予定 cũng là danh từ: 来週の予定 (lịch tuần sau).",
+      "examples": [
+        {
+          "ja": "来月引っ越す予定です。",
+          "vi": "Dự kiến tháng sau tôi chuyển nhà."
+        },
+        {
+          "ja": "会議は4時に終わる予定です。",
+          "vi": "Cuộc họp dự kiến kết thúc lúc 4 giờ."
+        },
+        {
+          "ja": "7月の終わりから出張の予定です。",
+          "vi": "Theo lịch, tôi đi công tác từ cuối tháng 7."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L06_001",
+      "skill": "grammar",
+      "jlpt_type": "conjugation",
+      "difficulty": 0.4,
+      "question_text": "夏休みは北海道へ（　）と思っています。",
+      "options": [
+        {
+          "key": "A",
+          "text": "行こう",
+          "explain": "Đúng: nói ý định dùng thể ý chí + と思っています."
+        },
+        {
+          "key": "B",
+          "text": "行く",
+          "explain": "Sai: 行くと思っています là 'nghĩ là (ai đó) sẽ đi' (phỏng đoán), không phải ý định của mình."
+        },
+        {
+          "key": "C",
+          "text": "行って",
+          "explain": "Sai: thể て không đi với と思っています."
+        },
+        {
+          "key": "D",
+          "text": "行った",
+          "explain": "Sai: thể た là việc đã xảy ra, không phải dự định."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Ý định: V(thể ý chí) と思っています. 行く → 行こう."
+    },
+    {
+      "code": "Q_N4_L06_002",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Từ mai tôi định không hút thuốc nữa.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "あしたからたばこを吸わないつもりです。",
+          "explain": "Đúng: định không làm dùng thể ない + つもりです."
+        },
+        {
+          "key": "B",
+          "text": "あしたからたばこを吸わないの予定です。",
+          "explain": "Sai: động từ đứng trước 予定 không thêm の."
+        },
+        {
+          "key": "C",
+          "text": "あしたからたばこを吸いませんつもりです。",
+          "explain": "Sai: つもり đi sau thể từ điển hoặc thể ない, không đi sau thể ます."
+        },
+        {
+          "key": "D",
+          "text": "あしたからたばこを吸わなかったつもりです。",
+          "explain": "Sai: thể た + つもり mang nghĩa khác ('cứ tưởng là đã')."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Định không làm gì: V ない つもりです."
+    },
+    {
+      "code": "Q_N4_L06_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.5,
+      "question_text": "会議は4時に終わる（　）です。",
+      "options": [
+        {
+          "key": "A",
+          "text": "予定",
+          "explain": "Đúng: lịch đã sắp xếp dùng 予定です."
+        },
+        {
+          "key": "B",
+          "text": "つもり",
+          "explain": "Sai: つもり là ý định của con người; cuộc họp không có ý định."
+        },
+        {
+          "key": "C",
+          "text": "と思って",
+          "explain": "Sai: thiếu います và không diễn tả lịch trình."
+        },
+        {
+          "key": "D",
+          "text": "の予定",
+          "explain": "Sai: động từ đứng trước 予定 không thêm の."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "V(từ điển) 予定です: dự kiến theo lịch. 会議は4時に終わる予定です."
+    },
+    {
+      "code": "Q_N4_L06_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「引っ越します」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "chuyển nhà",
+          "explain": "Đúng: 引っ越します là chuyển nhà."
+        },
+        {
+          "key": "B",
+          "text": "du học",
+          "explain": "Sai: du học là 留学します."
+        },
+        {
+          "key": "C",
+          "text": "tốt nghiệp",
+          "explain": "Sai: tốt nghiệp là 卒業します."
+        },
+        {
+          "key": "D",
+          "text": "trọ lại qua đêm",
+          "explain": "Sai: trọ lại là 泊まります."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "引っ越します (ひっこします): chuyển nhà."
+    },
+    {
+      "code": "Q_N4_L06_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「計画」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "けいかく",
+          "explain": "Đúng: 計画 đọc là けいかく."
+        },
+        {
+          "key": "B",
+          "text": "けいが",
+          "explain": "Sai: 画 đọc là が trong 映画, nhưng trong 計画 đọc là かく."
+        },
+        {
+          "key": "C",
+          "text": "けいかい",
+          "explain": "Sai: 画 ở đây đọc là かく."
+        },
+        {
+          "key": "D",
+          "text": "げいかく",
+          "explain": "Sai: 計 đọc là けい, không có âm đục."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "計画 (KẾ HOẠCH) đọc là けいかく, nghĩa là kế hoạch."
+    }
+  ]
+}

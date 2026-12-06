@@ -1,0 +1,478 @@
+{
+  "milestone": {
+    "order_no": 3
+  },
+  "lesson": {
+    "code": "N4_L13",
+    "order_no": 3,
+    "title": "Bài 13 - Biến hành động thành danh từ",
+    "level": "N4",
+    "description": "～のは (việc… thì), ～のが好き／上手／早い, ～のを忘れました／～のを知っていますか."
+  },
+  "vocabulary": [
+    {
+      "order_no": 1,
+      "word": "大好き",
+      "furigana": "だいすき",
+      "meaning_vi": "rất thích",
+      "example_ja": "私は甘い物が大好きです。",
+      "example_vi": "Tôi rất thích đồ ngọt.",
+      "han_viet": "ĐẠI HẢO"
+    },
+    {
+      "order_no": 2,
+      "word": "楽しい",
+      "furigana": "たのしい",
+      "meaning_vi": "vui",
+      "example_ja": "友達と話すのは楽しいです。",
+      "example_vi": "Nói chuyện với bạn bè thì vui.",
+      "han_viet": "LẠC"
+    },
+    {
+      "order_no": 3,
+      "word": "知り合い",
+      "furigana": "しりあい",
+      "meaning_vi": "người quen",
+      "example_ja": "駅で知り合いに会いました。",
+      "example_vi": "Tôi gặp người quen ở ga.",
+      "han_viet": "TRI HỢP"
+    },
+    {
+      "order_no": 4,
+      "word": "映画館",
+      "furigana": "えいがかん",
+      "meaning_vi": "rạp chiếu phim",
+      "example_ja": "駅の前に新しい映画館ができました。",
+      "example_vi": "Trước ga mới mở một rạp chiếu phim.",
+      "han_viet": "ÁNH HỌA QUÁN"
+    },
+    {
+      "order_no": 5,
+      "word": "有料",
+      "furigana": "ゆうりょう",
+      "meaning_vi": "mất phí",
+      "example_ja": "この駐車場は有料です。",
+      "example_vi": "Bãi đỗ xe này mất phí.",
+      "han_viet": "HỮU LIỆU"
+    },
+    {
+      "order_no": 6,
+      "word": "無料",
+      "furigana": "むりょう",
+      "meaning_vi": "miễn phí",
+      "example_ja": "子どもは無料です。",
+      "example_vi": "Trẻ em được miễn phí.",
+      "han_viet": "VÔ LIỆU"
+    },
+    {
+      "order_no": 7,
+      "word": "星",
+      "furigana": "ほし",
+      "meaning_vi": "ngôi sao",
+      "example_ja": "星を見るのが好きです。",
+      "example_vi": "Tôi thích ngắm sao.",
+      "han_viet": "TINH"
+    },
+    {
+      "order_no": 8,
+      "word": "絵",
+      "furigana": "え",
+      "meaning_vi": "bức tranh",
+      "example_ja": "妹は絵をかくのが上手です。",
+      "example_vi": "Em gái tôi vẽ giỏi.",
+      "han_viet": "HỘI"
+    },
+    {
+      "order_no": 9,
+      "word": "かきます",
+      "furigana": "かきます",
+      "meaning_vi": "vẽ",
+      "example_ja": "子どもが絵をかいています。",
+      "example_vi": "Đứa trẻ đang vẽ tranh."
+    },
+    {
+      "order_no": 10,
+      "word": "気がつきます",
+      "furigana": "きがつきます",
+      "meaning_vi": "nhận ra",
+      "example_ja": "すぐに間違いに気がつきました。",
+      "example_vi": "Tôi nhận ra lỗi sai ngay.",
+      "han_viet": "KHÍ"
+    },
+    {
+      "order_no": 11,
+      "word": "楽しみ",
+      "furigana": "たのしみ",
+      "meaning_vi": "niềm vui, sự mong chờ",
+      "example_ja": "夏休みが楽しみです。",
+      "example_vi": "Tôi rất mong đến kỳ nghỉ hè.",
+      "han_viet": "LẠC"
+    },
+    {
+      "order_no": 12,
+      "word": "返事",
+      "furigana": "へんじ",
+      "meaning_vi": "trả lời (thư, tin nhắn)",
+      "example_ja": "メールの返事を書きます。",
+      "example_vi": "Tôi viết thư trả lời.",
+      "han_viet": "PHẢN SỰ"
+    },
+    {
+      "order_no": 13,
+      "word": "鍵",
+      "furigana": "かぎ",
+      "meaning_vi": "chìa khóa",
+      "example_ja": "鍵をかけるのを忘れました。",
+      "example_vi": "Tôi quên khóa cửa.",
+      "han_viet": "KIỆN"
+    },
+    {
+      "order_no": 14,
+      "word": "生け花",
+      "furigana": "いけばな",
+      "meaning_vi": "nghệ thuật cắm hoa",
+      "example_ja": "母は生け花を習っています。",
+      "example_vi": "Mẹ tôi đang học cắm hoa.",
+      "han_viet": "SINH HOA"
+    }
+  ],
+  "kanji": [
+    {
+      "order_no": 1,
+      "character": "好",
+      "on_reading": "コウ",
+      "kun_reading": "す(き)、この(む)",
+      "han_viet": "HẢO",
+      "meaning_vi": "thích, tốt",
+      "radical": "女",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "好き",
+          "furigana": "すき",
+          "meaning_vi": "thích"
+        },
+        {
+          "word": "大好き",
+          "furigana": "だいすき",
+          "meaning_vi": "rất thích"
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "character": "楽",
+      "on_reading": "ガク、ラク",
+      "kun_reading": "たの(しい)",
+      "han_viet": "LẠC, NHẠC",
+      "meaning_vi": "vui, âm nhạc",
+      "radical": "木",
+      "stroke_count": 13,
+      "compounds": [
+        {
+          "word": "楽しい",
+          "furigana": "たのしい",
+          "meaning_vi": "vui"
+        },
+        {
+          "word": "音楽",
+          "furigana": "おんがく",
+          "meaning_vi": "âm nhạc"
+        },
+        {
+          "word": "楽",
+          "furigana": "らく",
+          "meaning_vi": "nhẹ nhàng, thoải mái"
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "character": "知",
+      "on_reading": "チ",
+      "kun_reading": "し(る)",
+      "han_viet": "TRI",
+      "meaning_vi": "biết",
+      "radical": "矢",
+      "stroke_count": 8,
+      "compounds": [
+        {
+          "word": "知る",
+          "furigana": "しる",
+          "meaning_vi": "biết"
+        },
+        {
+          "word": "知り合い",
+          "furigana": "しりあい",
+          "meaning_vi": "người quen"
+        }
+      ]
+    },
+    {
+      "order_no": 4,
+      "character": "映",
+      "on_reading": "エイ",
+      "kun_reading": "うつ(る)",
+      "han_viet": "ÁNH",
+      "meaning_vi": "chiếu, phản chiếu",
+      "radical": "日",
+      "stroke_count": 9,
+      "compounds": [
+        {
+          "word": "映画",
+          "furigana": "えいが",
+          "meaning_vi": "phim"
+        },
+        {
+          "word": "映画館",
+          "furigana": "えいがかん",
+          "meaning_vi": "rạp chiếu phim"
+        }
+      ]
+    },
+    {
+      "order_no": 5,
+      "character": "有",
+      "on_reading": "ユウ、ウ",
+      "kun_reading": "あ(る)",
+      "han_viet": "HỮU",
+      "meaning_vi": "có",
+      "radical": "月",
+      "stroke_count": 6,
+      "compounds": [
+        {
+          "word": "有名",
+          "furigana": "ゆうめい",
+          "meaning_vi": "nổi tiếng"
+        },
+        {
+          "word": "有料",
+          "furigana": "ゆうりょう",
+          "meaning_vi": "mất phí"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "order_no": 1,
+      "pattern": "V(thể thông thường) のは Adj です",
+      "meaning_vi": "việc V thì…",
+      "usage": "の biến cả cụm động từ thành danh từ để làm chủ đề, rồi nêu đánh giá: 星を見るのは楽しいです.",
+      "notes": "Tính từ hay gặp: 楽しい, 難しい, 大変, 危ない, 体にいい.",
+      "examples": [
+        {
+          "ja": "一人で旅行するのは楽しいです。",
+          "vi": "Đi du lịch một mình thì vui."
+        },
+        {
+          "ja": "夜遅く一人で歩くのは危ないです。",
+          "vi": "Khuya đi bộ một mình thì nguy hiểm."
+        },
+        {
+          "ja": "毎日日本語で日記を書くのは大変です。",
+          "vi": "Ngày nào cũng viết nhật ký bằng tiếng Nhật thì vất vả."
+        }
+      ]
+    },
+    {
+      "order_no": 2,
+      "pattern": "V(thể thông thường) のが 好きです／上手です／早いです",
+      "meaning_vi": "thích V / giỏi V / V nhanh",
+      "usage": "Danh từ hóa để làm đối tượng của 好き, 嫌い, 上手, 下手, 早い, 遅い: 絵をかくのが上手です.",
+      "notes": "Với 早い, 遅い chỉ dùng の, không dùng こと.",
+      "examples": [
+        {
+          "ja": "私は星を見るのが好きです。",
+          "vi": "Tôi thích ngắm sao."
+        },
+        {
+          "ja": "妹は絵をかくのが上手です。",
+          "vi": "Em gái tôi vẽ giỏi."
+        },
+        {
+          "ja": "田中さんは食べるのが早いです。",
+          "vi": "Anh Tanaka ăn nhanh."
+        }
+      ]
+    },
+    {
+      "order_no": 3,
+      "pattern": "V(thể thông thường) のを 忘れました ／ のを 知って いますか",
+      "meaning_vi": "quên làm V / có biết là… không",
+      "usage": "の biến câu thành tân ngữ: 鍵をかけるのを忘れました (quên khóa cửa); 田中さんが結婚したのを知っていますか (có biết anh Tanaka đã cưới không).",
+      "notes": "Trả lời: はい、知っています ／ いいえ、知りませんでした.",
+      "examples": [
+        {
+          "ja": "鍵をかけるのを忘れました。",
+          "vi": "Tôi quên khóa cửa."
+        },
+        {
+          "ja": "友達にメールの返事をするのを忘れてしまいました。",
+          "vi": "Tôi lỡ quên trả lời thư của bạn."
+        },
+        {
+          "ja": "駅の前に新しい映画館ができたのを知っていますか。",
+          "vi": "Bạn có biết trước ga mới mở một rạp chiếu phim không?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q_N4_L13_001",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.3,
+      "question_text": "私は星を見る（　）が好きです。",
+      "options": [
+        {
+          "key": "A",
+          "text": "の",
+          "explain": "Đúng: の biến 星を見る thành danh từ."
+        },
+        {
+          "key": "B",
+          "text": "を",
+          "explain": "Sai: không thêm を trực tiếp sau động từ."
+        },
+        {
+          "key": "C",
+          "text": "は",
+          "explain": "Sai: không thêm は trực tiếp sau động từ."
+        },
+        {
+          "key": "D",
+          "text": "に",
+          "explain": "Sai: không thêm に trực tiếp sau động từ ở đây."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Danh từ hóa động từ: V(thể thông thường) の. 見るのが好きです."
+    },
+    {
+      "code": "Q_N4_L13_002",
+      "skill": "grammar",
+      "jlpt_type": "particle_choice",
+      "difficulty": 0.4,
+      "question_text": "鍵をかける（　）忘れました。",
+      "options": [
+        {
+          "key": "A",
+          "text": "のを",
+          "explain": "Đúng: quên làm gì: ～のを忘れました."
+        },
+        {
+          "key": "B",
+          "text": "のが",
+          "explain": "Sai: 忘れる cần tân ngữ với を."
+        },
+        {
+          "key": "C",
+          "text": "のは",
+          "explain": "Sai: のは dùng làm chủ đề, không làm tân ngữ cho 忘れる."
+        },
+        {
+          "key": "D",
+          "text": "のに",
+          "explain": "Sai: không có cách nói này."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "V のを忘れました: quên làm V."
+    },
+    {
+      "code": "Q_N4_L13_003",
+      "skill": "grammar",
+      "jlpt_type": "sentence_choice",
+      "difficulty": 0.4,
+      "question_text": "「Khuya đi bộ một mình thì nguy hiểm.」はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "夜遅く一人で歩くのは危ないです。",
+          "explain": "Đúng: ～のは + tính từ đánh giá."
+        },
+        {
+          "key": "B",
+          "text": "夜遅く一人で歩くは危ないです。",
+          "explain": "Sai: thiếu の để danh từ hóa động từ."
+        },
+        {
+          "key": "C",
+          "text": "夜遅く一人で歩くのを危ないです。",
+          "explain": "Sai: chủ đề dùng は, không dùng を."
+        },
+        {
+          "key": "D",
+          "text": "夜遅く一人で歩きのは危ないです。",
+          "explain": "Sai: の đi sau thể thông thường (歩く), không đi sau 歩き."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "Việc V thì…: V(thể thông thường) のは Adj です."
+    },
+    {
+      "code": "Q_N4_L13_004",
+      "skill": "vocabulary",
+      "jlpt_type": "meaning_choice",
+      "difficulty": 0.3,
+      "question_text": "「無料」の意味はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "miễn phí",
+          "explain": "Đúng: 無料 là miễn phí."
+        },
+        {
+          "key": "B",
+          "text": "mất phí",
+          "explain": "Sai: mất phí là 有料."
+        },
+        {
+          "key": "C",
+          "text": "giá cả",
+          "explain": "Sai: giá cả là 値段."
+        },
+        {
+          "key": "D",
+          "text": "tiền lương",
+          "explain": "Sai: tiền lương là 給料."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "無料 (VÔ LIỆU) đọc là むりょう: miễn phí."
+    },
+    {
+      "code": "Q_N4_L13_005",
+      "skill": "kanji",
+      "jlpt_type": "kanji_reading",
+      "difficulty": 0.3,
+      "question_text": "「映画館」の読み方はどれですか。",
+      "options": [
+        {
+          "key": "A",
+          "text": "えいがかん",
+          "explain": "Đúng: 映画館 đọc là えいがかん."
+        },
+        {
+          "key": "B",
+          "text": "えいかがん",
+          "explain": "Sai: 画 đọc là が, 館 đọc là かん."
+        },
+        {
+          "key": "C",
+          "text": "えいがいかん",
+          "explain": "Sai: thừa い."
+        },
+        {
+          "key": "D",
+          "text": "えがかん",
+          "explain": "Sai: 映 đọc là えい, có trường âm."
+        }
+      ],
+      "correct_key": "A",
+      "explanation": "映画館 (ÁNH HỌA QUÁN) đọc là えいがかん: rạp chiếu phim."
+    }
+  ]
+}
