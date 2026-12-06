@@ -1,7 +1,7 @@
 // Bài test thích ứng dùng chung: khách (UC02, 20 câu, 15 phút) và test đầu vào của học viên (UC16, 20 - 30 câu, 30 phút).
 // Mỗi lần một câu; trả lời xong máy chủ chọn câu tiếp theo khó hay dễ hơn. Kết quả: ga đã vững, lý do, kỹ năng, xem lại.
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, ChevronDown, Gauge, Timer, TrainFront, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Gauge, Loader2, Timer, TrainFront, XCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CountUp, Reveal } from "../../components/fx";
@@ -208,6 +208,16 @@ export default function AdaptiveTest({ kind }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [chosen, setChosen] = useState(null);
+  // Đang chờ câu tiếp theo quá 0,3 s thì mới hiện thanh chờ (mạng nhanh thì không bị nháy)
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (chosen === null) {
+      setSlow(false);
+      return undefined;
+    }
+    const t = setTimeout(() => setSlow(true), 300);
+    return () => clearTimeout(t);
+  }, [chosen]);
   const guest = kind === "guest";
   const navigate = useNavigate();
   // Tuyến ngay trên N5 (N4) đã có bài: dùng cho nút "Áp dụng và lên tàu" ở kết quả test đầu vào
@@ -364,16 +374,35 @@ export default function AdaptiveTest({ kind }) {
                   whileTap={{ scale: 0.98 }}
                   disabled={busy}
                   onClick={() => answer(o.key)}
-                  className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition-colors ${chosen === o.key ? "border-brand bg-brand-soft" : "border-line hover:border-brand"}`}
+                  className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition-[colors,opacity] ${
+                    chosen === o.key ? "border-brand bg-brand-soft" : chosen ? "border-line opacity-50" : "border-line hover:border-brand"
+                  }`}
                 >
                   <kbd className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-surface-2 text-xs font-bold text-muted">{i + 1}</kbd>
                   <span lang="ja" className="font-jp text-lg">{o.text}</span>
+                  {chosen === o.key && slow && <Loader2 size={18} className="ml-auto shrink-0 animate-spin text-brand" aria-hidden />}
                 </motion.button>
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Thanh chờ câu tiếp theo: luôn giữ chỗ để trang không bị giật khi hiện/ẩn; chỉ dùng dịch chuyển + độ mờ nên nhẹ */}
+      <div className={`mt-4 transition-opacity duration-200 ${slow ? "opacity-100" : "opacity-0"}`} role="status" aria-live="polite">
+        <div className="mx-auto h-1 w-40 overflow-hidden rounded-full bg-line">
+          {slow && (
+            <motion.div
+              className="h-full w-1/3 rounded-full bg-brand"
+              initial={{ x: "-100%" }}
+              animate={{ x: "300%" }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+            />
+          )}
+        </div>
+        <p className="mt-2 text-center text-xs text-muted">
+          {slow ? (data.answered + 1 >= data.max_questions ? "Đang chấm bài…" : "Đang chọn câu phù hợp với trình độ của bạn…") : "\u00a0"}
+        </p>
+      </div>
       <p className="mt-3 text-center text-xs text-muted">Không chắc thì cứ chọn đáp án bạn nghĩ đúng nhất; bài test không trừ điểm.</p>
     </div>
   );

@@ -224,6 +224,13 @@ def _mistake_cards(picked: list[dict], questions: list[dict]) -> list[dict]:
                 "wrong_count": r.get("wrong_count") or 1,
                 "correct_streak": r.get("correct_streak") or 0,
                 "front": {"question": q["question_text"], "options": opts},
+                # Đáp án gửi kèm để trang ôn hiện kết quả ngay, không chờ chấm. Không lộ thêm gì: trang Sổ tay lỗi sai
+                # (/quiz/mistakes) vốn trả đáp án và giải thích của đúng các câu này. Server vẫn chấm và ghi sổ ở /srs/review.
+                "answer": {
+                    "correct_key": q["correct_key"],
+                    "explanation": q["explanation"],
+                    "options": [{"key": o["key"], "text": o["text"], "explain": o.get("explain")} for o in q["options"]],
+                },
             }
         )
     return out
