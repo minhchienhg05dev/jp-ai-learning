@@ -156,3 +156,19 @@ def test_moderator_handles_and_hides_content(ctx):
     assert db.tables["questions"][0]["status"] == "hidden"
     app.dependency_overrides[get_current_user] = lambda: LEARNER
     assert client.get("/api/feedback/mine").json()[0]["response"] == "Đã sửa đáp án, cảm ơn bạn"
+
+
+def test_today_reports_whole_mistake_notebook(ctx):
+    # Mỗi phiên chỉ lấy tối đa max(3, size // 5) câu lỗi sai (30 phút/ngày -> 12 câu) nhưng phải báo đủ cả sổ tay,
+    # để số trên trang khớp huy hiệu menu (/srs/due đếm cả sổ tay)
+    client, db, _ = ctx
+    base = db.tables["questions"][0]
+    extra = [{**base, "id": str(uuid.uuid4()), "code": f"Q_X{i:02d}"} for i in range(16)]
+    db.tables["questions"] += extra
+    db.tables["mistake_items"] = [
+        {"user_id": "u1", "question_id": q["id"], "wrong_count": 1, "correct_streak": 0, "resolved_at": None} for q in extra
+    ]
+    s = client.get("/api/srs/today").json()["summary"]
+    assert s["mistakes"] == 12 and s["mistakes_total"] == 16
+    assert client.get("/api/srs/due").json()["mistakes"] == 16
+    assert client.get("/api/srs/today?extra=true").json()["summary"]["mistakes_total"] == 0

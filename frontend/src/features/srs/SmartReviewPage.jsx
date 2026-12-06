@@ -88,7 +88,11 @@ function Start({ data, onStart, saved, onResume, lessonId }) {
           <div className="mt-4 grid grid-cols-3 gap-3 text-center">
             {[
               [s.in_session - s.mistakes, "thẻ đến hạn", CalendarClock],
-              [s.mistakes, "câu trong sổ tay lỗi sai", NotebookPen],
+              [
+                s.mistakes,
+                s.mistakes_total > s.mistakes ? `câu lỗi sai (sổ tay có ${s.mistakes_total}, phiên sau ôn tiếp)` : "câu trong sổ tay lỗi sai",
+                NotebookPen,
+              ],
               [s.minutes, "phút, ước lượng", Sparkles],
             ].map(([n, label, icon]) => (
               <div key={label} className="rounded-xl bg-surface-2 p-3">

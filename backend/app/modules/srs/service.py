@@ -192,12 +192,14 @@ def _cards(db, items: list[dict]) -> list[dict]:
     return out
 
 
-def _mistake_cards(db, user_id: str, limit: int) -> list[dict]:
+def _mistake_cards(db, user_id: str, limit: int) -> tuple[list[dict], int]:
+    """Câu trong sổ tay lỗi sai đưa vào phiên (tối đa limit câu) và tổng số câu chưa sửa được trong sổ tay."""
     rows = db.table("mistake_items").select("*").eq("user_id", user_id).is_("resolved_at", "null").execute().data
+    total = len(rows)
     rows.sort(key=lambda r: (-int(r.get("wrong_count") or 1), str(r.get("last_wrong_at") or "")))
     rows = rows[:limit]
     if not rows:
-        return []
+        return [], total
     qs = {q["id"]: q for q in db.table("questions").select("*").in_("id", [r["question_id"] for r in rows]).execute().data}
     out = []
     for r in rows:
@@ -216,7 +218,7 @@ def _mistake_cards(db, user_id: str, limit: int) -> list[dict]:
                 "front": {"question": q["question_text"], "options": opts},
             }
         )
-    return out
+    return out, total
 
 
 def _session_size(db, user_id: str) -> int:
@@ -240,14 +242,16 @@ def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) 
         pool = [i for i in all_items if (i["item_type"], i["item_id"]) in ids]
         pool.sort(key=retrievability)
         chosen, mistakes = pool[:size], []
+        mistakes_total = 0
     elif extra:
         pool = [i for i in all_items if _parse(i["due_at"]) > now]
         pool.sort(key=retrievability)
         chosen, mistakes = pool[:10], []
+        mistakes_total = 0
     else:
         due = [i for i in all_items if _parse(i["due_at"]) <= now]
         due.sort(key=lambda i: (retrievability(i, now), _parse(i["due_at"])))
-        mistakes = _mistake_cards(db, user.id, limit=max(3, size // 5))
+        mistakes, mistakes_total = _mistake_cards(db, user.id, limit=max(3, size // 5))
         chosen = due[: max(0, size - len(mistakes))]
 
     cards = _cards(db, chosen)
@@ -262,6 +266,7 @@ def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) 
             "due": due_total,
             "in_session": len(cards),
             "mistakes": len(mistakes),
+            "mistakes_total": mistakes_total,  # cả sổ tay (huy hiệu menu đếm số này), mỗi phiên chỉ lấy tối đa 1/5 số thẻ
             "total_items": len(all_items),
             "minutes": max(1, math.ceil(len(cards) * 15 / 60)),
         },
