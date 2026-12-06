@@ -634,16 +634,24 @@ export default function MyRoadmapPage() {
   const { data: lines } = useApi("/learning/roadmaps");
   const { busy, start } = useSwitchLine();
 
-  // Tải trước nội dung các bài đã mở khoá: bấm vào là hiện ngay
+  // Tải trước bài đang học và tối đa 2 bài đã mở kế tiếp, lần lượt từng bài: bấm vào là hiện ngay.
+  // Không tải trước mọi bài đã mở cùng lúc: hàng chục request dồn sang Supabase làm nghẽn mạng,
+  // các trang khác (Ôn tập...) phải xếp hàng và có request bị ngắt (lỗi 500). Bài cũ mở lần đầu tải bình thường.
   useEffect(() => {
-    roadmap?.milestones
-      .flatMap((m) => m.lessons)
-      .filter((l) => l.is_unlocked)
-      .forEach((l) =>
-        prefetch(
-          isKana(l) ? `/kana/lessons/${l.id}` : `/learning/lessons/${l.id}`,
-        ),
-      );
+    const all = roadmap?.milestones.flatMap((m) => m.lessons) || [];
+    const from = all.findIndex((l) => l.is_unlocked && !l.is_completed);
+    if (from < 0) return undefined;
+    const soon = all.slice(from).filter((l) => l.is_unlocked).slice(0, 3);
+    let stop = false;
+    (async () => {
+      for (const l of soon) {
+        if (stop) return;
+        await prefetch(isKana(l) ? `/kana/lessons/${l.id}` : `/learning/lessons/${l.id}`);
+      }
+    })();
+    return () => {
+      stop = true;
+    };
   }, [roadmap]);
 
   if (loading || error) return <PageState loading={loading} error={error} />;
