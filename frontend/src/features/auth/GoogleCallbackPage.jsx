@@ -36,7 +36,7 @@ export default function GoogleCallbackPage() {
       })
       .then((data) => {
         saveSession(data.access_token, data.user, data.refresh_token);
-        navigate(ADMIN_ROLES.includes(data.user.role) ? "/admin" : "/hoc", { replace: true });
+        navigate(ADMIN_ROLES.includes(data.user.role) ? "/admin" : "/", { replace: true });
       })
       .catch((e) => setError(e.message));
   }, [navigate, saveSession]);

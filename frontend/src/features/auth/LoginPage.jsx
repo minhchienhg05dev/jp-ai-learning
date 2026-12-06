@@ -15,8 +15,9 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Đã đăng nhập (kể cả ngay sau khi bấm Đăng nhập): về trang trước đó, Admin vào /admin, học viên vào /hoc
-  if (isLoggedIn) return <Navigate to={location.state?.from || (isAdmin ? "/admin" : "/hoc")} replace />;
+  // Đã đăng nhập (kể cả ngay sau khi bấm Đăng nhập): về trang trước đó, Admin vào /admin, học viên vào Trang chủ
+  // (trang nhẹ, hiện ngay; lộ trình được Layout tải ngầm nên bấm sang Lộ trình là có sẵn)
+  if (isLoggedIn) return <Navigate to={location.state?.from || (isAdmin ? "/admin" : "/")} replace />;
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -25,7 +26,7 @@ export default function LoginPage() {
     try {
       const data = await api.post("/auth/login", { email: email.trim(), password });
       saveSession(data.access_token, data.user, data.refresh_token);
-      const fallback = ADMIN_ROLES.includes(data.user.role) ? "/admin" : "/hoc";
+      const fallback = ADMIN_ROLES.includes(data.user.role) ? "/admin" : "/";
       navigate(location.state?.from || fallback, { replace: true });
     } catch (err) {
       setError(err.message);
