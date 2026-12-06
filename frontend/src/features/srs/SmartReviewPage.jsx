@@ -2,7 +2,7 @@
 // Thẻ lật 3D, tự đánh giá 4 mức (phím 1 - 4), câu trắc nghiệm có giải thích. Tạm dừng được, tiếp tục trong ngày.
 import { AnimatePresence, motion } from "motion/react";
 import { BookOpenCheck, CalendarClock, Check, Flame, NotebookPen, PauseCircle, Plus, RotateCcw, Sparkles, Target, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import BackBar, { Crumb } from "../../components/BackButton";
 import { CountUp, Reveal } from "../../components/fx";
@@ -327,6 +327,11 @@ export default function SmartReviewPage() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
+  // Lưu kết quả ôn lần lượt ở phía sau: thẻ sau chờ thẻ trước lưu xong (tránh hai lượt ghi đè số liệu ngày học),
+  // còn người học sang thẻ mới ngay, không phải đợi mạng.
+  const saving = useRef(Promise.resolve());
+  const rated = useRef(null); // thẻ vừa chấm (mã phiên:vị trí), chặn bấm đúp hoặc gõ phím nhanh chấm 2 lần
+  const ended = useRef(null); // phiên đã kết thúc, chặn kết thúc 2 lần khi đang chờ lưu nốt
   const saved = useMemo(() => (lessonId ? null : loadSaved()), [lessonId, session, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const load = useCallback(() => {
@@ -350,13 +355,24 @@ export default function SmartReviewPage() {
     setResult(null);
   };
 
+  const send = useCallback((body) => {
+    const p = saving.current.then(() => api.post("/srs/review", body));
+    saving.current = p.catch(() => {});
+    return p;
+  }, []);
+
   const next = useCallback(
     async (s) => {
       setFlipped(false);
       setResult(null);
       if (s.index + 1 >= s.cards.length) {
+        if (ended.current === s.id) return;
+        ended.current = s.id;
         clearSaved();
         const reviewed = s.index + 1;
+        setBusy(true);
+        await saving.current; // lưu xong mọi thẻ rồi mới kết thúc phiên (chuỗi ngày học, tiến độ)
+        setBusy(false);
         const streak = await api.post("/srs/finish", { reviewed }).catch(() => null);
         refresh("/progress/");
         setDone({ stats: s.stats, streak });
@@ -371,29 +387,28 @@ export default function SmartReviewPage() {
   );
 
   const rate = useCallback(
-    async (rating) => {
+    (rating) => {
       if (!card || busy || card.item_type === "question" || !flipped) return;
-      setBusy(true);
-      try {
-        await api.post("/srs/review", { item_type: card.item_type, item_id: card.item_id, session_id: session.id, rating });
-        rating === "again" ? sound.wrong() : sound.correct();
-        const s = { ...session, stats: { ...session.stats, [rating]: session.stats[rating] + 1 } };
-        // Quên thì đưa thẻ về cuối phiên để gặp lại (học lại trong phiên)
-        if (rating === "again" && session.cards.filter((c) => c.item_id === card.item_id).length < 3) s.cards = [...s.cards, { ...card }];
-        await next(s);
-      } catch (e) {
-        toast.error(e.message);
-      } finally {
-        setBusy(false);
-      }
+      const mark = `${session.id}:${session.index}`;
+      if (rated.current === mark) return;
+      rated.current = mark;
+      // Không chờ mạng: gửi vào hàng lưu rồi sang thẻ tiếp ngay. Lưu lỗi thì báo, thẻ sẽ gặp lại ở phiên sau.
+      send({ item_type: card.item_type, item_id: card.item_id, session_id: session.id, rating }).catch((e) =>
+        toast.error(`Chưa lưu được một thẻ vừa chấm: ${e.message}`),
+      );
+      rating === "again" ? sound.wrong() : sound.correct();
+      const s = { ...session, stats: { ...session.stats, [rating]: session.stats[rating] + 1 } };
+      // Quên thì đưa thẻ về cuối phiên để gặp lại (học lại trong phiên)
+      if (rating === "again" && session.cards.filter((c) => c.item_id === card.item_id).length < 3) s.cards = [...s.cards, { ...card }];
+      next(s);
     },
-    [card, busy, flipped, session, next],
+    [card, busy, flipped, session, next, send],
   );
 
   const choose = async (key) => {
     setBusy(true);
     try {
-      const r = await api.post("/srs/review", { item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key });
+      const r = await send({ item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key });
       r.is_correct ? sound.correct() : sound.wrong();
       setResult({ ...r, chosen: key });
       setSession((s) => ({
