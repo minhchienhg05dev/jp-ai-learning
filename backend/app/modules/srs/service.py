@@ -133,12 +133,16 @@ def _fetch(db, t: str, ids: list[str]) -> list[dict]:
     return db.table(ITEM_TABLE[t]).select("*").in_("id", ids).execute().data
 
 
-def _cards(db, items: list[dict]) -> list[dict]:
+def _content_jobs(db, items: list[dict]) -> dict:
+    """Mỗi loại thẻ một truy vấn nội dung (chưa chạy), để gửi chung đợt với các truy vấn khác."""
     by_type: dict[str, list[str]] = {}
     for it in items:
         by_type.setdefault(it["item_type"], []).append(it["item_id"])
-    jobs = {t: (lambda t=t, ids=ids: _fetch(db, t, ids)) for t, ids in by_type.items()}
-    results = dict(zip(jobs, parallel(*jobs.values()))) if jobs else {}
+    return {t: (lambda t=t, ids=ids: _fetch(db, t, ids)) for t, ids in by_type.items()}
+
+
+def _build_cards(items: list[dict], results: dict[str, list[dict]]) -> list[dict]:
+    """Dựng thẻ theo đúng thứ tự items từ nội dung đã đọc (results: loại thẻ -> các dòng nội dung)."""
     content = {(t, r["id"]): r for t, rows in results.items() for r in rows}
 
     out = []
@@ -192,17 +196,21 @@ def _cards(db, items: list[dict]) -> list[dict]:
     return out
 
 
-def _mistake_cards(db, user_id: str, limit: int) -> tuple[list[dict], int]:
-    """Câu trong sổ tay lỗi sai đưa vào phiên (tối đa limit câu) và tổng số câu chưa sửa được trong sổ tay."""
-    rows = db.table("mistake_items").select("*").eq("user_id", user_id).is_("resolved_at", "null").execute().data
-    total = len(rows)
-    rows.sort(key=lambda r: (-int(r.get("wrong_count") or 1), str(r.get("last_wrong_at") or "")))
-    rows = rows[:limit]
-    if not rows:
-        return [], total
-    qs = {q["id"]: q for q in db.table("questions").select("*").in_("id", [r["question_id"] for r in rows]).execute().data}
+def _open_mistakes(db, user_id: str) -> list[dict]:
+    """Các câu trong sổ tay lỗi sai chưa sửa được."""
+    return db.table("mistake_items").select("*").eq("user_id", user_id).is_("resolved_at", "null").execute().data
+
+
+def _pick_mistakes(rows: list[dict], limit: int) -> list[dict]:
+    """Câu sổ tay đưa vào phiên: sai nhiều lần trước, sai lâu rồi trước; tối đa limit câu."""
+    return sorted(rows, key=lambda r: (-int(r.get("wrong_count") or 1), str(r.get("last_wrong_at") or "")))[:limit]
+
+
+def _mistake_cards(picked: list[dict], questions: list[dict]) -> list[dict]:
+    """Thẻ câu hỏi cho các câu sổ tay đã chọn; câu hỏi không còn (đã xoá) thì bỏ qua."""
+    qs = {q["id"]: q for q in questions}
     out = []
-    for r in rows:
+    for r in picked:
         q = qs.get(r["question_id"])
         if not q:
             continue
@@ -218,7 +226,7 @@ def _mistake_cards(db, user_id: str, limit: int) -> tuple[list[dict], int]:
                 "front": {"question": q["question_text"], "options": opts},
             }
         )
-    return out, total
+    return out
 
 
 def _profile(db, user_id: str) -> dict:
@@ -251,32 +259,52 @@ def streak_after_session(profile: dict, today=None) -> dict:
 def today(user: CurrentUser, lesson_id: str | None = None, extra: bool = False) -> dict:
     """Bộ thẻ hôm nay: thẻ đến hạn xếp theo xác suất nhớ tăng dần, xen câu trong sổ tay lỗi sai.
     lesson_id: ôn tự chọn theo bài (A1). extra: ôn thêm 10 mục chưa đến hạn (A2)."""
+    # Mỗi truy vấn là một lượt đi Supabase (~0,3-1 s). Trước đây 5-6 lượt nối tiếp; giờ 2 đợt, mỗi đợt gửi cùng lúc:
+    # đợt 1: lịch ôn + hồ sơ + (sổ tay lỗi sai | id nội dung của bài); đợt 2: nội dung thẻ + câu hỏi lỗi sai.
     db = get_admin_client()
     now = _now()
-    all_items = db.table("srs_items").select("*").eq("user_id", user.id).execute().data
-    profile = _profile(db, user.id)
+    first = [
+        lambda: db.table("srs_items").select("*").eq("user_id", user.id).execute().data,
+        lambda: _profile(db, user.id),
+    ]
+    if lesson_id:
+        first += [
+            lambda t=t, table=table: [(t, r["id"]) for r in db.table(table).select("id").eq("lesson_id", lesson_id).execute().data]
+            for t, table in ITEM_TABLE.items()
+        ]
+    elif not extra:
+        first.append(lambda: _open_mistakes(db, user.id))
+    all_items, profile, *rest = parallel(*first)
     size = _session_size(profile)
 
+    picked, mistakes_total = [], 0
     if lesson_id:
-        ids = set()
-        for t, table in ITEM_TABLE.items():
-            ids |= {(t, r["id"]) for r in db.table(table).select("id").eq("lesson_id", lesson_id).execute().data}
+        ids = {pair for rows in rest for pair in rows}
         pool = [i for i in all_items if (i["item_type"], i["item_id"]) in ids]
         pool.sort(key=retrievability)
-        chosen, mistakes = pool[:size], []
-        mistakes_total = 0
+        candidates = pool[:size]
     elif extra:
         pool = [i for i in all_items if _parse(i["due_at"]) > now]
         pool.sort(key=retrievability)
-        chosen, mistakes = pool[:10], []
-        mistakes_total = 0
+        candidates = pool[:10]
     else:
         due = [i for i in all_items if _parse(i["due_at"]) <= now]
         due.sort(key=lambda i: (retrievability(i, now), _parse(i["due_at"])))
-        mistakes, mistakes_total = _mistake_cards(db, user.id, limit=max(3, size // 5))
-        chosen = due[: max(0, size - len(mistakes))]
+        mistakes_total = len(rest[0])
+        picked = _pick_mistakes(rest[0], limit=max(3, size // 5))
+        # Số thẻ thường = size - số câu lỗi sai còn tồn tại, chưa biết trước đợt 2, nên đọc dư nội dung (due[:size]) rồi cắt.
+        candidates = due[:size]
 
-    cards = _cards(db, chosen)
+    jobs = _content_jobs(db, candidates)
+    calls = list(jobs.values())
+    if picked:
+        calls.append(lambda: db.table("questions").select("*").in_("id", [r["question_id"] for r in picked]).execute().data)
+    out = parallel(*calls) if calls else []
+    results = dict(zip(jobs, out[: len(jobs)]))
+    mistakes = _mistake_cards(picked, out[len(jobs)] if picked else [])
+    chosen = candidates if (lesson_id or extra) else candidates[: max(0, size - len(mistakes))]
+
+    cards = _build_cards(chosen, results)
     # xen câu lỗi sai vào giữa các thẻ cho đỡ đơn điệu
     for i, m in enumerate(mistakes):
         cards.insert(min(len(cards), (i + 1) * 4), m)
