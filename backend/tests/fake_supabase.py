@@ -1,6 +1,7 @@
 """Supabase giả trong bộ nhớ để test API mà không cần mạng hay key thật.
 
-Hỗ trợ đúng những gì code đang dùng: select/insert/update/upsert/delete, eq, in_, is_, gte, order, limit, count.
+Hỗ trợ đúng những gì code đang dùng: select/insert/update/upsert/delete, eq, in_, is_, gte, order, limit, range, count.
+Đặt FakeSupabase.max_rows để giả lập giới hạn số dòng mỗi lần hỏi của Supabase (mặc định không giới hạn).
 """
 import itertools
 import uuid
@@ -16,6 +17,7 @@ class _Query:
     def __init__(self, db, table):
         self.db, self.table, self.filters, self.op = db, table, [], "select"
         self.order_by, self.desc, self.n, self.want_count, self.payload, self.conflict = None, False, None, False, None, None
+        self.offset = 0
 
     # ----- thao tác
     def select(self, *_cols, count=None):
@@ -61,6 +63,10 @@ class _Query:
 
     def limit(self, n):
         self.n = n
+        return self
+
+    def range(self, start, end):
+        self.offset, self.n = start, end - start + 1
         return self
 
     def maybe_single(self):
@@ -109,8 +115,11 @@ class _Query:
         if self.order_by:
             matched = sorted(matched, key=lambda r: str(r.get(self.order_by)), reverse=self.desc)
         count = len(matched) if self.want_count else None
+        matched = matched[self.offset :]
         if self.n is not None:
             matched = matched[: self.n]
+        if self.db.max_rows is not None:
+            matched = matched[: self.db.max_rows]
         if getattr(self, "single", False):
             return _Result(dict(matched[0]), count) if matched else None
         return _Result([dict(r) for r in matched], count)
@@ -120,6 +129,7 @@ class FakeSupabase:
     def __init__(self):
         self.tables: dict[str, list[dict]] = {}
         self.clock = itertools.count(1)
+        self.max_rows = None
         # giá trị mặc định như trong schema.sql
         self.defaults = {
             "lesson_progress": {

@@ -86,30 +86,74 @@ def milestones() -> list[dict]:
 
 
 # ================================================================ bài học (UC23)
+# Supabase trả tối đa một số dòng mỗi lần hỏi (mặc định 1000, cấu hình "Max rows"), dòng thừa bị cắt mà không báo lỗi.
+PAGE_ROWS = 1000
+
+
+def _all_rows(db, table: str, cols: str, lesson_ids: list[str] | None = None) -> list[dict]:
+    """Lấy hết dòng của bảng (lọc theo lesson_ids nếu có), kể cả khi vượt giới hạn dòng mỗi lần hỏi.
+
+    Trang đầu hỏi kèm tổng số dòng (count="exact") nên thường chỉ cần một lượt; chỉ hỏi thêm khi còn thiếu.
+    Mỗi trang tạo truy vấn mới vì builder của thư viện bị sửa tại chỗ. Sắp theo id để các trang không chồng nhau.
+    """
+
+    def page(start: int, with_total: bool):
+        q = db.table(table).select(cols, count="exact") if with_total else db.table(table).select(cols)
+        if lesson_ids is not None:
+            q = q.in_("lesson_id", lesson_ids)
+        return q.order("id").range(start, start + PAGE_ROWS - 1).execute()
+
+    first = page(0, True)
+    rows = list(first.data or [])
+    total = first.count if first.count is not None else len(rows)
+    while len(rows) < total:
+        more = page(len(rows), False).data or []
+        if not more:
+            break
+        rows.extend(more)
+    return rows
+
+
+def _per_lesson(rows: list[dict], skip_archived: bool = False) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for r in rows:
+        if skip_archived and r.get("status") == "archived":
+            continue
+        out[r["lesson_id"]] = out.get(r["lesson_id"], 0) + 1
+    return out
+
+
 def list_lessons(status_: str | None, level: str | None) -> list[dict]:
+    # Trước đây 6 lượt hỏi nối tiếp (mỗi lượt đi Ireland ~0,3-1 s). Giờ: các bảng đếm hỏi cùng lúc, rồi một lượt lấy tên.
     db = get_admin_client()
-    q = db.table("lessons").select("*")
-    if status_:
-        q = q.eq("status", status_)
-    if level:
-        q = q.eq("level", level)
-    lessons = q.order("code").execute().data
-    ids = [l["id"] for l in lessons]
 
-    def counts(table: str) -> dict[str, int]:
-        if not ids:
-            return {}
-        out: dict[str, int] = {}
-        for r in db.table(table).select("lesson_id").in_("lesson_id", ids).execute().data:
-            out[r["lesson_id"]] = out.get(r["lesson_id"], 0) + 1
-        return out
+    def fetch_lessons() -> list[dict]:
+        q = db.table("lessons").select("*")
+        if status_:
+            q = q.eq("status", status_)
+        if level:
+            q = q.eq("level", level)
+        return q.order("code").execute().data
 
-    v, k, g = counts("vocabulary"), counts("kanji"), counts("grammar_points")
-    qs: dict[str, int] = {}
-    if ids:
-        for r in db.table("questions").select("lesson_id,status").in_("lesson_id", ids).execute().data:
-            if r["status"] != "archived":
-                qs[r["lesson_id"]] = qs.get(r["lesson_id"], 0) + 1
+    def fetch_counts(ids: list[str] | None):
+        return (
+            lambda: _all_rows(db, "vocabulary", "lesson_id", ids),
+            lambda: _all_rows(db, "kanji", "lesson_id", ids),
+            lambda: _all_rows(db, "grammar_points", "lesson_id", ids),
+            lambda: _all_rows(db, "questions", "lesson_id,status", ids),
+        )
+
+    if status_ or level:
+        # Có lọc: thường ít bài, chỉ đếm cho các bài đó (danh sách id ngắn, không làm dài địa chỉ truy vấn)
+        lessons = fetch_lessons()
+        ids = [l["id"] for l in lessons]
+        v_rows, k_rows, g_rows, q_rows = parallel(*fetch_counts(ids)) if ids else ([], [], [], [])
+    else:
+        # Không lọc: lấy mọi bài nên đếm cả bảng, không cần gửi danh sách id, hỏi cùng lúc với danh sách bài
+        lessons, v_rows, k_rows, g_rows, q_rows = parallel(fetch_lessons, *fetch_counts(None))
+
+    v, k, g = _per_lesson(v_rows), _per_lesson(k_rows), _per_lesson(g_rows)
+    qs = _per_lesson(q_rows, skip_archived=True)
     names = _names(db, {l.get("created_by") for l in lessons})
     return [
         {
