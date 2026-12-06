@@ -281,7 +281,8 @@ function Chat({ session, setSession, onFinish }) {
     [busy, done, msgs, scenario.key, setSession],
   );
 
-  const speech = useSpeech({ onResult: (alts) => send(alts[0]) });
+  // Nghe liên tục: ngập ngừng không bị cắt, gửi khi im lặng 2 giây hoặc bấm nút mic để dừng
+  const speech = useSpeech({ onResult: (alts) => send(alts[0]), continuous: true, silenceMs: 2000 });
   const limitReached = turn >= turnLimit;
   const stepsDone = msgs.filter((m) => m.role === "user" && m.feedback?.ok).length;
 
@@ -349,9 +350,9 @@ function Chat({ session, setSession, onFinish }) {
             ))}
           </div>
         )}
-        {(speech.error || speech.interim) && (
-          <p className={`mb-2 text-sm ${speech.error ? "text-err" : "text-muted"}`} lang={speech.interim ? "ja" : undefined}>
-            {speech.error || `${speech.interim}…`}
+        {(speech.error || speech.interim || speech.listening) && (
+          <p className={`mb-2 text-sm ${speech.error ? "text-err" : "text-muted"}`} lang={speech.interim && !speech.error ? "ja" : undefined}>
+            {speech.error || (speech.interim ? `${speech.interim}…` : "Đang nghe… Nói xong ngừng 2 giây hoặc bấm nút mic để gửi.")}
           </p>
         )}
         {done || limitReached ? (
