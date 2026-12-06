@@ -199,3 +199,50 @@ def test_publish_requires_milestone(ctx):
     lid = ed.post("/api/admin/content/lessons", json={"code": "N5_L09", "title": "Bài 9", "level": "N5"}).json()["id"]
     next(l for l in db.tables["lessons"] if l["id"] == lid)["status"] = "approved"
     assert as_user(MODERATOR).post(f"/api/admin/content/lessons/{lid}/publish").status_code == 422
+
+
+# ---------------------------------------------------------------- danh sách bài (hỏi song song, đếm vượt giới hạn dòng)
+LIST_KEYS = {"id", "code", "title", "level", "status", "milestone_id", "order_no", "is_sample", "created_by_name", "updated_at", "counts"}
+
+
+def _expected_counts(db, lesson_id):
+    n = lambda t: sum(1 for r in db.tables.get(t, []) if r["lesson_id"] == lesson_id)  # noqa: E731
+    live_q = sum(1 for q in db.tables["questions"] if q["lesson_id"] == lesson_id and q["status"] != "archived")
+    return {"vocabulary": n("vocabulary"), "kanji": n("kanji"), "grammar": n("grammar_points"), "questions": live_q}
+
+
+def test_lesson_list_counts(ctx):
+    as_user, db, ids = ctx
+    db.tables["questions"][0]["status"] = "archived"  # câu đã lưu trữ không tính
+    db.tables["lessons"][1]["created_by"] = "editor-1"
+    rows = as_user(EDITOR).get("/api/admin/content/lessons").json()
+    assert [r["code"] for r in rows] == ["N5_L01", "N5_L02"]
+    l1, l2 = rows
+    assert set(l1) == LIST_KEYS and l1["is_sample"] is True
+    assert l1["counts"] == _expected_counts(db, ids["l1"])
+    assert l1["counts"]["vocabulary"] > 0 and l1["counts"]["questions"] == len(db.tables["questions"]) - 1
+    assert l2["counts"] == {"vocabulary": 0, "kanji": 0, "grammar": 0, "questions": 0}
+    assert l2["created_by_name"] == "Biên tập" and l1["created_by_name"] is None
+
+
+def test_lesson_list_filter(ctx):
+    as_user, db, ids = ctx
+    db.tables["lessons"][1]["status"] = "approved"
+    ed = as_user(EDITOR)
+    approved = ed.get("/api/admin/content/lessons?status=approved").json()  # trang Kiểm duyệt dùng
+    assert [r["id"] for r in approved] == [ids["l2"]] and approved[0]["counts"]["vocabulary"] == 0
+    published = ed.get("/api/admin/content/lessons?status=published").json()
+    assert [r["id"] for r in published] == [ids["l1"]] and published[0]["counts"] == _expected_counts(db, ids["l1"])
+    assert ed.get("/api/admin/content/lessons?status=hidden").json() == []
+    assert ed.get("/api/admin/content/lessons?level=N4").json() == []
+
+
+def test_lesson_list_counts_beyond_row_limit(ctx):
+    as_user, db, ids = ctx
+    db.max_rows = 2  # Supabase cắt bớt dòng mỗi lần hỏi mà không báo lỗi; số đếm vẫn phải đủ
+    expected = _expected_counts(db, ids["l1"])
+    assert expected["vocabulary"] > 2 and expected["questions"] > 2
+    ed = as_user(EDITOR)
+    for path in ("/api/admin/content/lessons", "/api/admin/content/lessons?status=published"):
+        l1 = next(r for r in ed.get(path).json() if r["id"] == ids["l1"])
+        assert l1["counts"] == expected
