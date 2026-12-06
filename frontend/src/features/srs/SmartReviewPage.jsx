@@ -418,21 +418,65 @@ export default function SmartReviewPage() {
     [card, busy, flipped, session, next, send],
   );
 
+  // Cộng/trừ số đúng, sai, đã gỡ của phiên (cả khi phiên đã sang màn kết quả)
+  const bumpStats = useCallback((sid, d) => {
+    const add = (st) => ({ ...st, right: st.right + d.right, wrong: st.wrong + d.wrong, resolved: st.resolved + d.resolved });
+    setSession((s) => (s && s.id === sid ? { ...s, stats: add(s.stats) } : s));
+    setDone((x) => (x && x.id === sid ? { ...x, stats: add(x.stats) } : x));
+  }, []);
+  const tally = (r) => ({ right: r.is_correct ? 1 : 0, wrong: r.is_correct ? 0 : 1, resolved: r.resolved ? 1 : 0 });
+
   const choose = async (key) => {
-    setBusy(true);
-    try {
-      const r = await send({ item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key });
-      r.is_correct ? sound.correct() : sound.wrong();
-      setResult({ ...r, chosen: key });
-      setSession((s) => ({
-        ...s,
-        stats: { ...s.stats, right: s.stats.right + (r.is_correct ? 1 : 0), wrong: s.stats.wrong + (r.is_correct ? 0 : 1), resolved: s.stats.resolved + (r.resolved ? 1 : 0) },
-      }));
-    } catch (e) {
-      toast.error(e.message);
-    } finally {
-      setBusy(false);
+    if (!card || result || busy) return;
+    const mark = `${session.id}:${session.index}`;
+    if (rated.current === mark) return;
+    rated.current = mark;
+    const body = { item_type: "question", item_id: card.item_id, session_id: session.id, chosen_key: key };
+    const a = card.answer;
+    if (!a) {
+      // Phiên khôi phục từ trước khi thẻ có kèm đáp án: chờ server chấm như cũ
+      setBusy(true);
+      try {
+        const r = await send(body);
+        r.is_correct ? sound.correct() : sound.wrong();
+        setResult({ ...r, chosen: key });
+        bumpStats(session.id, tally(r));
+      } catch (e) {
+        rated.current = null;
+        toast.error(e.message);
+      } finally {
+        setBusy(false);
+      }
+      return;
     }
+    // Chấm ngay tại chỗ theo đúng quy tắc server (BR19): đúng thì chuỗi + 1, đủ 2 thì gỡ khỏi sổ; sai thì chuỗi về 0.
+    // Server vẫn chấm và ghi sổ (gửi theo hàng lưu); kết quả server khác dự đoán (hiếm) thì sửa lại theo server.
+    const ok = key === a.correct_key;
+    const streak = ok ? (card.correct_streak || 0) + 1 : 0;
+    const local = {
+      item_id: card.item_id,
+      is_correct: ok,
+      correct_key: a.correct_key,
+      explanation: a.explanation,
+      options: a.options,
+      correct_streak: streak,
+      resolved: ok && streak >= 2,
+      chosen: key,
+      mark,
+    };
+    ok ? sound.correct() : sound.wrong();
+    setResult(local);
+    bumpStats(session.id, tally(local));
+    const sid = session.id;
+    send(body)
+      .then((r) => {
+        if (r.is_correct === local.is_correct && r.correct_streak === local.correct_streak && r.resolved === local.resolved) return;
+        setResult((cur) => (cur && cur.mark === mark ? { ...r, chosen: key, mark } : cur));
+        const was = tally(local);
+        const now = tally(r);
+        bumpStats(sid, { right: now.right - was.right, wrong: now.wrong - was.wrong, resolved: now.resolved - was.resolved });
+      })
+      .catch((e) => toast.error(`Chưa lưu được câu sổ tay vừa trả lời (lần ôn sau sẽ gặp lại): ${e.message}`));
   };
 
   useEffect(() => {

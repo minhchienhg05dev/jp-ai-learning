@@ -195,3 +195,33 @@ def test_streak_preview_matches_finish(ctx):
         assert preview == {"streak": want, "longest_streak": want_longest}, (last, count)
         done = client.post("/api/srs/finish", json={"reviewed": 3}).json()
         assert done == preview
+
+
+def test_mistake_card_answer_matches_server_grading(ctx):
+    # Thẻ sổ tay gửi kèm đáp án để trang ôn hiện kết quả ngay. Trình duyệt dự đoán:
+    # đúng -> chuỗi + 1, đủ RESOLVE_STREAK thì gỡ; sai -> chuỗi 0. Phải trùng kết quả server chấm ở /srs/review.
+    from app.modules.quiz.service import RESOLVE_STREAK
+
+    client, db, _ = ctx
+    qs = db.tables["questions"][:4]
+    db.tables["mistake_items"] = [
+        {"user_id": "u1", "question_id": q["id"], "wrong_count": 1 + i, "correct_streak": i % 2, "resolved_at": None, "last_session_id": None}
+        for i, q in enumerate(qs)
+    ]
+    cards = [c for c in client.get("/api/srs/today").json()["cards"] if c["item_type"] == "question"]
+    assert len(cards) == 4
+    session = str(uuid.uuid4())
+    for i, card in enumerate(cards):
+        q = next(x for x in qs if x["id"] == card["item_id"])
+        a = card["answer"]
+        assert a["correct_key"] == q["correct_key"] and a["explanation"] == q["explanation"]
+        assert {o["key"]: o.get("explain") for o in a["options"]} == {o["key"]: o.get("explain") for o in q["options"]}
+        assert "correct_key" not in card["front"] and all("explain" not in o for o in card["front"]["options"])
+        wrong = next(o["key"] for o in a["options"] if o["key"] != a["correct_key"])
+        key = a["correct_key"] if i < 3 else wrong
+        ok = key == a["correct_key"]
+        streak = card["correct_streak"] + 1 if ok else 0
+        predicted = {"is_correct": ok, "correct_streak": streak, "resolved": ok and streak >= RESOLVE_STREAK}
+        r = client.post("/api/srs/review", json={"item_type": "question", "item_id": card["item_id"], "session_id": session, "chosen_key": key}).json()
+        assert {k: r[k] for k in predicted} == predicted, (i, card["correct_streak"], key)
+        assert r["correct_key"] == a["correct_key"] and r["explanation"] == a["explanation"]
