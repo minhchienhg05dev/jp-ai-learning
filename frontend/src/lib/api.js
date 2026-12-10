@@ -1,7 +1,10 @@
 // Gọi API backend. Frontend KHÔNG gọi thẳng Supabase. Phụ trách: Long.
 // Dùng: const data = await api.get("/learning/roadmap"); await api.post("/quiz/submit", body);
 
+import { SLEEPY, track, warmUp } from "./serverStatus";
+
 const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+warmUp(BASE_URL);
 const TOKEN_KEY = "jp_access_token";
 const REFRESH_KEY = "jp_refresh_token";
 
@@ -78,11 +81,28 @@ async function send(method, path, body) {
   const headers = isForm ? {} : { "Content-Type": "application/json" };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  return fetch(`${BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
-  });
+  const run = () =>
+    fetch(`${BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
+    });
+  return track(() => (method === "GET" && SLEEPY ? retryWhileWaking(run) : run()));
+}
+
+// Máy chủ đang khởi động có thể trả 502/503 hoặc mất kết nối: với GET thì thử lại tới khoảng 90 giây.
+// Không thử lại POST/PUT/DELETE để tránh gửi trùng (ví dụ nộp bài hai lần).
+async function retryWhileWaking(run) {
+  const until = Date.now() + 90_000;
+  for (let wait = 2000; ; wait = Math.min(wait * 1.5, 8000)) {
+    try {
+      const res = await run();
+      if (![502, 503, 504].includes(res.status) || Date.now() > until) return res;
+    } catch (e) {
+      if (Date.now() > until) throw e;
+    }
+    await new Promise((r) => setTimeout(r, wait));
+  }
 }
 
 async function request(method, path, body) {

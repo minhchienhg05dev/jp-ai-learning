@@ -13,6 +13,7 @@ import { useStudyTimer } from "../lib/useStudyTimer";
 import { BRAND } from "../brand";
 import { LogoMark, Wordmark } from "./brand/Logo";
 import SettingsPanel from "./SettingsPanel";
+import ServerWaking from "./ServerWaking";
 import Toaster from "./Toaster";
 import TourHost, { TourButton } from "./tour/TourHost";
 import { EASE_OUT, SPRING_TAB } from "./fx";
@@ -338,6 +339,7 @@ export default function Layout() {
       </div>
       <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <Toaster />
+      <ServerWaking />
       <TourHost />
     </MotionConfig>
   );

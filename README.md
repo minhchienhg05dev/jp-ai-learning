@@ -58,6 +58,10 @@ Mở http://localhost:5173.
 4. Nhắc học qua thông báo (tuỳ chọn): `cd backend && python scripts/tao_khoa_vapid.py` tự tạo cặp khoá VAPID và ghi vào `backend/.env`, rồi khởi động lại backend. Backend tự gửi nhắc mỗi 5 phút theo giờ học viên chọn (chạy nhiều tiến trình thì đặt `REMINDER_LOOP=false` và dùng cron với `scripts/gui_nhac_hoc.py`).
 5. Tài khoản quản trị đầu tiên: đăng ký bình thường, rồi trong Supabase > Table Editor > `profiles` đổi `role` thành `superadmin`. Từ đó đổi vai trò người khác ngay trên trang Quản trị > Người dùng.
 
+## Deploy
+
+Deploy miễn phí lên Render bằng `render.yaml`: xem hướng dẫn từng bước ở [`DEPLOY.md`](DEPLOY.md).
+
 ## Chức năng chính
 
 - **Lộ trình JLPT:** mỗi cấp là một tuyến tàu, mỗi bài là một ga. Học từ vựng, Kanji, ngữ pháp, làm bài kiểm tra; đúng từ 80% thì mở bài sau.
